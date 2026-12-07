@@ -1,0 +1,168 @@
+{
+  "description": "Synthetic retrieval evaluation questions for CleanQuote Help Center guides. Used offline with mocked vectors in CI and optionally with a private GEMINI_API_KEY by operators.",
+  "inScope": [
+    {
+      "id": "qs-business-profile",
+      "question": "Where do I update my cleaning company name and single-location address?",
+      "expectedUrls": ["/docs/quickstart#start-with-your-business-profile"]
+    },
+    {
+      "id": "qs-rate-wizard",
+      "question": "How do I re-run the Profitable Rate Wizard after onboarding?",
+      "expectedUrls": [
+        "/docs/quickstart#set-your-target-hourly-rate",
+        "/docs/residential-cleaning-rates#set-your-hourly-rate-per-location"
+      ]
+    },
+    {
+      "id": "stripe-connect",
+      "question": "How do I connect my Stripe account and verify cards are enabled?",
+      "expectedUrls": ["/docs/connect-stripe#connect-your-account"]
+    },
+    {
+      "id": "stripe-ach",
+      "question": "How can I let cleaning customers pay by ACH bank transfer?",
+      "expectedUrls": ["/docs/connect-stripe#offer-ach-bank-transfers"]
+    },
+    {
+      "id": "stripe-fees",
+      "question": "What platform fee does CleanQuote charge on card and bank payments?",
+      "expectedUrls": ["/docs/connect-stripe#check-the-fees"]
+    },
+    {
+      "id": "staff-roles",
+      "question": "Should I assign Office Staff or Cleaning Staff to someone who builds quotes and invoices?",
+      "expectedUrls": ["/docs/invite-staff#choose-a-role"]
+    },
+    {
+      "id": "staff-invite",
+      "question": "How do I send an invitation to a new cleaner and check team quota?",
+      "expectedUrls": ["/docs/invite-staff#send-the-invitation"]
+    },
+    {
+      "id": "staff-pending",
+      "question": "Where can I see pending team invitations that have not been accepted yet?",
+      "expectedUrls": ["/docs/invite-staff#check-the-result"]
+    },
+    {
+      "id": "import-row-limit",
+      "question": "What is the maximum number of CSV rows allowed in a customer import file?",
+      "expectedUrls": ["/docs/import-customers#prepare-the-file"]
+    },
+    {
+      "id": "import-jobber",
+      "question": "How do I map spreadsheet columns when importing customers from Jobber?",
+      "expectedUrls": ["/docs/import-customers#match-and-verify-your-columns"]
+    },
+    {
+      "id": "import-sms-consent",
+      "question": "Does starting a customer CSV import automatically text or email customers?",
+      "expectedUrls": ["/docs/import-customers#confirm-the-batch"]
+    },
+    {
+      "id": "area-distance-zip",
+      "question": "Can I define a location service area by ZIP codes instead of mile radius?",
+      "expectedUrls": ["/docs/service-area-and-hours#choose-the-area-a-location-serves"]
+    },
+    {
+      "id": "area-workweek",
+      "question": "Where do I turn off days my cleaning business is closed?",
+      "expectedUrls": [
+        "/docs/service-area-and-hours#set-the-workweek",
+        "/docs/quickstart#start-with-your-business-profile"
+      ]
+    },
+    {
+      "id": "rates-per-location",
+      "question": "Where do I enter my residential cleaning target hourly rate for one branch?",
+      "expectedUrls": ["/docs/residential-cleaning-rates#set-your-hourly-rate-per-location"]
+    },
+    {
+      "id": "rates-soil-oven",
+      "question": "How does CleanQuote adjust cleaning labor hours for pets, soil levels, or inside-oven add-ons?",
+      "expectedUrls": ["/docs/residential-cleaning-rates#how-cleanquote-prices-initial-recurring-deep-and-move-out-cleans"]
+    },
+    {
+      "id": "rates-calibration",
+      "question": "How many completed visits with tracked hours are needed before automatic calibration runs?",
+      "expectedUrls": ["/docs/residential-cleaning-rates#tune-rates-automatically-with-calibration"]
+    },
+    {
+      "id": "rates-custom-service",
+      "question": "How do I create a custom flat-rate add-on service or edit service descriptions?",
+      "expectedUrls": ["/docs/residential-cleaning-rates#customize-service-descriptions-and-add-ons"]
+    },
+    {
+      "id": "widget-embed",
+      "question": "Where do I copy the iframe embed code for the residential website quote widget?",
+      "expectedUrls": ["/docs/website-quote-widget#copy-and-embed-the-widget-code"]
+    },
+    {
+      "id": "widget-auto-send",
+      "question": "What is the difference between automatically sending estimates and saving a draft review from the website widget?",
+      "expectedUrls": ["/docs/website-quote-widget#choose-automatic-delivery-or-draft-review"]
+    },
+    {
+      "id": "widget-online-booking",
+      "question": "Can recurring cleaning requests from the customer portal be booked instantly without staff approval?",
+      "expectedUrls": ["/docs/website-quote-widget#how-customers-approve-and-book-online"]
+    },
+    {
+      "id": "widget-ga4",
+      "question": "How do I track website quote widget leads in Google Analytics GA4 and Google Ads?",
+      "expectedUrls": ["/docs/website-quote-widget#optional-google-analytics-and-google-ads-tracking"]
+    },
+    {
+      "id": "mcp-connect",
+      "question": "How do I connect Claude or Codex to my CleanQuote business with MCP?",
+      "expectedUrls": [
+        "/docs/connect-ai-mcp#connect-with-sign-in-or-a-connection-token",
+        "/docs/connect-ai-mcp#get-your-mcp-server-url"
+      ]
+    },
+    {
+      "id": "mcp-permissions",
+      "question": "Which CleanQuote MCP permissions are enabled by default and which require opting in?",
+      "expectedUrls": ["/docs/connect-ai-mcp#understand-operator-permissions"]
+    },
+    {
+      "id": "mcp-revoke",
+      "question": "How do I revoke an active AI client connection in CleanQuote?",
+      "expectedUrls": ["/docs/connect-ai-mcp#manage-and-revoke-connections"]
+    }
+  ],
+  "outOfScope": [
+    {
+      "id": "oos-payroll-tax",
+      "question": "How do I file quarterly state payroll tax forms and W-2s inside CleanQuote?"
+    },
+    {
+      "id": "oos-quickbooks-desktop",
+      "question": "How do I configure two-way QuickBooks Desktop Web Connector syncing?"
+    },
+    {
+      "id": "oos-fleet-gps",
+      "question": "Can CleanQuote track OBD-II fuel mileage and live GPS telemetry for company vans?"
+    },
+    {
+      "id": "oos-webhooks",
+      "question": "How do I verify HMAC signatures on custom outgoing CleanQuote webhooks?"
+    },
+    {
+      "id": "oos-inventory-barcode",
+      "question": "How do I scan cleaning supply barcodes to reorder microfiber cloths automatically?"
+    },
+    {
+      "id": "oos-franchise-royalty",
+      "question": "How do I split franchise royalty percentages across independent holding entities?"
+    },
+    {
+      "id": "oos-android-dark-mode",
+      "question": "Where is the dark mode theme toggle in the Android cleaner mobile app?"
+    },
+    {
+      "id": "oos-french-invoices",
+      "question": "How do I translate customer invoices and quotes automatically into French?"
+    }
+  ]
+}

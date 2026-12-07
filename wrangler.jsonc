@@ -1,0 +1,68 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cleanquote-documentation",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  // fetch_redirect_error: server code uses fetch(..., { redirect: 'error' }) so
+  // an unexpected redirect fails closed. Without this flag workerd throws on
+  // that option and every database, auth and email call returns 503.
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public",
+    "fetch_redirect_error",
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none",
+  },
+  "routes": [
+    {
+      "pattern": "documentation.thecleanquote.com",
+      "custom_domain": true,
+    },
+  ],
+  "observability": {
+    "enabled": true,
+  },
+  "triggers": {
+    "crons": ["*/5 * * * *"],
+  },
+  // The Worker stamps this version's id into X-Docs-Version for /admin/status.
+  "version_metadata": {
+    "binding": "CF_VERSION_METADATA",
+  },
+  // Per-client limits keyed by a SHA-256 of the client network (never the raw
+  // address): anonymous semantic search (on top of the global database budget)
+  // and preview-form attempts. namespace_id is account-wide; keep these unique.
+  "ratelimits": [
+    {
+      "name": "SEMANTIC_RATE_LIMITER",
+      "namespace_id": "41001",
+      "simple": { "limit": 20, "period": 60 },
+    },
+    {
+      "name": "PREVIEW_RATE_LIMITER",
+      "namespace_id": "41002",
+      "simple": { "limit": 5, "period": 60 },
+    },
+  ],
+  // Deploys (including Workers Builds) keep dashboard-set plaintext variables
+  // that are not listed below. Variables listed below always win, so
+  // PORTAL_LIVE changes only through a reviewed commit. Secrets are never
+  // touched by a deploy. See docs/operator-release.md#portal-environment-matrix.
+  "keep_vars": true,
+  "vars": {
+    "DOCS_ORIGIN": "https://documentation.thecleanquote.com",
+    "DOCS_SUPABASE_URL": "https://dipqlymqsddvswjvmypk.supabase.co",
+    "GEMINI_EMBEDDING_MODEL": "gemini-embedding-2",
+    "GEMINI_CHAT_MODEL": "gemini-3.5-flash-lite",
+    "PORTAL_LIVE": "false",
+    "SUPPORT_FROM_EMAIL": "support@sending.thecleanquote.com",
+    "SUPPORT_REPLY_TO_EMAIL": "brandon@thecleanquote.com",
+  },
+}

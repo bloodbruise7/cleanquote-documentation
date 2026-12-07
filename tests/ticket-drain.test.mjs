@@ -1,0 +1,596 @@
+import assert from 'node:assert/strict';
+import { after, afterEach, before, beforeEach, test } from 'node:test';
+import {
+  CUSTOMER_REPLY_NOTICE,
+  escapeHtml,
+  MAX_STAFF_MESSAGE_CHARS,
+  renderNotification,
+} from '../lib/ticket-email.ts';
+import {
+  registerTicketHooks,
+  TEST_DOCS_ORIGIN,
+  TEST_DOCS_SUPABASE_URL,
+  withTestEnv,
+} from './fixtures/ticket-hooks.mjs';
+
+const ticketId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1';
+const jobId = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1';
+const claimId = 'cccccccc-cccc-4ccc-8ccc-ccccccccccc1';
+const replyId = 'dddddddd-dddd-4ddd-8ddd-ddddddddddd1';
+
+function makeJob(overrides = {}) {
+  return {
+    id: jobId,
+    claim: claimId,
+    attempts: 1,
+    ticket_id: ticketId,
+    ticket_number: 42,
+    message_count: 4,
+    recipient: 'staff@support.example.invalid',
+    audience: 'staff',
+    event_key: `created:${ticketId}`,
+    event_type: 'created',
+    coalesced_count: 1,
+    ...overrides,
+  };
+}
+
+let hooks;
+let drainRoute;
+let priorFetch;
+let restoreEnv;
+
+before(async () => {
+  hooks = registerTicketHooks();
+  drainRoute = await import('../app/api/tickets/drain/route.ts');
+});
+
+after(() => {
+  hooks?.deregister();
+});
+
+beforeEach(() => {
+  priorFetch = globalThis.fetch;
+  restoreEnv = withTestEnv({
+    CRON_SECRET: 'cron-secret-fixture',
+    SENDGRID_API_KEY: 'sg-key-fixture',
+    SUPPORT_FROM_EMAIL: 'support@sending.thecleanquote.com',
+    SUPPORT_REPLY_TO_EMAIL: 'brandon@thecleanquote.com',
+  });
+});
+
+afterEach(() => {
+  globalThis.fetch = priorFetch;
+  restoreEnv?.();
+});
+
+test('escapeHtml escapes all HTML special characters', () => {
+  assert.equal(
+    escapeHtml(`<script>alert("x" & 'y')</script>`),
+    '&lt;script&gt;alert(&quot;x&quot; &amp; &#39;y&#39;)&lt;/script&gt;',
+  );
+});
+
+test('renderNotification produces distinct subject and first line for every event type and handles coalesced_count', () => {
+  const events = [
+    { event_type: 'created', event_key: `created:${ticketId}` },
+    { event_type: 'received', event_key: `received:${ticketId}` },
+    { event_type: 'reply', event_key: `reply:${replyId}` },
+    { event_type: 'status', event_key: `status:${replyId}`, ticketStatus: 'resolved' },
+    { event_type: 'status', event_key: `status:${replyId}`, ticketStatus: 'open' },
+    { event_type: 'assigned', event_key: `assigned:${replyId}` },
+    { event_type: 'closed', event_key: `close:${replyId}` },
+    { event_type: 'reopened', event_key: `reopen:${replyId}` },
+    { event_type: 'update', event_key: `other:${replyId}` },
+  ];
+
+  for (const audience of ['customer', 'staff']) {
+    const subjects = new Set();
+    const firstLines = new Set();
+    for (const item of events) {
+      const rendered = renderNotification(
+        makeJob({
+          audience,
+          event_type: item.event_type,
+          event_key: item.event_key,
+          recipient:
+            audience === 'customer'
+              ? 'customer@alpha.example.invalid'
+              : 'staff@support.example.invalid',
+        }),
+        { ticketStatus: item.ticketStatus ?? null },
+        TEST_DOCS_ORIGIN,
+      );
+      subjects.add(rendered.subject);
+      firstLines.add(rendered.text.split('\n')[0]);
+    }
+    assert.equal(
+      subjects.size,
+      audience === 'customer' ? events.length : events.length - 1,
+      `Expected distinct subjects for ${audience}`,
+    );
+    assert.equal(
+      firstLines.size,
+      audience === 'customer' ? events.length : events.length - 1,
+      `Expected distinct opening lines for ${audience}`,
+    );
+  }
+
+  // Fallback to event_key prefix when event_type is omitted (including legacy close/reopen prefixes).
+  const fromPrefix = renderNotification(
+    makeJob({
+      audience: 'customer',
+      event_type: undefined,
+      event_key: `close:${replyId}`,
+    }),
+    {},
+    TEST_DOCS_ORIGIN,
+  );
+  assert.match(fromPrefix.subject, /was closed/);
+
+  // Coalesced count > 1 renders "<n> new updates".
+  const coalescedCustomer = renderNotification(
+    makeJob({
+      audience: 'customer',
+      event_type: 'reply',
+      coalesced_count: 3,
+    }),
+    {},
+    TEST_DOCS_ORIGIN,
+  );
+  assert.match(coalescedCustomer.subject, /3 new updates/);
+  assert.match(coalescedCustomer.text, /3 new updates/);
+  assert.match(coalescedCustomer.html, /3 new updates/);
+
+  const coalescedStaff = renderNotification(
+    makeJob({
+      audience: 'staff',
+      event_type: 'reply',
+      coalesced_count: 3,
+    }),
+    { subject: 'Billing sync', tenantId: 'biz_alpha', messageText: 'Follow up' },
+    TEST_DOCS_ORIGIN,
+  );
+  assert.match(coalescedStaff.subject, /3 new updates/);
+  assert.match(coalescedStaff.text, /3 new updates/);
+  assert.match(coalescedStaff.html, /3 new updates/);
+});
+
+test('customer email privacy: subject, message body, transcript, tenant ID, and taxonomy sentinels never appear', () => {
+  const sentinels = [
+    'SENTINEL_SUBJECT_PRIVATE_001',
+    'SENTINEL_MESSAGE_BODY_002',
+    'SENTINEL_BIZ_TENANT_003',
+    'sentinel-area',
+    'sentinel-intent',
+  ];
+
+  for (const eventType of [
+    'received',
+    'reply',
+    'status',
+    'closed',
+    'reopened',
+    'created',
+    'assigned',
+    'update',
+  ]) {
+    const rendered = renderNotification(
+      makeJob({
+        audience: 'customer',
+        recipient: 'customer@alpha.example.invalid',
+        event_type: eventType,
+        event_key: `${eventType}:${ticketId}`,
+      }),
+      {
+        subject: sentinels[0],
+        messageText: sentinels[1],
+        tenantId: sentinels[2],
+        area: sentinels[3],
+        intent: sentinels[4],
+        ticketStatus: 'resolved',
+      },
+      TEST_DOCS_ORIGIN,
+    );
+
+    const combined = `${rendered.subject}\n${rendered.text}\n${rendered.html}`;
+    for (const sentinel of sentinels) {
+      assert.equal(
+        combined.includes(sentinel),
+        false,
+        `Customer ${eventType} email leaked sentinel "${sentinel}"`,
+      );
+    }
+    assert.equal(
+      rendered.href,
+      `${TEST_DOCS_ORIGIN}/support?ticket=${ticketId}`,
+    );
+    assert.ok(rendered.text.includes(rendered.href));
+    assert.ok(rendered.html.includes(escapeHtml(rendered.href)));
+    assert.ok(
+      rendered.text.includes(CUSTOMER_REPLY_NOTICE),
+      `Customer ${eventType} plain text must include reply-by-email notice`,
+    );
+    assert.ok(
+      rendered.html.includes(escapeHtml(CUSTOMER_REPLY_NOTICE)),
+      `Customer ${eventType} HTML must include reply-by-email notice`,
+    );
+  }
+});
+
+test('staff alert email includes ticket number, escaped subject, escaped truncated message, business ID, validated taxonomy, and /admin?ticket= link', () => {
+  const longMessage = '<img src=x onerror=alert(1)> ' + 'A'.repeat(MAX_STAFF_MESSAGE_CHARS + 250);
+  const rendered = renderNotification(
+    makeJob({
+      audience: 'staff',
+      event_type: 'created',
+      ticket_number: 77,
+      message_count: 5,
+    }),
+    {
+      subject: 'Invoice <script>alert("xss")</script> & PDF',
+      tenantId: 'biz_<alpha>&1',
+      messageText: longMessage,
+      area: 'billing-invoices',
+      intent: 'troubleshoot',
+    },
+    TEST_DOCS_ORIGIN,
+  );
+
+  assert.equal(rendered.href, `${TEST_DOCS_ORIGIN}/admin?ticket=${ticketId}`);
+  assert.match(rendered.subject, /#77/);
+  assert.ok(rendered.text.includes('Subject: Invoice <script>alert("xss")</script> & PDF'));
+  assert.ok(rendered.text.includes('Business ID: biz_<alpha>&1'));
+  assert.ok(rendered.text.includes('Documentation area: billing-invoices. Customer goal: troubleshoot.'));
+  assert.ok(rendered.text.includes('The assistant conversation contains 5 messages.'));
+  assert.ok(rendered.text.includes('…'));
+  assert.ok(rendered.text.length < longMessage.length + 500);
+
+  // HTML must escape all untrusted characters.
+  assert.equal(rendered.html.includes('<script>'), false);
+  assert.equal(rendered.html.includes('<img '), false);
+  assert.ok(rendered.html.includes('&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt; &amp; PDF'));
+  assert.ok(rendered.html.includes('biz_&lt;alpha&gt;&amp;1'));
+  assert.ok(rendered.html.includes('&lt;img src=x onerror=alert(1)&gt;'));
+  assert.ok(rendered.html.includes(`href="${escapeHtml(rendered.href)}"`));
+
+  // Area/intent outside ^[a-z-]{1,30}$ is dropped.
+  const badTaxonomy = renderNotification(
+    makeJob({ audience: 'staff', event_type: 'created' }),
+    {
+      area: 'INVALID AREA WITH SPACES!',
+      intent: 'troubleshoot',
+    },
+    TEST_DOCS_ORIGIN,
+  );
+  assert.equal(badTaxonomy.text.includes('INVALID AREA'), false);
+  assert.equal(badTaxonomy.text.includes('Documentation area:'), false);
+  assert.equal(badTaxonomy.html.includes('INVALID AREA'), false);
+});
+
+test('drain rejects wrong/missing bearer with 403 and invalid provider config with 503 before claiming', async () => {
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls++;
+    throw new Error('fetch should not run when auth or config fails');
+  };
+
+  for (const method of ['GET', 'POST']) {
+    for (const authHeader of [null, '', 'Bearer wrong', 'Bearer cron-secret-fixturX']) {
+      const res = await drainRoute[method](
+        new Request(`${TEST_DOCS_ORIGIN}/api/tickets/drain`, {
+          method,
+          headers: authHeader !== null ? { authorization: authHeader } : {},
+        }),
+      );
+      assert.equal(res.status, 403);
+      assert.equal(res.headers.get('cache-control'), 'private, no-store');
+    }
+  }
+
+  for (const brokenEnv of [
+    { SENDGRID_API_KEY: undefined },
+    { SUPPORT_FROM_EMAIL: undefined },
+    { SUPPORT_FROM_EMAIL: 'not-an-email' },
+    { SUPPORT_REPLY_TO_EMAIL: 'bad reply address' },
+  ]) {
+    const restore = withTestEnv({
+      CRON_SECRET: 'cron-secret-fixture',
+      SENDGRID_API_KEY: 'sg-key-fixture',
+      SUPPORT_FROM_EMAIL: 'support@sending.thecleanquote.com',
+      SUPPORT_REPLY_TO_EMAIL: 'brandon@thecleanquote.com',
+      ...brokenEnv,
+    });
+    try {
+      const res = await drainRoute.POST(
+        new Request(`${TEST_DOCS_ORIGIN}/api/tickets/drain`, {
+          method: 'POST',
+          headers: { authorization: 'Bearer cron-secret-fixture' },
+        }),
+      );
+      assert.equal(res.status, 503);
+    } finally {
+      restore();
+    }
+  }
+
+  assert.equal(calls, 0);
+});
+
+test('drain sends expected SendGrid payload for staff alerts and customer emails without leaking private customer text', async () => {
+  const sentPayloads = [];
+  const patches = [];
+  const dbPaths = [];
+
+  const staffJob = makeJob({
+    id: '11111111-1111-4111-8111-111111111111',
+    claim: '22222222-2222-4222-8222-222222222222',
+    audience: 'staff',
+    recipient: 'owner@support.example.invalid',
+    event_key: `reply:${replyId}`,
+    event_type: 'reply',
+    coalesced_count: 2,
+  });
+  const customerJob = makeJob({
+    id: '33333333-3333-4333-8333-333333333333',
+    claim: '44444444-4444-4444-8444-444444444444',
+    audience: 'customer',
+    recipient: 'customer@alpha.example.invalid',
+    event_key: `received:${ticketId}`,
+    event_type: 'received',
+    coalesced_count: 1,
+  });
+
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(input);
+    if (url.origin === TEST_DOCS_SUPABASE_URL) {
+      dbPaths.push(`${init.method ?? 'GET'} ${url.pathname}${url.search}`);
+      if (url.pathname === '/rest/v1/rpc/support_claim') {
+        return Response.json([staffJob, customerJob]);
+      }
+      if (url.pathname === '/rest/v1/support_tickets') {
+        return Response.json([
+          {
+            subject: 'PRIVATE_SUBJECT_<b>SENTINEL</b>',
+            tenant_id: 'biz_private_alpha',
+            status: 'open',
+          },
+        ]);
+      }
+      if (url.pathname === '/rest/v1/support_replies') {
+        return Response.json([
+          { body: 'PRIVATE_BODY_SENTINEL <script>bad()</script>' },
+        ]);
+      }
+      if (url.pathname === '/rest/v1/doc_gaps') {
+        return Response.json([
+          { area: 'NOT VALID AREA!', intent: 'troubleshoot' },
+        ]);
+      }
+      if (url.pathname === '/rest/v1/support_notifications' && init.method === 'PATCH') {
+        patches.push({ url, body: JSON.parse(init.body) });
+        return Response.json([{ id: url.searchParams.get('id').slice(3) }]);
+      }
+      throw new Error('Unexpected docsDb request: ' + url.href);
+    }
+    if (url.href === 'https://api.sendgrid.com/v3/mail/send') {
+      assert.equal(init.redirect, 'error');
+      assert.equal(init.headers.Authorization, 'Bearer sg-key-fixture');
+      sentPayloads.push(JSON.parse(init.body));
+      return new Response(null, {
+        status: 202,
+        headers: { 'x-message-id': 'sg-msg-' + sentPayloads.length },
+      });
+    }
+    throw new Error('Unexpected fetch: ' + url.href);
+  };
+
+  const res = await drainRoute.POST(
+    new Request(`${TEST_DOCS_ORIGIN}/api/tickets/drain`, {
+      method: 'POST',
+      headers: { authorization: 'Bearer cron-secret-fixture' },
+    }),
+  );
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { claimed: 2, needsReview: 0 });
+  assert.equal(sentPayloads.length, 2);
+
+  const staffMail = sentPayloads.find(
+    (p) => p.personalizations[0].custom_args.support_delivery === staffJob.id,
+  );
+  const customerMail = sentPayloads.find(
+    (p) => p.personalizations[0].custom_args.support_delivery === customerJob.id,
+  );
+  assert.ok(staffMail);
+  assert.ok(customerMail);
+
+  // Sender and Reply-To on both
+  for (const mail of [staffMail, customerMail]) {
+    assert.deepEqual(mail.from, {
+      email: 'support@sending.thecleanquote.com',
+      name: 'CleanQuote Support',
+    });
+    assert.deepEqual(mail.reply_to, { email: 'brandon@thecleanquote.com' });
+    assert.equal(mail.content.length, 2);
+    assert.equal(mail.content[0].type, 'text/plain');
+    assert.equal(mail.content[1].type, 'text/html');
+  }
+
+  // Staff email contains subject, escaped message text, business ID, coalesced count, and /admin?ticket= link,
+  // while invalid doc_gaps area is dropped.
+  assert.ok(staffMail.content[0].value.includes('PRIVATE_SUBJECT_<b>SENTINEL</b>'));
+  assert.ok(staffMail.content[0].value.includes('PRIVATE_BODY_SENTINEL'));
+  assert.ok(staffMail.content[0].value.includes('biz_private_alpha'));
+  assert.ok(staffMail.content[0].value.includes('2 new updates'));
+  assert.ok(staffMail.content[0].value.includes(`${TEST_DOCS_ORIGIN}/admin?ticket=${ticketId}`));
+  assert.equal(staffMail.content[0].value.includes('NOT VALID AREA'), false);
+  assert.equal(staffMail.content[1].value.includes('<script>'), false);
+  assert.ok(staffMail.content[1].value.includes('&lt;script&gt;bad()&lt;/script&gt;'));
+
+  // Customer email NEVER contains subject, body, or business ID, includes /support?ticket= link & reply guidance.
+  const serializedCustomer = JSON.stringify(customerMail);
+  assert.equal(serializedCustomer.includes('PRIVATE_SUBJECT'), false);
+  assert.equal(serializedCustomer.includes('PRIVATE_BODY'), false);
+  assert.equal(serializedCustomer.includes('biz_private_alpha'), false);
+  assert.ok(customerMail.content[0].value.includes('We received your ticket #42.'));
+  assert.ok(customerMail.content[0].value.includes(`${TEST_DOCS_ORIGIN}/support?ticket=${ticketId}`));
+  assert.ok(customerMail.content[0].value.includes(CUSTOMER_REPLY_NOTICE));
+
+  // Verify receipt PATCH filters and accepted payloads
+  assert.equal(patches.length, 2);
+  for (const patch of patches) {
+    assert.equal(patch.url.searchParams.get('state'), 'eq.sending');
+    assert.equal(patch.url.searchParams.get('select'), 'id');
+    assert.ok(patch.url.searchParams.get('id')?.startsWith('eq.'));
+    assert.ok(patch.url.searchParams.get('claim')?.startsWith('eq.'));
+    assert.equal(patch.body.state, 'accepted');
+    assert.equal(patch.body.claim, null);
+    assert.equal(patch.body.last_error, null);
+    assert.match(patch.body.provider_message_id, /^sg-msg-\d+$/);
+  }
+});
+
+test('drain receipt state machine: 429 retry-after, 5xx retry, 8th attempt failure, 400 permanent failure, thrown fetch unknown, and PATCH count mismatch', async () => {
+  async function runScenario({
+    jobOverrides = {},
+    sendgridHandler,
+    patchResponse = (id) => Response.json([{ id }]),
+  }) {
+    const job = makeJob({
+      audience: 'customer',
+      recipient: 'customer@alpha.example.invalid',
+      event_key: `received:${ticketId}`,
+      event_type: 'received',
+      ...jobOverrides,
+    });
+    const patches = [];
+    const beforeMs = Date.now();
+    globalThis.fetch = async (input, init = {}) => {
+      const url = new URL(input);
+      if (url.pathname === '/rest/v1/rpc/support_claim') {
+        return Response.json([job]);
+      }
+      if (url.pathname === '/rest/v1/support_notifications' && init.method === 'PATCH') {
+        patches.push({ url, body: JSON.parse(init.body) });
+        return patchResponse(job.id);
+      }
+      if (url.href === 'https://api.sendgrid.com/v3/mail/send') {
+        return sendgridHandler();
+      }
+      throw new Error('Unexpected fetch: ' + url.href);
+    };
+
+    const res = await drainRoute.POST(
+      new Request(`${TEST_DOCS_ORIGIN}/api/tickets/drain`, {
+        method: 'POST',
+        headers: { authorization: 'Bearer cron-secret-fixture' },
+      }),
+    );
+    return { res, json: await res.json(), patches, beforeMs, job };
+  }
+
+  // 1. 429 with Retry-After: 600 -> pending with next_attempt >= 600s ahead.
+  {
+    const { res, json, patches, beforeMs, job } = await runScenario({
+      jobOverrides: { attempts: 1 },
+      sendgridHandler: () =>
+        new Response('rate limited', {
+          status: 429,
+          headers: { 'retry-after': '600' },
+        }),
+    });
+    assert.equal(res.status, 200);
+    assert.deepEqual(json, { claimed: 1, needsReview: 0 });
+    assert.equal(patches.length, 1);
+    assert.equal(patches[0].url.searchParams.get('id'), 'eq.' + job.id);
+    assert.equal(patches[0].url.searchParams.get('claim'), 'eq.' + job.claim);
+    assert.equal(patches[0].url.searchParams.get('state'), 'eq.sending');
+    assert.equal(patches[0].body.state, 'pending');
+    assert.equal(patches[0].body.last_error, 'SendGrid HTTP 429');
+    const nextMs = Date.parse(patches[0].body.next_attempt);
+    assert.ok(
+      nextMs >= beforeMs + 599_000,
+      `Expected next_attempt >= 600s ahead, delta=${nextMs - beforeMs}ms`,
+    );
+  }
+
+  // 1b. A retry that collides with a newer pending notification for the same
+  // ticket/recipient (unique pending-coalesce index -> PostgREST 409) is
+  // retired as 'cancelled' instead of leaving the row stuck in 'sending'.
+  {
+    let calls = 0;
+    const { res, json, patches } = await runScenario({
+      jobOverrides: { attempts: 1 },
+      sendgridHandler: () => new Response('rate limited', { status: 429 }),
+      patchResponse: (id) =>
+        ++calls === 1
+          ? Response.json(
+              { code: '23505', message: 'duplicate key value' },
+              { status: 409 },
+            )
+          : Response.json([{ id }]),
+    });
+    assert.equal(res.status, 200);
+    assert.deepEqual(json, { claimed: 1, needsReview: 0 });
+    assert.equal(patches.length, 2);
+    assert.equal(patches[0].body.state, 'pending');
+    assert.equal(patches[1].body.state, 'cancelled');
+    assert.equal(patches[1].url.searchParams.get('state'), 'eq.sending');
+    assert.match(patches[1].body.last_error, /superseded by newer pending notification/);
+  }
+
+  // 2. 500 on attempts < 8 -> pending; on attempts = 8 -> failed (503).
+  {
+    const retryable = await runScenario({
+      jobOverrides: { attempts: 3 },
+      sendgridHandler: () => new Response('server error', { status: 500 }),
+    });
+    assert.equal(retryable.res.status, 200);
+    assert.equal(retryable.patches[0].body.state, 'pending');
+    assert.equal(retryable.patches[0].body.last_error, 'SendGrid HTTP 500');
+
+    const exhausted = await runScenario({
+      jobOverrides: { attempts: 8 },
+      sendgridHandler: () => new Response('server error', { status: 503 }),
+    });
+    assert.equal(exhausted.res.status, 503);
+    assert.deepEqual(exhausted.json, { claimed: 1, needsReview: 1 });
+    assert.equal(exhausted.patches[0].body.state, 'failed');
+  }
+
+  // 3. 400 permanent error -> failed (503).
+  {
+    const badReq = await runScenario({
+      jobOverrides: { attempts: 1 },
+      sendgridHandler: () => new Response('bad request', { status: 400 }),
+    });
+    assert.equal(badReq.res.status, 503);
+    assert.deepEqual(badReq.json, { claimed: 1, needsReview: 1 });
+    assert.equal(badReq.patches[0].body.state, 'failed');
+    assert.equal(badReq.patches[0].body.last_error, 'SendGrid HTTP 400');
+  }
+
+  // 4. Thrown fetch -> unknown (503).
+  {
+    const thrown = await runScenario({
+      sendgridHandler: () => {
+        throw new TypeError('network reset');
+      },
+    });
+    assert.equal(thrown.res.status, 503);
+    assert.deepEqual(thrown.json, { claimed: 1, needsReview: 1 });
+    assert.equal(thrown.patches[0].body.state, 'unknown');
+    assert.equal(thrown.patches[0].body.last_error, 'Provider receipt unavailable');
+  }
+
+  // 5. Non-matching PATCH count (0 rows updated) -> needsReview=1 and 503.
+  {
+    const mismatch = await runScenario({
+      sendgridHandler: () =>
+        new Response(null, { status: 202, headers: { 'x-message-id': 'sg-lost' } }),
+      patchResponse: () => Response.json([]),
+    });
+    assert.equal(mismatch.res.status, 503);
+    assert.deepEqual(mismatch.json, { claimed: 1, needsReview: 1 });
+  }
+});
