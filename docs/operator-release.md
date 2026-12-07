@@ -110,7 +110,10 @@ Work top to bottom and record what you observed at each step (date, commit, vers
    10. `20261208090200_review_tickets.sql`
    11. `20261208090300_notification_coalesce.sql`
    12. `20261208090400_review_assistant_email.sql`
-   13. `20261208100000_ticket_actions.sql`
+   13. `20261208090500_review_gaps.sql`
+   14. `20261208100000_ticket_actions.sql`
+
+   **Applied on December 7, 2026:** all 14 files above, in this order, through the Supabase `apply_migration` tool with each recorded version renamed to its filename timestamp. The project's migration history lists all 20 repository files, and every `public` function body matches the repository byte for byte (`md5(prosrc)` compared against the last definition in these files).
 
    [tests/docs-links.test.mjs](../tests/docs-links.test.mjs) fails when a migration newer than the initial six is missing from this list or out of order, so add every new migration here in the same commit. The SSO redemption migration (item 1) only creates the redemption table and function; applying it does not enable single sign-on. If `supabase/migrations` at the release SHA holds any other file the project has not applied, apply it in its filename position too. With the Supabase CLI: `supabase link --project-ref dipqlymqsddvswjvmypk`, then `supabase migration list --linked` (compare), `supabase db push --linked --dry-run` (must list exactly the files above), then `supabase db push --linked`. Never edit an applied migration; fix forward. Done when `supabase migration list --linked` (or the dashboard's migration history, or the `list_migrations` tool) shows every repository file as applied.
 3. **Secrets and variables.** `npx wrangler secret list --name cleanquote-documentation` shows names only. Add a missing secret with `npx wrangler secret put NAME --name cleanquote-documentation` (the value is prompted, never typed into the command line). Every name below is in the [environment matrix](#portal-environment-matrix), and `/admin/status` shows each one as set or missing after the deploy.
