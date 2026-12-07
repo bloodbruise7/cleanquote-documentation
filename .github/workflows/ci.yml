@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: ci
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Determine changed scope
+        id: scope
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci-scope.mjs
+
+      - name: Public repository safety scan
+        run: node scripts/safety-scan.mjs
+
+      - name: Setup Node.js
+        if: steps.scope.outputs.app == 'true' || steps.scope.outputs.sso == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.scope.outputs.app == 'true' || steps.scope.outputs.sso == 'true'
+        run: npm ci
+
+      - name: Verify app, types, tests, docs index and safety scan
+        if: steps.scope.outputs.app == 'true'
+        run: npm run verify
+
+      - name: Build documentation Worker
+        if: steps.scope.outputs.app == 'true'
+        run: npm run build:worker
+
+      - name: Dry-run documentation Worker deploy
+        if: steps.scope.outputs.app == 'true'
+        run: npx wrangler deploy --dry-run --outdir .worker-check
+
+      - name: Check documentation Worker gzip bundle budget
+        if: steps.scope.outputs.app == 'true'
+        run: node scripts/check-bundle-size.mjs .worker-check/worker.js
+
+      - name: Run SSO unit tests
+        if: steps.scope.outputs.sso == 'true' && steps.scope.outputs.app != 'true'
+        run: node --test tests/sso-*.test.mjs
+
+      - name: Build app-origin SSO Worker assets
+        if: steps.scope.outputs.sso == 'true'
+        run: node sso/build.mjs
+
+      - name: Dry-run app-origin SSO Worker deploy
+        if: steps.scope.outputs.sso == 'true'
+        run: npx wrangler deploy --dry-run --config sso/wrangler.jsonc
+
+      - name: Apply SQL migrations and run Postgres/pgvector fixtures
+        if: steps.scope.outputs.sql == 'true'
+        run: node scripts/ci-db.mjs

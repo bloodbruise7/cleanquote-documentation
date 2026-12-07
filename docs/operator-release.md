@@ -6,7 +6,7 @@ This table records the implementation and provider observations available during
 
 | Surface | Evidence at handoff | Outstanding verification |
 | --- | --- | --- |
-| GitHub | [Initial portal PR #1](https://github.com/bloodbruise7/cleanquote-documentation/pull/1) targets `main` from `build/support-portal`. Both hosted checks passed on `d1a9b1c9ac90fd7ec9e036317cf51b1a169d1783`. | Verify both checks on the final commit, including subsequent identity and handoff work, then check merge and deployment separately. |
+| GitHub | [Initial portal PR #1](https://github.com/bloodbruise7/cleanquote-documentation/pull/1) targets `main` from `build/support-portal`. Earlier split checks passed on `d1a9b1c9ac90fd7ec9e036317cf51b1a169d1783`; CI is now consolidated into the single path-aware `ci` check in [.github/workflows/ci.yml](../.github/workflows/ci.yml) (non-draft PRs and `workflow_dispatch`, no duplicate `push` to `main`). | Verify the single `ci` check on the final commit (force a full run with `gh workflow run ci.yml --ref <branch>` if needed), then check merge and deployment separately. |
 | Cloudflare portal | Worker `cleanquote-documentation` and the custom domain `documentation.thecleanquote.com` provisioned. The staged Worker serves a prelaunch response. Native Workers Builds repository connection, `main` trigger and Worker-scoped deploy credential were registered. | Confirm the first intended `main` build reaches the domain, inspect the deployed version and repeat the protected preview tests. |
 | Supabase | Dedicated documentation project `dipqlymqsddvswjvmypk` in `us-east-1`. The first six schema migrations applied and RLS checks passed. A subsequent SSO redemption migration is in source; verify its applied receipt before enabling that flow. | Compare the applied version list with [the migrations directory](../supabase/migrations) at the handoff commit. Exercise the deployed private portal using a controlled eligible identity. |
 | Gemini | The provider's model list included `gemini-embedding-2` and `gemini-3.5-flash-lite`. The launch corpus generated 23 manifest chunks. | Verify scheduled publication of the entire target manifest, semantic retrieval and a citation in the staged UI. A model-list response establishes availability only. |
@@ -56,10 +56,23 @@ The bridge has its own [Worker config](../sso/wrangler.jsonc), [consent client](
 
 For an authorized bridge deployment, build its local consent assets with `node sso/build.mjs`, verify the bundle with `npx wrangler deploy --config sso/wrangler.jsonc --dry-run`, and deploy with `npx wrangler deploy --config sso/wrangler.jsonc`. Check this Worker's own deployment and exact path binding. The app's other routes remain owned by their existing deployment. The portal can be staged while the bridge route and receiver are verified. See [identity integration](portal-sign-in.md).
 
+## Workers Builds configuration
+
+Verify these settings in **Cloudflare Dashboard → Workers & Pages → cleanquote-documentation → Settings → Build** before relying on automatic production deploys from `main`. Change build or deploy pipeline logic through `package.json` in a pull request rather than editing ad-hoc commands in the Cloudflare dashboard.
+
+| Setting | Expected value | Notes | Last verified |
+| --- | --- | --- | --- |
+| Build command | `npm run build:worker` | Runs `opennextjs-cloudflare build` and generates `.open-next/docs-index.json` via `scripts/brain-sync.mjs --manifest` (required by `worker.mjs`). `npm run build:cloudflare` is also defined in `package.json` if verify is preferred in the build phase. | Pending operator check (2026-12-07) |
+| Deploy command | `npm run verify && npx wrangler deploy` | Must run `npm run verify` before `wrangler deploy` (equivalent to `npm run deploy:cloudflare`) so every production deploy from `main` is gated on type checks, tests, MDX index validation, and the public safety scan. | Pending operator check (2026-12-07) |
+| Production branch | `main` | Only merged commits on `main` deploy to `documentation.thecleanquote.com`. | Pending operator check (2026-12-07) |
+| Non-production branch builds | `OFF` (Disabled) | Keeps branch/PR preview builds off; PR verification runs in GitHub Actions (`ci`). | Pending operator check (2026-12-07) |
+| Root directory | `/` | Repository root. | Pending operator check (2026-12-07) |
+| Node.js version | `24` | Confirm `.node-version` is honored or set `NODE_VERSION=24`. | Pending operator check (2026-12-07) |
+
 ## Deployment sequence
 
 1. Confirm the workspace, repository and branch with `git remote -v`, `git status --short --branch` and `git rev-parse HEAD`. Compare changes with the intended PR. Verify the release includes any app-origin bridge work if that flow is required.
-2. Run the README verification commands. Review **Check portal** and **Database regression** on the exact candidate commit. The database job applies each SQL migration in its own transaction to a fresh, isolated pgvector service, then executes all ticket, owner-binding and brain SQL fixtures.
+2. Run the README verification commands. Review the single **`ci`** check ([.github/workflows/ci.yml](../.github/workflows/ci.yml)) on the exact candidate commit. The workflow skips draft PRs and runs only the suites needed for changed paths (always running `scripts/safety-scan.mjs`, adding app verify/build/dry-run/bundle-budget, SSO build/dry-run, and the disposable PostgreSQL 17 + pgvector migration and SQL fixture regression via `node scripts/ci-db.mjs` when relevant paths change). To force every suite to run on a branch, trigger `gh workflow run ci.yml --ref <branch>`.
 3. Compare local migration filenames with the dedicated project's migration history. Apply **only new** schema changes through the authorized database release mechanism. Keep the version history and repository filenames aligned. Never modify an already-applied migration to roll out a follow-up fix.
 4. Confirm the [Wrangler route, launch state and variables](../wrangler.jsonc). Review required secret **names** in the provider dashboard. An operator can run `npx wrangler secret list --name cleanquote-documentation` without displaying values.
 5. Normal release uses the reviewed merge to `main` and the configured Cloudflare Workers Builds trigger. Check the provider build log and deployment version. For a separately authorized manual portal deployment, run the following in the verified documentation checkout after confirming the gate setting and target.
@@ -84,8 +97,14 @@ Run these in the documentation checkout. The GitHub checks report the state of a
 git remote get-url origin
 git rev-parse HEAD
 gh pr view 1 --repo bloodbruise7/cleanquote-documentation --json state,headRefOid,mergeCommit,statusCheckRollup
-gh run list --repo bloodbruise7/cleanquote-documentation --branch main --limit 5
+gh run list --repo bloodbruise7/cleanquote-documentation --workflow ci.yml --limit 5
 npx wrangler deployments list --name cleanquote-documentation
+```
+
+To force a full CI run (app, SSO, and Postgres/pgvector SQL suites) on any branch:
+
+```sh
+gh workflow run ci.yml --repo bloodbruise7/cleanquote-documentation --ref <branch>
 ```
 
 To compare applied schema versions, use the dedicated project's migration history in the [Supabase dashboard](https://supabase.com/dashboard/project/dipqlymqsddvswjvmypk). If the CLI is already linked, verify its project reference before running `supabase migration list --linked`. The target project should match the reference in the environment matrix. Do not infer a migration was applied from the presence of its file on a branch.
