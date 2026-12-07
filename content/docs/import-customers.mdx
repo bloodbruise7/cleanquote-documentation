@@ -5,14 +5,14 @@ description: Match spreadsheet columns, choose the location for new customers, a
 
 ## Prepare the file
 
-Export your customer list as a CSV. Keep each file at or below **2,500 rows**. The **Jobber** preset maps customer records. A historical jobs or payments export needs a different migration process.
+Export your customer list as a CSV. Keep each file at or below **2,500 rows**. The **Jobber** preset maps customer records. The import creates customer records only; it does not bring in historical jobs or payments.
 
 ## Match and verify your columns
 
 1. Open **Settings → Import Data**. In the **Import Center**, use **Importing from:** to choose **Jobber** for a Jobber export or **Generic CSV** for another spreadsheet.
-2. Upload the file. On **Map Columns to CleanQuote Fields**, review the matches and choose **Skip this column** for fields you want to leave out.
-3. Review **Data Verification Results**. Resolve any problems that affect the customers you want to bring across.
-4. Choose the destination under **Import customers to**. Use a separate batch for customers who belong to another location.
+2. Under **Set up your import**, choose the destination under **Import customers to**. Every new customer in the file belongs to this location; existing customers keep their current location. Use a separate batch for customers who belong to another location. The business owner can also record prior SMS consent here.
+3. Upload the file. On **Map Columns to CleanQuote Fields**, review the matches and choose **Skip this column** for fields you want to leave out.
+4. Review **Data Verification Results**. Resolve any problems that affect the customers you want to bring across.
 
 ## Confirm the batch
 

@@ -9,22 +9,27 @@ Open **Settings → AI Connections**. Under **Connect your AI**, copy **Your Ser
 
 ## Connect with sign-in or a connection token
 
-CleanQuote supports two ways to connect an operator AI client such as ChatGPT, Claude, Codex, or another MCP-compatible tool:
+CleanQuote supports two ways to connect an operator AI client such as ChatGPT, Claude, Codex, or another MCP-compatible tool. Only the business owner can approve a connection, generate a token, or revoke access.
 
 - Browser sign-in (OAuth), for clients that support custom connector sign-in:
   1. In Claude, go to **Settings → Connectors → Add custom connector**.
   2. Paste **Your Server URL** and leave the token fields empty.
-  3. Select **Connect**. CleanQuote's approval page opens while you are signed in as the business owner.
-  4. Review the standard access under **This will allow it to:**, check any extra capabilities you want under **Additional permissions you can allow** (or select **Select all additional permissions**), and choose **Approve** (or **Deny** to cancel).
-- Connection token (header-based), for clients that ask for a bearer token, such as Codex or custom MCP tools:
+  3. Select **Connect**. CleanQuote's approval page opens. Approve it while signed in as the business owner.
+  4. Check the site named after **After you approve, you will be sent to** and make sure it belongs to the AI tool you are connecting.
+  5. Read every item under **This will allow it to:**. This list shows what the AI tool requested. A tool that requests nothing specific gets the five standard permissions below, but a tool can also request additional permissions, such as **Charge saved cards**. Anything in this list is granted when you choose **Approve**.
+  6. Under **Additional permissions you can allow**, check only the extra capabilities you want. Leaving a box unchecked keeps that access off.
+  7. Choose **Approve**, or choose **Deny** if the list includes anything you do not want to grant.
+- Connection token (header-based), for clients that ask for a bearer token or an Authorization header:
   1. Under **Connect your AI**, review **Optional permissions** and check any additional access this connection needs (or choose **Select all additional permissions**).
   2. Select **Generate Connection Token**.
   3. Copy **Your Connection Token** immediately — it will not be shown again.
-  4. Give your client **Your Server URL** and paste the token (which starts with `Bearer`) into its **Authorization header** or secret token field. Never add the token to the URL itself; the server logs that and will refuse it.
+  4. Give your client **Your Server URL** and paste the token (which starts with `Bearer`) into its **Authorization header** or secret token field. Never add the token to the URL itself; the server logs that and will stop accepting it.
+
+  Treat the token like a password. It stays valid for one year unless you revoke it sooner.
 
 ## Understand operator permissions
 
-Standard operator connections grant five default permissions covering customers, quotes, jobs, and bookings:
+A connection token, or a sign-in where the AI tool requests nothing specific, receives five standard permissions covering customers, quotes, jobs, and bookings:
 
 - **Read your clients** — view customers, quotes, jobs, schedules, and the business dashboard overview.
 - **Create quotes** — build priced quotes on saved customers and read calibration summaries.
@@ -32,28 +37,28 @@ Standard operator connections grant five default permissions covering customers,
 - **Create jobs** — turn approved quotes into scheduled jobs.
 - **Manage bookings** — find open slots and book visits.
 
-Additional permissions stay off unless you explicitly enable them during approval or before generating a token:
+Additional permissions are never granted by default. A connection receives one only when you check it before generating a token, check it on the approval page, or approve a sign-in request in which the AI tool asked for it:
 
 - **Merge duplicate clients** — combine reviewed duplicate clients and their history after your approval of each merge.
 - **Manage tasks** — create, edit, complete, and delete office tasks and calendar blocks.
 - **Read staff timesheets** — view who worked when and for how long, with no pay rates or pay amounts.
 - **Read customer texts only** — read the last 30 messages per customer phone number without sending texts or marking them read.
-- **Read and send customer texts** — read text conversations and send texts or photos to opted-in customers. Sending requires active Comms Hub service, an approved dedicated number, and recipient consent; opt-outs and Do Not Disturb are always honored.
+- **Read and send customer texts** — read text conversations and send texts or photos to a customer's saved phone numbers. Sending requires active Comms Hub service and an approved dedicated number. Recorded SMS consent is not required, but customer opt-outs and Do Not Disturb are always honored.
 - **Manage invoices** — create, edit, archive, delete, and send invoices, and read dashboard balances, collections, payouts, and dispute counts.
 - **Record business expenses** — read expense categories and records and create expenses with PDF receipts. Does not pay bills or reimburse anyone.
 - **Charge saved cards** — charge a customer's saved card against an invoice balance. This moves real money, refunds are never included, and saved bank accounts cannot be charged here.
 
-Across operator workflows, calculating, saving, sending, and scheduling remain separate actions: saving a quote does not send it or book work, open slots are suggestions rather than reservations until booked, and AI clients do not infer customer approval, SMS consent, or payment authorization.
+Calculating, saving, sending, and scheduling are separate actions: saving a quote does not send it or book work, and open slots are suggestions rather than reservations until booked. CleanQuote also instructs connected AI clients not to infer customer approval or payment authorization from a record. These are instructions to the AI, so grant only the permissions you are comfortable letting it use.
 
 ## Separate connections for phone voice agents and customers
 
 CleanQuote keeps automated phone agents and customer self-service separate from your operator connection:
 
 - **Phone Voice Agent** — under **Phone Voice Agent**, select **Generate Voice Agent Token** for a phone AI agent such as ElevenLabs Agents. This voice-scoped connection can look up and create customers, run calculators, send estimates, and tentatively book jobs; bookings land on your schedule marked **Verbally Approved** with a dashboard reminder for your team to call and collect any deposit. It cannot see your pipeline, team, job list, or reports. In ElevenLabs, open **Tools → Add MCP server**, paste **Your Server URL**, paste the **Voice Agent Token** (starting with `Bearer`) into **Secret Token**, and choose **HTTP streamable** transport.
-- **AI Booking Link** — when enabled for your business, **AI Booking Link** gives customers' own AI assistants a customer-scoped link to check your [service area](/docs/service-area-and-hours), request quotes, approve quotes, and book appointments without directory access to your other clients. Check **Ready to take bookings** and publish your link using the **Website footer link**, **Website head tags**, **AI catalog file**, or **Google Business Profile** steps shown on that screen.
+- **AI Booking Link** — this section appears only when the feature is turned on for your business, and only the business owner can manage it. It gives customers' own AI assistants, such as ChatGPT or Claude, a link where they can check your [service area](/docs/service-area-and-hours) and price a cleaning with your calculators, without directory access to your other clients. Once the customer confirms their email, their AI can approve the quote, pay any deposit, and book. Those bookings land on your schedule as tentative, with a card on **Home** for your team to confirm. Turn on **Take quotes and bookings through this link**, resolve anything listed under **Ready to take bookings**, and share your link using the **Website footer link**, **Website head tags**, **AI catalog file**, or **Google Business Profile** steps shown on that screen.
 
 ## Manage and revoke connections
 
-Open **Active Connections** on **Settings → AI Connections** to see every connected client, its connection tier, its enabled permissions, and when it was last used.
+Open **Active Connections** on **Settings → AI Connections** to see each connected client, its connection tier, when it was last used, and, for operator connections, any additional permissions it does not have.
 
-Existing connections keep the permissions they were issued. To add optional permissions later, reconnect your AI client and select them on the approval page, or generate a new token with those permissions. Select **Revoke** next to any connection to stop its access immediately.
+Existing connections keep the permissions they were issued. To add optional permissions later, reconnect your AI client and select them on the approval page, or generate a new token with those permissions. Select **Revoke** next to any connection to stop its access immediately, including any older connection you no longer use.
