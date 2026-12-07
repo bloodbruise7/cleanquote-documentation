@@ -192,7 +192,9 @@ async function deliver(
     // audience was queued while this one was sending, so this retry would
     // break the one-pending-row rule (support_notifications_pending_coalesce).
     // The newer row carries the latest state of the ticket and will deliver;
-    // retire this one instead of leaving it stuck in 'sending'.
+    // retire this one instead of leaving it stuck in 'sending'. The
+    // coalesce-retry trigger folds this row's 'assigned' event and update
+    // count into the newer row (20261208090400_review_assistant_email.sql).
     state = 'cancelled';
     error = (error ? error + '; ' : '') + 'superseded by newer pending notification';
     res = await record();
