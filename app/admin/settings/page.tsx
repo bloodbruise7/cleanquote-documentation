@@ -129,8 +129,10 @@ export default async function Page({
       <section className="portal-panel">
         <h2>Enroll staff from recent portal sign-ins</h2>
         <p>
-          Shows up to 50 accounts that signed in to the help center in the last
-          30 days and are not yet on the support staff list. Verified email
+          Shows up to 50 accounts that signed in to the help center recently
+          (about the last day, because expired sign-ins are cleared after a
+          day) and are not yet on the support staff list. If someone is
+          missing, ask them to sign in again. Verified email
           addresses are resolved from their portal session automatically.
         </p>
         <form method="get" action="/admin/settings" className="portal-filter">
