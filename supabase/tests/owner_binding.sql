@@ -1,4 +1,4 @@
-﻿-- Isolated database regression. All generated rows roll back.
+-- Isolated database regression. All generated rows roll back.
 begin;
 set local role service_role;
 do $$

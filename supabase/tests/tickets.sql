@@ -57,7 +57,11 @@ begin
  perform support_update(ticket,tenant,owner_id,true,'assign',agent::text,gen_random_uuid());
  perform support_update(ticket,tenant,agent,true,'reply','Staff response',reply);
  perform support_update(ticket,tenant,agent,true,'reply','Staff response',reply);
- if (select count(*) from support_replies where ticket_id=ticket)<>2 or (select count(*) from support_notifications where ticket_id=ticket)<>2 then raise exception 'duplicate receipt'; end if;
+ -- In support_v2, the duplicate-conversation support_create call above appends its body
+ -- as a customer reply (instead of silently discarding it), so 3 replies exist: initial
+ -- message + appended follow-up + staff response (idempotent repeat ignored). Notifications
+ -- stay at 2 (one coalesced staff row + one coalesced customer row).
+ if (select count(*) from support_replies where ticket_id=ticket)<>3 or (select count(*) from support_notifications where ticket_id=ticket)<>2 then raise exception 'duplicate receipt'; end if;
  if not exists(select from support_notifications where ticket_id=ticket and recipient='customer@example.test') then raise exception 'customer notification missing'; end if;
  perform support_update(ticket,tenant,customer,false,'reply','Customer response',gen_random_uuid());
  perform support_update(ticket,tenant,agent,true,'status','resolved',gen_random_uuid(),true,'Synthetic final resolution');
@@ -72,7 +76,11 @@ begin
  perform support_update(ticket,tenant,agent,true,'status','open',gen_random_uuid());
  raise exception 'reopen exceeded cap';
  exception when raise_exception then if sqlerrm <> 'active_limit' then raise; end if; end;
+ -- In support_v2, each of the 6 created tickets also enqueues a customer receipt email
+ -- (12 total pending notifications > support_claim's batch limit of 10), so drain up to
+ -- two batches before verifying a subsequent claim returns 0.
  if (select count(*) from support_claim())=0 then raise exception 'outbox empty'; end if;
+ perform support_claim();
  if (select count(*) from support_claim())<>0 then raise exception 'claimed a second time'; end if;
  update support_notifications set next_attempt=now()-interval '1 minute' where state='sending' and ticket_id=ticket;
  perform support_claim();

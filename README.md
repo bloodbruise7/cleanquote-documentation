@@ -46,10 +46,11 @@ On December 7, 2026 the documentation Worker and dedicated database had been pro
 
 ```sh
 npm run verify
+npm run test:db
 npm run build:worker
 npx wrangler deploy --dry-run --outdir .worker-check
 ```
 
-The first command generates route types, runs TypeScript and Node regressions, and validates the public MDX index. The second packages the OpenNext Worker, assets and manifest. The dry run checks packaging without uploading a Worker. The separate database workflow starts a fresh PostgreSQL 17 instance with pgvector and Supabase roles, applies every migration in filename order, and runs the SQL fixtures. Both workflows run on pull requests and pushes to `main`. [Portal CI](.github/workflows/check.yml) · [Database CI](.github/workflows/database.yml)
+The first command generates route types, runs TypeScript and Node regressions, and validates the public MDX index. `npm run test:db` runs every migration and SQL fixture locally in an in-memory PGlite (with pgvector) instance with no Docker required. The next command packages the OpenNext Worker, assets and manifest. The dry run checks packaging without uploading a Worker. The separate database workflow starts a fresh PostgreSQL 17 instance with pgvector and Supabase roles, applies every migration in filename order, and runs the SQL fixtures. Both workflows run on pull requests and pushes to `main`. [Portal CI](.github/workflows/check.yml) · [Database CI](.github/workflows/database.yml)
 
 For a release, record the commit that passed CI, the actual Worker version serving the hostname, the applied migration set, the indexed manifest and what was verified at the customer and staff entry points. Keep provider secrets, personal data, session cookies and raw transcripts out of public issues, pull requests and build logs.
