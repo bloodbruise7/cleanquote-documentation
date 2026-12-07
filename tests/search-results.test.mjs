@@ -346,3 +346,34 @@ test('stripMarkdown, isDocUrl, and formatSearchStatus handle edge cases', () => 
   assert.equal(formatSearchStatus(1), '1 guide found');
   assert.equal(formatSearchStatus(4), '4 guides found');
 });
+
+test('resolveSearchEnter waits for pending results instead of sending a quick Enter to the sign-in-only Ask page', async () => {
+  const { resolveSearchEnter } = await import('../lib/search-results.ts');
+  assert.equal(typeof resolveSearchEnter, 'function');
+  const results = [
+    { url: '/docs/connect-stripe#connect-your-account' },
+    { url: '/docs/quickstart' },
+  ];
+
+  // "stripe" + Enter before the keyword results arrive: remember the press.
+  assert.deepEqual(resolveSearchEnter('stripe', [], -1, true), { action: 'wait' });
+  // Results arrived: the first result (or the highlighted one) opens.
+  assert.deepEqual(resolveSearchEnter('stripe', results, -1, false), {
+    action: 'navigate',
+    href: '/docs/connect-stripe#connect-your-account',
+  });
+  assert.deepEqual(resolveSearchEnter('stripe', results, 1, false), {
+    action: 'navigate',
+    href: '/docs/quickstart',
+  });
+  assert.deepEqual(resolveSearchEnter('stripe', results, 9, false), {
+    action: 'navigate',
+    href: '/docs/connect-stripe#connect-your-account',
+  });
+  // Only a settled search with no matches goes to Ask.
+  assert.deepEqual(resolveSearchEnter('  how do I export payroll  ', [], -1, false), {
+    action: 'navigate',
+    href: buildAskHref('how do I export payroll'),
+  });
+  assert.deepEqual(resolveSearchEnter('   ', results, 0, false), { action: 'none' });
+});

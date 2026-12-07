@@ -220,3 +220,18 @@ test('header mobile menu is keyboard operable, footer includes copyright, and la
   assert.match(worker, /PORTAL_LIVE !== 'true'/);
   assert.match(worker, /'X-Robots-Tag', 'noindex'/);
 });
+
+test('search result and Ask entry text wraps long unbroken queries instead of scrolling the page sideways', async () => {
+  const css = await readFile('app/global.css', 'utf8');
+  for (const selector of ['.cq-ask-title', '.cq-result-title', '.cq-result-snippet']) {
+    const block = css.match(
+      new RegExp(`(?:^|\\n)${selector.replace('.', '\\.')}\\s*\\{([^}]*)\\}`),
+    );
+    assert.ok(block, `${selector} rule is missing`);
+    assert.match(
+      block[1],
+      /overflow-wrap:\s*anywhere;/,
+      `${selector} must allow long words to wrap at narrow widths`,
+    );
+  }
+});

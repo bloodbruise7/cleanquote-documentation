@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useId, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Search } from 'lucide-react';
@@ -14,6 +14,7 @@ import {
   formatSearchStatus,
   mergeSearchResults,
   normalizeKeywordResults,
+  resolveSearchEnter,
   shouldFetchSemantic,
   type KeywordSearchRow,
   type NormalizedSearchResult,
@@ -30,6 +31,8 @@ export function GuideSearch() {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
+  // An Enter pressed before this query's results arrived; resolved when they do.
+  const pendingEnterRef = useRef<string | null>(null);
 
   const query = value.trim();
   const showPanel = query.length >= 2;
@@ -57,10 +60,20 @@ export function GuideSearch() {
           ? defaultSemanticFetcher.getCached(query)
           : undefined;
 
-        setResults(
-          mergeSearchResults(keywordResults, cachedSemantic ?? [], MAX_RESULTS),
+        const merged = mergeSearchResults(
+          keywordResults,
+          cachedSemantic ?? [],
+          MAX_RESULTS,
         );
+        setResults(merged);
         setBusy(false);
+
+        if (pendingEnterRef.current === query) {
+          pendingEnterRef.current = null;
+          const target = resolveSearchEnter(query, merged, -1, false);
+          if (target.action === 'navigate') router.push(target.href);
+          return;
+        }
 
         if (wantsSemantic && cachedSemantic === undefined) {
           const remainingMs = Math.max(
@@ -86,6 +99,11 @@ export function GuideSearch() {
         if (!controller.signal.aborted) {
           setFailed(true);
           setBusy(false);
+          if (pendingEnterRef.current === query) {
+            pendingEnterRef.current = null;
+            const target = resolveSearchEnter(query, [], -1, false);
+            if (target.action === 'navigate') router.push(target.href);
+          }
         }
       }
     }, KEYWORD_DEBOUNCE_MS);
@@ -114,13 +132,9 @@ export function GuideSearch() {
     }
     if (e.key === 'Enter' && query.length > 0) {
       e.preventDefault();
-      if (results.length > 0) {
-        const idx =
-          activeIndex >= 0 && activeIndex < results.length ? activeIndex : 0;
-        router.push(results[idx].url);
-      } else {
-        router.push(buildAskHref(query));
-      }
+      const target = resolveSearchEnter(query, results, activeIndex, busy);
+      if (target.action === 'navigate') router.push(target.href);
+      else if (target.action === 'wait') pendingEnterRef.current = query;
     }
   }
 
@@ -155,6 +169,7 @@ export function GuideSearch() {
             const next = e.target.value;
             setValue(next);
             setActiveIndex(-1);
+            pendingEnterRef.current = null;
             if (next.trim() !== query) {
               setResults([]);
               setBusy(next.trim().length >= 2);

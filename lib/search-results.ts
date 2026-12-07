@@ -322,6 +322,34 @@ export function buildAskHref(query: string): string {
   return '/ask?q=' + encodeURIComponent(query.trim().slice(0, ASK_MAX_QUERY_LENGTH));
 }
 
+export type SearchEnterAction =
+  | { action: 'navigate'; href: string }
+  | { action: 'wait' }
+  | { action: 'none' };
+
+/**
+ * Where Enter in the home search box goes. While results for the typed query
+ * are still loading the press is held ('wait') and resolved once they arrive,
+ * so a quick "stripe" + Enter opens the Stripe guide instead of the
+ * sign-in-only Ask page. Only a settled search with no matches goes to Ask.
+ */
+export function resolveSearchEnter(
+  query: string,
+  results: readonly Pick<NormalizedSearchResult, 'url'>[],
+  activeIndex: number,
+  pending: boolean,
+): SearchEnterAction {
+  const trimmed = query.trim();
+  if (!trimmed) return { action: 'none' };
+  if (pending) return { action: 'wait' };
+  if (results.length > 0) {
+    const index =
+      activeIndex >= 0 && activeIndex < results.length ? activeIndex : 0;
+    return { action: 'navigate', href: results[index].url };
+  }
+  return { action: 'navigate', href: buildAskHref(trimmed) };
+}
+
 export function buildAskLabel(query: string): string {
   const trimmed = query.trim();
   return trimmed
