@@ -2,7 +2,7 @@ import {
   coreOrigin,
   publicApiKey,
   revokeCoreSession,
-  verifiedMembership,
+  verifiedOAuthMembership,
 } from '../lib/auth-membership.ts';
 
 const APP = 'https://app.thecleanquote.com';
@@ -285,16 +285,13 @@ async function handle(request, env) {
   const { access_token: token } = await result.json();
   if (typeof token !== 'string' || token.length > 16384)
     return error(403, 'Invalid provider response.');
-  const claims = JSON.parse(
-    Buffer.from(token.split('.')[1], 'base64url').toString(),
-  );
-  if (claims.client_id !== client)
-    return error(403, 'Unexpected authorization client.');
   let member;
   try {
-    member = await verifiedMembership(token, key);
+    // Checks this client's token through OIDC userinfo, never /auth/v1/user.
+    member = await verifiedOAuthMembership(token, key, client);
   } finally {
-    // End the client-bound session the code exchange just created.
+    // End the client-bound session the code exchange just created, whether
+    // the check accepted, rejected or could not answer. scope=local only.
     await revokeCoreSession(token, key);
   }
   if (!member)

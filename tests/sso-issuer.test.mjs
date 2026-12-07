@@ -65,7 +65,7 @@ test('strict route boundary, cookie binding, PKCE exchange and signed portal-onl
   const callback = root + 'callback?code=fixturecode&state=' + state;
   assert.equal((await get(callback, cookie + 'bad')).status, 403);
   assert.equal((await get(callback.replace(state, nonce), cookie)).status, 403);
-  const access =
+  const token = (claims = {}) =>
     'head.' +
     Buffer.from(
       JSON.stringify({
@@ -73,13 +73,20 @@ test('strict route boundary, cookie binding, PKCE exchange and signed portal-onl
         sub: subject,
         role: 'authenticated',
         aal: 'aal1',
+        ...claims,
       }),
     ).toString('base64url') +
     '.sig';
+  let access = token();
   const prior = globalThis.fetch,
     calls = [];
   let active = true,
-    mfa = false;
+    userinfo = () =>
+      Response.json({
+        sub: subject,
+        email: 'member@example.invalid',
+        email_verified: true,
+      });
   globalThis.fetch = async (input, init) => {
     const u = new URL(input);
     calls.push(u.pathname);
@@ -111,13 +118,10 @@ test('strict route boundary, cookie binding, PKCE exchange and signed portal-onl
       assert.equal(u.search, '?scope=local');
       return new Response(null, { status: 204 });
     }
-    if (u.pathname === '/auth/v1/user')
-      return Response.json({
-        id: subject,
-        email: 'member@example.invalid',
-        email_confirmed_at: '2026-12-01',
-        factors: mfa ? [{ status: 'verified' }] : [],
-      });
+    // OAuth-client tokens use OIDC userinfo; /auth/v1/user accepts them only
+    // as a temporary exception and must not be relied on.
+    assert.notEqual(u.pathname, '/auth/v1/user');
+    if (u.pathname === '/auth/v1/oauth/userinfo') return userinfo();
     assert.equal(u.pathname, '/rest/v1/profiles');
     assert.equal(u.searchParams.get('id'), 'eq.' + subject);
     assert.equal(u.searchParams.get('select'), 'id,business_id,account_type');
@@ -152,7 +156,7 @@ test('strict route boundary, cookie binding, PKCE exchange and signed portal-onl
     await assert.rejects(verifyHandoff(assertion, 'x'.repeat(43), publicKey));
     assert.deepEqual(calls, [
       '/auth/v1/oauth/token',
-      '/auth/v1/user',
+      '/auth/v1/oauth/userinfo',
       '/rest/v1/profiles',
       '/auth/v1/logout',
     ]);
@@ -160,14 +164,62 @@ test('strict route boundary, cookie binding, PKCE exchange and signed portal-onl
     calls.length = 0;
     assert.equal((await get(callback, cookie)).status, 403);
     assert.equal(calls.at(-1), '/auth/v1/logout');
-    mfa = true;
-    calls.length = 0;
-    assert.equal((await get(callback, cookie)).status, 403);
-    assert.deepEqual(calls, [
-      '/auth/v1/oauth/token',
-      '/auth/v1/user',
-      '/auth/v1/logout',
-    ]);
+    active = true;
+    // Every outcome after the code exchange ends that session with
+    // scope=local: a rejected identity, a foreign client and an unavailable
+    // identity service alike.
+    for (const [setup, status, expected] of [
+      [
+        () =>
+          (userinfo = () =>
+            Response.json({
+              sub: subject,
+              email: 'member@example.invalid',
+              email_verified: false,
+            })),
+        403,
+        ['/auth/v1/oauth/token', '/auth/v1/oauth/userinfo', '/auth/v1/logout'],
+      ],
+      [
+        () => (userinfo = () => Response.json({ sub: crypto.randomUUID(), email: 'member@example.invalid', email_verified: true })),
+        403,
+        ['/auth/v1/oauth/token', '/auth/v1/oauth/userinfo', '/auth/v1/logout'],
+      ],
+      [
+        () => (access = token({ client_id: crypto.randomUUID() })),
+        403,
+        ['/auth/v1/oauth/token', '/auth/v1/logout'],
+      ],
+      [
+        () => (access = token({ is_anonymous: true })),
+        403,
+        ['/auth/v1/oauth/token', '/auth/v1/logout'],
+      ],
+      [
+        () =>
+          (userinfo = () =>
+            Response.json(
+              { code: 403, error_code: 'no_authorization', msg: 'fixture' },
+              { status: 403 },
+            )),
+        503,
+        ['/auth/v1/oauth/token', '/auth/v1/oauth/userinfo', '/auth/v1/logout'],
+      ],
+    ]) {
+      access = token();
+      userinfo = () =>
+        Response.json({
+          sub: subject,
+          email: 'member@example.invalid',
+          email_verified: true,
+        });
+      setup();
+      calls.length = 0;
+      const denied = await get(callback, cookie);
+      assert.equal(denied.status, status);
+      assert.doesNotMatch(await denied.text(), /assertion/);
+      assert.deepEqual(calls, expected);
+    }
   } finally {
     globalThis.fetch = prior;
   }
