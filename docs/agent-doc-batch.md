@@ -13,6 +13,7 @@ Rules:
 Procedure per gap:
 1. Call `doc_gap_queue_summary`. If `approvedUnclaimed` is 0, stop and report that the queue is empty.
 2. Call `claim_doc_gap`. If it returns `null`, stop cleanly. Keep `id` and `token` strictly in memory for this run.
+   - If it fails with status 422, the server's privacy check blocked that gap and already sent it back to owner review; nothing was returned. Call `claim_doc_gap` again (the attempt counts toward the batch limit).
 3. Call `verify_evidence_refs` with the returned `evidenceRefs`.
    - If any reference fails verification, call `release_doc_gap(id, token)`, note which reference failed, and stop processing that gap.
 4. Inspect each verified file at its exact commit SHA in the read-only CleanQuote checkout:

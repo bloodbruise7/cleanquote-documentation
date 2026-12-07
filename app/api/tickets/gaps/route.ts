@@ -7,7 +7,10 @@ import {
 } from '@/lib/auth';
 import { PINNED_REF_RE } from '@/lib/doc-gaps';
 import { isBoundOwner, loadGapPrivateContext } from '@/lib/gap-access';
-import { findPrivateContent } from '@/lib/gap-sanitize';
+import {
+  findPrivateContent,
+  findPrivateContentInRefs,
+} from '@/lib/gap-sanitize';
 import { source } from '@/lib/source';
 import { rows, rpc, staffFor, TicketError, uuid } from '@/lib/tickets';
 
@@ -145,7 +148,8 @@ export async function POST(request: Request) {
     const notesIssues = notes
       ? findPrivateContent(notes, ctx.privateSources, ctx.privateIdentifiers)
       : [];
-    const allIssues = [...questionIssues, ...notesIssues];
+    const refIssues = findPrivateContentInRefs(refs, ctx.privateIdentifiers);
+    const allIssues = [...questionIssues, ...notesIssues, ...refIssues];
     if (allIssues.length > 0) {
       return redirectWithError('private_content', allIssues[0]);
     }

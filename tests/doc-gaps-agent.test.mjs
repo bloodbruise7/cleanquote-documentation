@@ -28,6 +28,34 @@ const FAKE_JWT =
   'eyJzdWIiOiJmaXh0dXJlIn0.' +
   'abcdefghijklmnop123456';
 
+const CONVERSATION_ID = 'cccccccc-cccc-4ccc-8ccc-ccccccccccc1';
+const TICKET_ID = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1';
+
+// Private rows the egress guard loads for a claimed gap (fictional customer data).
+function privateContextFetch(url, context = {}) {
+  if (url.pathname === '/rest/v1/doc_gaps') {
+    if (context.missing) return Response.json([]);
+    return Response.json([
+      {
+        id: GAP_ID,
+        conversation_id: context.conversation ? CONVERSATION_ID : null,
+        ticket_id: context.ticket ? TICKET_ID : null,
+        triage_notes: context.triageNotes ?? null,
+      },
+    ]);
+  }
+  if (url.pathname === '/rest/v1/docs_conversations') {
+    return Response.json([context.conversation]);
+  }
+  if (url.pathname === '/rest/v1/support_tickets') {
+    return Response.json([context.ticket]);
+  }
+  if (url.pathname === '/rest/v1/support_replies') {
+    return Response.json(context.replies ?? []);
+  }
+  return null;
+}
+
 function agentRequest(body, token = VALID_AGENT_TOKEN) {
   const headers = new Headers({ 'content-type': 'application/json' });
   if (token !== null) headers.set('authorization', 'Bearer ' + token);
@@ -100,6 +128,8 @@ test('POST /api/ai/gaps maps claim rows (with optional notes), handles null, bad
         { approved_unclaimed: 3, claimed: 1, pr_opened: 2, ignored_extra: 'must not leak' },
       ]);
     }
+    const contextResponse = privateContextFetch(url);
+    if (contextResponse) return contextResponse;
     throw new Error('Unexpected fetch: ' + url.href);
   };
 
@@ -192,7 +222,7 @@ test('POST /api/ai/gaps maps claim rows (with optional notes), handles null, bad
   }
 });
 
-test('POST /api/ai/gaps egress sanitization guard blocks private email, phone, UUID, and token and releases the claim', async () => {
+test('POST /api/ai/gaps egress sanitization guard blocks private email, phone, UUID, and token and returns the gap to owner review', async () => {
   const badPayloads = [
     {
       label: 'email in question',
@@ -218,6 +248,7 @@ test('POST /api/ai/gaps egress sanitization guard blocks private email, phone, U
 
   for (const item of badPayloads) {
     const released = [];
+    const returned = [];
     globalThis.fetch = async (input, init) => {
       const url = new URL(input);
       if (url.pathname === '/rest/v1/rpc/docs_claim_gap') {
@@ -239,6 +270,12 @@ test('POST /api/ai/gaps egress sanitization guard blocks private email, phone, U
         released.push(JSON.parse(init.body));
         return Response.json(true);
       }
+      if (url.pathname === '/rest/v1/rpc/docs_return_gap_to_review') {
+        returned.push(JSON.parse(init.body));
+        return Response.json(true);
+      }
+      const contextResponse = privateContextFetch(url);
+      if (contextResponse) return contextResponse;
       throw new Error('Unexpected fetch: ' + url.href);
     };
 
@@ -249,13 +286,174 @@ test('POST /api/ai/gaps egress sanitization guard blocks private email, phone, U
     assert.equal(bodyText.includes('234-5678'), false);
     assert.equal(bodyText.includes('11111111-1111'), false);
     assert.equal(bodyText.includes(FAKE_JWT), false);
-    assert.equal(released.length, 1, `Expected claim release for ${item.label}`);
-    assert.deepEqual(released[0], {
-      gap_id: GAP_ID,
-      token: LEASE_TOKEN,
-      next_status: 'open',
-      pull_url: null,
-    });
+    // Releasing would put the gap back at the head of the approved queue, where every
+    // later claim leases it again and fails; it must go back to owner review instead.
+    assert.equal(released.length, 0, `Blocked gap must not be released for ${item.label}`);
+    assert.deepEqual(returned, [{ gap_id: GAP_ID, token: LEASE_TOKEN }]);
+  }
+});
+
+function claimRow(overrides = {}) {
+  return {
+    id: GAP_ID,
+    token: LEASE_TOKEN,
+    reason: 'ticket_escalation',
+    area: 'invoicing',
+    intent: 'find',
+    topic_url: '/docs/invoicing',
+    question: 'How do I resend an invoice reminder to a customer?',
+    refs: [PINNED_REF],
+    notes: null,
+    ...overrides,
+  };
+}
+
+function egressHarness(row, context) {
+  const calls = { released: [], returned: [] };
+  globalThis.fetch = async (input, init) => {
+    const url = new URL(input);
+    assert.equal(url.origin, TEST_DOCS_SUPABASE_URL);
+    if (url.pathname === '/rest/v1/rpc/docs_claim_gap') return Response.json([row]);
+    if (url.pathname === '/rest/v1/rpc/docs_finish_gap') {
+      calls.released.push(JSON.parse(init.body));
+      return Response.json(true);
+    }
+    if (url.pathname === '/rest/v1/rpc/docs_return_gap_to_review') {
+      calls.returned.push(JSON.parse(init.body));
+      return Response.json(true);
+    }
+    if (context === 'unavailable' && url.pathname !== '/rest/v1/rpc/docs_claim_gap') {
+      return new Response('down', { status: 503 });
+    }
+    const contextResponse = privateContextFetch(url, context);
+    if (contextResponse) return contextResponse;
+    throw new Error('Unexpected fetch: ' + url.href);
+  };
+  return calls;
+}
+
+// Fictional private context for one escalated conversation.
+const PRIVATE_CONTEXT = {
+  conversation: {
+    tenant_id: 'biz_sparkle_co',
+    user_id: '77777777-7777-4777-8777-777777777777',
+    messages: [
+      {
+        role: 'user',
+        content: 'My dispatcher cannot archive old recurring commercial cleaning routes on Fridays.',
+      },
+      { role: 'assistant', content: 'I could not find a documented answer.' },
+    ],
+  },
+  ticket: {
+    subject: 'Reminder emails stopped after the November price change',
+    tenant_id: 'biz_sparkle_co',
+    user_id: '77777777-7777-4777-8777-777777777777',
+    customer_email: 'jane.doe@sparkle-maids.example',
+    transcript: [],
+  },
+  replies: [
+    { body: 'I reset the reminder schedule on your Sparkle account and resent invoice reminders manually.' },
+  ],
+  triageNotes: 'Owner of the Hillcrest franchise keeps hitting this every Monday morning.',
+};
+
+test('POST /api/ai/gaps re-runs the full private-content lint at egress against the gap private context', async () => {
+  // Each of these passes the pattern-only check the route used to run at egress, so a row
+  // approved by an older guard (or written outside the staff route) would have left.
+  const leaks = [
+    ['conversation verbatim', { question: 'Why can a dispatcher not archive old recurring commercial cleaning routes?' }],
+    ['ticket subject verbatim', { question: 'Why have reminder emails stopped after the November price change?' }],
+    ['staff reply verbatim', { notes: 'Explain how to reset the reminder schedule on your Sparkle account and resend invoices.' }],
+    ['triage notes verbatim', { notes: 'The owner of the Hillcrest franchise keeps hitting this every Monday morning.' }],
+    ['tenant id written with spaces', { question: 'Why does biz sparkle co not see invoice reminders?' }],
+    ['customer name from email', { notes: 'Jane Doe reported that reminders stopped.' }],
+    ['email domain spelled out', { notes: 'Seen on sparkle-maids dot example accounts.' }],
+    ['tenant id inside an evidence ref path', { refs: [PINNED_REF, '0123456789abcdef0123456789abcdef01234567:src/biz_sparkle_co/reminders.ts'] }],
+  ];
+  for (const [label, overrides] of leaks) {
+    const row = claimRow(overrides);
+    const calls = egressHarness(row, PRIVATE_CONTEXT);
+    const res = await aiGapsRoute.POST(agentRequest({ action: 'claim' }));
+    assert.equal(res.status, 422, `Expected 422 for ${label}`);
+    const body = await res.text();
+    for (const secret of ['Sparkle', 'sparkle', 'Hillcrest', 'Jane', 'dispatcher', 'November']) {
+      assert.equal(body.includes(secret), false, `${label}: response leaked ${secret}`);
+    }
+    assert.deepEqual(calls.returned, [{ gap_id: GAP_ID, token: LEASE_TOKEN }], label);
+    assert.equal(calls.released.length, 0, label);
+  }
+
+  // Positive control: a generalized question and notes with the same private context leave.
+  const clean = claimRow({ notes: 'Cover manual resend and the automatic reminder schedule.' });
+  const calls = egressHarness(clean, PRIVATE_CONTEXT);
+  const ok = await aiGapsRoute.POST(agentRequest({ action: 'claim' }));
+  assert.equal(ok.status, 200);
+  assert.deepEqual(await ok.json(), {
+    id: GAP_ID,
+    token: LEASE_TOKEN,
+    reason: 'ticket_escalation',
+    area: 'invoicing',
+    intent: 'find',
+    publicDoc: '/docs/invoicing',
+    question: 'How do I resend an invoice reminder to a customer?',
+    evidenceRefs: [PINNED_REF],
+    notes: 'Cover manual resend and the automatic reminder schedule.',
+  });
+  assert.equal(calls.returned.length + calls.released.length, 0);
+});
+
+test('POST /api/ai/gaps egress guard sees through Unicode-obfuscated contact details', async () => {
+  const obfuscated = [
+    ['full-width at sign', 'Ask jane\uFF20sparkle-maids about reminders.'],
+    ['small at sign', 'Ask jane\uFE6Bsparkle-maids about reminders.'],
+    ['zero-width space in phone', 'Customer line 555\u200B-234-5678 gets reminders.'],
+    ['en dash phone', 'Customer line 555\u2013234\u20135678 gets reminders.'],
+    ['full-width digits', 'Invoice \uFF11\uFF10\uFF14\uFF12\uFF13\uFF13 reminder failed.'],
+    ['soft hyphen in account number', 'Account 104\u00AD233 reminder failed.'],
+    ['zero-width in domain', 'Reminders from acme-cleaning\u200B.com bounce.'],
+    ['spelled-out email', 'Write to jane at sparkle dot com for reminders.'],
+    ['Cyrillic look-alike in domain', 'Reminders from acme.\u0441om bounce.'],
+  ];
+  for (const [label, notes] of obfuscated) {
+    const calls = egressHarness(claimRow({ notes }), {});
+    const res = await aiGapsRoute.POST(agentRequest({ action: 'claim' }));
+    assert.equal(res.status, 422, `Expected 422 for ${label}`);
+    assert.deepEqual(calls.returned, [{ gap_id: GAP_ID, token: LEASE_TOKEN }], label);
+  }
+});
+
+test('POST /api/ai/gaps never returns a gap when its private context cannot be checked or the row is malformed', async () => {
+  // Context lookup fails: nothing leaves and the lease goes back to the approved queue
+  // (a transient error is not the gap's fault, so its approval is kept).
+  let calls = egressHarness(claimRow(), 'unavailable');
+  let res = await aiGapsRoute.POST(agentRequest({ action: 'claim' }));
+  assert.equal(res.status, 503);
+  assert.equal((await res.text()).includes('invoice reminder'), false);
+  assert.deepEqual(calls.released, [
+    { gap_id: GAP_ID, token: LEASE_TOKEN, next_status: 'open', pull_url: null },
+  ]);
+  assert.equal(calls.returned.length, 0);
+
+  // Gap row vanished between claim and lookup.
+  calls = egressHarness(claimRow(), { missing: true });
+  res = await aiGapsRoute.POST(agentRequest({ action: 'claim' }));
+  assert.equal(res.status, 422);
+
+  // Free text where an enum label is expected.
+  for (const overrides of [
+    { area: 'Jane Doe at Sparkle Maids' },
+    { intent: 'call 555 234 5678' },
+    { reason: null },
+    { refs: Array.from({ length: 9 }, () => PINNED_REF) },
+  ]) {
+    calls = egressHarness(claimRow(overrides), {});
+    res = await aiGapsRoute.POST(agentRequest({ action: 'claim' }));
+    assert.equal(res.status, 422, JSON.stringify(overrides));
+    const body = await res.text();
+    assert.equal(body.includes('Jane'), false);
+    assert.equal(body.includes('555'), false);
+    assert.deepEqual(calls.returned, [{ gap_id: GAP_ID, token: LEASE_TOKEN }]);
   }
 });
 
