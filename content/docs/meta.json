@@ -6,6 +6,9 @@
     "import-customers",
     "service-area-and-hours",
     "invite-staff",
-    "connect-stripe"
+    "connect-stripe",
+    "residential-cleaning-rates",
+    "website-quote-widget",
+    "connect-ai-mcp"
   ]
 }

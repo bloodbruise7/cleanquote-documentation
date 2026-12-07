@@ -1,0 +1,59 @@
+---
+title: Connecting ChatGPT, Claude, or Codex to Your Business via CleanQuote MCP
+description: Connect AI assistants through CleanQuote's MCP server, choose standard and optional permissions, understand voice and customer links, and revoke access anytime.
+---
+
+## Get your MCP Server URL
+
+Open **Settings → AI Connections**. Under **Connect your AI**, copy **Your Server URL**. Your CleanQuote password is never shared with your AI client, and every connection is scoped strictly to your business.
+
+## Connect with sign-in or a connection token
+
+CleanQuote supports two ways to connect an operator AI client such as ChatGPT, Claude, Codex, or another MCP-compatible tool:
+
+- Browser sign-in (OAuth), for clients that support custom connector sign-in:
+  1. In Claude, go to **Settings → Connectors → Add custom connector**.
+  2. Paste **Your Server URL** and leave the token fields empty.
+  3. Select **Connect**. CleanQuote's approval page opens while you are signed in as the business owner.
+  4. Review the standard access under **This will allow it to:**, check any extra capabilities you want under **Additional permissions you can allow** (or select **Select all additional permissions**), and choose **Approve** (or **Deny** to cancel).
+- Connection token (header-based), for clients that ask for a bearer token, such as Codex or custom MCP tools:
+  1. Under **Connect your AI**, review **Optional permissions** and check any additional access this connection needs (or choose **Select all additional permissions**).
+  2. Select **Generate Connection Token**.
+  3. Copy **Your Connection Token** immediately — it will not be shown again.
+  4. Give your client **Your Server URL** and paste the token (which starts with `Bearer`) into its **Authorization header** or secret token field. Never add the token to the URL itself; the server logs that and will refuse it.
+
+## Understand operator permissions
+
+Standard operator connections grant five default permissions covering customers, quotes, jobs, and bookings:
+
+- **Read your clients** — view customers, quotes, jobs, schedules, and the business dashboard overview.
+- **Create quotes** — build priced quotes on saved customers and read calibration summaries.
+- **Send quotes** — email or text saved quotes to customers.
+- **Create jobs** — turn approved quotes into scheduled jobs.
+- **Manage bookings** — find open slots and book visits.
+
+Additional permissions stay off unless you explicitly enable them during approval or before generating a token:
+
+- **Merge duplicate clients** — combine reviewed duplicate clients and their history after your approval of each merge.
+- **Manage tasks** — create, edit, complete, and delete office tasks and calendar blocks.
+- **Read staff timesheets** — view who worked when and for how long, with no pay rates or pay amounts.
+- **Read customer texts only** — read the last 30 messages per customer phone number without sending texts or marking them read.
+- **Read and send customer texts** — read text conversations and send texts or photos to opted-in customers. Sending requires active Comms Hub service, an approved dedicated number, and recipient consent; opt-outs and Do Not Disturb are always honored.
+- **Manage invoices** — create, edit, archive, delete, and send invoices, and read dashboard balances, collections, payouts, and dispute counts.
+- **Record business expenses** — read expense categories and records and create expenses with PDF receipts. Does not pay bills or reimburse anyone.
+- **Charge saved cards** — charge a customer's saved card against an invoice balance. This moves real money, refunds are never included, and saved bank accounts cannot be charged here.
+
+Across operator workflows, calculating, saving, sending, and scheduling remain separate actions: saving a quote does not send it or book work, open slots are suggestions rather than reservations until booked, and AI clients do not infer customer approval, SMS consent, or payment authorization.
+
+## Separate connections for phone voice agents and customers
+
+CleanQuote keeps automated phone agents and customer self-service separate from your operator connection:
+
+- **Phone Voice Agent** — under **Phone Voice Agent**, select **Generate Voice Agent Token** for a phone AI agent such as ElevenLabs Agents. This voice-scoped connection can look up and create customers, run calculators, send estimates, and tentatively book jobs; bookings land on your schedule marked **Verbally Approved** with a dashboard reminder for your team to call and collect any deposit. It cannot see your pipeline, team, job list, or reports. In ElevenLabs, open **Tools → Add MCP server**, paste **Your Server URL**, paste the **Voice Agent Token** (starting with `Bearer`) into **Secret Token**, and choose **HTTP streamable** transport.
+- **AI Booking Link** — when enabled for your business, **AI Booking Link** gives customers' own AI assistants a customer-scoped link to check your [service area](/docs/service-area-and-hours), request quotes, approve quotes, and book appointments without directory access to your other clients. Check **Ready to take bookings** and publish your link using the **Website footer link**, **Website head tags**, **AI catalog file**, or **Google Business Profile** steps shown on that screen.
+
+## Manage and revoke connections
+
+Open **Active Connections** on **Settings → AI Connections** to see every connected client, its connection tier, its enabled permissions, and when it was last used.
+
+Existing connections keep the permissions they were issued. To add optional permissions later, reconnect your AI client and select them on the approval page, or generate a new token with those permissions. Select **Revoke** next to any connection to stop its access immediately.
