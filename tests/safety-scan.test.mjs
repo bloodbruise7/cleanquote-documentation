@@ -1,0 +1,208 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import {
+  formatFinding,
+  scanBuffer,
+  scanRepo,
+  scanText,
+} from '../scripts/safety-scan.mjs';
+
+test('positive-control: detects every secret signature without exposing matched values', () => {
+  const sendgrid = ['SG', 'aBcDeFgHiJkLmNoPqRsT12', 'uVwXyZ0123456789abcdef'].join(
+    '.',
+  );
+  const google = 'AI' + 'za' + 'SyA1234567890abcdefghijklmnopqrstuv';
+  const supabase = ['sb', 'secret', '0123456789abcdefghijkl'].join('_');
+  const jwt = [
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9',
+    'eyJyb2xlIjoic2VydmljZV9yb2xlIiwiaXNzIjoic3VwYWJhc2UifQ',
+    'SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c',
+  ].join('.');
+  const cfPrefixed = ['cfat', 'AbCdEfGhIjKlMnOpQrStUvWxYz012345'].join('_');
+  const cfAssigned =
+    ['CLOUDFLARE', 'API', 'TOKEN'].join('_') +
+    '=' +
+    'AbCdEfGhIjKlMnOpQrStUvWxYz0123456789abcd';
+  const pem = ['-----BEGIN EC ', 'PRIVATE ', 'KEY-----'].join('');
+  const fakeJwkD = '870MB6gfuTJ4HtUn' + 'UvYMyJpr5eUZNP4Bk43bVdj3eAE';
+  const jwkInline = JSON.stringify({
+    kty: 'EC',
+    crv: 'P-256',
+    x: 'MKBCTNIcKUSDii11ySs3526iDZ8AiTo7Tu6KPAqv7D4',
+    ['d']: fakeJwkD,
+  });
+  const jwkMultiline = [
+    '{',
+    '  "kty": "EC",',
+    '  "crv": "P-256",',
+    `  "${'d'}": "${fakeJwkD}"`,
+    '}',
+  ].join('\n');
+
+  const cases = [
+    { rule: 'sendgrid-api-key', sample: `key=${sendgrid}`, secret: sendgrid },
+    { rule: 'google-api-key', sample: `key=${google}`, secret: google },
+    { rule: 'supabase-secret-key', sample: `key=${supabase}`, secret: supabase },
+    { rule: 'jwt-token', sample: `token=${jwt}`, secret: jwt },
+    {
+      rule: 'cloudflare-api-token',
+      sample: `token=${cfPrefixed}`,
+      secret: cfPrefixed,
+    },
+    {
+      rule: 'cloudflare-api-token',
+      sample: cfAssigned,
+      secret: cfAssigned.split('=')[1],
+    },
+    { rule: 'pem-private-key', sample: pem, secret: pem },
+    {
+      rule: 'private-jwk',
+      sample: jwkInline,
+      secret: fakeJwkD,
+    },
+    {
+      rule: 'private-jwk',
+      sample: jwkMultiline,
+      secret: fakeJwkD,
+    },
+  ];
+
+  for (const c of cases) {
+    const { errors } = scanText('lib/fixture.ts', c.sample);
+    assert.ok(
+      errors.some((e) => e.rule === c.rule),
+      `expected rule ${c.rule} to fire`,
+    );
+    for (const err of errors) {
+      const formatted = formatFinding('FAIL', err);
+      assert.equal(
+        formatted.includes(c.secret),
+        false,
+        `formatted output must not contain matched secret for ${c.rule}`,
+      );
+    }
+  }
+});
+
+test('enforces email allowlist and flags non-allowlisted customer emails', () => {
+  const allowed = [
+    'brandon@thecleanquote.com',
+    'BRANDON@thecleanquote.com',
+    'support@sending.thecleanquote.com',
+    'support@thecleanquote.com',
+    'owner@example.invalid',
+    'customer@example.test',
+    'staff@example.org',
+    'demo@example.com',
+  ].join('\n');
+  assert.deepEqual(scanText('docs/notes.md', allowed).errors, []);
+
+  const customerEmail = ['jane.doe', 'acme-cleaners.net'].join('@');
+  const flagged = scanText('lib/sample.ts', `const to = "${customerEmail}";`);
+  assert.deepEqual(flagged.errors, [
+    { file: 'lib/sample.ts', line: 1, rule: 'disallowed-email' },
+  ]);
+  assert.equal(
+    formatFinding('FAIL', flagged.errors[0]).includes(customerEmail),
+    false,
+  );
+});
+
+test('flags UUIDs, phone numbers, and SSNs in content/docs MDX while allowing clean docs', () => {
+  const uuid = ['123e4567', 'e89b', '12d3', 'a456', '426614174000'].join('-');
+  const usPhone = ['(312)', '555', '0199'].join('-').replace(')-', ') ');
+  const intlPhone = ['+44', '20', '7946', '0958'].join(' ');
+  const ssn = ['123', '45', '6789'].join('-');
+
+  const mdx = [
+    '---',
+    'title: Example',
+    '---',
+    `Customer ID: ${uuid}`,
+    `Call ${usPhone} or ${intlPhone}`,
+    `Tax id ${ssn}`,
+  ].join('\n');
+
+  const { errors } = scanText('content/docs/sample.mdx', mdx);
+  const rules = new Set(errors.map((e) => e.rule));
+  assert.equal(rules.has('mdx-uuid'), true);
+  assert.equal(rules.has('mdx-phone-number'), true);
+  assert.equal(rules.has('mdx-ssn'), true);
+
+  // Dates, version numbers, and score ranges must not false-positive in MDX.
+  const cleanMdx = [
+    '---',
+    'title: Clean guide',
+    '---',
+    'Updated 2026-12-07 for CleanQuote v16.20.0. Track 1-10 quality scores.',
+  ].join('\n');
+  assert.deepEqual(scanText('content/docs/clean.mdx', cleanMdx).errors, []);
+
+  // UUIDs and phone formats outside content/docs (e.g. migrations/tests) are not blocked by MDX rules.
+  assert.deepEqual(scanText('tests/fixture.test.mjs', uuid).errors, []);
+});
+
+test('warns on UTF-8 BOM in .github/workflows/* and skips binaries and package-lock.json', () => {
+  const bomYaml = Buffer.concat([
+    Buffer.from([0xef, 0xbb, 0xbf]),
+    Buffer.from('name: CI\n', 'utf8'),
+  ]);
+  const res = scanBuffer('.github/workflows/ci.yml', bomYaml);
+  assert.deepEqual(res.errors, []);
+  assert.deepEqual(res.warnings, [
+    { file: '.github/workflows/ci.yml', line: 1, rule: 'workflow-utf8-bom' },
+  ]);
+
+  // Binary buffer with NUL bytes is skipped even if it contains trigger strings.
+  const secret = ['sb', 'secret', '0123456789abcdefghijkl'].join('_');
+  const binBuf = Buffer.concat([Buffer.from([0, 1, 2, 3]), Buffer.from(secret)]);
+  assert.equal(scanBuffer('public/blob.dat', binBuf).skipped, true);
+  assert.equal(
+    scanBuffer('package-lock.json', Buffer.from(secret, 'utf8')).skipped,
+    true,
+  );
+});
+
+test('CLI positive-control: exits non-zero on a fixture repo containing a secret without leaking it', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'cq-safety-'));
+  try {
+    execFileSync('git', ['init', '-q'], { cwd: dir });
+    mkdirSync(path.join(dir, 'content', 'docs'), { recursive: true });
+    const fakeKey = ['SG', 'fixturePartOne123456', 'fixturePartTwo654321'].join(
+      '.',
+    );
+    writeFileSync(
+      path.join(dir, 'content', 'docs', 'leak.mdx'),
+      `Do not commit ${fakeKey}\n`,
+      'utf8',
+    );
+
+    const scriptPath = path.resolve('scripts/safety-scan.mjs');
+    let failed = false;
+    let stderr = '';
+    try {
+      execFileSync(process.execPath, [scriptPath, dir], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+    } catch (err) {
+      failed = true;
+      stderr = String(err.stderr || '');
+    }
+    assert.equal(failed, true, 'safety-scan CLI must exit non-zero on secret');
+    assert.match(stderr, /FAIL content\/docs\/leak\.mdx:1 \[sendgrid-api-key\]/);
+    assert.equal(stderr.includes(fakeKey), false, 'CLI must never print secret');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('current repository passes the public safety scan with zero errors', () => {
+  const { scannedCount, errors } = scanRepo(process.cwd());
+  assert.ok(scannedCount > 20, 'expected repository files to be scanned');
+  assert.deepEqual(errors, []);
+});

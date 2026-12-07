@@ -8,7 +8,9 @@
     "start": "next start",
     "types:check": "next typegen && tsc --noEmit",
     "build:worker": "opennextjs-cloudflare build && node scripts/brain-sync.mjs --manifest",
-    "verify": "npm run types:check && node --test tests/*.test.mjs scripts/*.test.mjs && node scripts/brain-sync.mjs --check"
+    "build:cloudflare": "npm run verify && npm run build:worker",
+    "deploy:cloudflare": "npm run verify && npx wrangler deploy",
+    "verify": "npm run types:check && node --test tests/*.test.mjs scripts/*.test.mjs && node scripts/brain-sync.mjs --check && node scripts/safety-scan.mjs"
   },
   "dependencies": {
     "@fontsource/poppins": "^5.3.1",
