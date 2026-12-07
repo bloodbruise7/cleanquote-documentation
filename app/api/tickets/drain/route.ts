@@ -1,57 +1,113 @@
 import { timingSafeEqual } from 'node:crypto';
 import { configuredOrigin, privateHeaders } from '@/lib/auth';
 import { docsDb } from '@/lib/db';
-import { emailAddress, rpc } from '@/lib/tickets';
+import {
+  renderNotification,
+  resolveEventType,
+  type NotificationContext,
+  type NotificationJob,
+} from '@/lib/ticket-email';
+import { emailAddress, rpc, uuid } from '@/lib/tickets';
 
-type Job = {
-  id: string;
-  claim: string;
-  attempts: number;
-  ticket_id: string;
-  ticket_number: number;
-  message_count: number;
-  recipient: string;
-  audience: 'staff' | 'customer';
-};
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
-async function assistantSummary(job: Job) {
-  const count =
-    'The assistant conversation contains ' +
-    Number(job.message_count) +
-    ' messages.';
-  const filters = new URLSearchParams({
-    ticket_id: 'eq.' + job.ticket_id,
-    reason: 'eq.ticket_escalation',
-    select: 'area,intent',
-    limit: '1',
-  });
+
+async function fetchJsonRow<T>(path: string): Promise<T | null> {
   try {
-    const res = await docsDb('doc_gaps?' + filters);
-    if (!res.ok) return count;
-    const [gap] = await res.json();
-    // Only database-enumerated categories may appear in email. Keep raw
-    // assistant responses and the customer's original request in the portal.
-    if (
-      !gap ||
-      !/^[a-z-]{1,30}$/.test(gap.area) ||
-      !/^[a-z-]{1,30}$/.test(gap.intent)
-    )
-      return count;
-    return (
-      'Documentation area: ' +
-      gap.area +
-      '. Customer goal: ' +
-      gap.intent +
-      '. ' +
-      count
-    );
+    const res = await docsDb(path);
+    if (!res.ok) return null;
+    const rows = await res.json();
+    return Array.isArray(rows) && rows.length > 0 ? (rows[0] as T) : null;
   } catch {
-    return count;
+    return null;
   }
 }
+
+async function loadReplyPreview(
+  job: NotificationJob,
+  eventType: string,
+): Promise<string | null> {
+  if (eventType === 'reply' && typeof job.event_key === 'string') {
+    const replyId = job.event_key.slice('reply:'.length);
+    if (uuid.test(replyId)) {
+      const exact = await fetchJsonRow<{ body?: string }>(
+        'support_replies?' +
+          new URLSearchParams({
+            id: 'eq.' + replyId,
+            ticket_id: 'eq.' + job.ticket_id,
+            select: 'body',
+            limit: '1',
+          }),
+      );
+      if (exact?.body) return exact.body;
+    }
+  }
+
+  const order =
+    eventType === 'created' ? 'created_at.asc,id.asc' : 'created_at.desc,id.desc';
+  const row = await fetchJsonRow<{ body?: string }>(
+    'support_replies?' +
+      new URLSearchParams({
+        ticket_id: 'eq.' + job.ticket_id,
+        select: 'body',
+        order,
+        limit: '1',
+      }),
+  );
+  return row?.body ?? null;
+}
+
+async function loadContext(job: NotificationJob): Promise<NotificationContext> {
+  const eventType = resolveEventType(job);
+
+  // Customer emails NEVER include ticket subject, message text, business ID, or
+  // assistant details. Only fetch the controlled status enum for status events.
+  if (job.audience === 'customer') {
+    if (eventType !== 'status') return {};
+    const ticket = await fetchJsonRow<{ status?: string }>(
+      'support_tickets?' +
+        new URLSearchParams({
+          id: 'eq.' + job.ticket_id,
+          select: 'status',
+          limit: '1',
+        }),
+    );
+    return { ticketStatus: ticket?.status ?? null };
+  }
+
+  const [ticket, messageText, gap] = await Promise.all([
+    fetchJsonRow<{ subject?: string; tenant_id?: string; status?: string }>(
+      'support_tickets?' +
+        new URLSearchParams({
+          id: 'eq.' + job.ticket_id,
+          select: 'subject,tenant_id,status',
+          limit: '1',
+        }),
+    ),
+    loadReplyPreview(job, eventType),
+    fetchJsonRow<{ area?: string; intent?: string }>(
+      'doc_gaps?' +
+        new URLSearchParams({
+          ticket_id: 'eq.' + job.ticket_id,
+          reason: 'eq.ticket_escalation',
+          select: 'area,intent',
+          limit: '1',
+        }),
+    ),
+  ]);
+
+  return {
+    subject: ticket?.subject ?? null,
+    tenantId: ticket?.tenant_id ?? null,
+    ticketStatus: ticket?.status ?? null,
+    messageText,
+    area: gap?.area ?? null,
+    intent: gap?.intent ?? null,
+  };
+}
+
 async function deliver(
-  job: Job,
+  job: NotificationJob,
   config: { key: string; from: string; replyTo: string | null; origin: string },
 ) {
   let state = 'unknown',
@@ -59,18 +115,8 @@ async function deliver(
   let providerMessageId: string | null = null;
   let delay = Math.min(3600, Math.pow(2, job.attempts) * 30);
   try {
-    const href = new URL(
-      job.audience === 'staff' ? '/admin/tickets/' + job.ticket_id : '/support',
-      config.origin,
-    );
-    if (job.audience === 'customer')
-      href.searchParams.set('ticket', job.ticket_id);
-    const title = 'CleanQuote support ticket #' + Number(job.ticket_number);
-    const context =
-      job.audience === 'staff'
-        ? (await assistantSummary(job)) +
-          ' The customer request and conversation are available in the staff portal.'
-        : 'Sign in to read your ticket update.';
+    const context = await loadContext(job);
+    const rendered = renderNotification(job, context, config.origin);
     const result = await fetch('https://api.sendgrid.com/v3/mail/send', {
       method: 'POST',
       redirect: 'error',
@@ -90,22 +136,15 @@ async function deliver(
             custom_args: { support_delivery: job.id },
           },
         ],
-        subject: title,
+        subject: rendered.subject,
         content: [
           {
             type: 'text/plain',
-            value: title + '\n' + context + '\n' + href.href,
+            value: rendered.text,
           },
           {
             type: 'text/html',
-            value:
-              '<h2>' +
-              title +
-              '</h2><p>' +
-              context +
-              '</p><p><a href="' +
-              href.href +
-              '">Open ticket</a></p>',
+            value: rendered.html,
           },
         ],
       }),
@@ -117,8 +156,12 @@ async function deliver(
       error = 'SendGrid HTTP ' + result.status;
       if (result.status === 429 || result.status >= 500) {
         state = job.attempts < 8 ? 'pending' : 'failed';
-        const retryAfter = Number(result.headers.get('retry-after'));
-        if (Number.isFinite(retryAfter))
+        const rawRetryAfter = result.headers.get('retry-after');
+        const retryAfter =
+          rawRetryAfter !== null && rawRetryAfter.trim() !== ''
+            ? Number(rawRetryAfter)
+            : NaN;
+        if (Number.isFinite(retryAfter) && retryAfter > 0)
           delay = Math.max(delay, Math.min(86400, retryAfter));
       } else state = 'failed';
     }
@@ -146,6 +189,7 @@ async function deliver(
     throw new Error('Delivery receipt could not be recorded.');
   return state;
 }
+
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
   const expected = Buffer.from('Bearer ' + (secret ?? ''));
@@ -168,7 +212,7 @@ export async function GET(req: Request) {
       (replyTo !== null && !emailAddress.test(replyTo))
     )
       throw new Error('Missing provider configuration');
-    const jobs = await rpc<Job[]>('support_claim', {});
+    const jobs = await rpc<NotificationJob[]>('support_claim', {});
     const results = await Promise.allSettled(
       jobs.map((job) => deliver(job, { origin, key, from, replyTo })),
     );

@@ -6,6 +6,10 @@ import {
   privateHeaders,
 } from '@/lib/auth';
 import { emailAddress, rpc, staffFor, TicketError, uuid } from '@/lib/tickets';
+import {
+  handleStaffSettingsAction,
+  isStaffSettingsAction,
+} from '@/lib/staff-settings';
 
 export async function POST(req: Request) {
   if (!isSameOrigin(req))
@@ -146,23 +150,14 @@ export async function POST(req: Request) {
             : null,
         p_request: identifier(text('request', 36)),
       });
+    // --- Staff settings handler (owned by lib/staff-settings.ts) ---
     } else if (
       staff &&
       member?.role === 'owner' &&
-      ['notify', 'member', 'remove'].includes(action)
+      isStaffSettingsAction(action)
     ) {
-      dest.pathname = '/admin/settings';
-      const role = action === 'member' ? text('role', 5) : null;
-      if (role && !['owner', 'agent'].includes(role))
-        throw new TicketError('invalid');
-      await rpc('support_configure', {
-        p_actor: user.userId,
-        p_action: action,
-        p_user: identifier(text('user', 36)),
-        p_email: action === 'member' ? address(text('email', 254)) : null,
-        p_role: role,
-        p_notify: action === 'notify' ? form.get('enabled') === 'on' : null,
-      });
+      await handleStaffSettingsAction({ action, form, user, dest });
+    // --- End staff settings handler ---
     } else throw new TicketError('forbidden');
   } catch (e) {
     dest.searchParams.set(
