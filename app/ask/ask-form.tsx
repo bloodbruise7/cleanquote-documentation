@@ -4,6 +4,18 @@ import type { Turn } from '@/lib/brain';
 import { readPendingQuestion } from '@/lib/auth-navigation';
 
 const pendingQueryKey = 'cleanquote-docs.pending-search';
+function formatRetryAfter(seconds: number): string {
+  const totalMinutes = Math.max(1, Math.ceil(seconds / 60));
+  if (totalMinutes < 60) {
+    return totalMinutes === 1 ? '1 minute' : `${totalMinutes} minutes`;
+  }
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  const hourLabel = hours === 1 ? '1 hour' : `${hours} hours`;
+  if (minutes === 0) return hourLabel;
+  const minuteLabel = minutes === 1 ? '1 minute' : `${minutes} minutes`;
+  return `${hourLabel} and ${minuteLabel}`;
+}
 export function AskSignIn({ query }: { query: string }) {
   return (
     <a
@@ -73,8 +85,22 @@ export function AskForm({ initialQuery }: { initialQuery: string }) {
         }),
       });
       if (!res.headers.get('content-type')?.includes('application/x-ndjson')) {
-        const error = await res.json();
-        throw new Error(error.error || 'Please try again.');
+        const data = await res.json().catch(() => null);
+        if (res.status === 429) {
+          const retry =
+            typeof data?.retryAfter === 'number'
+              ? data.retryAfter
+              : Number(res.headers.get('retry-after'));
+          const wait =
+            Number.isFinite(retry) && retry > 0 ? formatRetryAfter(retry) : '';
+          throw new Error(
+            (typeof data?.error === 'string' && data.error) ||
+              (wait
+                ? `You’ve reached the assistant limit. Try again in ${wait}.`
+                : 'You’ve reached the assistant limit. Please try again later.'),
+          );
+        }
+        throw new Error(data?.error || 'Please try again.');
       }
       const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader();
       let buffer = '',
