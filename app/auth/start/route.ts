@@ -27,6 +27,10 @@ export async function GET(request: Request) {
     // Loop guard: if the browser drops the state cookie, /auth/login sees this
     // recent marker without a cookie and explains instead of redirecting back.
     login.searchParams.set('started', String(Math.floor(Date.now() / 1000)));
+    // A form post whose session ran out sends people here with this flag so the
+    // login page can say why (it carries no form data).
+    if (url.searchParams.get('session_expired') === '1')
+      login.searchParams.set('session_expired', '1');
     const response = NextResponse.redirect(login, {
       status: 303,
       headers: privateHeaders,

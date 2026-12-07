@@ -22,11 +22,19 @@ export const metadata = {
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ returnTo?: string; started?: string | string[] }>;
+  searchParams: Promise<{
+    returnTo?: string;
+    started?: string | string[];
+    session_expired?: string | string[];
+  }>;
 }) {
   const params = await searchParams;
   const dest = returnPath(params.returnTo);
-  const restart = '/auth/start?returnTo=' + encodeURIComponent(dest);
+  const sessionExpired = params.session_expired === '1';
+  const restart =
+    '/auth/start?returnTo=' +
+    encodeURIComponent(dest) +
+    (sessionExpired ? '&session_expired=1' : '');
   const key = publicApiKey(process.env.CLEANQUOTE_PUBLISHABLE_KEY);
   const singleSignOn = !!ssoKey();
   if (!key && !singleSignOn)
@@ -78,6 +86,12 @@ export default async function Page({
       <main className="portal-wrap portal-entry cq-login">
         <p className="cq-login-overline">CleanQuote Help Center</p>
         <h1>Sign in to CleanQuote support</h1>
+        {sessionExpired && (
+          <p role="status" className="cq-login-notice">
+            Your help center session ended. Sign in again to pick up where you
+            left off — anything you were typing on this device is kept.
+          </p>
+        )}
         <p className="cq-login-lede">
           For people on a CleanQuote business account. Use the same email and
           password you use for CleanQuote.

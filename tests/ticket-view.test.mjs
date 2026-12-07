@@ -165,3 +165,13 @@ test('support and admin error boundaries never render error.message or error.sta
     assert.doesNotMatch(src, /error\.message|error\.stack|\.stack\b/);
   }
 });
+
+test('transcriptRoleLabel shows people-facing names instead of raw transcript roles', async () => {
+  const { transcriptRoleLabel } = await import('../lib/ticket-view.ts');
+  assert.equal(transcriptRoleLabel('user', 'customer'), 'You');
+  assert.equal(transcriptRoleLabel('user', 'staff'), 'Customer');
+  assert.equal(transcriptRoleLabel('assistant', 'customer'), 'Documentation assistant');
+  assert.equal(transcriptRoleLabel('assistant', 'staff'), 'Documentation assistant');
+  assert.equal(transcriptRoleLabel('system', 'customer'), 'Message');
+  assert.equal(transcriptRoleLabel(undefined, 'staff'), 'Message');
+});

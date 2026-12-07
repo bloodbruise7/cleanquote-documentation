@@ -18,6 +18,14 @@
   color: var(--ink, #16233a);
   font-size: 1.02rem;
 }
+.cq-login .cq-login-notice {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.9rem;
+  border-left: 4px solid var(--navy, #003366);
+  border-radius: 6px;
+  background: #eef3f9;
+  color: var(--ink, #16233a);
+}
 .cq-login-sso {
   display: grid;
   gap: 0.35rem;

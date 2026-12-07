@@ -108,3 +108,34 @@ test('ticket drafts enforce 8000-char limit, 2-hour expiry, and optional UUID re
     assert.equal(readTicketDraft(raw, now), null);
   }
 });
+
+test('clearTicketDrafts removes every ticket draft (and nothing else) and never throws', async () => {
+  const { clearTicketDrafts, TICKET_DRAFT_PREFIX } = await import(
+    '../lib/auth-navigation.ts'
+  );
+  assert.equal(TICKET_DRAFT_PREFIX, 'cq-draft:');
+  const data = new Map([
+    ['cq-draft:customer:ticket:t1:reply', 'a'],
+    ['cq-draft:customer:create:c1:body', 'b'],
+    ['cq-draft:staff:u1:ticket:t1:resolution', 'c'],
+    ['cq-ask-pending', 'keep'],
+    ['theme', 'dark'],
+  ]);
+  const storage = {
+    get length() {
+      return data.size;
+    },
+    key: (i) => [...data.keys()][i] ?? null,
+    removeItem: (k) => data.delete(k),
+  };
+  clearTicketDrafts(storage);
+  assert.deepEqual([...data.keys()], ['cq-ask-pending', 'theme']);
+
+  clearTicketDrafts(null);
+  clearTicketDrafts(undefined);
+  clearTicketDrafts({
+    get length() {
+      throw new Error('SecurityError');
+    },
+  });
+});

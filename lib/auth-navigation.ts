@@ -68,6 +68,27 @@ export function readPendingQuestion(
 
 export const TICKET_DRAFT_TTL_MS = 2 * 60 * 60 * 1000;
 export const TICKET_DRAFT_MAX_CHARS = 8000;
+export const TICKET_DRAFT_PREFIX = 'cq-draft:';
+
+/**
+ * Removes every unsent ticket draft from a tab's sessionStorage (sign-out on a
+ * shared computer). Storage may be missing or throw; this never does.
+ */
+export function clearTicketDrafts(
+  storage: Pick<Storage, 'length' | 'key' | 'removeItem'> | null | undefined,
+): void {
+  try {
+    if (!storage) return;
+    const keys: string[] = [];
+    for (let i = 0; i < storage.length; i++) {
+      const key = storage.key(i);
+      if (key?.startsWith(TICKET_DRAFT_PREFIX)) keys.push(key);
+    }
+    for (const key of keys) storage.removeItem(key);
+  } catch {
+    // Storage can be disabled or revoked; sign-out must still proceed.
+  }
+}
 
 export type TicketDraft = {
   value: string;

@@ -232,7 +232,48 @@ test('/auth/start marks its redirect so /auth/login can detect a blocked cookie'
     // A browser that dropped that cookie lands on the explanation, not a loop.
     assert.equal(loginEntry(false, started, Number(started) + 1), 'cookies-blocked');
     assert.equal(loginEntry(true, started, Number(started) + 1), 'form');
+    assert.equal(location.searchParams.get('session_expired'), null);
   });
+});
+
+test('/auth/start forwards only an exact session_expired=1 flag, and the login page explains it', async () => {
+  await withEnv(portal, async () => {
+    const { GET } = await import('../app/auth/start/route.ts');
+    const forwarded = new URL(
+      (
+        await GET(
+          new Request(
+            portal.DOCS_ORIGIN + '/auth/start?returnTo=%2Fsupport&session_expired=1',
+          ),
+        )
+      ).headers.get('location'),
+    );
+    assert.equal(forwarded.searchParams.get('session_expired'), '1');
+    for (const value of ['0', 'true', '1%3Cx%3E', '']) {
+      const other = new URL(
+        (
+          await GET(
+            new Request(
+              portal.DOCS_ORIGIN + '/auth/start?returnTo=%2Fsupport&session_expired=' + value,
+            ),
+          )
+        ).headers.get('location'),
+      );
+      assert.equal(other.searchParams.get('session_expired'), null, value);
+    }
+  });
+  const expired = await renderLogin(passwordOnly, {
+    params: { returnTo: '/support', session_expired: '1' },
+  });
+  assert.match(text(expired.html), /Your help center session ended\. Sign in again/);
+  const normal = await renderLogin(passwordOnly, { params: { returnTo: '/support' } });
+  assert.doesNotMatch(text(normal.html), /session ended/);
+  // Without a state cookie the restart keeps the flag.
+  const restarted = await renderLogin(passwordOnly, {
+    cookie: false,
+    params: { returnTo: '/support', session_expired: '1' },
+  });
+  assert.equal(restarted.redirect, '/auth/start?returnTo=%2Fsupport&session_expired=1');
 });
 
 test('the callback ends the password-grant session before asking for a restart', async () => {

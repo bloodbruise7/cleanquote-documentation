@@ -18,6 +18,7 @@ import {
   normalizeSubject,
   statusLabel,
   subjectFromConversation,
+  transcriptRoleLabel,
 } from '@/lib/ticket-view';
 import { Verification } from './verification';
 
@@ -228,7 +229,7 @@ export async function Workspace({
             <summary>Assistant conversation and searches</summary>
             {t.transcript.map((m, i) => (
               <p key={i}>
-                <strong>{m.role}</strong>
+                <strong>{transcriptRoleLabel(m.role, 'customer')}</strong>
                 <br />
                 {m.content}
               </p>

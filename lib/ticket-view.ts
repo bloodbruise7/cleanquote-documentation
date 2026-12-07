@@ -62,6 +62,12 @@ export function statusLabel(
   return status;
 }
 
+export function transcriptRoleLabel(role: unknown, audience: Audience): string {
+  if (role === 'user') return audience === 'customer' ? 'You' : 'Customer';
+  if (role === 'assistant') return 'Documentation assistant';
+  return 'Message';
+}
+
 export function priorityLabel(priority: string | undefined | null): string {
   switch (priority) {
     case 'urgent':

@@ -1430,3 +1430,52 @@ test('customer action=close and action=reopen bind session identity, enforce own
     );
   }
 });
+
+test('textarea CRLF line breaks count as one character, so a reply the form accepted at the 8000 limit is sent (with LF) instead of rejected', async () => {
+  authStub.setIdentity(customerA1);
+  const payloads = [];
+  globalThis.fetch = async (input, init) => {
+    const url = new URL(input);
+    assert.equal(url.pathname, '/rest/v1/rpc/support_update');
+    payloads.push(JSON.parse(init.body));
+    return new Response(null, { status: 204 });
+  };
+
+  // What a browser textarea with maxLength=8000 accepts: 8000 characters
+  // counting each line break as one ("\n"). Form submission sends "\r\n".
+  const typed = ('x'.repeat(799) + '\n').repeat(9) + 'y'.repeat(800);
+  assert.equal(typed.length, 8000);
+  const submitted = typed.replace(/\n/g, '\r\n');
+  assert.ok(submitted.length > 8000);
+
+  const res = await ticketsRoute.POST(
+    formRequest('/api/tickets', {
+      action: 'reply',
+      ticket: ticketA1Id,
+      body: submitted,
+      request: requestId,
+    }),
+  );
+  assert.equal(res.status, 303);
+  assert.equal(
+    res.headers.get('location'),
+    `${TEST_DOCS_ORIGIN}/support?ticket=${ticketA1Id}`,
+  );
+  assert.equal(payloads.length, 1);
+  assert.equal(payloads[0].p_value, typed);
+
+  // A body that is really over the limit is still rejected without an RPC.
+  const tooLong = await ticketsRoute.POST(
+    formRequest('/api/tickets', {
+      action: 'reply',
+      ticket: ticketA1Id,
+      body: typed + 'z',
+      request: requestId,
+    }),
+  );
+  assert.equal(
+    tooLong.headers.get('location'),
+    `${TEST_DOCS_ORIGIN}/support?ticket=${ticketA1Id}&error=invalid`,
+  );
+  assert.equal(payloads.length, 1);
+});
