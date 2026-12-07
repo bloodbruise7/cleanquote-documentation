@@ -5,6 +5,7 @@ import { structure } from 'fumadocs-core/mdx-plugins';
 import remarkMdx from 'remark-mdx';
 import { parse } from 'yaml';
 import { createHash } from 'node:crypto';
+import { EMBEDDING_INPUT_FORMAT } from '../lib/brain-gemini.ts';
 
 export function sections(markdown, relativePath) {
   const front = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(markdown);
@@ -69,10 +70,14 @@ export function manifestFor(rows) {
     title,
     url,
     body,
-    key: sha(JSON.stringify(['docs-input-v1', title, body])),
+    key: sha(JSON.stringify([EMBEDDING_INPUT_FORMAT, title, body])),
   }));
   // Includes order, URLs and text. Moved anchors reuse vectors and still trigger publication.
-  return { hash: sha(JSON.stringify(['docs-manifest-v1', chunks])), chunks };
+  return {
+    hash: sha(JSON.stringify(['docs-manifest-v1', chunks])),
+    format: EMBEDDING_INPUT_FORMAT,
+    chunks,
+  };
 }
 async function main() {
   const manifest = manifestFor(await readDir('content/docs'));

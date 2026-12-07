@@ -4,11 +4,18 @@
 
 The homepage uses Fumadocs keyword search first and semantic search when keywords yield no matches. Keyword results come from the built public guides. The semantic route and signed-in assistant use the deployed manifest, the configured embedding model and the dedicated pgvector index. A guide can be available in keyword search while its new semantic index is pending.
 
-1. `npm run build:worker` compiles the Worker and emits `.open-next/docs-index.json` from public MDX. The manifest hash covers ordered titles, URLs and text. The per-input embedding key lets an anchor move reuse unchanged text vectors.
-2. The outer Worker places the built manifest hash into the internal request. A scheduled trigger runs every five minutes, including during gated preview. Its index worker asks the database for a bounded lease. Each batch covers at most six inputs, with up to two simultaneous Gemini embedding requests.
-3. The database saves completed vectors and resumes partial work on a later tick. It atomically replaces the searchable sections and revision after the full manifest is available. An older Worker, changed manifest or changed model cannot accidentally serve mismatched sections.
-4. The assistant retrieves documentation matches, asks Gemini to select up to three directly responsive passages and validates exact quotations and heading URLs before presenting them. Streaming returns progress and verified persisted passages. Unsupported questions, an unavailable model or negative feedback can make a conversation eligible for escalation. Storage failure must be repaired before a persisted support conversation is available.
-5. Configured global minute budgets bound the retrieval requests. If an operator sees empty semantic results, inspect the manifest, model, budget, provider response and cron before editing articles.
+1. `npm run build:worker` compiles the Worker and emits `.open-next/docs-index.json` from public MDX. The manifest hash covers ordered titles, URLs and text. Per-input embedding keys include the input-format version (`docs-input-v2`), so an anchor move reuses unchanged text vectors while a format change always triggers a clean re-embed. For `gemini-embedding-2`, document inputs are sent as `title: <title> | text: <body>`, semantic queries as `task: search result | query: <q>`, and assistant queries as `task: question answering | query: <q>` (no `taskType` field).
+2. The outer Worker places the built manifest hash into the internal request. A scheduled trigger runs every five minutes, including during gated preview. Within each tick, the index worker keeps leasing batches (up to 6 inputs per batch, 2 simultaneous Gemini embedding requests) until the manifest reaches `published`, `current`, `busy`, or `superseded`, or hits the per-tick safety cap (10 batches / ~55 s). A typical 23-chunk launch corpus publishes in a single tick.
+3. Publication is blue/green and atomic. Completed vectors are saved in `docs_vector_cache` keyed by `(model_name, input_format, input_hash)`. While a newer manifest rebuilds after a deploy, semantic search and the assistant continue answering from the previously published index as long as the embedding model and input format match. Once every chunk for the target manifest is cached, `docs_save_index_batch` inserts the complete replacement revision, moves `docs_index_state` to it, and prunes the superseded revision inside one transaction. Vectors from two embedding models or input formats are never mixed in a published index.
+4. Each scheduled tick writes one structured JSON line to Cloudflare Workers Logs (`npx wrangler tail cleanquote-documentation`), without secrets or document text:
+   - `{"event":"docs-index","status":"published","manifest":"<first 12 hex>","model":"gemini-embedding-2","batches":4,"embedded":23}` — rebuilt and switched atomically.
+   - `status: "current"` — already up to date (`batches: 0, embedded: 0`).
+   - `status: "pending"` — hit the per-tick batch/time cap; progress is saved in `docs_vector_cache` and resumes on the next 5-minute tick.
+   - `status: "busy"` or `"superseded"` — another lease is active or a newer deployment tick took over.
+   - `status: "unconfigured","missing":["GEMINI_API_KEY",...]` — one or more required settings are absent (names only, never values). Note that while `unconfigured`, the cron makes no database calls, so a free-tier Supabase project can auto-pause; once configured, the 5-minute cron checks also keep the project active.
+   - `status: "error","httpStatus":...,"providerStatus":...` — Gemini or storage call failed; any vectors embedded before the failure were checkpointed first and will resume on the next tick.
+5. The assistant retrieves documentation matches, asks Gemini to select up to three directly responsive passages and validates exact quotations and heading URLs before presenting them. Streaming returns progress and verified persisted passages. Unsupported questions, an unavailable model or negative feedback can make a conversation eligible for escalation. Storage failure must be repaired before a persisted support conversation is available.
+6. Configured global minute budgets bound the retrieval requests. If an operator sees empty semantic results, inspect the manifest, model, budget, provider response and cron logs before editing articles.
 
 **Read-only index check.** Run against the dedicated documentation project. Compare the hash with `node scripts/brain-sync.mjs --check` from the precise Worker commit. A matching target, model and published revision plus the expected chunk count establish storage publication. An actual query and heading link establish retrieval behavior.
 
@@ -23,7 +30,7 @@ from public.docs_index_job as j
 left join public.docs_index_state as s on s.singleton = j.singleton;
 ```
 
-Avoid re-embedding the corpus to test index health. Compare the intended deployment and read state before retrying failed work. Use [the deployed index fixture](../scripts/brain-index-fixture.sql) to reproduce partial batches, stale leases, rollbacks and model changes offline.
+Avoid re-embedding the corpus to test index health. Compare the intended deployment and read state before retrying failed work. Use [the deployed index fixture](../scripts/brain-index-fixture.sql) and [the publication fixture](../supabase/tests/index_publication.sql) to reproduce partial batches, stale leases, rollbacks, blue/green switches and model/format changes offline.
 
 ## Customer and staff workflows
 

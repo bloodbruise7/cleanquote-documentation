@@ -22,9 +22,10 @@ begin
   end loop;
   if docs_next_index_batch(h1,'alpha',tick,null)->>'status'<>'current' or (select count(*) from docs_chunks)<>23 then raise exception 'index is incomplete'; end if;
   if not exists(select from docs_match_deployed('alpha',vec::text::vector,h1)) then raise exception 'deployed retrieval failed'; end if;
+  if not exists(select from docs_match_deployed('alpha',vec::text::vector,h2)) then raise exception 'blue/green failed for pending manifest'; end if;
   begin
-    perform docs_match_deployed('alpha',vec::text::vector,h2);
-    raise exception 'accepted old corpus';
+    perform docs_match_deployed('beta',vec::text::vector,h1);
+    raise exception 'accepted mismatched model';
   exception when raise_exception then if sqlerrm<>'Documentation index is awaiting publication' then raise; end if; end;
   b:=(a-0)||jsonb_build_array(jsonb_build_object('key',repeat('f',64),'title','New','body','new','url','/docs/new'));
   tick:=tick+1;
@@ -42,6 +43,6 @@ begin
   cached_key:=batch->'keys'->>0;
   if docs_save_index_batch((batch->>'lease')::uuid,jsonb_build_array(jsonb_build_object('key',cached_key,'embedding',vec)))<>'pending' then raise exception 'partial batch failure'; end if;
   if docs_next_index_batch(h3,'beta',tick+1,null)->'keys' ? cached_key then raise exception 'paid for cached result again'; end if;
-  if has_function_privilege('anon','docs_next_index_batch(text,text,bigint,jsonb)','execute') then raise exception 'public staging available'; end if;
+  if has_function_privilege('anon','docs_next_index_batch(text,text,bigint,jsonb,text)','execute') then raise exception 'public staging available'; end if;
 end $$;
 rollback;
