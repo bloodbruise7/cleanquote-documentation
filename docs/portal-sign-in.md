@@ -89,14 +89,22 @@ The documentation login page can offer **Continue with your CleanQuote account**
 After the PKCE code exchange the issuer (`sso/worker.mjs`) holds an OAuth-server access token for its own client. It verifies that token with `verifiedOAuthMembership` in `lib/auth-membership.ts`:
 
 1. From the token's claims: `client_id` is the registered client, `role` is `authenticated`, `is_anonymous` is not true, `sub` is a UUID.
-2. `GET /auth/v1/oauth/userinfo` with that token (the standard OIDC endpoint, which verifies it). The answer's `sub` must equal the token's `sub` and `email_verified` must be `true`. The issuer does not call `/auth/v1/user` with OAuth-client tokens: Supabase serves that endpoint to them only as a temporary exception.
+2. `GET /auth/v1/oauth/userinfo` with that token (the standard OIDC endpoint, which verifies it). The answer's `sub` must equal the token's `sub` and `email_verified` must be `true`. Membership never depends on `/auth/v1/user`: Supabase serves that endpoint to OAuth-client tokens only as a temporary exception.
 3. The same caller-scoped `/rest/v1/profiles` read and role rules as password sign-in.
+4. Only for an account steps 1–3 accepted: the deny-only second-factor check (`secondFactorVerified` in `sso/worker.mjs`, see the next section).
 
 Then, whatever the outcome (accepted, refused or unavailable), it ends the session the code exchange created with `POST /auth/v1/logout?scope=local`. A refusal is 403; an identity service that cannot answer is 503 (same classification as above).
 
 ### Two-step verification and SSO
 
-OAuth-server tokens are always `aal1`, so the bridge can never prove a second factor. **SSO is for accounts without two-step verification** (for example Google-only users). Before approving, and before following a remembered consent, the consent page (`sso/consent.js`) lists the account's factors; if any factor is verified it does not approve and shows "Your CleanQuote account uses two-step verification. Use password sign-in on the help center instead." The consent page has no code-entry step. Password sign-in keeps its own rule: an `aal1` token on an account with a verified factor is refused. Note the limits: this check runs in the user's browser, and the issuer cannot see factors in an OAuth token, so it is a policy for honest clients rather than a server-enforced second factor. Until the help center login can complete a TOTP challenge itself, an account with two-step verification has no help center sign-in.
+OAuth-server tokens are always `aal1`, so the bridge can never prove a second factor. **SSO is for accounts without two-step verification** (for example Google-only users). Two checks enforce that:
+
+- **Server (authoritative).** After the membership check accepts the account, the issuer calls `GET /auth/v1/user` with the OAuth access token (pinned CleanQuote origin, the same `apikey` and `Authorization` headers as the other calls, `redirect: 'error'`, 8-second timeout). If the answer is a 200 for the same user and any factor has status `verified`, the issuer refuses with 403 and signs no assertion. Anything else fails **closed** with 503 and no assertion: a refusal of the token (for example once Supabase ends the temporary exception for OAuth-client tokens), a rate limit, an outage, a timeout, a redirect, a malformed body, or another user's record. The check can only refuse; it never admits an account the membership check refused. The `scope=local` revoke still runs afterwards on every outcome. `tests/sso-issuer.test.mjs` covers each case.
+- **Browser (explanation only).** Before approving, and before following a remembered consent, the consent page (`sso/consent.js`) lists the account's factors. If any factor is verified it does not approve and shows "Your CleanQuote account uses two-step verification. Use password sign-in on the help center instead." This gives honest users a clear message early. Someone holding just the password could approve the authorization request directly, which is why the server check exists.
+
+The consent page has no code-entry step. Password sign-in keeps its own rule: an `aal1` token on an account with a verified factor is refused. Until the help center login can complete a TOTP challenge itself, an account with two-step verification has no help center sign-in.
+
+**Before enabling SSO, confirm in the real account test that `GET /auth/v1/user` still accepts the bridge's OAuth token.** If Supabase has withdrawn that exception, every SSO sign-in fails closed with "temporarily unavailable" until the factor check moves to another server-side source. Password sign-in is unaffected.
 
 ### Stale app sessions on the consent page
 

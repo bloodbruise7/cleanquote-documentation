@@ -194,8 +194,9 @@ export async function verifiedMembership(
 // temporary exception, so this path asks the standard OIDC userinfo endpoint,
 // which verifies the token, and takes role, is_anonymous and client_id from
 // the claims of that same verified token. OAuth-server tokens are always aal1,
-// so this path cannot see second factors: the consent page refuses accounts
-// with a verified factor before approving (see docs/portal-sign-in.md).
+// so this path cannot see second factors. The issuer (sso/worker.mjs,
+// secondFactorVerified) refuses an account with a verified factor after this
+// check, failing closed (see docs/portal-sign-in.md).
 export async function verifiedOAuthMembership(
   token: string,
   key: string,
