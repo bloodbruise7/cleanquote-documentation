@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { RootProvider } from 'fumadocs-ui/provider/next';
+import { SearchDialog } from '@/components/search-dialog';
 import '@fontsource/poppins/latin-400.css';
 import '@fontsource/poppins/latin-600.css';
 import '@fontsource/poppins/latin-800.css';
@@ -37,7 +38,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </nav>
           </div>
         </header>
-        <RootProvider theme={{ enabled: false }}>{children}</RootProvider>
+        <RootProvider theme={{ enabled: false }} search={{ SearchDialog }}>
+          {children}
+        </RootProvider>
       </body>
     </html>
   );

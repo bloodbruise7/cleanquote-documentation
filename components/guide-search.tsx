@@ -1,67 +1,137 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState, type KeyboardEvent } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Search } from 'lucide-react';
+import {
+  ASK_MAX_QUERY_LENGTH,
+  ASK_SIGN_IN_NOTE,
+  SEMANTIC_DEBOUNCE_MS,
+  buildAskHref,
+  buildAskLabel,
+  countKeywordPageHits,
+  defaultSemanticFetcher,
+  formatSearchStatus,
+  mergeSearchResults,
+  normalizeKeywordResults,
+  shouldFetchSemantic,
+  type KeywordSearchRow,
+  type NormalizedSearchResult,
+} from '@/lib/search-results';
 
-type Result = { url: string; title: string };
-type Keyword = {
-  url: string;
-  content: string;
-  type: string;
-  breadcrumbs?: string[];
-};
+const KEYWORD_DEBOUNCE_MS = 240;
+const MAX_RESULTS = 6;
+
 export function GuideSearch() {
+  const router = useRouter();
+  const listboxId = useId();
   const [value, setValue] = useState('');
-  const [results, setResults] = useState<Result[]>([]);
+  const [results, setResults] = useState<NormalizedSearchResult[]>([]);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+
   const query = value.trim();
+  const showPanel = query.length >= 2;
+
   useEffect(() => {
     if (query.length < 2) return;
     const controller = new AbortController();
-    const timer = setTimeout(async () => {
+    const startedAt = Date.now();
+    let semanticTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const keywordTimer = setTimeout(async () => {
       try {
-        const options = { signal: controller.signal };
         const res = await fetch(
           '/api/search?query=' + encodeURIComponent(query),
-          options,
+          { signal: controller.signal },
         );
         if (!res.ok) throw new Error();
-        const rows: Keyword[] = await res.json();
-        let hits: Result[] = rows.map((row) => ({
-          url: row.url,
-          title:
-            row.type === 'text'
-              ? row.breadcrumbs?.at(-1) || row.content
-              : row.content,
-        }));
-        if (!hits.length) {
-          const semantic = await fetch(
-            '/api/semantic?q=' + encodeURIComponent(query),
-            options,
-          );
-          if (semantic.ok) hits = (await semantic.json()).results || [];
-        }
+        const rows = (await res.json()) as KeywordSearchRow[];
+        if (controller.signal.aborted) return;
+
+        const keywordResults = normalizeKeywordResults(rows);
+        const pageHits = countKeywordPageHits(rows);
+        const wantsSemantic = shouldFetchSemantic(query, pageHits);
+        const cachedSemantic = wantsSemantic
+          ? defaultSemanticFetcher.getCached(query)
+          : undefined;
+
         setResults(
-          [
-            ...new Map(
-              hits
-                .filter((hit) => hit.url.startsWith('/docs/') && hit.title)
-                .map((hit) => [hit.url, hit]),
-            ).values(),
-          ].slice(0, 6),
+          mergeSearchResults(keywordResults, cachedSemantic ?? [], MAX_RESULTS),
         );
+        setBusy(false);
+
+        if (wantsSemantic && cachedSemantic === undefined) {
+          const remainingMs = Math.max(
+            0,
+            SEMANTIC_DEBOUNCE_MS - (Date.now() - startedAt),
+          );
+          semanticTimer = setTimeout(async () => {
+            try {
+              const semanticRows = await defaultSemanticFetcher.search(
+                query,
+                controller.signal,
+              );
+              if (controller.signal.aborted || !semanticRows.length) return;
+              setResults(
+                mergeSearchResults(keywordResults, semanticRows, MAX_RESULTS),
+              );
+            } catch {
+              /* Keyword results and Ask link remain available if semantic fails. */
+            }
+          }, remainingMs);
+        }
       } catch {
-        if (!controller.signal.aborted) setFailed(true);
-      } finally {
-        if (!controller.signal.aborted) setBusy(false);
+        if (!controller.signal.aborted) {
+          setFailed(true);
+          setBusy(false);
+        }
       }
-    }, 240);
+    }, KEYWORD_DEBOUNCE_MS);
+
     return () => {
-      clearTimeout(timer);
+      clearTimeout(keywordTimer);
+      if (semanticTimer !== undefined) clearTimeout(semanticTimer);
       controller.abort();
     };
   }, [query]);
+
+  function handleKeyDown(e: KeyboardEvent<HTMLInputElement>) {
+    if (e.key === 'ArrowDown' && results.length > 0) {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % results.length);
+      return;
+    }
+    if (e.key === 'ArrowUp' && results.length > 0) {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev <= 0 ? results.length - 1 : prev - 1));
+      return;
+    }
+    if (e.key === 'Escape') {
+      setActiveIndex(-1);
+      return;
+    }
+    if (e.key === 'Enter' && query.length > 0) {
+      e.preventDefault();
+      if (results.length > 0) {
+        const idx =
+          activeIndex >= 0 && activeIndex < results.length ? activeIndex : 0;
+        router.push(results[idx].url);
+      } else {
+        router.push(buildAskHref(query));
+      }
+    }
+  }
+
+  const activeOptionId =
+    activeIndex >= 0 && activeIndex < results.length
+      ? `${listboxId}-option-${activeIndex}`
+      : undefined;
+
+  const statusText =
+    showPanel && !busy && !failed ? formatSearchStatus(results.length) : '';
+
   return (
     <div className="cq-search">
       <label htmlFor="guide-query" className="sr-only">
@@ -71,13 +141,20 @@ export function GuideSearch() {
         <Search aria-hidden="true" />
         <input
           id="guide-query"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded={showPanel}
+          aria-controls={listboxId}
+          aria-activedescendant={activeOptionId}
           placeholder="Search the guides…"
           type="search"
-          maxLength={256}
+          maxLength={ASK_MAX_QUERY_LENGTH}
           value={value}
+          onKeyDown={handleKeyDown}
           onChange={(e) => {
             const next = e.target.value;
             setValue(next);
+            setActiveIndex(-1);
             if (next.trim() !== query) {
               setResults([]);
               setBusy(next.trim().length >= 2);
@@ -86,30 +163,61 @@ export function GuideSearch() {
           }}
         />
       </div>
-      {query.length >= 2 && (
-        <div className="cq-results" aria-live="polite">
-          {busy ? (
-            <p>Searching…</p>
-          ) : (
-            <>
-              {results.map((hit) => (
-                <Link key={hit.url} href={hit.url}>
-                  {hit.title}
+      <p
+        className="sr-only"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {statusText}
+      </p>
+      {showPanel && (
+        <div className="cq-results">
+          <div
+            id={listboxId}
+            role="listbox"
+            aria-label="Matching guides"
+            className="cq-results-list"
+          >
+            {!busy &&
+              results.map((hit, index) => (
+                <Link
+                  key={hit.pageUrl}
+                  id={`${listboxId}-option-${index}`}
+                  role="option"
+                  aria-selected={index === activeIndex}
+                  className={
+                    index === activeIndex
+                      ? 'cq-result-item cq-result-item-active'
+                      : 'cq-result-item'
+                  }
+                  href={hit.url}
+                  onMouseEnter={() => setActiveIndex(index)}
+                >
+                  <span className="cq-result-title">{hit.title}</span>
+                  {hit.snippet && (
+                    <span className="cq-result-snippet">{hit.snippet}</span>
+                  )}
                 </Link>
               ))}
+          </div>
+          {busy ? (
+            <p className="cq-results-empty">Searching…</p>
+          ) : (
+            <>
               {!results.length && (
-                <p>
+                <p className="cq-results-empty">
                   {failed
                     ? 'Search is unavailable. Browse the guides below.'
                     : 'No matching guides.'}
                 </p>
               )}
-              <Link
-                className="cq-related"
-                href={'/ask?q=' + encodeURIComponent(query)}
-              >
-                Ask CleanQuote about this question →
-              </Link>
+              <div className="cq-ask-footer">
+                <Link className="cq-ask-link" href={buildAskHref(query)}>
+                  <span className="cq-ask-title">{buildAskLabel(query)}</span>
+                  <span className="cq-ask-note">{ASK_SIGN_IN_NOTE}</span>
+                </Link>
+              </div>
             </>
           )}
         </div>
