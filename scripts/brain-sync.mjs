@@ -5,6 +5,7 @@ import { structure } from 'fumadocs-core/mdx-plugins';
 import remarkMdx from 'remark-mdx';
 import { parse } from 'yaml';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { EMBEDDING_INPUT_FORMAT } from '../lib/brain-gemini.ts';
 
 export function sections(markdown, relativePath) {
@@ -79,11 +80,40 @@ export function manifestFor(rows) {
     chunks,
   };
 }
+function gitHead() {
+  try {
+    return execFileSync('git', ['rev-parse', 'HEAD'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  } catch {
+    return null;
+  }
+}
+// The commit this build came from, for /admin/status: Workers Builds sets
+// WORKERS_CI_COMMIT_SHA, GitHub Actions sets GITHUB_SHA, else ask git. It is
+// recorded next to the manifest and never feeds the manifest hash, so a new
+// commit with unchanged guides does not trigger re-indexing.
+export function buildCommit(environment = process.env, head = gitHead) {
+  for (const read of [
+    () => environment.WORKERS_CI_COMMIT_SHA,
+    () => environment.GITHUB_SHA,
+    head,
+  ]) {
+    const value = read();
+    if (typeof value === 'string' && /^[0-9a-f]{40}$/.test(value.trim()))
+      return value.trim();
+  }
+  return null;
+}
 async function main() {
   const manifest = manifestFor(await readDir('content/docs'));
   if (process.argv.includes('--manifest')) {
     await mkdir('.open-next', { recursive: true });
-    await writeFile('.open-next/docs-index.json', JSON.stringify(manifest));
+    await writeFile(
+      '.open-next/docs-index.json',
+      JSON.stringify({ ...manifest, build: { commit: buildCommit() } }),
+    );
   } else if (!process.argv.includes('--check')) {
     throw new Error(
       'Use --check or --manifest. The deployed Worker publishes the index.',

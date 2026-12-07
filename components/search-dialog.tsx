@@ -29,6 +29,7 @@ import {
 import {
   ASK_MAX_QUERY_LENGTH,
   ASK_SIGN_IN_NOTE,
+  KEYWORD_INDEX_URL,
   SEMANTIC_DEBOUNCE_MS,
   buildAskHref,
   buildAskLabel,
@@ -73,8 +74,11 @@ function toKeywordRows(
 
 export function SearchDialog(props: SharedProps) {
   const router = useRouter();
+  // Static: the index is downloaded once from /api/search and queried in the
+  // browser, so typing does not invoke the Worker.
   const { search, onSearchChange, isLoading, data, error } = useDocsSearch({
-    type: 'fetch',
+    type: 'static',
+    from: KEYWORD_INDEX_URL,
   });
   const lastChangedAtRef = useRef(0);
   const [semanticState, setSemanticState] = useState<{

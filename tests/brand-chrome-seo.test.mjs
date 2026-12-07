@@ -216,9 +216,12 @@ test('header mobile menu is keyboard operable, footer includes copyright, and la
   assert.match(footer, /FOOTER_LEGAL_LINKS/);
   assert.match(footer, /HEADER_EXTERNAL_LINKS/);
 
+  // The gate moved into lib/launch-gate.mjs (tests/launch-gate.test.mjs runs it).
   const worker = await readFile('worker.mjs', 'utf8');
-  assert.match(worker, /PORTAL_LIVE !== 'true'/);
-  assert.match(worker, /'X-Robots-Tag', 'noindex'/);
+  assert.match(worker, /from '\.\/lib\/launch-gate\.mjs'/);
+  const launchGate = await readFile('lib/launch-gate.mjs', 'utf8');
+  assert.match(launchGate, /PORTAL_LIVE !== 'true'/);
+  assert.match(launchGate, /'X-Robots-Tag', 'noindex'/);
 });
 
 test('search result and Ask entry text wraps long unbroken queries instead of scrolling the page sideways', async () => {

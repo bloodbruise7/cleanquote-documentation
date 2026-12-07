@@ -14,8 +14,16 @@ test('docs-only edits (README.md, docs/*.md) set no CI scope flags', () => {
     sql: false,
     sso: false,
   });
-  assert.deepEqual(classifyFiles(['docs/operator-release.md', 'docs/support-email.md']), {
+  assert.deepEqual(classifyFiles(['docs/portal-sign-in.md', 'docs/support-email.md']), {
     app: false,
+    sql: false,
+    sso: false,
+  });
+});
+
+test('the release runbook runs app checks because tests/env-matrix.test.mjs reads it', () => {
+  assert.deepEqual(classifyFiles(['docs/operator-release.md']), {
+    app: true,
     sql: false,
     sso: false,
   });
@@ -108,7 +116,7 @@ test('resolveScope sets all flags for workflow_dispatch, push, and diff failures
     eventName: 'pull_request',
     baseSha: '1111111111111111111111111111111111111111',
     headSha: '2222222222222222222222222222222222222222',
-    gitDiff: () => ['README.md', 'docs/operator-release.md'],
+    gitDiff: () => ['README.md', 'docs/support-email.md'],
   });
   assert.deepEqual(
     { app: prDocs.app, sql: prDocs.sql, sso: prDocs.sso },

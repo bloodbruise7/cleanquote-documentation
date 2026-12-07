@@ -1,8 +1,32 @@
 import { matches } from '@/lib/brain';
+import { takeClientSlot } from '@/lib/client-key';
+import { cloudflareBinding } from '@/lib/cloudflare-env';
+
+// Anonymous semantic fallback. Two limits apply before any Gemini call: this
+// per-client one (SEMANTIC_RATE_LIMITER, keyed by a hash of the client
+// network, see wrangler.jsonc) and the global database budget in matches().
 export async function GET(request: Request) {
   const query = new URL(request.url).searchParams.get('q')?.trim();
   if (!query || query.length < 3 || query.length > 256)
     return Response.json({ results: [] });
+  const slot = await takeClientSlot(
+    request,
+    'semantic',
+    cloudflareBinding('SEMANTIC_RATE_LIMITER'),
+  );
+  if (slot === 'limited')
+    return Response.json(
+      { results: [] },
+      {
+        status: 429,
+        headers: { 'Cache-Control': 'no-store', 'Retry-After': '60' },
+      },
+    );
+  if (slot === 'error')
+    return Response.json(
+      { results: [] },
+      { headers: { 'Cache-Control': 'no-store' } },
+    );
   try {
     const rows = await matches(query);
     return Response.json(

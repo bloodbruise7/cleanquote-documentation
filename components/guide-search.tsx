@@ -3,9 +3,11 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Search } from 'lucide-react';
+import { staticClient } from 'fumadocs-core/search/client/orama-static';
 import {
   ASK_MAX_QUERY_LENGTH,
   ASK_SIGN_IN_NOTE,
+  KEYWORD_INDEX_URL,
   SEMANTIC_DEBOUNCE_MS,
   buildAskHref,
   buildAskLabel,
@@ -22,6 +24,9 @@ import {
 
 const KEYWORD_DEBOUNCE_MS = 240;
 const MAX_RESULTS = 6;
+// Downloads the static index from /api/search once per page, then searches
+// it in the browser (the same engine and options as the server route used).
+const keywordSearch = staticClient({ from: KEYWORD_INDEX_URL });
 
 export function GuideSearch() {
   const router = useRouter();
@@ -45,12 +50,7 @@ export function GuideSearch() {
 
     const keywordTimer = setTimeout(async () => {
       try {
-        const res = await fetch(
-          '/api/search?query=' + encodeURIComponent(query),
-          { signal: controller.signal },
-        );
-        if (!res.ok) throw new Error();
-        const rows = (await res.json()) as KeywordSearchRow[];
+        const rows = (await keywordSearch.search(query)) as KeywordSearchRow[];
         if (controller.signal.aborted) return;
 
         const keywordResults = normalizeKeywordResults(rows);

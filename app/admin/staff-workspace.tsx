@@ -358,7 +358,11 @@ export async function StaffWorkspace({
       <nav>
         <Link href="/admin/doc-gaps">Documentation gaps</Link>
         {member.role === 'owner' && (
-          <Link href="/admin/settings">Support settings</Link>
+          <>
+            <Link href="/admin/settings">Support settings</Link>
+            {/* The status page itself also requires the bound owner. */}
+            <Link href="/admin/status">Release status</Link>
+          </>
         )}
       </nav>
     </main>
