@@ -5,6 +5,7 @@ import {
   privateHeaders,
   randomToken,
   returnPath,
+  SESSION_MAX_SECONDS,
   sessionCookie,
 } from '@/lib/auth';
 import {
@@ -97,7 +98,12 @@ export async function POST(request: NextRequest) {
     };
     response.cookies.set(ssoNonce, '', { ...options, maxAge: 0 });
     response.cookies.set(ssoReturn, '', { ...options, maxAge: 0 });
-    response.cookies.set(sessionCookie, opaque, { ...options, maxAge: 900 });
+    // docs_redeem_sso started the session with the idle window; the cookie
+    // lasts for the absolute cap and the database decides liveness.
+    response.cookies.set(sessionCookie, opaque, {
+      ...options,
+      maxAge: SESSION_MAX_SECONDS,
+    });
     return response;
   } catch {
     return fail(503);

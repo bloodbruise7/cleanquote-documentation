@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getIdentity } from '@/lib/auth';
+import { getSupportSession } from '@/lib/auth';
 import { staffFor } from '@/lib/tickets';
 import { SignIn, Workspace, type Query } from '../support/workspace';
 export const dynamic = 'force-dynamic';
@@ -12,7 +12,7 @@ export default async function Page({
 }: {
   searchParams: Promise<Query>;
 }) {
-  const user = await getIdentity();
+  const user = await getSupportSession();
   if (!user) return <SignIn staff query={await searchParams} />;
   const staff = await staffFor(user);
   if (!staff) notFound();

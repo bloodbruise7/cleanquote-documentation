@@ -1,7 +1,7 @@
 ﻿import Link from 'next/link';
 import { SignOut } from '@/components/sign-out';
 import { notFound } from 'next/navigation';
-import { type PortalIdentity } from '@/lib/auth';
+import { type SupportSession } from '@/lib/auth';
 import {
   errorText,
   uuid,
@@ -13,7 +13,7 @@ import {
 import { Verification } from './verification';
 
 export type Query = Record<string, string | string[] | undefined>;
-type Scope = { user: PortalIdentity; member: Staff | null; query: Query };
+type Scope = { user: SupportSession; member: Staff | null; query: Query };
 function Field({ name, value }: { name: string; value: string }) {
   return <input type="hidden" name={name} value={value} />;
 }
@@ -249,6 +249,7 @@ export async function Workspace({ user, member, query }: Scope) {
   const requestedConversation =
     typeof query.conversation === 'string' && !staff ? query.conversation : '';
   const eligible =
+    'tenantId' in user &&
     uuid.test(requestedConversation) &&
     (
       await rows<{ id: string }>('docs_conversations', {

@@ -35,7 +35,9 @@ test('logout confirms database revocation, clears handoff cookies, and rejects o
       assert.equal(url.pathname, '/rest/v1/portal_sessions');
       assert.match(url.searchParams.get('token_hash'), /^eq\.[0-9a-f]{64}$/);
       assert.equal(init.method, 'PATCH');
-      assert.ok(Date.parse(JSON.parse(init.body).expires_at) <= Date.now());
+      // A fixed past instant: revocation never depends on this Worker's
+      // clock agreeing with the database's (a sliding session must not revive).
+      assert.equal(JSON.parse(init.body).expires_at, new Date(0).toISOString());
       return new Response(null, { status: 204 });
     };
     assert.equal((await POST(request('https://another.example'))).status, 403);

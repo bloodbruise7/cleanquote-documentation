@@ -412,7 +412,7 @@ test('inventory: every app/admin/**/page.tsx (except /admin/tickets/[id] redirec
     // Must import identity + staff/owner guard + notFound (or centralized requireStaff/requireOwner helper).
     const usesDirectGuard =
       /import\s*\{[^}]*\bstaffFor\b[^}]*\}\s*from\s*['"]@\/lib\/tickets['"]/.test(code) &&
-      /import\s*\{[^}]*\bgetIdentity\b[^}]*\}\s*from\s*['"]@\/lib\/auth['"]/.test(code) &&
+      /import\s*\{[^}]*\b(getIdentity|getSupportSession)\b[^}]*\}\s*from\s*['"]@\/lib\/auth['"]/.test(code) &&
       /import\s*\{[^}]*\bnotFound\b[^}]*\}\s*from\s*['"]next\/navigation['"]/.test(code);
     const usesHelperGuard =
       /import\s*\{[^}]*\b(requireStaff|requireOwner)\b[^}]*\}\s*from\s*['"]@\/lib\/ticket-access['"]/.test(
@@ -421,7 +421,7 @@ test('inventory: every app/admin/**/page.tsx (except /admin/tickets/[id] redirec
 
     assert.ok(
       usesDirectGuard || usesHelperGuard,
-      `app/admin/${rel} must import getIdentity + staffFor + notFound (or requireStaff/requireOwner)`,
+      `app/admin/${rel} must import getIdentity or getSupportSession + staffFor + notFound (or requireStaff/requireOwner)`,
     );
 
     const guardCallMatch = usesHelperGuard
@@ -431,11 +431,11 @@ test('inventory: every app/admin/**/page.tsx (except /admin/tickets/[id] redirec
     const guardIndex = guardCallMatch.index;
 
     if (usesDirectGuard) {
-      const identityCall = code.match(/\bgetIdentity\s*\(\s*\)/);
-      assert.ok(identityCall, `app/admin/${rel} must call getIdentity()`);
+      const identityCall = code.match(/\b(getIdentity|getSupportSession)\s*\(\s*\)/);
+      assert.ok(identityCall, `app/admin/${rel} must call getIdentity() or getSupportSession()`);
       assert.ok(
         identityCall.index < guardIndex,
-        `app/admin/${rel} must call getIdentity() before staffFor()`,
+        `app/admin/${rel} must read the session before staffFor()`,
       );
       const notFoundAfterGuard = code.indexOf('notFound()', guardIndex);
       assert.ok(

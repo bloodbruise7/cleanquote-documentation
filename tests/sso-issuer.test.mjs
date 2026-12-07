@@ -86,7 +86,8 @@ test('strict route boundary, cookie binding, PKCE exchange and signed portal-onl
         sub: subject,
         email: 'member@example.invalid',
         email_verified: true,
-      });
+      }),
+    profile = { business_id: 'company-text-id', account_type: 'customer_admin' };
   globalThis.fetch = async (input, init) => {
     const u = new URL(input);
     calls.push(u.pathname);
@@ -125,17 +126,7 @@ test('strict route boundary, cookie binding, PKCE exchange and signed portal-onl
     assert.equal(u.pathname, '/rest/v1/profiles');
     assert.equal(u.searchParams.get('id'), 'eq.' + subject);
     assert.equal(u.searchParams.get('select'), 'id,business_id,account_type');
-    return Response.json(
-      active
-        ? [
-            {
-              id: subject,
-              business_id: 'company-text-id',
-              account_type: 'customer_admin',
-            },
-          ]
-        : [],
-    );
+    return Response.json(active ? [{ id: subject, ...profile }] : []);
   };
   try {
     const handoff = await get(callback, cookie);
@@ -160,6 +151,31 @@ test('strict route boundary, cookie binding, PKCE exchange and signed portal-onl
       '/rest/v1/profiles',
       '/auth/v1/logout',
     ]);
+    // The platform owner with a business: the issuer signs, the portal accepts.
+    profile = {
+      business_id: 'owner-business-id',
+      account_type: 'ultimate_super_admin',
+    };
+    const owner = await get(callback, cookie);
+    assert.equal(owner.status, 200);
+    const ownerAssertion = (await owner.text()).match(
+      /name="assertion" value="([^"]+)"/,
+    )[1];
+    const ownerClaims = JSON.parse(
+      Buffer.from(ownerAssertion.split('.')[1], 'base64url').toString(),
+    );
+    assert.equal(ownerClaims.account_type, 'ultimate_super_admin');
+    const verifiedOwner = await verifyHandoff(ownerAssertion, nonce, publicKey);
+    assert.equal(verifiedOwner.tenantId, 'owner-business-id');
+    // A platform account without a business gets no assertion: SSO never
+    // creates a staff-only session.
+    profile = { business_id: null, account_type: 'ultimate_super_admin' };
+    calls.length = 0;
+    const tenantless = await get(callback, cookie);
+    assert.equal(tenantless.status, 403);
+    assert.doesNotMatch(await tenantless.text(), /name="assertion"/);
+    assert.equal(calls.at(-1), '/auth/v1/logout');
+    profile = { business_id: 'company-text-id', account_type: 'customer_admin' };
     active = false;
     calls.length = 0;
     assert.equal((await get(callback, cookie)).status, 403);

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import {
   configuredOrigin,
-  getIdentity,
+  getSupportSession,
   isSameOrigin,
   privateHeaders,
 } from '@/lib/auth';
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
       status: 403,
       headers: privateHeaders,
     });
-  const user = await getIdentity();
+  const user = await getSupportSession();
   if (!user || !(await staffFor(user)))
     return new Response('Forbidden', { status: 403, headers: privateHeaders });
   if (
