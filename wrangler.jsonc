@@ -3,7 +3,14 @@
   "name": "cleanquote-documentation",
   "main": "worker.mjs",
   "compatibility_date": "2026-12-01",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // fetch_redirect_error: server code uses fetch(..., { redirect: 'error' }) so
+  // an unexpected redirect fails closed. Without this flag workerd throws on
+  // that option and every database, auth and email call returns 503.
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public",
+    "fetch_redirect_error",
+  ],
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
