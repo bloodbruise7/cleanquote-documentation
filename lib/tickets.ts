@@ -1,5 +1,5 @@
 import 'server-only';
-import { type PortalIdentity } from './auth';
+import { type SupportSession } from './auth';
 import { docsDb } from './db';
 
 export const uuid =
@@ -40,8 +40,12 @@ export async function rows<T>(
   return res.json();
 }
 export class TicketError extends Error {
-  constructor(public code: string) {
+  // A plain field, not a parameter property, so node --test can load this
+  // module with type stripping.
+  code: string;
+  constructor(code: string) {
     super(code);
+    this.code = code;
   }
 }
 export const errorText: Record<string, string> = {
@@ -77,7 +81,7 @@ export async function rpc<T>(
   const body = await res.text();
   return JSON.parse(body || 'null');
 }
-export async function staffFor(user: PortalIdentity): Promise<Staff | null> {
+export async function staffFor(user: SupportSession): Promise<Staff | null> {
   const filters = {
     user_id: 'eq.' + user.userId,
     select: 'user_id,email,role,receive_ticket_emails',
@@ -88,8 +92,15 @@ export async function staffFor(user: PortalIdentity): Promise<Staff | null> {
 }
 const fields =
   'id,ticket_number,subject,status,customer_email,assigned_to,docs_flagged,updated_at';
+// A customer sees only their own tickets in their own business. A staff-only
+// session (platform account without a business) owns no customer tickets.
+function ownTickets(user: SupportSession): Record<string, string> | null {
+  return 'tenantId' in user
+    ? { tenant_id: 'eq.' + user.tenantId, user_id: 'eq.' + user.userId }
+    : null;
+}
 export async function ticketList(
-  user: PortalIdentity,
+  user: SupportSession,
   staff: boolean,
   page: number,
   status: string,
@@ -100,26 +111,26 @@ export async function ticketList(
     limit: '26',
     offset: String(page * 25),
   };
-  if (!staff)
-    Object.assign(query, {
-      tenant_id: 'eq.' + user.tenantId,
-      user_id: 'eq.' + user.userId,
-    });
+  if (!staff) {
+    const own = ownTickets(user);
+    if (!own) return [];
+    Object.assign(query, own);
+  }
   if (['open', 'waiting', 'resolved'].includes(status))
     query.status = 'eq.' + status;
   return rows<Ticket>('support_tickets', query);
 }
-export async function thread(user: PortalIdentity, staff: boolean, id: string) {
+export async function thread(user: SupportSession, staff: boolean, id: string) {
   if (!uuid.test(id)) return null;
   const filters: Record<string, string> = {
     id: 'eq.' + id,
     select: fields + ',transcript,search_history',
   };
-  if (!staff)
-    Object.assign(filters, {
-      tenant_id: 'eq.' + user.tenantId,
-      user_id: 'eq.' + user.userId,
-    });
+  if (!staff) {
+    const own = ownTickets(user);
+    if (!own) return null;
+    Object.assign(filters, own);
+  }
   const [ticket] = await rows<Ticket & Context>('support_tickets', filters);
   if (!ticket) return null;
   const replies: Reply[] = [];

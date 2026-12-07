@@ -25,7 +25,11 @@ export async function POST(request: NextRequest) {
         'portal_sessions?token_hash=eq.' + (await digest(token)),
         {
           method: 'PATCH',
-          body: JSON.stringify({ expires_at: new Date().toISOString() }),
+          // A fixed past instant, not this Worker's clock: a clock running
+          // ahead of the database would leave the session briefly live, and
+          // portal_session_resume would then slide it. The database only
+          // ever refuses to revive an expiry that is already in its past.
+          body: JSON.stringify({ expires_at: new Date(0).toISOString() }),
         },
       );
       if (!revoked.ok) throw new Error('Revocation unavailable.');

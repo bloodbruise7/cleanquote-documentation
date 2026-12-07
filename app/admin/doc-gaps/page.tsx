@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { SignOut } from '@/components/sign-out';
 import { notFound } from 'next/navigation';
-import { getIdentity } from '@/lib/auth';
+import { getSupportSession } from '@/lib/auth';
 import { errorText, rows, staffFor, uuid, type Context } from '@/lib/tickets';
 import { SignIn, type Query } from '../../support/workspace';
 type Gap = {
@@ -26,7 +26,7 @@ export default async function Page({
 }: {
   searchParams: Promise<Query>;
 }) {
-  const user = await getIdentity(),
+  const user = await getSupportSession(),
     query = await searchParams;
   if (!user) return <SignIn staff query={{}} returnTo="/admin/doc-gaps" />;
   if (!(await staffFor(user))) notFound();

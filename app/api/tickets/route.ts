@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import {
   configuredOrigin,
-  getIdentity,
+  getSupportSession,
   isSameOrigin,
   privateHeaders,
 } from '@/lib/auth';
@@ -13,7 +13,7 @@ export async function POST(req: Request) {
       status: 403,
       headers: privateHeaders,
     });
-  const user = await getIdentity();
+  const user = await getSupportSession();
   if (!user)
     return new Response('Sign in to CleanQuote.', {
       status: 401,
@@ -72,6 +72,10 @@ export async function POST(req: Request) {
   try {
     const member = staff ? await staffFor(user) : null;
     if (staff && !member) throw new TicketError('forbidden');
+    // Customer actions need a CleanQuote business. A staff-only session
+    // (platform account without one) may act only as listed staff.
+    const tenant = 'tenantId' in user ? user.tenantId : null;
+    if (!staff && tenant === null) throw new TicketError('forbidden');
     const action = text('action', 20);
     if (action === 'create' && !staff) {
       const request = identifier(text('request', 36));
@@ -104,7 +108,7 @@ export async function POST(req: Request) {
       )
         throw new TicketError('captcha');
       const id = await rpc<string>('support_create', {
-        p_tenant: user.tenantId,
+        p_tenant: tenant,
         p_user: user.userId,
         p_email: user.email,
         p_subject: subject,
@@ -130,7 +134,7 @@ export async function POST(req: Request) {
       }
       await rpc('support_update', {
         p_ticket: id,
-        p_tenant: user.tenantId,
+        p_tenant: tenant,
         p_user: user.userId,
         p_staff: staff,
         p_action: action,

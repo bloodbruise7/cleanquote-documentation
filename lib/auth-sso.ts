@@ -5,7 +5,17 @@ export const ssoNonce = '__Host-cq-docs-sso-state';
 export const ssoReturn = '__Host-cq-docs-sso-return';
 const token = /^[A-Za-z0-9_-]{43}$/;
 const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
-const roles = new Set(['customer_admin', 'office_assistant', 'child_user']);
+// Mirrors tenantRoles in lib/auth-membership.ts (kept import-free so the
+// receiver loads without the module hooks); tests/auth-membership.test.mjs
+// fails if the two accept different account types. SSO always carries a
+// business, so there is no staff-only path here.
+export const roles: ReadonlySet<string> = new Set([
+  'customer_admin',
+  'office_assistant',
+  'child_user',
+  'platform_admin',
+  'ultimate_super_admin',
+]);
 export function ssoKey(): JsonWebKey | null {
   if (
     process.env.DOCS_SSO_ENABLED !== 'true' ||

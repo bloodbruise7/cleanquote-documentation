@@ -54,7 +54,8 @@ test('real portal SSO routes bind a signed eligible account to its original brow
   Object.assign(process.env, env);
   try {
     const { GET } = await import('../app/auth/sso/start/route.ts'),
-      { POST } = await import('../app/auth/sso/callback/route.ts');
+      { POST } = await import('../app/auth/sso/callback/route.ts'),
+      { SESSION_MAX_SECONDS } = await import('../lib/auth.ts');
     const path = '/admin?ticket=' + crypto.randomUUID();
     const begin = await GET(
       new Request(
@@ -178,10 +179,25 @@ test('real portal SSO routes bind a signed eligible account to its original brow
     const session = accepted.cookies.get('__Host-cq-support');
     assert.equal(session.httpOnly, true);
     assert.equal(session.secure, true);
-    assert.equal(session.maxAge, 900);
+    // docs_redeem_sso starts the idle window; the cookie lasts for the cap.
+    assert.equal(SESSION_MAX_SECONDS, 8 * 60 * 60);
+    assert.equal(session.maxAge, SESSION_MAX_SECONDS);
     assert.match(session.value, /^[\w-]{43}$/);
     assert.equal(accepted.cookies.get(ssoNonce).maxAge, 0);
     assert.equal((await callback(signed)).status, 409);
+    // Platform accounts that belong to a business sign in like its members.
+    for (const account_type of ['ultimate_super_admin', 'platform_admin']) {
+      writes = 0;
+      const platform = await callback(await sign({ account_type }));
+      assert.equal(platform.status, 303);
+      assert.equal(
+        platform.cookies.get('__Host-cq-support').maxAge,
+        SESSION_MAX_SECONDS,
+      );
+    }
+    // SSO always carries a business; no staff-only session comes this way.
+    for (const tenant_id of [null, ''])
+      assert.equal((await callback(await sign({ tenant_id }))).status, 403);
     writes = 0;
     assert.equal(
       (

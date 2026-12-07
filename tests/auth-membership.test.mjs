@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  platformRoles,
+  profileEligibility,
   publicApiKey,
   revokeCoreSession,
+  tenantRoles,
   verifiedMembership,
 } from '../lib/auth-membership.ts';
+import { roles as ssoRoles, verifyHandoff } from '../lib/auth-sso.ts';
 
 const key = 'sb_publishable_fixture';
 const uuid = 'bede3347-b78c-48a2-ab16-0753d22e66aa';
@@ -91,7 +95,13 @@ test('one minimal caller-scoped lookup per authenticated login and no lookups af
     return verifiedMembership(token, key);
   };
   try {
-    for (const role of ['customer_admin', 'office_assistant', 'child_user']) {
+    for (const role of [
+      'customer_admin',
+      'office_assistant',
+      'child_user',
+      'platform_admin',
+      'ultimate_super_admin',
+    ]) {
       membership = [{ ...row, account_type: role }];
       assert.deepEqual(await check(), {
         userId: uuid,
@@ -106,6 +116,10 @@ test('one minimal caller-scoped lookup per authenticated login and no lookups af
       [{ ...row, id: crypto.randomUUID() }],
       [{ ...row, business_id: null }],
       [{ ...row, account_type: 'customer' }],
+      [{ ...row, account_type: 'cleaner' }],
+      [{ ...row, account_type: 'ultimate_super_admin', business_id: null }],
+      [{ ...row, account_type: 'platform_admin', business_id: '' }],
+      [{ ...row, account_type: 'ultimate_super_admin', business_id: 'bad,id' }],
       [row, row],
     ]) {
       membership = denied;
@@ -131,6 +145,168 @@ test('one minimal caller-scoped lookup per authenticated login and no lookups af
     authStatus = 401;
     assert.equal(await check(), null);
     assert.deepEqual(calls, ['/auth/v1/user']);
+  } finally {
+    globalThis.fetch = previous;
+  }
+});
+
+test('a platform account without a business is only a staff-only candidate, and only when the caller opts in', async () => {
+  const previous = globalThis.fetch;
+  let membership;
+  globalThis.fetch = async (url) =>
+    url.pathname === '/auth/v1/user'
+      ? Response.json(user)
+      : Response.json(membership);
+  try {
+    for (const type of ['ultimate_super_admin', 'platform_admin']) {
+      for (const business of [null, '']) {
+        membership = [{ id: uuid, business_id: business, account_type: type }];
+        // Default callers (the SSO issuer) never see a tenantless member.
+        assert.equal(await verifiedMembership(jwt(), key), null);
+        assert.deepEqual(
+          await verifiedMembership(jwt(), key, { staffOnly: true }),
+          { userId: uuid, tenantId: null, email: user.email, accountType: type },
+        );
+      }
+    }
+    for (const denied of [
+      { id: uuid, business_id: null, account_type: 'customer_admin' },
+      { id: uuid, business_id: null, account_type: 'office_assistant' },
+      { id: uuid, business_id: null, account_type: 'child_user' },
+      { id: uuid, business_id: null, account_type: 'cleaner' },
+      { id: uuid, business_id: 'bad,id', account_type: 'ultimate_super_admin' },
+      { id: uuid, business_id: ' ', account_type: 'platform_admin' },
+      { id: uuid, account_type: 'ultimate_super_admin' },
+      { id: crypto.randomUUID(), business_id: null, account_type: 'ultimate_super_admin' },
+    ]) {
+      membership = [denied];
+      assert.equal(
+        await verifiedMembership(jwt(), key, { staffOnly: true }),
+        null,
+      );
+    }
+    // A platform account with a business is an ordinary member of it.
+    membership = [
+      { id: uuid, business_id: business, account_type: 'ultimate_super_admin' },
+    ];
+    for (const result of [
+      await verifiedMembership(jwt(), key),
+      await verifiedMembership(jwt(), key, { staffOnly: true }),
+    ])
+      assert.deepEqual(result, {
+        userId: uuid,
+        tenantId: business,
+        email: user.email,
+        accountType: 'ultimate_super_admin',
+      });
+  } finally {
+    globalThis.fetch = previous;
+  }
+});
+
+test('profile eligibility is a pure decision over the caller-scoped row', () => {
+  assert.deepEqual(profileEligibility([row], uuid), {
+    tenantId: business,
+    accountType: 'customer_admin',
+  });
+  for (const denied of [
+    null,
+    {},
+    'row',
+    [],
+    [null],
+    [row, row],
+    [{ ...row, account_type: 7 }],
+    [{ ...row, id: crypto.randomUUID() }],
+  ])
+    assert.equal(profileEligibility(denied, uuid), null);
+  assert.deepEqual(
+    [...platformRoles].sort(),
+    ['platform_admin', 'ultimate_super_admin'],
+  );
+  for (const type of platformRoles) assert.ok(tenantRoles.has(type));
+});
+
+test('the password path and the SSO receiver accept exactly the same account types', async () => {
+  const pair = await crypto.subtle.generateKey(
+    { name: 'ECDSA', namedCurve: 'P-256' },
+    true,
+    ['sign', 'verify'],
+  );
+  const publicKey = await crypto.subtle.exportKey('jwk', pair.publicKey);
+  const nonce = Buffer.alloc(32, 9).toString('base64url');
+  const assertion = async (accountType) => {
+    const now = Math.floor(Date.now() / 1000);
+    const data = [
+      { alg: 'ES256', typ: 'cq-docs+jwt' },
+      {
+        iss: 'https://app.thecleanquote.com/__docs-sso',
+        aud: 'https://documentation.thecleanquote.com',
+        purpose: 'docs_support_signin',
+        sub: uuid,
+        tenant_id: business,
+        account_type: accountType,
+        email: user.email,
+        email_verified: true,
+        active_member: true,
+        nonce,
+        iat: now,
+        exp: now + 60,
+        jti: crypto.randomUUID(),
+      },
+    ]
+      .map(payload)
+      .join('.');
+    const signature = await crypto.subtle.sign(
+      { name: 'ECDSA', hash: 'SHA-256' },
+      pair.privateKey,
+      new TextEncoder().encode(data),
+    );
+    return data + '.' + Buffer.from(signature).toString('base64url');
+  };
+  const previous = globalThis.fetch;
+  let accountType;
+  globalThis.fetch = async (url) =>
+    url.pathname === '/auth/v1/user'
+      ? Response.json(user)
+      : Response.json([
+          { id: uuid, business_id: business, account_type: accountType },
+        ]);
+  try {
+    assert.deepEqual([...ssoRoles].sort(), [...tenantRoles].sort());
+    const accepted = [];
+    for (accountType of [
+      'customer_admin',
+      'office_assistant',
+      'child_user',
+      'platform_admin',
+      'ultimate_super_admin',
+      'customer',
+      'cleaner',
+      'admin',
+      'super_admin',
+      'ULTIMATE_SUPER_ADMIN',
+      '',
+    ]) {
+      const viaPassword = (await verifiedMembership(jwt(), key)) !== null;
+      const viaSso = await verifyHandoff(
+        await assertion(accountType),
+        nonce,
+        publicKey,
+      ).then(
+        () => true,
+        () => false,
+      );
+      assert.equal(viaSso, viaPassword, accountType);
+      if (viaPassword) accepted.push(accountType);
+    }
+    assert.deepEqual(accepted, [
+      'customer_admin',
+      'office_assistant',
+      'child_user',
+      'platform_admin',
+      'ultimate_super_admin',
+    ]);
   } finally {
     globalThis.fetch = previous;
   }
