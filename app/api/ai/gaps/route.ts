@@ -118,13 +118,17 @@ export async function POST(req: Request) {
       uuid.test(token) &&
       (action === 'release' || (typeof url === 'string' && pr.test(url)))
     ) {
-      name = 'docs_finish_gap';
-      body = {
-        gap_id: id,
-        token,
-        next_status: action === 'release' ? 'open' : 'pr_opened',
-        pull_url: action === 'release' ? null : url,
-      };
+      if (action === 'release') {
+        // An agent releases a gap when the approved evidence is not enough.
+        // Send it back to owner review: returning it to the approved queue put
+        // it first in line again (claims take the oldest approved gap), so the
+        // next claim got the same gap and the queue stalled.
+        name = 'docs_return_gap_to_review';
+        body = { gap_id: id, token };
+      } else {
+        name = 'docs_finish_gap';
+        body = { gap_id: id, token, next_status: 'pr_opened', pull_url: url };
+      }
     } else {
       return json({ error: 'Invalid request.' }, 400);
     }

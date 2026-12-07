@@ -8,7 +8,7 @@ Every documentation gap moves through six triage stages in `/admin/doc-gaps`:
 | --- | --- | --- | --- |
 | **Needs review** | `open`, `reviewed_at is null` | Staff (triage, save private `triage_notes`, dismiss, dismiss related open items); **Bound support owner only** (approve) | `approve` → Approved; `ignore` → Dismissed |
 | **Approved (waiting for agent)** | `open`, `reviewed_at is not null` | Staff (save private `triage_notes`, dismiss); **Bound support owner only** (revoke) | Agent `claim` → Claimed; `revoke` → Needs review (clears `reviewed_*`); `ignore` → Dismissed |
-| **Claimed** | `claimed` | Staff (save private `triage_notes`); Scoped documentation agent (lease holder) | Agent `pr_opened` → PR open; Agent `release` → Approved; egress-guard failure → Needs review (clears `reviewed_*`); automatic lease expiry after 2 hours |
+| **Claimed** | `claimed` | Staff (save private `triage_notes`); Scoped documentation agent (lease holder) | Agent `pr_opened` → PR open; Agent `release` → Needs review (clears `reviewed_*`, so the owner adds evidence and re-approves); egress-guard failure → Needs review (clears `reviewed_*`); automatic lease expiry after 2 hours |
 | **PR open** | `pr_opened` | Staff (save private `triage_notes`, confirm publication, dismiss); **Bound support owner only** (reopen closed PR) | `published` → Published; `reopen` → Approved (clears `pr_url`, `claim_token`, `claimed_at`, preserves review); `ignore` → Dismissed |
 | **Published** | `published` | Read-only archive | Terminal (`published_at` and verified `/docs/...` link recorded) |
 | **Dismissed** | `ignored` | Read-only archive | Terminal (`ignored_at` recorded) |
@@ -68,7 +68,7 @@ Exposed MCP tools:
 - `claim_doc_gap` — leases the next owner-approved gap (`id`, `token`, `reason`, `area`, `intent`, `publicDoc`, `question`, `evidenceRefs`, optional `notes`).
 - `verify_evidence_refs` — runs `git -C $CLEANQUOTE_APP_CHECKOUT -c core.longpaths=true cat-file -e <sha>:<path>` for each ref.
 - `mark_doc_gap_pr_opened` — records the canonical PR URL (`https://github.com/bloodbruise7/cleanquote-documentation/pull/<number>`).
-- `release_doc_gap` — returns a claimed gap to the approved queue when evidence is insufficient.
+- `release_doc_gap` — hands a claimed gap back to owner review when the approved evidence is insufficient. It does not return to the approved queue, where it would be claimed again first.
 
 Never write the lease token, private source excerpts, or staff context into a PR, commit message, or MDX file. See [docs/agent-doc-batch.md](agent-doc-batch.md) for the ready-to-paste T3 agent prompt.
 

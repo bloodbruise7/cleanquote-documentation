@@ -222,6 +222,29 @@ test('POST /api/ai/gaps maps claim rows (with optional notes), handles null, bad
   }
 });
 
+test('POST /api/ai/gaps release sends the gap back to owner review instead of the front of the approved queue', async () => {
+  const calls = [];
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(input);
+    assert.equal(url.origin, TEST_DOCS_SUPABASE_URL);
+    calls.push({ path: url.pathname, body: init.body ? JSON.parse(init.body) : null });
+    if (url.pathname === '/rest/v1/rpc/docs_return_gap_to_review') return Response.json(true);
+    throw new Error('Unexpected fetch: ' + url.href);
+  };
+  const res = await aiGapsRoute.POST(
+    agentRequest({ action: 'release', id: GAP_ID, token: LEASE_TOKEN }),
+  );
+  assert.equal(res.status, 200);
+  assert.deepEqual(calls, [
+    {
+      path: '/rest/v1/rpc/docs_return_gap_to_review',
+      body: { gap_id: GAP_ID, token: LEASE_TOKEN },
+    },
+  ]);
+  // A release never goes through docs_finish_gap(..., 'open') any more.
+  assert.equal(calls.some((c) => c.path === '/rest/v1/rpc/docs_finish_gap'), false);
+});
+
 test('POST /api/ai/gaps egress sanitization guard blocks private email, phone, UUID, and token and returns the gap to owner review', async () => {
   const badPayloads = [
     {
