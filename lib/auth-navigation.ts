@@ -65,3 +65,60 @@ export function readPendingQuestion(
   } catch {}
   return '';
 }
+
+export const TICKET_DRAFT_TTL_MS = 2 * 60 * 60 * 1000;
+export const TICKET_DRAFT_MAX_CHARS = 8000;
+
+export type TicketDraft = {
+  value: string;
+  expiresAt: number;
+  requestId?: string;
+};
+
+export function readTicketDraft(
+  raw: string | null,
+  now: number,
+  maxLength = TICKET_DRAFT_MAX_CHARS,
+): TicketDraft | null {
+  const limit = Math.min(Math.max(1, maxLength), TICKET_DRAFT_MAX_CHARS);
+  if (!raw || raw.length > limit * 2 + 512) return null;
+  try {
+    const parsed = JSON.parse(raw);
+    if (
+      !parsed ||
+      typeof parsed !== 'object' ||
+      typeof parsed.value !== 'string' ||
+      !Number.isSafeInteger(parsed.expiresAt) ||
+      parsed.expiresAt <= now ||
+      parsed.expiresAt > now + TICKET_DRAFT_TTL_MS
+    ) {
+      return null;
+    }
+    const requestId =
+      typeof parsed.requestId === 'string' && uuid.test(parsed.requestId)
+        ? parsed.requestId
+        : undefined;
+    return {
+      value: parsed.value.slice(0, limit),
+      expiresAt: parsed.expiresAt,
+      ...(requestId ? { requestId } : {}),
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function serializeTicketDraft(
+  value: string,
+  now: number,
+  maxLength = TICKET_DRAFT_MAX_CHARS,
+  requestId?: string,
+): string {
+  const limit = Math.min(Math.max(1, maxLength), TICKET_DRAFT_MAX_CHARS);
+  const payload: TicketDraft = {
+    value: value.slice(0, limit),
+    expiresAt: now + TICKET_DRAFT_TTL_MS,
+  };
+  if (requestId && uuid.test(requestId)) payload.requestId = requestId;
+  return JSON.stringify(payload);
+}

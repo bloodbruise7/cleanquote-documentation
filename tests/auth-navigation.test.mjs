@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { returnPath, readPendingQuestion } from '../lib/auth-navigation.ts';
+import {
+  returnPath,
+  readPendingQuestion,
+  readTicketDraft,
+  serializeTicketDraft,
+  TICKET_DRAFT_MAX_CHARS,
+  TICKET_DRAFT_TTL_MS,
+} from '../lib/auth-navigation.ts';
 
 test('sign-in preserves only authorized portal destinations, safe guide paths, and recognized identifiers', () => {
   const id = 'e0504c69-95e2-4226-a774-73fe78887079';
@@ -56,5 +63,48 @@ test('tab-local search drafts expire and are limited to the Ask input size', () 
     draft('invalid', now + 400000),
   ]) {
     assert.equal(readPendingQuestion(value, now), '');
+  }
+});
+
+test('ticket drafts enforce 8000-char limit, 2-hour expiry, and optional UUID requestId', () => {
+  const now = Date.now();
+  const reqId = 'e0504c69-95e2-4226-a774-73fe78887079';
+
+  const serialized = serializeTicketDraft('Need help with invoice PDF', now, 8000, reqId);
+  const parsed = readTicketDraft(serialized, now);
+  assert.deepEqual(parsed, {
+    value: 'Need help with invoice PDF',
+    expiresAt: now + TICKET_DRAFT_TTL_MS,
+    requestId: reqId,
+  });
+
+  // Enforces custom maxLength (e.g. 180 for subject) and 8000 cap.
+  const longSubject = serializeTicketDraft('s'.repeat(250), now, 180);
+  assert.equal(readTicketDraft(longSubject, now, 180)?.value.length, 180);
+  const overMax = serializeTicketDraft('b'.repeat(9000), now, 12000);
+  assert.equal(readTicketDraft(overMax, now, 12000)?.value.length, TICKET_DRAFT_MAX_CHARS);
+
+  // Non-UUID requestId is dropped while valid text stays.
+  const badReq = JSON.stringify({
+    value: 'Saved text',
+    expiresAt: now + 60_000,
+    requestId: 'not-a-uuid',
+  });
+  assert.deepEqual(readTicketDraft(badReq, now), {
+    value: 'Saved text',
+    expiresAt: now + 60_000,
+  });
+
+  // Expired, over-TTL, malformed, or oversized payloads return null.
+  for (const raw of [
+    null,
+    'not-json',
+    JSON.stringify({ value: 'expired', expiresAt: now }),
+    JSON.stringify({ value: 'past', expiresAt: now - 1 }),
+    JSON.stringify({ value: 'too-far', expiresAt: now + TICKET_DRAFT_TTL_MS + 1 }),
+    JSON.stringify({ value: 42, expiresAt: now + 1000 }),
+    'x'.repeat(TICKET_DRAFT_MAX_CHARS * 2 + 600),
+  ]) {
+    assert.equal(readTicketDraft(raw, now), null);
   }
 });

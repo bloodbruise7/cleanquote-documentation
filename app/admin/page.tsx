@@ -1,7 +1,12 @@
 import { notFound } from 'next/navigation';
 import { getSupportSession } from '@/lib/auth';
 import { staffFor } from '@/lib/tickets';
-import { SignIn, Workspace, type Query } from '../support/workspace';
+import {
+  SignIn,
+  SignInUnavailable,
+  type Query,
+} from '../support/workspace';
+import { StaffWorkspace } from './staff-workspace';
 export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Support administration',
@@ -12,9 +17,15 @@ export default async function Page({
 }: {
   searchParams: Promise<Query>;
 }) {
-  const user = await getSupportSession();
-  if (!user) return <SignIn staff query={await searchParams} />;
+  const query = await searchParams;
+  let user;
+  try {
+    user = await getSupportSession();
+  } catch {
+    return <SignInUnavailable heading="Support administration" />;
+  }
+  if (!user) return <SignIn staff query={query} />;
   const staff = await staffFor(user);
   if (!staff) notFound();
-  return <Workspace user={user} member={staff} query={await searchParams} />;
+  return <StaffWorkspace user={user} member={staff} query={query} />;
 }
