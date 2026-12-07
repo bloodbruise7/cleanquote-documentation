@@ -69,7 +69,7 @@ begin
  perform support_update(ticket,tenant,agent,true,'flag','',gen_random_uuid());
  if (select count(*) from doc_gaps where ticket_id=ticket)<>2 then raise exception 'wrong documentation gap count'; end if;
  if not exists(select from support_replies where ticket_id=ticket and body='Synthetic final resolution') then raise exception 'lost final resolution'; end if;
- perform support_review_gap(agent,(select id from doc_gaps where ticket_id=ticket and reason='resolved_ticket'),'approve','How does the demo work?',array[repeat('a',40)||':src/demo.ts']);
+ perform support_review_gap(owner_id,(select id from doc_gaps where ticket_id=ticket and reason='resolved_ticket'),'approve','How does the demo work?',array[repeat('a',40)||':src/demo.ts']);
  if exists(select from support_notifications where recipient='agent@example.test') then raise exception 'emailed an unsubscribed agent'; end if;
  perform support_create(tenant,customer::text,'customer@example.test','Demo','Hello',item,gen_random_uuid());
  begin
