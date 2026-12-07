@@ -22,6 +22,18 @@ export async function isBoundOwner(staff: Staff | null): Promise<boolean> {
   return bindings[0]?.user_id === staff.user_id;
 }
 
+// Shared role mailboxes (billing@, office@...) name a job, not a person. As identifiers
+// they would block ordinary product words such as "billing" in questions and in
+// evidence paths like src/billing/export.ts. The full address and domain still count.
+const ROLE_MAILBOXES = new Set([
+  'accounting', 'accounts', 'admin', 'administrator', 'billing', 'bookings', 'booking',
+  'careers', 'cleaning', 'contact', 'customerservice', 'dispatch', 'email', 'enquiries',
+  'estimates', 'finance', 'frontdesk', 'hello', 'hiring', 'inbox', 'inquiries', 'invoice',
+  'invoices', 'manager', 'marketing', 'noreply', 'office', 'operations', 'orders',
+  'owner', 'payments', 'quotes', 'reception', 'sales', 'schedule', 'scheduling',
+  'service', 'services', 'support',
+]);
+
 export type GapPrivateContext = {
   found: boolean;
   privateSources: string[];
@@ -31,7 +43,8 @@ export type GapPrivateContext = {
 /**
  * Loads server-side private text and account identifiers associated with a
  * doc_gaps record so the sanitization lint can block copied conversation/ticket
- * content or customer/business identifiers from leaving for an agent.
+ * content, staff-only triage notes, or customer/business identifiers from leaving
+ * for an agent. Used both when the owner approves and again at agent egress.
  */
 export async function loadGapPrivateContext(
   gapId: string,
@@ -40,9 +53,10 @@ export async function loadGapPrivateContext(
     id: string;
     conversation_id: string | null;
     ticket_id: string | null;
+    triage_notes: string | null;
   }>('doc_gaps', {
     id: 'eq.' + gapId,
-    select: 'id,conversation_id,ticket_id',
+    select: 'id,conversation_id,ticket_id,triage_notes',
     limit: '1',
   });
   if (!gap) {
@@ -52,16 +66,22 @@ export async function loadGapPrivateContext(
   const privateSources: string[] = [];
   const privateIdentifiers: string[] = [];
 
+  if (typeof gap.triage_notes === 'string' && gap.triage_notes.trim()) {
+    privateSources.push(gap.triage_notes);
+  }
+
   if (gap.conversation_id) {
     const [conv] = await rows<{
       tenant_id: string | null;
+      user_id: string | null;
       messages: Context['transcript'] | null;
     }>('docs_conversations', {
       id: 'eq.' + gap.conversation_id,
-      select: 'tenant_id,messages',
+      select: 'tenant_id,user_id,messages',
       limit: '1',
     });
     if (conv?.tenant_id) privateIdentifiers.push(conv.tenant_id);
+    if (conv?.user_id) privateIdentifiers.push(conv.user_id);
     if (Array.isArray(conv?.messages)) {
       for (const msg of conv.messages) {
         if (msg?.role === 'user' && typeof msg.content === 'string' && msg.content.trim()) {
@@ -75,19 +95,29 @@ export async function loadGapPrivateContext(
     const [ticket] = await rows<{
       subject: string | null;
       tenant_id: string | null;
+      user_id: string | null;
       customer_email: string | null;
       transcript: Context['transcript'] | null;
     }>('support_tickets', {
       id: 'eq.' + gap.ticket_id,
-      select: 'subject,tenant_id,customer_email,transcript',
+      select: 'subject,tenant_id,user_id,customer_email,transcript',
       limit: '1',
     });
     if (ticket?.subject) privateSources.push(ticket.subject);
     if (ticket?.tenant_id) privateIdentifiers.push(ticket.tenant_id);
+    if (ticket?.user_id) privateIdentifiers.push(ticket.user_id);
     if (ticket?.customer_email) {
       privateIdentifiers.push(ticket.customer_email);
-      const localPart = ticket.customer_email.split('@')[0] ?? '';
-      if (localPart.length >= 5) privateIdentifiers.push(localPart);
+      const [localPart = '', domain = ''] = ticket.customer_email.split('@');
+      if (
+        localPart.length >= 5 &&
+        !ROLE_MAILBOXES.has(localPart.toLowerCase().replace(/[^a-z]/g, ''))
+      ) {
+        privateIdentifiers.push(localPart);
+      }
+      // The full domain (all labels, so a bare provider name such as "gmail" alone is
+      // not treated as private) catches "sparkle dot example dot com" style mentions.
+      if (domain.includes('.')) privateIdentifiers.push(domain);
     }
     if (Array.isArray(ticket?.transcript)) {
       for (const msg of ticket.transcript) {
@@ -97,9 +127,11 @@ export async function loadGapPrivateContext(
       }
     }
 
+    // Staff replies are private too: they address the customer by name and restate
+    // account details, and the approval form asks for the resolution to be rewritten.
     const replies = await rows<Pick<Reply, 'body'>>('support_replies', {
       ticket_id: 'eq.' + gap.ticket_id,
-      author_role: 'eq.customer',
+      author_role: 'in.(customer,staff)',
       select: 'body',
       order: 'created_at.asc,id.asc',
       limit: '200',

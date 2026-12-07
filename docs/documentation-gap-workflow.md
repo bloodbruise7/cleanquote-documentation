@@ -8,7 +8,7 @@ Every documentation gap moves through six triage stages in `/admin/doc-gaps`:
 | --- | --- | --- | --- |
 | **Needs review** | `open`, `reviewed_at is null` | Staff (triage, save private `triage_notes`, dismiss, dismiss related open items); **Bound support owner only** (approve) | `approve` → Approved; `ignore` → Dismissed |
 | **Approved (waiting for agent)** | `open`, `reviewed_at is not null` | Staff (save private `triage_notes`, dismiss); **Bound support owner only** (revoke) | Agent `claim` → Claimed; `revoke` → Needs review (clears `reviewed_*`); `ignore` → Dismissed |
-| **Claimed** | `claimed` | Staff (save private `triage_notes`); Scoped documentation agent (lease holder) | Agent `pr_opened` → PR open; Agent `release` → Approved; automatic lease expiry after 2 hours |
+| **Claimed** | `claimed` | Staff (save private `triage_notes`); Scoped documentation agent (lease holder) | Agent `pr_opened` → PR open; Agent `release` → Approved; egress-guard failure → Needs review (clears `reviewed_*`); automatic lease expiry after 2 hours |
 | **PR open** | `pr_opened` | Staff (save private `triage_notes`, confirm publication, dismiss); **Bound support owner only** (reopen closed PR) | `published` → Published; `reopen` → Approved (clears `pr_url`, `claim_token`, `claimed_at`, preserves review); `ignore` → Dismissed |
 | **Published** | `published` | Read-only archive | Terminal (`published_at` and verified `/docs/...` link recorded) |
 | **Dismissed** | `ignored` | Read-only archive | Terminal (`ignored_at` recorded) |
@@ -30,17 +30,23 @@ Sign in to the support dashboard and open **Documentation gaps** at `/admin/doc-
 
 ### Private-content sanitization guard
 
-The server runs a blocking private-content lint (`lib/gap-sanitize.ts`) on every reviewed question and sanitized note both when approving (`POST /api/tickets/gaps`) and again before returning a claimed gap to an agent (`POST /api/ai/gaps`). Approvals are rejected (with the category name only, never the matched text) if the text contains:
+The server runs a blocking private-content lint (`lib/gap-sanitize.ts`) on every reviewed question, sanitized note, and evidence-ref path when approving (`POST /api/tickets/gaps`), and runs the same full lint again, against the same private context, on the exact fields returned to an agent (`POST /api/ai/gaps`). Approvals are rejected (with the category name only, never the matched text) if the text contains:
 
-- Email addresses or `@` symbols
+- Email addresses or `@` symbols, including spelled-out forms such as "name at domain dot com" or "name (at) domain [dot] com"
 - URLs or bare domain names
-- UUIDs or customer/business identifiers (`tenant_id`, email local parts)
+- UUIDs or customer/business identifiers: `tenant_id`, the customer's user id, email address, email domain, and email local part (so "jane.doe@…" also blocks "Jane Doe"; shared role mailboxes such as `billing@` or `office@` are not treated as names). Identifiers match regardless of case, spacing, or separators (`biz_alpha_cleaning` = "Biz Alpha Cleaning")
 - Phone numbers or any run of 5 or more digits (invoice, account, or ZIP numbers)
 - Street or P.O. Box addresses
 - Tokens, JWTs, bearer credentials, or high-entropy secrets
-- Six or more consecutive normalized words copied verbatim from the gap's conversation, ticket subject, or customer replies
+- Six or more consecutive normalized words copied verbatim from the gap's conversation, ticket subject, customer or staff replies, or the private triage notes
+
+Before matching, the lint folds look-alike text to a comparison form: full-width letters, digits and `＠` become ASCII, zero-width characters and soft hyphens are removed, accents are stripped, Cyrillic/Greek look-alike letters are mapped to Latin, and Unicode dashes and spaces are treated as `-` and space. The stored and transmitted text is never rewritten.
+
+The lint cannot recognize every personal or business name, vanity phone number (`1-800-FLOWERS`), number written out in words, or address without a street suffix. Owner approval is the control for those: only the bound owner can approve, after attesting that private details were removed.
 
 If a gap is approved by mistake before an agent claims it, the bound owner can select **Revoke approval** to pull it immediately back to **Needs review**.
+
+If a claimed gap fails the egress lint (for example, it was approved under an older version of the lint), the agent receives HTTP `422` with no gap text, and the gap goes straight back to **Needs review** with its approval cleared (`docs_return_gap_to_review`), so the queue moves on to the next gap. The Worker logs `{"event":"doc_gap_egress_blocked","gap":"<id>","categories":[…]}` (categories only, never text). Rewrite the question or notes and approve again.
 
 ## Documentation agent MCP server (T3 Code)
 

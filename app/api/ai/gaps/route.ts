@@ -2,50 +2,72 @@ import { timingSafeEqual, createHash } from 'node:crypto';
 import { readBoundedJson } from '@/lib/brain-input';
 import { docsDb } from '@/lib/db';
 import { PINNED_REF_RE } from '@/lib/doc-gaps';
-import { findPrivateContent } from '@/lib/gap-sanitize';
+import { loadGapPrivateContext, type GapPrivateContext } from '@/lib/gap-access';
+import {
+  findPrivateContent,
+  findPrivateContentInRefs,
+} from '@/lib/gap-sanitize';
 
 const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 const pr =
   /^https:\/\/github\.com\/bloodbruise7\/cleanquote-documentation\/pull\/[1-9]\d*$/;
+// reason/area/intent are enum-checked in SQL; this keeps free text out even if a
+// later migration relaxes those checks.
+const enumLabel = /^[a-z][a-z_-]{0,39}$/;
 const json = (value: unknown, status = 200) =>
   Response.json(value, {
     status,
     headers: { 'Cache-Control': 'private, no-store' },
   });
 
-function hasBlockedEgressContent(claim: {
-  question?: unknown;
-  notes?: unknown;
-  refs?: unknown;
-  topic_url?: unknown;
-}): boolean {
-  if (typeof claim.question !== 'string' || !claim.question.trim()) return true;
-  if (findPrivateContent(claim.question).length > 0) return true;
-  if (
-    claim.notes !== null &&
-    claim.notes !== undefined &&
-    (typeof claim.notes !== 'string' || findPrivateContent(claim.notes).length > 0)
-  ) {
-    return true;
-  }
-  if (
-    !Array.isArray(claim.refs) ||
-    claim.refs.length === 0 ||
-    claim.refs.some(
-      (ref) =>
-        typeof ref !== 'string' || ref.length > 260 || !PINNED_REF_RE.test(ref),
-    )
-  ) {
-    return true;
-  }
-  if (
-    claim.topic_url !== null &&
-    claim.topic_url !== undefined &&
-    (typeof claim.topic_url !== 'string' || !claim.topic_url.startsWith('/docs'))
-  ) {
-    return true;
-  }
-  return false;
+/**
+ * Server-side egress guard over the exact fields returned to the agent. It re-runs
+ * the full approval lint, including verbatim overlap with the gap's private
+ * conversation, ticket, replies and triage notes and the customer identifiers, so
+ * rows approved by an older guard or written outside the staff route are checked too.
+ */
+function egressIssues(
+  claim: Record<string, unknown>,
+  ctx: GapPrivateContext,
+): string[] {
+  const { question, notes, refs, topic_url: topicUrl } = claim;
+  const wellFormed =
+    typeof question === 'string' &&
+    question.trim().length > 0 &&
+    (notes === null || notes === undefined || typeof notes === 'string') &&
+    Array.isArray(refs) &&
+    refs.length > 0 &&
+    refs.length <= 8 &&
+    refs.every(
+      (ref) => typeof ref === 'string' && ref.length <= 260 && PINNED_REF_RE.test(ref),
+    ) &&
+    (topicUrl === null ||
+      topicUrl === undefined ||
+      (typeof topicUrl === 'string' && topicUrl.startsWith('/docs'))) &&
+    ['reason', 'area', 'intent'].every(
+      (field) => typeof claim[field] === 'string' && enumLabel.test(claim[field] as string),
+    );
+  if (!wellFormed) return ['shape'];
+  const issues = [
+    ...findPrivateContent(question, ctx.privateSources, ctx.privateIdentifiers),
+    ...(typeof notes === 'string'
+      ? findPrivateContent(notes, ctx.privateSources, ctx.privateIdentifiers)
+      : []),
+    ...findPrivateContentInRefs(refs as string[], ctx.privateIdentifiers),
+  ];
+  return [...new Set(issues)];
+}
+
+function releaseGap(id: string, token: string) {
+  return docsDb('rpc/docs_finish_gap', {
+    method: 'POST',
+    body: JSON.stringify({
+      gap_id: id,
+      token,
+      next_status: 'open',
+      pull_url: null,
+    }),
+  });
 }
 
 export async function POST(req: Request) {
@@ -118,24 +140,41 @@ export async function POST(req: Request) {
       const [claim] = Array.isArray(result) ? result : [];
       if (!claim) return json(null);
 
+      const leased =
+        typeof claim.id === 'string' &&
+        typeof claim.token === 'string' &&
+        uuid.test(claim.id) &&
+        uuid.test(claim.token);
+
+      let ctx: GapPrivateContext | null = null;
+      if (leased) {
+        try {
+          ctx = await loadGapPrivateContext(claim.id);
+        } catch {
+          // Transient: the guard could not run, so nothing leaves. Hand the lease back.
+          await releaseGap(claim.id, claim.token).catch(() => {});
+          return json({ error: 'Request could not be completed.' }, 503);
+        }
+      }
+
       // Server-side egress guard: block any private content before it can leave for an agent.
-      if (hasBlockedEgressContent(claim)) {
-        if (
-          typeof claim.id === 'string' &&
-          typeof claim.token === 'string' &&
-          uuid.test(claim.id) &&
-          uuid.test(claim.token)
-        ) {
-          await docsDb('rpc/docs_finish_gap', {
+      const issues = ctx?.found ? egressIssues(claim, ctx) : ['shape'];
+      if (issues.length > 0) {
+        // Send the gap back to owner review. Releasing it to the approved queue would
+        // make every later claim pick the same (oldest) gap and fail again.
+        if (leased) {
+          await docsDb('rpc/docs_return_gap_to_review', {
             method: 'POST',
-            body: JSON.stringify({
-              gap_id: claim.id,
-              token: claim.token,
-              next_status: 'open',
-              pull_url: null,
-            }),
+            body: JSON.stringify({ gap_id: claim.id, token: claim.token }),
           }).catch(() => {});
         }
+        console.error(
+          JSON.stringify({
+            event: 'doc_gap_egress_blocked',
+            gap: leased ? claim.id : null,
+            categories: issues,
+          }),
+        );
         return json({ error: 'Gap content failed sanitization check.' }, 422);
       }
 
