@@ -140,6 +140,7 @@ export async function POST(req: Request) {
             response: token,
             idempotency_key: request,
           }),
+          redirect: 'error',
           signal: AbortSignal.timeout(8000),
         },
       );

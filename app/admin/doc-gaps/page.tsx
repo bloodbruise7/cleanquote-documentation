@@ -26,6 +26,11 @@ import { SignIn, type Query } from '../../support/workspace';
 
 export const dynamic = 'force-dynamic';
 
+export const metadata = {
+  title: 'Documentation gaps',
+  robots: { index: false, follow: false },
+};
+
 function formatUtc(timestamp: string | null): string | null {
   if (!timestamp) return null;
   const date = new Date(timestamp);

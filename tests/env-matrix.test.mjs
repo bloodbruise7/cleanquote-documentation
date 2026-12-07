@@ -156,7 +156,8 @@ test('secrets are never committed, and deploys keep dashboard-only variables', (
 test('the operator checklist names every migration in order and only the documentation project', () => {
   const start = markdown.indexOf('## Go-live checklist');
   const checklist = markdown.slice(start, markdown.indexOf('\n## ', start + 5));
-  const listed = [...checklist.matchAll(/`(\d{14}_[a-z0-9_]+)\.sql`/g)].map((m) => m[1]);
+  // Only the numbered "apply these" items count; prose may name applied files.
+  const listed = [...checklist.matchAll(/^\s+\d+\.\s+`(\d{14}_[a-z0-9_]+)\.sql`/gm)].map((m) => m[1]);
   // Applied to the documentation project before this release. Every other
   // file in supabase/migrations must be in the checklist, in filename order,
   // so a migration added by a later merge cannot be skipped at go-live.
