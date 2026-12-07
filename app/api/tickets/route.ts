@@ -94,7 +94,11 @@ export async function POST(req: Request) {
 
   const text = (key: string, max: number, optional = false) => {
     const field = form.get(key);
-    const value = typeof field === 'string' ? field.trim() : '';
+    // Browsers submit each textarea line break as CRLF but count it as one
+    // character toward maxLength. Normalize first so a message the form
+    // accepted is never rejected here for its line breaks.
+    const value =
+      typeof field === 'string' ? field.replace(/\r\n?/g, '\n').trim() : '';
     if ((!optional && !value) || value.length > max)
       throw new TicketError('invalid');
     return value;

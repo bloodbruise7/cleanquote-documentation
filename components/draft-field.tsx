@@ -4,9 +4,10 @@ import {
   readTicketDraft,
   serializeTicketDraft,
   TICKET_DRAFT_MAX_CHARS,
+  TICKET_DRAFT_PREFIX,
 } from '@/lib/auth-navigation';
 
-export const DRAFT_KEY_PREFIX = 'cq-draft:';
+export const DRAFT_KEY_PREFIX = TICKET_DRAFT_PREFIX;
 
 type DraftFieldProps = {
   storageKey: string;

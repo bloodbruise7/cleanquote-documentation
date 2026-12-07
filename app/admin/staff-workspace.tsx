@@ -16,6 +16,7 @@ import {
   priorityLabel,
   queueHref,
   statusLabel,
+  transcriptRoleLabel,
 } from '@/lib/ticket-view';
 import { Operation, type Query } from '../support/workspace';
 
@@ -61,6 +62,11 @@ export async function StaffWorkspace({
     if (!data) notFound();
     const { ticket: t, replies } = data;
     const committedIds = [t.id, ...replies.map((r) => r.id)];
+    // Every staff member can open every ticket, so drafts are scoped to the
+    // signed-in staff user: a colleague who signs in on the same browser tab
+    // must never see (or send) another staff member's unsent text.
+    const draftKey = (field: 'reply' | 'resolution') =>
+      `cq-draft:staff:${user.userId}:ticket:${t.id}:${field}`;
     const assigneeEmail = t.assigned_to
       ? (memberById.get(t.assigned_to) ?? t.assigned_to)
       : 'Unassigned';
@@ -165,7 +171,7 @@ export async function StaffWorkspace({
               <DraftField
                 as="textarea"
                 name="resolution"
-                storageKey={`cq-draft:staff:ticket:${t.id}:resolution`}
+                storageKey={draftKey('resolution')}
                 committedIds={committedIds}
                 hasError={hasError}
                 maxLength={8000}
@@ -207,7 +213,7 @@ export async function StaffWorkspace({
             <summary>Assistant conversation and searches</summary>
             {t.transcript.map((m, i) => (
               <p key={i}>
-                <strong>{m.role}</strong>
+                <strong>{transcriptRoleLabel(m.role, 'staff')}</strong>
                 <br />
                 {m.content}
               </p>
@@ -242,7 +248,7 @@ export async function StaffWorkspace({
                 <DraftField
                   as="textarea"
                   name="body"
-                  storageKey={`cq-draft:staff:ticket:${t.id}:reply`}
+                  storageKey={draftKey('reply')}
                   committedIds={committedIds}
                   hasError={hasError}
                   required

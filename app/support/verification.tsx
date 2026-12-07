@@ -10,6 +10,7 @@ type WidgetOptions = {
   'expired-callback'?: () => void;
   'error-callback'?: () => void;
   'timeout-callback'?: () => void;
+  'unsupported-callback'?: () => void;
 };
 type Widget = {
   render(node: HTMLElement, settings: WidgetOptions): string;
@@ -57,6 +58,10 @@ export function Verification({
         setVerified(false);
         setWidgetError(true);
       },
+      'unsupported-callback': () => {
+        setVerified(false);
+        setWidgetError(true);
+      },
     });
     return () => {
       setVerified(false);
@@ -69,6 +74,9 @@ export function Verification({
       <Script
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         onReady={() => setReady(true)}
+        // A blocked or failed script never calls any widget callback; without
+        // this the submit button stays disabled with no explanation.
+        onError={() => setWidgetError(true)}
       />
       <div ref={node} />
       {widgetError && (
