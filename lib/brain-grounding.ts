@@ -3,6 +3,10 @@ export type Citation = { title: string; url: string; passage: string };
 
 const ANCHORED_DOCS_URL = /^\/docs(?:\/[^?#\s]*)?#[^\s]+$/;
 const MIN_QUOTE_CHARS = 8;
+// A quote must also carry real words: a run of punctuation, table rules or
+// arrows that happens to occur in the excerpt is not evidence for an answer.
+const MIN_QUOTE_WORD_CHARS = 4;
+const WORD_CHAR = /[\p{L}\p{N}]/gu;
 const MAX_CITATIONS = 3;
 const MAX_COMPOSED_ANSWER_CHARS = 800;
 
@@ -228,6 +232,8 @@ export function verifiedCitations(
 
     const quoteNorm = normalizeWithMap(text).norm;
     if (quoteNorm.length < MIN_QUOTE_CHARS) continue;
+    if ((quoteNorm.match(WORD_CHAR)?.length ?? 0) < MIN_QUOTE_WORD_CHARS)
+      continue;
 
     let srcNorm = normalizedSources.get(sourceIdx);
     if (!srcNorm) {
