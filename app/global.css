@@ -168,3 +168,74 @@ body {
     padding: 7px 10px;
   }
 }
+
+/* Search results & Ask CleanQuote AI entry */
+.cq-results-list {
+  display: flex;
+  flex-direction: column;
+}
+.cq-results a.cq-result-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+}
+.cq-results a.cq-result-item + a.cq-result-item {
+  border-top: 1px solid #eef2f7;
+}
+.cq-results a.cq-result-item:hover,
+.cq-results a.cq-result-item.cq-result-item-active {
+  background: #f4f7fb;
+}
+.cq-result-title {
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.35;
+}
+.cq-result-snippet {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cq-results-empty {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.cq-ask-footer {
+  border-top: 1px solid #dce5ef;
+  margin-top: 4px;
+  padding-top: 4px;
+}
+.cq-ask-link,
+.cq-results a.cq-ask-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 6px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.cq-ask-link:hover,
+.cq-ask-link:focus-visible {
+  background: #f4f7fb;
+  outline: 2px solid var(--navy);
+  outline-offset: -2px;
+}
+.cq-ask-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cq-ask-note {
+  font-size: 0.78rem;
+  color: var(--muted);
+}

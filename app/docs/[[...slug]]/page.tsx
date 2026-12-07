@@ -19,6 +19,6 @@ export default async function Article({params}: Props) {
   const {body: Body, toc} = await page.data.load();
   return <DocsPage toc={toc}><DocsTitle>{page.data.title}</DocsTitle>
     <DocsDescription>{page.data.description}</DocsDescription><DocsBody><Body components={getMDXComponents()}/></DocsBody>
-    <Link className="cq-related" href={'/ask?q='+encodeURIComponent(page.data.title)}>Ask CleanQuote about this guide →</Link>
+    <Link className="cq-related" href="/ask">Questions about this guide? Ask CleanQuote AI</Link>
   </DocsPage>;
 }
