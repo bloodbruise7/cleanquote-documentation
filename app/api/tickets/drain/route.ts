@@ -174,17 +174,29 @@ async function deliver(
     state: 'eq.sending',
     select: 'id',
   });
-  const res = await docsDb('support_notifications?' + filters, {
-    method: 'PATCH',
-    headers: { Prefer: 'return=representation' },
-    body: JSON.stringify({
-      state,
-      claim: null,
-      last_error: error,
-      provider_message_id: providerMessageId,
-      next_attempt: new Date(Date.now() + delay * 1000).toISOString(),
-    }),
-  });
+  const record = () =>
+    docsDb('support_notifications?' + filters, {
+      method: 'PATCH',
+      headers: { Prefer: 'return=representation' },
+      body: JSON.stringify({
+        state,
+        claim: null,
+        last_error: error,
+        provider_message_id: providerMessageId,
+        next_attempt: new Date(Date.now() + delay * 1000).toISOString(),
+      }),
+    });
+  let res = await record();
+  if (res.status === 409 && state === 'pending') {
+    // A newer pending notification for the same ticket, recipient and
+    // audience was queued while this one was sending, so this retry would
+    // break the one-pending-row rule (support_notifications_pending_coalesce).
+    // The newer row carries the latest state of the ticket and will deliver;
+    // retire this one instead of leaving it stuck in 'sending'.
+    state = 'cancelled';
+    error = (error ? error + '; ' : '') + 'superseded by newer pending notification';
+    res = await record();
+  }
   if (!res.ok || (await res.json()).length !== 1)
     throw new Error('Delivery receipt could not be recorded.');
   return state;

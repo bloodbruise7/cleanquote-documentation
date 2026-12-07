@@ -514,6 +514,31 @@ test('drain receipt state machine: 429 retry-after, 5xx retry, 8th attempt failu
     );
   }
 
+  // 1b. A retry that collides with a newer pending notification for the same
+  // ticket/recipient (unique pending-coalesce index -> PostgREST 409) is
+  // retired as 'cancelled' instead of leaving the row stuck in 'sending'.
+  {
+    let calls = 0;
+    const { res, json, patches } = await runScenario({
+      jobOverrides: { attempts: 1 },
+      sendgridHandler: () => new Response('rate limited', { status: 429 }),
+      patchResponse: (id) =>
+        ++calls === 1
+          ? Response.json(
+              { code: '23505', message: 'duplicate key value' },
+              { status: 409 },
+            )
+          : Response.json([{ id }]),
+    });
+    assert.equal(res.status, 200);
+    assert.deepEqual(json, { claimed: 1, needsReview: 0 });
+    assert.equal(patches.length, 2);
+    assert.equal(patches[0].body.state, 'pending');
+    assert.equal(patches[1].body.state, 'cancelled');
+    assert.equal(patches[1].url.searchParams.get('state'), 'eq.sending');
+    assert.match(patches[1].body.last_error, /superseded by newer pending notification/);
+  }
+
   // 2. 500 on attempts < 8 -> pending; on attempts = 8 -> failed (503).
   {
     const retryable = await runScenario({
