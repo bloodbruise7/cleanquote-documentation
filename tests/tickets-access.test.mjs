@@ -333,10 +333,17 @@ test('staffFor enforces email match case-insensitively and rejects mismatched or
 });
 
 test('rpc maps known TicketError codes and hides unknown or prototype error messages as unavailable', async () => {
+  // Map known TicketError codes (including schema-v2 codes) and hide unknown/prototype messages as unavailable.
   for (const [message, expectedCode] of [
     ['forbidden', 'forbidden'],
     ['missing', 'missing'],
     ['own_role', 'own_role'],
+    ['rate_limited', 'rate_limited'],
+    ['already_open', 'already_open'],
+    ['reopen_expired', 'reopen_expired'],
+    ['active_limit', 'active_limit'],
+    ['captcha', 'captcha'],
+    ['invalid', 'invalid'],
     ['internal postgres stack trace', 'unavailable'],
     ['toString', 'unavailable'],
     ['constructor', 'unavailable'],
@@ -346,6 +353,97 @@ test('rpc maps known TicketError codes and hides unknown or prototype error mess
     await assert.rejects(
       () => ticketsLib.rpc('support_update', {}),
       (err) => err instanceof ticketsLib.TicketError && err.code === expectedCode,
+    );
+  }
+  assert.ok(ticketsLib.errorText.rate_limited.length > 0);
+  assert.ok(ticketsLib.errorText.already_open.length > 0);
+  assert.ok(ticketsLib.errorText.reopen_expired.length > 0);
+});
+
+test('ticketList(staff) sends exact PostgREST filters, priority_rank ordering, and staff fields while customer path omits internal fields and ignores staff filters', async () => {
+  const seen = [];
+  globalThis.fetch = async (input) => {
+    const url = new URL(input);
+    assert.equal(url.origin, TEST_DOCS_SUPABASE_URL);
+    assert.equal(url.pathname, '/rest/v1/support_tickets');
+    seen.push(url);
+    return Response.json([]);
+  };
+
+  // Staff default status (empty -> active) and priority_rank ordering + staff select fields.
+  await ticketsLib.ticketList(staffAgent, true, 0, '');
+  assert.equal(seen[0].searchParams.get('status'), 'in.(open,waiting)');
+  assert.equal(
+    seen[0].searchParams.get('order'),
+    'priority_rank.desc,updated_at.desc,id.desc',
+  );
+  assert.equal(seen[0].searchParams.get('assigned_to'), null);
+  assert.equal(seen[0].searchParams.get('priority'), null);
+  const staffSelect = seen[0].searchParams.get('select').split(',');
+  for (const col of [
+    'tenant_id',
+    'user_id',
+    'priority',
+    'created_at',
+    'closed_by',
+    'resolved_at',
+    'assigned_to',
+    'docs_flagged',
+  ]) {
+    assert.ok(staffSelect.includes(col), `staff select missing ${col}`);
+  }
+
+  // Staff status=active, assignee=me, priority=urgent.
+  await ticketsLib.ticketList(staffAgent, true, 1, 'active', {
+    assignee: 'me',
+    priority: 'urgent',
+  });
+  assert.equal(seen[1].searchParams.get('status'), 'in.(open,waiting)');
+  assert.equal(seen[1].searchParams.get('assigned_to'), 'eq.' + staffAgent.userId);
+  assert.equal(seen[1].searchParams.get('priority'), 'eq.urgent');
+  assert.equal(seen[1].searchParams.get('offset'), '25');
+
+  // Staff status=all omits status; assignee=unassigned sends is.null; invalid priority ignored.
+  await ticketsLib.ticketList(staffAgent, true, 0, 'all', {
+    assignee: 'unassigned',
+    priority: 'critical',
+  });
+  assert.equal(seen[2].searchParams.get('status'), null);
+  assert.equal(seen[2].searchParams.get('assigned_to'), 'is.null');
+  assert.equal(seen[2].searchParams.get('priority'), null);
+
+  // Staff status=resolved + assignee=any + priority=low.
+  await ticketsLib.ticketList(staffAgent, true, 0, 'resolved', {
+    assignee: 'any',
+    priority: 'low',
+  });
+  assert.equal(seen[3].searchParams.get('status'), 'eq.resolved');
+  assert.equal(seen[3].searchParams.get('assigned_to'), null);
+  assert.equal(seen[3].searchParams.get('priority'), 'eq.low');
+
+  // Customer path ignores assignee/priority and omits tenant/user/assignee/priority/docs_flagged internals.
+  await ticketsLib.ticketList(customerA1, false, 0, 'open', {
+    assignee: 'me',
+    priority: 'urgent',
+  });
+  assert.equal(seen[4].searchParams.get('tenant_id'), 'eq.' + customerA1.tenantId);
+  assert.equal(seen[4].searchParams.get('user_id'), 'eq.' + customerA1.userId);
+  assert.equal(seen[4].searchParams.get('status'), 'eq.open');
+  assert.equal(seen[4].searchParams.get('assigned_to'), null);
+  assert.equal(seen[4].searchParams.get('priority'), null);
+  assert.equal(seen[4].searchParams.get('order'), 'updated_at.desc,id.desc');
+  const customerSelect = seen[4].searchParams.get('select').split(',');
+  for (const forbiddenCol of [
+    'tenant_id',
+    'user_id',
+    'priority',
+    'assigned_to',
+    'docs_flagged',
+  ]) {
+    assert.equal(
+      customerSelect.includes(forbiddenCol),
+      false,
+      `customer select must not include ${forbiddenCol}`,
     );
   }
 });
@@ -443,9 +541,9 @@ test('inventory: every app/admin/**/page.tsx (except /admin/tickets/[id] redirec
         `app/admin/${rel} must call notFound() when staffFor() fails`,
       );
 
-      // Every rows(), ticketList(), thread(), rpc(), docsDb(), or <Workspace call must occur after notFound().
+      // Every rows(), ticketList(), thread(), rpc(), docsDb(), <Workspace, or <StaffWorkspace call must occur after notFound().
       const dataAccess = code.match(
-        /\b(rows|ticketList|thread|rpc|docsDb)\s*(?:<[^>]*>)?\s*\(|<Workspace\b/,
+        /\b(rows|ticketList|thread|rpc|docsDb)\s*(?:<[^>]*>)?\s*\(|<(?:Staff)?Workspace\b/,
       );
       if (dataAccess) {
         assert.ok(
@@ -455,7 +553,7 @@ test('inventory: every app/admin/**/page.tsx (except /admin/tickets/[id] redirec
       }
     } else {
       const dataAccess = code.match(
-        /\b(rows|ticketList|thread|rpc|docsDb)\s*(?:<[^>]*>)?\s*\(|<Workspace\b/,
+        /\b(rows|ticketList|thread|rpc|docsDb)\s*(?:<[^>]*>)?\s*\(|<(?:Staff)?Workspace\b/,
       );
       if (dataAccess) {
         assert.ok(

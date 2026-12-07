@@ -180,7 +180,8 @@
     button[value='revoke'],
     button[value='reopen'],
     button[value='note'],
-    .portal-turn button
+    .portal-turn button,
+    .portal-secondary-btn
   ) {
   background: white;
   color: var(--navy, #003366);
@@ -195,9 +196,42 @@
     button[value='revoke'],
     button[value='reopen'],
     button[value='note'],
-    .portal-turn button
+    .portal-turn button,
+    .portal-secondary-btn
   ):hover:not(:disabled) {
   background: #eff4f8;
+}
+.portal-row-meta {
+  font-size: 0.9rem;
+  color: var(--portal-secondary);
+  margin-top: 0.2rem;
+}
+.portal-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.65rem 1.25rem;
+  margin-block: 1rem;
+  padding: 0.9rem 1.1rem;
+  background: #f8fafc;
+  border: 1px solid var(--portal-line);
+  border-radius: 0.75rem;
+}
+.portal-meta-grid dt {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--portal-secondary);
+  font-weight: 600;
+}
+.portal-meta-grid dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.94rem;
+  color: var(--ink, #16233a);
+}
+.portal-resolved-actions {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--portal-line);
 }
 .portal-wrap :is(a, button, input, select, textarea, summary):focus-visible {
   outline: 3px solid #ac5700;

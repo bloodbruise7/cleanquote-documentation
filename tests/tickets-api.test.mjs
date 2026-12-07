@@ -107,7 +107,7 @@ afterEach(() => {
   authStub.setIdentity(null);
 });
 
-test('POST /api/tickets enforces origin (403), session (401), content-type (415), missing body (400), and 110000-byte limit (413)', async () => {
+test('POST /api/tickets enforces origin (403), session redirect (303), content-type (415), missing body (400), and 110000-byte limit (413)', async () => {
   let fetches = 0;
   globalThis.fetch = async () => {
     fetches++;
@@ -127,12 +127,16 @@ test('POST /api/tickets enforces origin (403), session (401), content-type (415)
     assert.equal(res.headers.get('referrer-policy'), 'no-referrer');
   }
 
-  // No session -> 401
+  // No session -> 303 redirect to /auth/start with returnTo and session_expired marker
   authStub.setIdentity(null);
   const unauth = await ticketsRoute.POST(
     formRequest('/api/tickets', { action: 'reply' }),
   );
-  assert.equal(unauth.status, 401);
+  assert.equal(unauth.status, 303);
+  assert.equal(
+    unauth.headers.get('location'),
+    `${TEST_DOCS_ORIGIN}/auth/start?returnTo=%2Fsupport&session_expired=1`,
+  );
   assert.equal(unauth.headers.get('cache-control'), 'private, no-store');
 
   // Non-urlencoded content-type -> 415
@@ -1154,4 +1158,275 @@ test('GET and POST /api/tickets/drain reject missing or wrong CRON_SECRET and au
   assert.equal(ok.status, 200);
   assert.deepEqual(await ok.json(), { claimed: 0, needsReview: 0 });
   assert.equal(claims, 1);
+});
+
+test('staff action=priority validates whitelist and rejects customers and non-staff with no RPC', async () => {
+  const rpcCalls = [];
+  let staffRows = [
+    {
+      user_id: agentUser.userId,
+      email: agentUser.email,
+      role: 'agent',
+      receive_ticket_emails: true,
+    },
+  ];
+
+  globalThis.fetch = async (input, init) => {
+    const url = new URL(input);
+    if (url.pathname === '/rest/v1/support_staff') {
+      return Response.json(staffRows);
+    }
+    if (url.pathname === '/rest/v1/rpc/support_update') {
+      rpcCalls.push(JSON.parse(init.body));
+      return new Response(null, { status: 204 });
+    }
+    throw new Error('Unexpected fetch: ' + url.href);
+  };
+
+  // Customer cannot set priority (no RPC).
+  authStub.setIdentity(customerA1);
+  const custRes = await ticketsRoute.POST(
+    formRequest('/api/tickets', {
+      action: 'priority',
+      ticket: ticketA1Id,
+      value: 'urgent',
+      request: requestId,
+    }),
+  );
+  assert.equal(custRes.status, 303);
+  assert.equal(
+    custRes.headers.get('location'),
+    `${TEST_DOCS_ORIGIN}/support?ticket=${ticketA1Id}&error=forbidden`,
+  );
+  assert.equal(rpcCalls.length, 0);
+
+  // Non-staff with view=staff cannot set priority (no RPC).
+  staffRows = [];
+  const spoofStaff = await ticketsRoute.POST(
+    formRequest('/api/tickets', {
+      view: 'staff',
+      action: 'priority',
+      ticket: ticketA1Id,
+      value: 'urgent',
+      request: requestId,
+    }),
+  );
+  assert.equal(spoofStaff.status, 303);
+  assert.equal(
+    spoofStaff.headers.get('location'),
+    `${TEST_DOCS_ORIGIN}/admin?error=forbidden`,
+  );
+  assert.equal(rpcCalls.length, 0);
+
+  // Listed staff can set all four whitelisted priority values.
+  authStub.setIdentity(agentUser);
+  staffRows = [
+    {
+      user_id: agentUser.userId,
+      email: agentUser.email,
+      role: 'agent',
+      receive_ticket_emails: true,
+    },
+  ];
+  for (const priority of ['low', 'normal', 'high', 'urgent']) {
+    const res = await ticketsRoute.POST(
+      formRequest('/api/tickets', {
+        view: 'staff',
+        action: 'priority',
+        ticket: ticketB1Id,
+        value: priority,
+        request: requestId,
+      }),
+    );
+    assert.equal(res.status, 303);
+    assert.equal(
+      res.headers.get('location'),
+      `${TEST_DOCS_ORIGIN}/admin?ticket=${ticketB1Id}`,
+    );
+  }
+  assert.equal(rpcCalls.length, 4);
+  assert.deepEqual(
+    rpcCalls.map((c) => [c.p_action, c.p_value, c.p_staff]),
+    [
+      ['priority', 'low', true],
+      ['priority', 'normal', true],
+      ['priority', 'high', true],
+      ['priority', 'urgent', true],
+    ],
+  );
+
+  // Invalid priority values return error=invalid with no RPC.
+  for (const badPriority of ['critical', 'p0', '']) {
+    const badRes = await ticketsRoute.POST(
+      formRequest('/api/tickets', {
+        view: 'staff',
+        action: 'priority',
+        ticket: ticketB1Id,
+        value: badPriority,
+        request: requestId,
+      }),
+    );
+    assert.equal(badRes.status, 303);
+    assert.equal(
+      badRes.headers.get('location'),
+      `${TEST_DOCS_ORIGIN}/admin?ticket=${ticketB1Id}&error=invalid`,
+    );
+  }
+  assert.equal(rpcCalls.length, 4);
+});
+
+test('customer action=close and action=reopen bind session identity, enforce ownership, deny staff/staff-only misuse, and map new error codes', async () => {
+  const ownership = new Map([
+    [ticketA1Id, { tenant_id: customerA1.tenantId, user_id: customerA1.userId }],
+    [ticketA2Id, { tenant_id: customerA2.tenantId, user_id: customerA2.userId }],
+    [ticketB1Id, { tenant_id: customerB1.tenantId, user_id: customerB1.userId }],
+  ]);
+  const rpcCalls = [];
+  let forceError = null;
+
+  globalThis.fetch = async (input, init) => {
+    const url = new URL(input);
+    if (url.pathname === '/rest/v1/support_staff') {
+      return Response.json([
+        {
+          user_id: agentUser.userId,
+          email: agentUser.email,
+          role: 'agent',
+          receive_ticket_emails: true,
+        },
+      ]);
+    }
+    if (url.pathname === '/rest/v1/rpc/support_update') {
+      const body = JSON.parse(init.body);
+      rpcCalls.push(body);
+      if (forceError) {
+        return Response.json({ message: forceError }, { status: 400 });
+      }
+      const owner = ownership.get(body.p_ticket);
+      const allowed =
+        owner &&
+        owner.tenant_id === body.p_tenant &&
+        owner.user_id === body.p_user &&
+        body.p_staff === false;
+      if (!allowed) {
+        return Response.json({ message: 'missing' }, { status: 400 });
+      }
+      return new Response(null, { status: 204 });
+    }
+    throw new Error('Unexpected fetch: ' + url.href);
+  };
+
+  // Own close & reopen succeed and ignore spoofed tenant/user/staff fields.
+  authStub.setIdentity(customerA1);
+  for (const action of ['close', 'reopen']) {
+    const ok = await ticketsRoute.POST(
+      formRequest('/api/tickets', {
+        action,
+        ticket: ticketA1Id,
+        request: requestId,
+        p_tenant: customerB1.tenantId,
+        p_user: customerB1.userId,
+        p_staff: 'true',
+      }),
+    );
+    assert.equal(ok.status, 303);
+    assert.equal(
+      ok.headers.get('location'),
+      `${TEST_DOCS_ORIGIN}/support?ticket=${ticketA1Id}`,
+    );
+  }
+  assert.deepEqual(rpcCalls[0], {
+    p_ticket: ticketA1Id,
+    p_tenant: customerA1.tenantId,
+    p_user: customerA1.userId,
+    p_staff: false,
+    p_action: 'close',
+    p_value: '',
+    p_flag: false,
+    p_resolution: null,
+    p_request: requestId,
+  });
+  assert.equal(rpcCalls[1].p_action, 'reopen');
+  assert.equal(rpcCalls[1].p_staff, false);
+
+  // Cross-tenant and same-tenant other-user close/reopen are denied with missing.
+  for (const [targetTicket, action] of [
+    [ticketB1Id, 'close'],
+    [ticketB1Id, 'reopen'],
+    [ticketA2Id, 'close'],
+    [ticketA2Id, 'reopen'],
+  ]) {
+    const res = await ticketsRoute.POST(
+      formRequest('/api/tickets', {
+        action,
+        ticket: targetTicket,
+        request: requestId,
+      }),
+    );
+    assert.equal(res.status, 303);
+    assert.equal(
+      res.headers.get('location'),
+      `${TEST_DOCS_ORIGIN}/support?ticket=${targetTicket}&error=missing`,
+    );
+  }
+
+  // Staff view=staff cannot use customer-only close/reopen (must use status action).
+  const countBeforeStaff = rpcCalls.length;
+  authStub.setIdentity(agentUser);
+  for (const action of ['close', 'reopen']) {
+    const res = await ticketsRoute.POST(
+      formRequest('/api/tickets', {
+        view: 'staff',
+        action,
+        ticket: ticketA1Id,
+        request: requestId,
+      }),
+    );
+    assert.equal(res.status, 303);
+    assert.equal(
+      res.headers.get('location'),
+      `${TEST_DOCS_ORIGIN}/admin?ticket=${ticketA1Id}&error=forbidden`,
+    );
+  }
+  assert.equal(rpcCalls.length, countBeforeStaff);
+
+  // Staff-only session (no tenantId) cannot call customer close/reopen.
+  authStub.setIdentity({
+    userId: agentUser.userId,
+    email: agentUser.email,
+    staffOnly: true,
+  });
+  for (const action of ['close', 'reopen']) {
+    const res = await ticketsRoute.POST(
+      formRequest('/api/tickets', {
+        action,
+        ticket: ticketA1Id,
+        request: requestId,
+      }),
+    );
+    assert.equal(res.status, 303);
+    assert.equal(
+      res.headers.get('location'),
+      `${TEST_DOCS_ORIGIN}/support?error=forbidden`,
+    );
+  }
+  assert.equal(rpcCalls.length, countBeforeStaff);
+
+  // New SQL error codes (rate_limited, reopen_expired, already_open) propagate cleanly.
+  authStub.setIdentity(customerA1);
+  for (const code of ['rate_limited', 'reopen_expired', 'already_open']) {
+    forceError = code;
+    const res = await ticketsRoute.POST(
+      formRequest('/api/tickets', {
+        action: 'reopen',
+        ticket: ticketA1Id,
+        request: requestId,
+      }),
+    );
+    assert.equal(res.status, 303);
+    assert.equal(
+      res.headers.get('location'),
+      `${TEST_DOCS_ORIGIN}/support?ticket=${ticketA1Id}&error=${code}`,
+    );
+  }
 });

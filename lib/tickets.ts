@@ -11,15 +11,27 @@ export type Staff = {
   receive_ticket_emails: boolean;
   role: 'owner' | 'agent';
 };
+export type TicketPriority = 'low' | 'normal' | 'high' | 'urgent';
+export type TicketStatus = 'open' | 'waiting' | 'resolved';
 export type Ticket = {
   id: string;
   ticket_number: number;
   subject: string;
-  status: 'open' | 'waiting' | 'resolved';
+  status: TicketStatus;
   customer_email: string;
-  assigned_to: string | null;
-  docs_flagged: boolean;
+  closed_by?: 'customer' | 'staff' | null;
+  resolved_at?: string | null;
+  created_at?: string;
   updated_at: string;
+  priority?: TicketPriority;
+  tenant_id?: string;
+  user_id?: string;
+  assigned_to?: string | null;
+  docs_flagged?: boolean;
+};
+export type TicketListFilters = {
+  assignee?: string;
+  priority?: string;
 };
 export type Context = {
   transcript: { role: string; content: string }[];
@@ -60,6 +72,12 @@ export const errorText: Record<string, string> = {
   forbidden: 'You do not have permission for that action.',
   own_role: 'Another owner must make changes to your membership.',
   captcha: 'Please complete the verification and try again.',
+  rate_limited:
+    "You've sent a lot of messages in the last hour. Please wait a bit and try again.",
+  already_open:
+    'This conversation already has a support ticket. Open it from your ticket list to view or reopen it.',
+  reopen_expired:
+    'This ticket was closed more than 30 days ago. Please open a new ticket.',
   unavailable: 'Support is temporarily unavailable. Please try again.',
 };
 export async function rpc<T>(
@@ -90,8 +108,11 @@ export async function staffFor(user: SupportSession): Promise<Staff | null> {
   const [existing] = await rows<Staff>('support_staff', filters);
   return existing?.email.toLowerCase() === user.email.toLowerCase() ? existing : null;
 }
-const fields =
-  'id,ticket_number,subject,status,customer_email,assigned_to,docs_flagged,updated_at';
+const customerFields =
+  'id,ticket_number,subject,status,customer_email,closed_by,resolved_at,created_at,updated_at';
+const staffFields =
+  'id,ticket_number,subject,status,priority,tenant_id,user_id,customer_email,assigned_to,docs_flagged,closed_by,resolved_at,created_at,updated_at';
+const priorities = new Set(['low', 'normal', 'high', 'urgent']);
 // A customer sees only their own tickets in their own business. A staff-only
 // session (platform account without a business) owns no customer tickets.
 function ownTickets(user: SupportSession): Record<string, string> | null {
@@ -104,10 +125,13 @@ export async function ticketList(
   staff: boolean,
   page: number,
   status: string,
+  filters: TicketListFilters = {},
 ) {
   const query: Record<string, string> = {
-    select: fields,
-    order: 'updated_at.desc,id.desc',
+    select: staff ? staffFields : customerFields,
+    order: staff
+      ? 'priority_rank.desc,updated_at.desc,id.desc'
+      : 'updated_at.desc,id.desc',
     limit: '26',
     offset: String(page * 25),
   };
@@ -115,16 +139,25 @@ export async function ticketList(
     const own = ownTickets(user);
     if (!own) return [];
     Object.assign(query, own);
+    if (['open', 'waiting', 'resolved'].includes(status))
+      query.status = 'eq.' + status;
+    else if (status === 'active') query.status = 'in.(open,waiting)';
+    return rows<Ticket>('support_tickets', query);
   }
   if (['open', 'waiting', 'resolved'].includes(status))
     query.status = 'eq.' + status;
+  else if (status !== 'all') query.status = 'in.(open,waiting)';
+  if (filters.assignee === 'me') query.assigned_to = 'eq.' + user.userId;
+  else if (filters.assignee === 'unassigned') query.assigned_to = 'is.null';
+  if (filters.priority && priorities.has(filters.priority))
+    query.priority = 'eq.' + filters.priority;
   return rows<Ticket>('support_tickets', query);
 }
 export async function thread(user: SupportSession, staff: boolean, id: string) {
   if (!uuid.test(id)) return null;
   const filters: Record<string, string> = {
     id: 'eq.' + id,
-    select: fields + ',transcript,search_history',
+    select: (staff ? staffFields : customerFields) + ',transcript,search_history',
   };
   if (!staff) {
     const own = ownTickets(user);
