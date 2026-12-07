@@ -1,6 +1,18 @@
+import type { MetadataRoute } from 'next';
 import { source } from '@/lib/source';
-export default function sitemap() {
-  return ['/', ...source.getPages().map((page) => page.url)].map((path) => ({
-    url: 'https://documentation.thecleanquote.com' + path,
-  }));
+import { SITE_ORIGIN } from '@/lib/site-links';
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    {
+      url: SITE_ORIGIN + '/',
+      changeFrequency: 'weekly',
+      priority: 1,
+    },
+    ...source.getPages().map((page) => ({
+      url: SITE_ORIGIN + page.url,
+      changeFrequency: 'weekly' as const,
+      priority: page.url === '/docs' ? 0.9 : 0.8,
+    })),
+  ];
 }

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   BookOpen,
@@ -9,6 +10,11 @@ import {
 } from 'lucide-react';
 import { source } from '@/lib/source';
 import { GuideSearch } from '@/components/guide-search';
+import { SITE_ORIGIN } from '@/lib/site-links';
+
+export const metadata: Metadata = {
+  alternates: { canonical: `${SITE_ORIGIN}/` },
+};
 
 const icons = {
   quickstart: BookOpen,
@@ -22,7 +28,10 @@ export default function Home() {
     <main className="cq-home">
       <div className="cq-hero">
         <div className="cq-width">
-          <p className="cq-overline">CleanQuote Help Center</p>
+          <p className="cq-overline">
+            <span aria-hidden="true" />
+            CleanQuote Help Center
+          </p>
           <h1>
             What can we help
             <br />

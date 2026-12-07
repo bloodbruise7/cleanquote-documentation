@@ -11,7 +11,23 @@ export function generateStaticParams() { return source.generateParams(); }
 export async function generateMetadata({params}: Props): Promise<Metadata> {
   const page = source.getPage((await params).slug);
   if (!page) notFound();
-  return {title: page.data.title, description: page.data.description, alternates: {canonical: page.url}};
+  return {
+    title: page.data.title,
+    description: page.data.description,
+    alternates: { canonical: page.url },
+    openGraph: {
+      title: page.data.title,
+      description: page.data.description,
+      url: page.url,
+      type: 'article',
+      siteName: 'CleanQuote Help Center',
+    },
+    twitter: {
+      card: 'summary',
+      title: page.data.title,
+      description: page.data.description,
+    },
+  };
 }
 export default async function Article({params}: Props) {
   const page = source.getPage((await params).slug);
