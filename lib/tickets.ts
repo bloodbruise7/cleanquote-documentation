@@ -84,17 +84,7 @@ export async function staffFor(user: PortalIdentity): Promise<Staff | null> {
     limit: '1',
   };
   const [existing] = await rows<Staff>('support_staff', filters);
-  if (existing)
-    return existing.email.toLowerCase() === user.email.toLowerCase()
-      ? existing
-      : null;
-  if (
-    user.userId !== process.env.SUPPORT_BOOTSTRAP_OWNER_USER_ID ||
-    user.email.toLowerCase() !== 'brandon@thecleanquote.com'
-  )
-    return null;
-  await rpc('support_bootstrap', { p_user: user.userId, p_email: user.email });
-  return (await rows<Staff>('support_staff', filters))[0] ?? null;
+  return existing?.email.toLowerCase() === user.email.toLowerCase() ? existing : null;
 }
 const fields =
   'id,ticket_number,subject,status,customer_email,assigned_to,docs_flagged,updated_at';

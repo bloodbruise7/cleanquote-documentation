@@ -1,23 +1,55 @@
 # CleanQuote Help Center
 
-The help center at [documentation.thecleanquote.com](https://documentation.thecleanquote.com) serves public product guides and search. Signed-in CleanQuote users can ask about a guide, escalate an unanswered question, and follow their ticket. Support staff manage conversations, notifications, and documentation requests in `/admin`.
+This repository owns the public CleanQuote guides, documentation assistant, customer support tickets, and staff support portal. The portal runs on a dedicated Cloudflare Worker and stores its private records in a dedicated Supabase project. The CleanQuote application has a separate repository and deployment.
 
-## Run locally
+**Taking over an in-progress release?** Start with [release status and outstanding verification](docs/operator-release.md), then compare that dated snapshot with the current PR, Worker deployment, committed launch setting and applied database migrations. A public 503 is expected while the launch gate is closed. The portal is at [documentation.thecleanquote.com](https://documentation.thecleanquote.com).
 
-Use Node 24 and run `npm ci` followed by `npm run dev`. Public guides and keyword search work without provider credentials. The assistant, tickets, and staff pages require a verified identity and the dedicated documentation database.
+## Start locally
 
-- `npm run verify` checks application types, regression tests, and article indexing.
-- `npm run build:worker` produces the OpenNext Cloudflare Worker, static assets, and the document manifest.
-- `npx wrangler deploy --dry-run` checks the deployable bundle. The GitHub database workflow installs the schema on a disposable PostgreSQL server and exercises the support and indexing transactions.
+Use Node 24, as specified in [.node-version](.node-version), and npm from the same installation.
 
-## Content and support
+```sh
+npm ci
+npm run dev
+```
 
-Write articles under `content/docs` and order them in `meta.json`. Verify feature names and instructions against the CleanQuote app source. Only screenshots from a local demo using entirely fictional customer and business data belong in this repository.
+Open [localhost:3000](http://localhost:3000). Browse the five articles at `/docs`, search for “Stripe”, and open a heading in the results. Public guides and keyword search work without cloud credentials. A signed-out visit to `/support`, `/ask`, or `/admin` should show the sign-in entry. Bare Next.js dev does not exercise the outer Cloudflare launch gate, cron, or deployed-manifest binding.
 
-Each Worker deployment packages a manifest of public article sections. A scheduled task embeds new sections and publishes the index once the complete manifest is ready. Keyword search continues during indexing. Verified customers can open a ticket when the assistant lacks a documented answer or after negative feedback. Staff replies and flagged resolutions stay in the private support database. Staff can approve an anonymized question with source references for a documentation pull request.
+## Release handoff at a glance
 
-## Deployment
+On December 7, 2026 the documentation Worker and dedicated database had been provisioned. The public domain was gated, the native Cloudflare build trigger was registered, and the first hosted portal/database checks had passed on the initial PR. Production sign-in, complete assistant retrieval, sender acceptance and the final public launch each require their own receipt. The [dated handoff table](docs/operator-release.md) identifies which checks remain open and where to verify them.
 
-This project uses a dedicated Cloudflare Worker and Supabase project. Runtime credentials belong in Worker secrets. The committed Wrangler configuration controls the host and launch state. While `PORTAL_LIVE` is false, the public domain returns a prelaunch response. A protected preview accepts the operator's `X-Docs-Preview` header. Review the integrated customer and staff workflows before changing the launch setting.
+## Where to work
 
-See [sign-in integration](docs/portal-sign-in.md) and [support email configuration](docs/support-email.md). Grant internal documentation agents the scoped queue token. Reserve database service credentials for portal operations.
+| Task | Implementation | Handoff |
+| --- | --- | --- |
+| Change an article, navigation, or homepage | [MDX content](content/docs), [home](app/page.tsx), [navigation metadata](content/docs/meta.json), [guide search](components/guide-search.tsx) | [Article inventory, proposed coverage and review](docs/content-program.md) |
+| Change search, citations or index publication | [Brain](lib/brain.ts), [index Worker](lib/brain-index-worker.mjs), [manifest builder](scripts/brain-sync.mjs), [AI routes](app/api/ai) | [Retrieval and indexing](docs/operator-workflows.md#search-and-indexing) |
+| Diagnose sign-in or tenant membership | [App-origin SSO Worker](sso), [portal auth routes](app/auth), [membership verifier](lib/auth-membership.ts), [documentation sessions](lib/auth.ts) | [Identity integration](docs/portal-sign-in.md) and [release status](docs/operator-release.md) |
+| Change tickets, staff settings or escalation | [Customer workspace](app/support), [staff pages](app/admin), [write endpoints](app/api/tickets), [ticket accessors](lib/tickets.ts) | [Customer and staff workflows](docs/operator-workflows.md#customer-and-staff-workflows) |
+| Process an approved documentation gap | [Staff review](app/admin/doc-gaps), [agent endpoint](app/api/ai/gaps), [queue client](scripts/brain-gaps.mjs) | [Review through publication](docs/operator-workflows.md#documentation-gap-to-published-guide) |
+| Investigate an email | [Drain](app/api/tickets/drain/route.ts), [scheduler](worker.mjs), [staff settings](app/admin/settings) | [Sender, retries and receipts](docs/support-email.md) |
+| Change schema or release the Worker | [Versioned migrations](supabase/migrations), [CI](.github/workflows), [Worker entry](worker.mjs), [Wrangler settings](wrangler.jsonc) | [Environment, deployment and verification](docs/operator-release.md) |
+
+## System boundaries
+
+| Component | Owns | Integration boundary |
+| --- | --- | --- |
+| Public GitHub repository | Reviewed articles, application source, migrations, synthetic fixtures and runbooks | Source code, screenshots and example data must be safe to publish. Use fictional records for demonstrations. |
+| Documentation Worker | Guides, search, portal forms, identity callback, request authorization, indexing and queued notification dispatch | Server handlers call the dedicated storage API. Worker entry enforces the staged/public gate before routes and assets. |
+| Dedicated documentation Supabase | Support sessions and staff directory, tickets and replies, conversation and search snapshots, reviewed gaps, vectors, index leases, budgets and email receipts | Private tables and privileged RPCs are restricted to server access. Customer access is checked against verified subject **and** business. |
+| Core CleanQuote identity | Existing verified user identity and current business membership at sign-in | The permitted membership operation is a caller-scoped, read-only lookup using the signed-in user's token and a publishable key. Core application records are outside the support system. The approved app-origin SSO bridge has its own release status. |
+| Gemini | Embeddings for the public corpus and search queries, plus grounded answer selection for the authenticated assistant | The assistant submits the current question, limited prior conversation context and retrieved public excerpts. Ticket records, outbox rows and staff reviews stay in documentation storage. |
+| Turnstile and SendGrid | Verification at ticket creation and transactional ticket notifications | Turnstile verification happens on the server. SendGrid receives a recipient, ticket reference, limited context and a sign-in link. Full ticket and conversation text stay in the portal. |
+
+## Check a change
+
+```sh
+npm run verify
+npm run build:worker
+npx wrangler deploy --dry-run --outdir .worker-check
+```
+
+The first command generates route types, runs TypeScript and Node regressions, and validates the public MDX index. The second packages the OpenNext Worker, assets and manifest. The dry run checks packaging without uploading a Worker. The separate database workflow starts a fresh PostgreSQL 17 instance with pgvector and Supabase roles, applies every migration in filename order, and runs the SQL fixtures. Both workflows run on pull requests and pushes to `main`. [Portal CI](.github/workflows/check.yml) · [Database CI](.github/workflows/database.yml)
+
+For a release, record the commit that passed CI, the actual Worker version serving the hostname, the applied migration set, the indexed manifest and what was verified at the customer and staff entry points. Keep provider secrets, personal data, session cookies and raw transcripts out of public issues, pull requests and build logs.

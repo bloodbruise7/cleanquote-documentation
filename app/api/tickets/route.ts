@@ -103,12 +103,6 @@ export async function POST(req: Request) {
         proof.hostname !== new URL(origin).hostname
       )
         throw new TicketError('captcha');
-      const ownerId = process.env.SUPPORT_BOOTSTRAP_OWNER_USER_ID;
-      if (ownerId && uuid.test(ownerId))
-        await rpc('support_bootstrap', {
-          p_user: ownerId,
-          p_email: 'brandon@thecleanquote.com',
-        });
       const id = await rpc<string>('support_create', {
         p_tenant: user.tenantId,
         p_user: user.userId,

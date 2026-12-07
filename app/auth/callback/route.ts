@@ -1,49 +1,97 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { digest, handoffConfig, nonceCookie, privateHeaders, randomToken, returnCookie, returnPath, sessionCookie, verifyAssertion } from '@/lib/auth';
+import {
+  digest,
+  isSameOrigin,
+  nonceCookie,
+  privateHeaders,
+  randomToken,
+  returnPath,
+  sessionCookie,
+} from '@/lib/auth';
+import {
+  publicApiKey,
+  revokeCoreSession,
+  verifiedMembership,
+} from '@/lib/auth-membership';
 import { docsDb } from '@/lib/db';
 export const dynamic = 'force-dynamic';
 
-export async function POST(request: NextRequest) {
-  let config;
-  try { config = handoffConfig(); }
-  catch { return new Response('Sign-in unavailable.', { status: 503, headers: privateHeaders }); }
-  const rejected = () => new Response('Sign-in could not be verified. Start sign-in again.', { status: 403, headers: privateHeaders });
-  if (request.headers.get('origin') !== config.issuer || new URL(request.url).origin !== config.audience ||
-      request.headers.get('content-type')?.split(';')[0] !== 'application/x-www-form-urlencoded') return rejected();
-  const nonce = request.cookies.get(nonceCookie)?.value;
-  if (!nonce) return rejected();
-  let identity;
-  try {
-    const stream = request.body?.getReader();
-    if (!stream) return rejected();
-    const decoder = new TextDecoder();
-    let payload = '';
-    let length = 0;
-    while (true) {
-      const { value, done } = await stream.read();
-      if (done) break;
-      length += value.length;
-      if (length > 10000) { await stream.cancel(); return rejected(); }
-      payload += decoder.decode(value, { stream: true });
-    }
-    const assertions = new URLSearchParams(payload + decoder.decode()).getAll('assertion');
-    if (assertions.length !== 1) return rejected();
-    identity = await verifyAssertion(assertions[0], nonce, config);
-  } catch { return rejected(); }
-  const token = randomToken();
-  const ttl = 900;
-  try {
-    const insert = await docsDb('portal_sessions', { method: 'POST', body: JSON.stringify({
-      nonce_hash: await digest(nonce), token_hash: await digest(token), user_id: identity.userId,
-      tenant_id: identity.tenantId, email: identity.email, expires_at: new Date(Date.now() + ttl * 1000).toISOString(),
-    }) });
-    if (insert.status === 409) return rejected();
-    if (!insert.ok) throw new Error('Session creation failed.');
-  } catch { return new Response('Sign-in unavailable.', { status: 503, headers: privateHeaders }); }
-  const response = NextResponse.redirect(config.audience + returnPath(request.cookies.get(returnCookie)?.value), { status: 303, headers: privateHeaders });
-  response.cookies.set(nonceCookie, '', { secure: true, httpOnly: true, sameSite: 'none', path: '/', maxAge: 0 });
-  response.cookies.set(returnCookie, '', { secure: true, httpOnly: true, sameSite: 'none', path: '/', maxAge: 0 });
-  response.cookies.set(sessionCookie, token, { secure: true, httpOnly: true, sameSite: 'lax', path: '/', maxAge: ttl });
-  return response;
-}
+const error = (status: number, message: string) =>
+  Response.json({ error: message }, { status, headers: privateHeaders });
 
+export async function POST(request: NextRequest) {
+  if (!isSameOrigin(request)) return error(403, 'Invalid origin.');
+  const reader = request.body?.getReader();
+  if (reader && !(await reader.read()).done) {
+    await reader.cancel();
+    return error(400, 'Request body must be empty.');
+  }
+  const nonce = request.cookies.get(nonceCookie)?.value;
+  if (!nonce || !/^[A-Za-z0-9_-]{43}$/.test(nonce))
+    return error(403, 'Start sign-in again.');
+  const match = /^Bearer ([\w.-]+)$/.exec(
+    request.headers.get('authorization') ?? '',
+  );
+  if (!match) return error(401, 'CleanQuote sign-in is required.');
+  const key = publicApiKey(process.env.CLEANQUOTE_PUBLISHABLE_KEY);
+  if (!key) return error(503, 'Sign-in unavailable.');
+  try {
+    let identity;
+    try {
+      identity = await verifiedMembership(match[1], key);
+    } finally {
+      await revokeCoreSession(match[1], key);
+    }
+    if (!identity)
+      return error(
+        403,
+        'An active CleanQuote business membership and completed sign-in are required.',
+      );
+    if (identity.email.toLowerCase() === 'brandon@thecleanquote.com') {
+      const owner = await docsDb('rpc/support_bootstrap', {
+        method: 'POST',
+        body: JSON.stringify({
+          p_user: identity.userId,
+          p_email: identity.email,
+        }),
+      });
+      if (!owner.ok) throw new Error('Support staff bootstrap unavailable.');
+    }
+    const token = randomToken();
+    const ttl = 900;
+    const result = await docsDb('portal_sessions', {
+      method: 'POST',
+      body: JSON.stringify({
+        nonce_hash: await digest(nonce),
+        token_hash: await digest(token),
+        user_id: identity.userId,
+        tenant_id: identity.tenantId,
+        email: identity.email,
+        expires_at: new Date(Date.now() + ttl * 1000).toISOString(),
+      }),
+    });
+    if (result.status === 409) return error(409, 'Start sign-in again.');
+    if (!result.ok) throw new Error('Support storage unavailable.');
+    const response = NextResponse.json(
+      { destination: returnPath(request.nextUrl.searchParams.get('returnTo')) },
+      { headers: privateHeaders },
+    );
+    response.cookies.set(nonceCookie, '', {
+      secure: true,
+      httpOnly: true,
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 0,
+    });
+    response.cookies.set(sessionCookie, token, {
+      secure: true,
+      httpOnly: true,
+      sameSite: 'lax',
+      path: '/',
+      maxAge: ttl,
+    });
+    return response;
+  } catch {
+    return error(503, 'Sign-in is temporarily unavailable.');
+  }
+}

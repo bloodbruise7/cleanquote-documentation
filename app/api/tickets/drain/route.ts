@@ -52,7 +52,7 @@ async function assistantSummary(job: Job) {
 }
 async function deliver(
   job: Job,
-  config: { key: string; from: string; origin: string },
+  config: { key: string; from: string; replyTo: string | null; origin: string },
 ) {
   let state = 'unknown',
     error: string | null = null;
@@ -80,7 +80,10 @@ async function deliver(
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: { email: config.from },
+        from: { email: config.from, name: 'CleanQuote Support' },
+        // The sender is on an authenticated sending subdomain without a
+        // mailbox. Replies go to the configured support inbox instead.
+        ...(config.replyTo ? { reply_to: { email: config.replyTo } } : {}),
         personalizations: [
           {
             to: [{ email: job.recipient }],
@@ -156,12 +159,18 @@ export async function GET(req: Request) {
   try {
     const origin = configuredOrigin(process.env.DOCS_ORIGIN),
       key = process.env.SENDGRID_API_KEY,
-      from = process.env.SUPPORT_FROM_EMAIL;
-    if (!key || !from || !emailAddress.test(from))
+      from = process.env.SUPPORT_FROM_EMAIL,
+      replyTo = process.env.SUPPORT_REPLY_TO_EMAIL || null;
+    if (
+      !key ||
+      !from ||
+      !emailAddress.test(from) ||
+      (replyTo !== null && !emailAddress.test(replyTo))
+    )
       throw new Error('Missing provider configuration');
     const jobs = await rpc<Job[]>('support_claim', {});
     const results = await Promise.allSettled(
-      jobs.map((job) => deliver(job, { origin, key, from })),
+      jobs.map((job) => deliver(job, { origin, key, from, replyTo })),
     );
     const needsReview = results.filter(
       (r) =>
