@@ -1,0 +1,11 @@
+{
+  "title": "Getting started",
+  "pages": [
+    "index",
+    "quickstart",
+    "import-customers",
+    "service-area-and-hours",
+    "invite-staff",
+    "connect-stripe"
+  ]
+}

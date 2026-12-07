@@ -1,0 +1,43 @@
+name: Database regression
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        # Supabase PostgreSQL 17.6.1.165 includes pgvector and the Supabase roles.
+        image: public.ecr.aws/supabase/postgres@sha256:28f0e16a019e648089fc1a6d333549a55548f6019c15ae4bd7cd58b989027518
+        env:
+          POSTGRES_PASSWORD: disposable-ci-only
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Apply migrations and run synthetic database fixtures
+        shell: bash
+        env:
+          DATABASE_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          psql=(docker exec -i "$DATABASE_CONTAINER" psql -X -U postgres -d postgres --set=ON_ERROR_STOP=1)
+          for migration in supabase/migrations/*.sql; do
+            echo "Applying $migration"
+            "${psql[@]}" --single-transaction --file=- < "$migration"
+          done
+          for fixture in supabase/tests/*.sql scripts/*fixture.sql; do
+            echo "Testing $fixture"
+            "${psql[@]}" --file=- < "$fixture"
+          done

@@ -1,0 +1,41 @@
+{
+  "name": "cleanquote-documentation",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "start": "next start",
+    "types:check": "next typegen && tsc --noEmit",
+    "build:worker": "opennextjs-cloudflare build && node scripts/brain-sync.mjs --manifest",
+    "verify": "npm run types:check && node --test tests/*.test.mjs scripts/*.test.mjs && node scripts/brain-sync.mjs --check"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "^5.3.1",
+    "@supabase/supabase-js": "^2.120.0",
+    "cn": "^0.5.2",
+    "fumadocs-core": "16.20.0",
+    "fumadocs-mdx": "16.0.0",
+    "fumadocs-ui": "npm:@fumadocs/base-ui@16.20.0",
+    "lucide-react": "^1.87.0",
+    "next": "16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.20",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.34",
+    "remark-mdx": "^3.1.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.171.1",
+    "yaml": "^2.9.1"
+  },
+  "type": "module"
+}

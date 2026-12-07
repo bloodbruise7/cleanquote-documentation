@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cleanquote-documentation",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none",
+  },
+  "routes": [
+    {
+      "pattern": "documentation.thecleanquote.com",
+      "custom_domain": true,
+    },
+  ],
+  "observability": {
+    "enabled": true,
+  },
+  "triggers": {
+    "crons": ["*/5 * * * *"],
+  },
+  "vars": {
+    "DOCS_ORIGIN": "https://documentation.thecleanquote.com",
+    "DOCS_SUPABASE_URL": "https://dipqlymqsddvswjvmypk.supabase.co",
+    "GEMINI_EMBEDDING_MODEL": "gemini-embedding-2",
+    "GEMINI_CHAT_MODEL": "gemini-3.5-flash-lite",
+    "PORTAL_LIVE": "false",
+    "SUPPORT_FROM_EMAIL": "brandon@thecleanquote.com",
+  },
+}
