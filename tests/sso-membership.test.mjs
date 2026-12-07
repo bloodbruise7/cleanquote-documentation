@@ -163,6 +163,32 @@ test('only a definitive identity answer denies; any other refusal is unavailable
   });
 });
 
+// The hand-merged seam: profileMembership() is shared, and only the password
+// callback opts into staff-only (tenantless) candidates. The OAuth path must
+// never return one, whatever the platform role or empty-business spelling.
+test('the OAuth path never yields a tenantless (staff-only) identity', async () => {
+  await withStub(async (s) => {
+    for (const account_type of ['ultimate_super_admin', 'platform_admin']) {
+      for (const business_id of [null, '']) {
+        s.profiles = () => Response.json([{ ...row, business_id, account_type }]);
+        assert.equal(await verifiedOAuthMembership(jwt(), key, client), null);
+        // The same row is a staff-only candidate on the password path only
+        // when that caller opts in.
+        assert.equal(await verifiedMembership(jwt(), key), null);
+        assert.equal(
+          (await verifiedMembership(jwt(), key, { staffOnly: true }))?.tenantId,
+          null,
+        );
+      }
+      s.profiles = () => Response.json([{ ...row, account_type }]);
+      assert.equal(
+        (await verifiedOAuthMembership(jwt(), key, client))?.tenantId,
+        business,
+      );
+    }
+  });
+});
+
 test('both paths apply the same business membership rules to the profile row', async () => {
   await withStub(async (s) => {
     for (const rows of [

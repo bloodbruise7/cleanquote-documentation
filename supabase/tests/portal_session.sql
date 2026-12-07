@@ -12,7 +12,7 @@ declare
   t_throttle text:=encode(sha256(convert_to('fixture:throttle','UTF8')),'hex');
   t_staff text:=encode(sha256(convert_to('fixture:staff-only','UTF8')),'hex');
   t_absent text:=encode(sha256(convert_to('fixture:absent','UTF8')),'hex');
-  fn text;
+  fn text; blank text;
   r record; place tid; old_count bigint; n bigint;
 begin
   -- The policy lib/auth.ts mirrors.
@@ -102,6 +102,19 @@ begin
     update public.portal_sessions set tenant_id=null where token_hash=t_slide;
     raise exception 'customer session turned staff-only';
   exception when insufficient_privilege then null; end;
+  -- A blank business is no way around the guard: only null means staff-only,
+  -- and the tenant key check refuses '' and whitespace outright.
+  foreach blank in array array['',' '] loop
+    begin
+      insert into public.portal_sessions(token_hash,nonce_hash,user_id,tenant_id,email,expires_at)
+      values(t_absent,md5('n8')||md5('n8'),stranger,blank,'platform@example.invalid',now()+interval '60 minutes');
+      raise exception 'blank tenant % accepted on insert',quote_literal(blank);
+    exception when check_violation then null; end;
+    begin
+      update public.portal_sessions set tenant_id=blank where token_hash=t_slide;
+      raise exception 'blank tenant % accepted on update',quote_literal(blank);
+    exception when check_violation then null; end;
+  end loop;
   insert into public.portal_sessions(token_hash,nonce_hash,user_id,tenant_id,email,expires_at)
   values(t_staff,md5('n7')||md5('n7'),agent,null,'Agent@Example.invalid',now()+interval '20 minutes');
   select * into r from public.portal_session_resume(t_staff);

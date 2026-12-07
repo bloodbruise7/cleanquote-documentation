@@ -153,6 +153,29 @@ async function flowFrom(request, jwk) {
     return null;
   }
 }
+// OAuth-server tokens are always aal1, so an account with a verified second
+// factor must never receive an assertion. consent.js refuses such accounts in
+// the browser; this is the server-side rule, because anyone holding only the
+// password could approve the authorization request directly. Deny-only: it
+// runs after verifiedOAuthMembership accepted the account and can only refuse
+// it. Anything but a 200 carrying this same user's record (refused token, rate
+// limit, outage, timeout, redirect, malformed body) throws, so the caller
+// fails closed with no assertion. Same pinned origin and headers as the
+// membership calls; the token goes in the Authorization header only.
+async function secondFactorVerified(token, key, userId) {
+  const response = await fetch(new URL('/auth/v1/user', coreOrigin), {
+    headers: { apikey: key, Authorization: 'Bearer ' + token },
+    cache: 'no-store',
+    credentials: 'omit',
+    redirect: 'error',
+    signal: AbortSignal.timeout(8000),
+  });
+  if (response.status !== 200) throw Error('Unavailable');
+  const user = await response.json();
+  const factors = user?.factors ?? [];
+  if (user?.id !== userId || !Array.isArray(factors)) throw Error('Unavailable');
+  return factors.some((f) => f?.status === 'verified');
+}
 async function handle(request, env) {
   const u = new URL(request.url);
   if (u.origin !== APP || !u.pathname.startsWith(BASE))
@@ -285,10 +308,13 @@ async function handle(request, env) {
   const { access_token: token } = await result.json();
   if (typeof token !== 'string' || token.length > 16384)
     return error(403, 'Invalid provider response.');
-  let member;
+  let member,
+    twoStep = false;
   try {
-    // Checks this client's token through OIDC userinfo, never /auth/v1/user.
+    // Membership comes from OIDC userinfo, never /auth/v1/user. Only then
+    // may /auth/v1/user be asked, and only to refuse (second factor).
     member = await verifiedOAuthMembership(token, key, client);
+    if (member) twoStep = await secondFactorVerified(token, key, member.userId);
   } finally {
     // End the client-bound session the code exchange just created, whether
     // the check accepted, rejected or could not answer. scope=local only.
@@ -298,6 +324,11 @@ async function handle(request, env) {
     return error(
       403,
       'An active CleanQuote business membership and completed sign-in are required.',
+    );
+  if (twoStep)
+    return error(
+      403,
+      'Your CleanQuote account uses two-step verification, which CleanQuote support single sign-on cannot check. Return to CleanQuote support.',
     );
   const now = clock(),
     n = random();

@@ -88,6 +88,9 @@ test('strict route boundary, cookie binding, PKCE exchange and signed portal-onl
         email_verified: true,
       }),
     profile = { business_id: 'company-text-id', account_type: 'customer_admin' };
+  // GoTrue omits an empty factors list from the user record.
+  const userRecord = () =>
+    Response.json({ id: subject, email: 'member@example.invalid' });
   globalThis.fetch = async (input, init) => {
     const u = new URL(input);
     calls.push(u.pathname);
@@ -119,9 +122,18 @@ test('strict route boundary, cookie binding, PKCE exchange and signed portal-onl
       assert.equal(u.search, '?scope=local');
       return new Response(null, { status: 204 });
     }
-    // OAuth-client tokens use OIDC userinfo; /auth/v1/user accepts them only
-    // as a temporary exception and must not be relied on.
-    assert.notEqual(u.pathname, '/auth/v1/user');
+    // Membership comes from OIDC userinfo. /auth/v1/user serves OAuth-client
+    // tokens only as a temporary exception, so the issuer uses it solely for
+    // the deny-only second-factor check, after membership, with the same
+    // pinned headers (call order is asserted below).
+    if (u.pathname === '/auth/v1/user') {
+      assert.equal(init.method ?? 'GET', 'GET');
+      assert.equal(init.headers.apikey, key);
+      assert.equal(init.cache, 'no-store');
+      assert.equal(init.credentials, 'omit');
+      assert.equal(u.search, '');
+      return userRecord();
+    }
     if (u.pathname === '/auth/v1/oauth/userinfo') return userinfo();
     assert.equal(u.pathname, '/rest/v1/profiles');
     assert.equal(u.searchParams.get('id'), 'eq.' + subject);
@@ -149,6 +161,7 @@ test('strict route boundary, cookie binding, PKCE exchange and signed portal-onl
       '/auth/v1/oauth/token',
       '/auth/v1/oauth/userinfo',
       '/rest/v1/profiles',
+      '/auth/v1/user',
       '/auth/v1/logout',
     ]);
     // The platform owner with a business: the issuer signs, the portal accepts.
@@ -235,6 +248,103 @@ test('strict route boundary, cookie binding, PKCE exchange and signed portal-onl
       assert.equal(denied.status, status);
       assert.doesNotMatch(await denied.text(), /assertion/);
       assert.deepEqual(calls, expected);
+    }
+  } finally {
+    globalThis.fetch = prior;
+  }
+});
+
+test('two-step accounts never get an assertion: the issuer checks factors server-side and fails closed', async () => {
+  const begin = await get(root + 'start?nonce=' + nonce);
+  const cookie = begin.headers.get('set-cookie').split(';')[0];
+  const state = new URL(begin.headers.get('location')).searchParams.get('state');
+  const callback = root + 'callback?code=fixturecode&state=' + state;
+  const access =
+    'head.' +
+    Buffer.from(
+      JSON.stringify({ client_id: client, sub: subject, role: 'authenticated', aal: 'aal1' }),
+    ).toString('base64url') +
+    '.sig';
+  const prior = globalThis.fetch,
+    calls = [];
+  let userRecord;
+  globalThis.fetch = async (input, init) => {
+    const u = new URL(input);
+    calls.push(u.pathname);
+    assert.equal(u.origin, core);
+    assert.equal(init.redirect, 'error');
+    if (u.pathname === '/auth/v1/oauth/token')
+      return Response.json({ access_token: access });
+    assert.equal(init.headers.Authorization, 'Bearer ' + access);
+    assert.equal(init.headers.apikey, key);
+    if (u.pathname === '/auth/v1/logout') {
+      assert.equal(u.search, '?scope=local');
+      return new Response(null, { status: 204 });
+    }
+    if (u.pathname === '/auth/v1/oauth/userinfo')
+      return Response.json({
+        sub: subject,
+        email: 'member@example.invalid',
+        email_verified: true,
+      });
+    if (u.pathname === '/rest/v1/profiles')
+      return Response.json([
+        { id: subject, business_id: 'company-text-id', account_type: 'customer_admin' },
+      ]);
+    assert.equal(u.pathname, '/auth/v1/user');
+    assert.equal(init.credentials, 'omit');
+    assert.equal(init.cache, 'no-store');
+    assert.ok(init.signal instanceof AbortSignal);
+    return userRecord();
+  };
+  const gotrue = (status, code) =>
+    Response.json({ code: status, error_code: code, msg: 'fixture' }, { status });
+  const record = (extra) => () => Response.json({ id: subject, email: 'member@example.invalid', ...extra });
+  try {
+    for (const [label, reply, status] of [
+      // A verified factor of any type: denied with no assertion.
+      ['verified totp', record({ factors: [{ id: 'f1', factor_type: 'totp', status: 'verified' }] }), 403],
+      ['verified phone beside unverified', record({ factors: [{ status: 'unverified' }, { factor_type: 'phone', status: 'verified' }] }), 403],
+      // userinfo accepted the token but /auth/v1/user did not answer with
+      // this user's record: fail closed, no assertion.
+      ['user endpoint refuses OAuth tokens', () => gotrue(403, 'no_authorization'), 503],
+      ['user endpoint 401', () => gotrue(401, 'bad_jwt'), 503],
+      ['user endpoint rate limited', () => gotrue(429, 'over_request_rate_limit'), 503],
+      ['user endpoint outage', () => new Response('down', { status: 500 }), 503],
+      ['user endpoint non-200 success', () => new Response(null, { status: 204 }), 503],
+      ['user endpoint network failure', () => { throw new TypeError('fetch failed'); }, 503],
+      ['user endpoint malformed body', () => new Response('not json', { status: 200 }), 503],
+      ['another user record', () => Response.json({ id: crypto.randomUUID(), factors: [] }), 503],
+      ['malformed factors', record({ factors: { status: 'verified' } }), 503],
+      // No verified factor: the assertion is issued.
+      ['factors omitted', record({}), 200],
+      ['empty factors', record({ factors: [] }), 200],
+      ['unverified factor only', record({ factors: [{ factor_type: 'totp', status: 'unverified' }] }), 200],
+    ]) {
+      userRecord = reply;
+      calls.length = 0;
+      const result = await get(callback, cookie);
+      const html = await result.text();
+      assert.equal(result.status, status, label);
+      assert.deepEqual(
+        calls,
+        [
+          '/auth/v1/oauth/token',
+          '/auth/v1/oauth/userinfo',
+          '/rest/v1/profiles',
+          '/auth/v1/user',
+          '/auth/v1/logout',
+        ],
+        label,
+      );
+      assert.equal(html.includes(access), false, label);
+      if (status !== 200) {
+        assert.doesNotMatch(html, /assertion/, label);
+        if (status === 403) assert.match(html, /two-step verification/, label);
+        continue;
+      }
+      const assertion = html.match(/name="assertion" value="([^"]+)"/)[1];
+      assert.equal((await verifyHandoff(assertion, nonce, publicKey)).userId, subject, label);
     }
   } finally {
     globalThis.fetch = prior;
