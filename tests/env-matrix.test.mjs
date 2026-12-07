@@ -157,17 +157,25 @@ test('the operator checklist names every migration in order and only the documen
   const start = markdown.indexOf('## Go-live checklist');
   const checklist = markdown.slice(start, markdown.indexOf('\n## ', start + 5));
   const listed = [...checklist.matchAll(/`(\d{14}_[a-z0-9_]+)\.sql`/g)].map((m) => m[1]);
-  const expected = [
-    '20261207205000_sso_redemption',
-    '20261208010000_support_v2',
-    '20261208020000_portal_session_sliding',
-    '20261208030000_assistant_limits',
-    '20261208040000_index_publication',
-    '20261208050000_assistant_feedback',
-    '20261208070000_ops',
-  ];
-  // In this order (the numbered list); other files may be named as examples.
-  assert.deepEqual(listed.filter((name) => expected.includes(name)), expected);
+  // Applied to the documentation project before this release. Every other
+  // file in supabase/migrations must be in the checklist, in filename order,
+  // so a migration added by a later merge cannot be skipped at go-live.
+  const alreadyApplied = new Set([
+    '20261207195526_brain',
+    '20261207195529_identity',
+    '20261207195627_tickets',
+    '20261207200307_deployed_index',
+    '20261207200824_membership_tenant_key',
+    '20261207201444_support_owner_binding',
+  ]);
+  const onDisk = readdirSync(join(root, 'supabase/migrations'))
+    .filter((name) => name.endsWith('.sql'))
+    .map((name) => name.slice(0, -4))
+    .sort();
+  for (const name of alreadyApplied) assert.ok(onDisk.includes(name), name + ' is still on disk');
+  const expected = onDisk.filter((name) => !alreadyApplied.has(name));
+  assert.ok(expected.length > 0);
+  assert.deepEqual(listed, expected, 'the go-live checklist lists every unapplied migration once, in filename order');
   assert.match(checklist, /dipqlymqsddvswjvmypk/);
   assert.doesNotMatch(checklist, /jdkwdtpcodpycloktvyy/);
   assert.doesNotMatch(markdown, /\?[^)\s`]*secret=/i, 'never show a secret in a query string');

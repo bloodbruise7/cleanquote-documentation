@@ -104,9 +104,16 @@ Work top to bottom and record what you observed at each step (date, commit, vers
    4. `20261208030000_assistant_limits.sql`
    5. `20261208040000_index_publication.sql`
    6. `20261208050000_assistant_feedback.sql`
-   7. `20261208070000_ops.sql`
+   7. `20261208060000_gap_lifecycle.sql`
+   8. `20261208070000_ops.sql`
+   9. `20261208080000_staff_settings.sql`
+   10. `20261208090200_review_tickets.sql`
+   11. `20261208090300_notification_coalesce.sql`
+   12. `20261208090400_review_assistant_email.sql`
+   13. `20261208090500_review_gaps.sql`
+   14. `20261208100000_ticket_actions.sql`
 
-   If `supabase/migrations` at the release SHA holds any other file the project has not applied (for example `20261208060000_gap_lifecycle.sql`), apply it in its filename position too. With the Supabase CLI: `supabase link --project-ref dipqlymqsddvswjvmypk`, then `supabase migration list --linked` (compare), `supabase db push --linked --dry-run` (must list exactly the files above), then `supabase db push --linked`. Never edit an applied migration; fix forward. Done when `supabase migration list --linked` (or the dashboard's migration history, or the `list_migrations` tool) shows every repository file as applied.
+   Several of these replace a function an earlier one defined (`support_update`, `support_create`, `support_enqueue_recipient`, the notification retry trigger, `support_review_delivery`); the later file holds the current body, so skipping or reordering one leaves an older body live. If `supabase/migrations` at the release SHA holds any other file the project has not applied, apply it in its filename position too. With the Supabase CLI: `supabase link --project-ref dipqlymqsddvswjvmypk`, then `supabase migration list --linked` (compare), `supabase db push --linked --dry-run` (must list exactly the files above), then `supabase db push --linked`. Never edit an applied migration; fix forward. Done when `supabase migration list --linked` (or the dashboard's migration history, or the `list_migrations` tool) shows every repository file as applied.
 3. **Secrets and variables.** `npx wrangler secret list --name cleanquote-documentation` shows names only. It must include `DOCS_SUPABASE_SERVICE_ROLE_KEY`, `CLEANQUOTE_PUBLISHABLE_KEY`, `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `GEMINI_API_KEY`, `SENDGRID_API_KEY`, `CRON_SECRET` and `DOCS_PREVIEW_SECRET` (at least 32 characters). `DOCS_SSO_ENABLED` and `CLEANQUOTE_EMAIL_OTP_ENABLED` stay unset. Add a missing one with `npx wrangler secret put NAME --name cleanquote-documentation` (the value is prompted, never typed into the command line). The committed variables in `wrangler.jsonc` need no action; `PORTAL_LIVE` stays `false` until step 10.
 4. **Workers Builds.** The [Workers Builds settings](#workers-builds-configuration) match the table above (build `npm run build:worker`, deploy `npm run verify && npx wrangler deploy`, branch `main`, non-production builds off, Node 24, root `/`).
 5. **Deploy.** Merge the reviewed PR to `main`. In **Builds**, the build for the release SHA succeeds; `npx wrangler deployments list --name cleanquote-documentation` shows the new version. A fresh browser without preview credentials still gets HTTP 503 with `X-Robots-Tag: noindex` on `https://documentation.thecleanquote.com/`.
@@ -131,7 +138,7 @@ Work top to bottom and record what you observed at each step (date, commit, vers
 8. **Staged walkthrough.** In a normal browser, open `https://documentation.thecleanquote.com/__preview`, enter the preview secret and start the preview ([private preview](#private-preview)). Then, with a controlled customer test account and fictional content only:
    - `/docs` and an article render; the header search and the home search find "Stripe" (static keyword index) and a longer question gets semantic results.
    - Sign in at `/ask` as the test customer; an assistant answer shows a citation that opens the right heading.
-   - Open a ticket from the assistant (Turnstile passes on the docs hostname); the ticket appears under `/support`.
+   - Open a ticket from the assistant (Turnstile passes on the docs hostname); the ticket appears under `/support`. A ticket needs an assistant conversation that may be escalated: the link appears only after the assistant declines (or is unavailable) or after **This didn't help** on an answer. `/support` alone has no new-ticket form.
    - **Owner first sign-in:** the owner signs in at `/admin` with `brandon@thecleanquote.com`. The first owner sign-in binds the owner (`select count(*) from public.support_owner_binding;` returns 1). Check `/admin/settings` recipients, reply to and resolve the test ticket, and open `/admin/status`: deployment shows the release commit and version, the index is `current`, and no required setting is missing.
    - Sign out, then leave the preview at `/__preview` (**Leave preview**). A private window without the cookie still gets the 503.
 9. **Pending notifications.** Everything queued while staged sends on the first live tick. Review counts only, then cancel the rows tied to the walkthrough's test tickets (there is no `created_at`, so select by ticket number):
