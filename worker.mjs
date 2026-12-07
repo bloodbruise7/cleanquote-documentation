@@ -1,6 +1,6 @@
 import app from './.open-next/worker.js';
 import manifest from './.open-next/docs-index.json';
-import { drainIndex } from './lib/brain-index-worker.mjs';
+import { runScheduledIndex } from './lib/brain-index-worker.mjs';
 
 function maintenance() {
   return new Response('CleanQuote Help Center is being prepared for launch.', {
@@ -33,7 +33,11 @@ export default {
     return privateResponse;
   },
   async scheduled(event, env, context) {
-    context.waitUntil(drainIndex(env, manifest, event.scheduledTime));
+    context.waitUntil(
+      runScheduledIndex(env, manifest, event.scheduledTime, undefined, (entry) =>
+        console.log(JSON.stringify(entry)),
+      ),
+    );
     if (!env.CRON_SECRET || !env.SENDGRID_API_KEY || env.PORTAL_LIVE !== 'true')
       return;
     const request = new Request(env.DOCS_ORIGIN + '/api/tickets/drain', {

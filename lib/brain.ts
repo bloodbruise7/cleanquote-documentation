@@ -1,7 +1,7 @@
 import { headers } from 'next/headers';
 import 'server-only';
 import { docsDb } from './db';
-import { embed, gemini } from './brain-gemini';
+import { EMBEDDING_INPUT_FORMAT, embed, gemini } from './brain-gemini';
 import {
   answer as runAnswer,
   type Match,
@@ -35,7 +35,8 @@ export async function matches(
   const rows: Match[] = await rpc('docs_match_deployed', {
     content_hash: manifestHash,
     model_name: process.env.GEMINI_EMBEDDING_MODEL,
-    query_vector: await embed(query),
+    query_vector: await embed({ kind: 'query', purpose, text: query }),
+    input_format: EMBEDDING_INPUT_FORMAT,
   });
   return rows.filter(
     (row) =>
