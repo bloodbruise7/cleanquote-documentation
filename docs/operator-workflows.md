@@ -43,9 +43,28 @@ Avoid re-embedding the corpus to test index health. Compare the intended deploym
 
 ## Documentation gap to published guide
 
-Low-confidence responses, negative feedback, escalations and flagged resolved tickets feed the private review queue. Staff inspect the original private evidence, write a new generalized question and verify commit-pinned product references. They may dismiss an inappropriate gap. A scoped documentation agent can claim an approved item, inspect the permitted evidence, open a public-facing MDX pull request and record the PR URL. Staff confirm publication after the article is available on the deployed site. The PR receipt, public article and queue status answer different questions during handoff.
+Low-confidence responses (with `top_score` and `decline_kind`), negative feedback, escalations and flagged resolved tickets feed the private review queue at `/admin/doc-gaps`. Any verified staff member can triage by stage, filter by reason or decline kind, inspect conversation previews and related items, save internal-only triage notes, dismiss inappropriate or duplicate gaps, and confirm publication after merge. Approving a gap for a coding agent, revoking an unclaimed approval, and reopening a gap whose PR was closed without merging are restricted to the **bound support owner** (`support_owner_binding`). A blocking server-side sanitization guard (`lib/gap-sanitize.ts`) runs both on approval and before any claimed gap leaves `/api/ai/gaps`, blocking emails, URLs/domains, UUIDs, phone numbers, 5+ digit runs, addresses, tokens, account identifiers, and verbatim conversation/ticket overlap.
 
-Use the [staff and documentation-agent procedure](documentation-gap-workflow.md) for exact CLI commands, lease handling and completion criteria. The CLI targets the authenticated queue endpoint and takes its origin and token from the private environment. The outer private-preview gate still applies during the staged phase. An unmodified queue client sends its scoped bearer token only. An authorized staged test needs the preview header on that same docs-origin request as well. Never put the preview or lease token in a PR.
+### Registering the agent MCP server with T3 Code
+
+Use the zero-dependency stdio MCP server (`scripts/doc-gaps-mcp.mjs`, Node built-ins only) so `DOCS_GAP_AGENT_TOKEN` stays in the server process environment and never enters the agent's shell or repo files. The server calls only `/api/ai/gaps` on `DOCS_ORIGIN` — never Supabase directly and never production CleanQuote. Register it in T3 Code with `t3_mcp_server_update` (use placeholder values here; supply real secrets only in the private T3 Code MCP server environment):
+
+```json
+{
+  "name": "cleanquote-doc-gaps",
+  "transport": "stdio",
+  "command": "node",
+  "args": ["scripts/doc-gaps-mcp.mjs"],
+  "env": {
+    "DOCS_ORIGIN": "https://documentation.thecleanquote.com",
+    "DOCS_GAP_AGENT_TOKEN": "<32+-char-scoped-worker-secret>",
+    "DOCS_PREVIEW_SECRET": "<optional-preview-secret-only-while-staged>",
+    "CLEANQUOTE_APP_CHECKOUT": "<path-to-readonly-cleanquote-checkout>"
+  }
+}
+```
+
+When `DOCS_PREVIEW_SECRET` is set, the client (`scripts/gap-client.mjs`, shared by the MCP server and `scripts/brain-gaps.mjs`) sends `X-Docs-Preview` automatically during the staged phase; remove `DOCS_PREVIEW_SECRET` once `PORTAL_LIVE=true`. Never put any token, preview secret, or private staff context into a PR. See [documentation-gap-workflow.md](documentation-gap-workflow.md) for the full state machine, token rotation, and closed-PR recovery, and [agent-doc-batch.md](agent-doc-batch.md) for the ready-to-paste T3 batch prompt.
 
 ## Verify safely
 

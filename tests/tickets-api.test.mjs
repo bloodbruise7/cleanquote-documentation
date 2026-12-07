@@ -852,6 +852,7 @@ test('create enforces Turnstile configuration and verification, and binds p_tena
 
 test('POST /api/tickets/gaps requires same-origin, verified staff, urlencoded form, size limit, and binds p_agent from session', async () => {
   let staffRows = [];
+  let ownerBindings = [];
   const rpcCalls = [];
 
   globalThis.fetch = async (input, init) => {
@@ -859,6 +860,12 @@ test('POST /api/tickets/gaps requires same-origin, verified staff, urlencoded fo
     assert.equal(url.origin, TEST_DOCS_SUPABASE_URL);
     if (url.pathname === '/rest/v1/support_staff') {
       return Response.json(staffRows);
+    }
+    if (url.pathname === '/rest/v1/support_owner_binding') {
+      return Response.json(ownerBindings);
+    }
+    if (url.pathname === '/rest/v1/doc_gaps') {
+      return Response.json([{ id: gapId, conversation_id: null, ticket_id: null }]);
     }
     if (url.pathname === '/rest/v1/rpc/support_review_gap') {
       rpcCalls.push(JSON.parse(init.body));
@@ -957,20 +964,20 @@ test('POST /api/tickets/gaps requires same-origin, verified staff, urlencoded fo
     413,
   );
 
-  // Invalid approve (email in question) -> error=invalid, no RPC
-  const piiApprove = await gapsRoute.POST(
+  // Agent cannot approve (owner-only) -> error=forbidden, no RPC
+  const agentApprove = await gapsRoute.POST(
     formRequest('/api/tickets/gaps', {
       gap: gapId,
       action: 'approve',
       reviewed: 'on',
-      question: 'Why did customer@alpha.example.invalid see an error?',
+      question: 'How do I export a monthly invoice summary as PDF?',
       refs: '0123456789abcdef0123456789abcdef01234567:lib/billing.ts',
     }),
   );
-  assert.equal(piiApprove.status, 303);
+  assert.equal(agentApprove.status, 303);
   assert.equal(
-    piiApprove.headers.get('location'),
-    `${TEST_DOCS_ORIGIN}/admin/doc-gaps?gap=${gapId}&error=invalid`,
+    agentApprove.headers.get('location'),
+    `${TEST_DOCS_ORIGIN}/admin/doc-gaps?gap=${gapId}&error=forbidden`,
   );
 
   // Invalid published (unknown article) -> error=invalid, no RPC
@@ -1010,9 +1017,36 @@ test('POST /api/tickets/gaps requires same-origin, verified staff, urlencoded fo
     p_question: '',
     p_refs: [],
     p_article: null,
+    p_notes: null,
   });
 
-  // Valid approve -> calls support_review_gap with p_agent from session and deduplicated pinned refs.
+  // Bound owner: invalid approve (email in question) -> error=private_content, no RPC
+  authStub.setIdentity(ownerUser);
+  staffRows = [
+    {
+      user_id: ownerUser.userId,
+      email: ownerUser.email,
+      role: 'owner',
+      receive_ticket_emails: true,
+    },
+  ];
+  ownerBindings = [{ user_id: ownerUser.userId }];
+  const piiApprove = await gapsRoute.POST(
+    formRequest('/api/tickets/gaps', {
+      gap: gapId,
+      action: 'approve',
+      reviewed: 'on',
+      question: 'Why did customer@alpha.example.invalid see an error?',
+      refs: '0123456789abcdef0123456789abcdef01234567:lib/billing.ts',
+    }),
+  );
+  assert.equal(piiApprove.status, 303);
+  assert.equal(
+    piiApprove.headers.get('location'),
+    `${TEST_DOCS_ORIGIN}/admin/doc-gaps?gap=${gapId}&error=private_content&category=email`,
+  );
+
+  // Valid approve by bound owner -> calls support_review_gap with p_agent from session and deduplicated pinned refs.
   const pinnedRef = '0123456789abcdef0123456789abcdef01234567:lib/billing.ts';
   const okApprove = await gapsRoute.POST(
     formRequest('/api/tickets/gaps', {
@@ -1030,15 +1064,25 @@ test('POST /api/tickets/gaps requires same-origin, verified staff, urlencoded fo
     `${TEST_DOCS_ORIGIN}/admin/doc-gaps`,
   );
   assert.deepEqual(rpcCalls[1], {
-    p_agent: agentUser.userId,
+    p_agent: ownerUser.userId,
     p_gap: gapId,
     p_action: 'approve',
     p_question: 'How do I export a monthly invoice summary as PDF?',
     p_refs: [pinnedRef],
     p_article: null,
+    p_notes: null,
   });
 
   // Valid published -> passes article path and binds p_agent from session.
+  authStub.setIdentity(agentUser);
+  staffRows = [
+    {
+      user_id: agentUser.userId,
+      email: agentUser.email,
+      role: 'agent',
+      receive_ticket_emails: true,
+    },
+  ];
   const okPublished = await gapsRoute.POST(
     formRequest('/api/tickets/gaps', {
       gap: gapId,

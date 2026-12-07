@@ -176,6 +176,10 @@
     form[action='/auth/logout'] button,
     button[value='remove'],
     button[value='ignore'],
+    button[value='ignore_related'],
+    button[value='revoke'],
+    button[value='reopen'],
+    button[value='note'],
     .portal-turn button
   ) {
   background: white;
@@ -187,6 +191,10 @@
     form[action='/auth/logout'] button,
     button[value='remove'],
     button[value='ignore'],
+    button[value='ignore_related'],
+    button[value='revoke'],
+    button[value='reopen'],
+    button[value='note'],
     .portal-turn button
   ):hover:not(:disabled) {
   background: #eff4f8;
@@ -246,6 +254,114 @@
 }
 .portal-ask form[action='/auth/logout'] {
   margin-top: 1.25rem;
+}
+.portal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block: 0.9rem 0.25rem;
+}
+.portal-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.35rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--portal-line);
+  border-radius: 999px;
+  background: white;
+  color: var(--navy, #003366);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.portal-tab:hover {
+  background: #eff4f8;
+}
+.portal-tab-active {
+  background: var(--navy, #003366);
+  border-color: var(--navy, #003366);
+  color: white;
+}
+.portal-tab-active:hover {
+  background: #064579;
+}
+.portal-tab-count {
+  display: inline-block;
+  min-width: 1.45rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: #eff4f8;
+  color: var(--navy, #003366);
+  font-size: 0.78rem;
+  text-align: center;
+}
+.portal-tab-active .portal-tab-count {
+  background: #ffffff26;
+  color: white;
+}
+.portal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+  font-size: 0.85rem;
+}
+.portal-badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--portal-line);
+  border-radius: 999px;
+  background: #f5f8fb;
+  color: var(--navy, #003366);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.portal-badge-related {
+  border-color: #f3c892;
+  background: #fff4e5;
+  color: #7c3b00;
+}
+.portal-preview {
+  font-size: 0.92rem;
+  color: var(--ink, #16233a);
+  margin-top: 0.3rem;
+}
+.portal-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.5rem 1.25rem;
+  margin-block: 0.9rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--portal-line);
+  border-radius: 0.65rem;
+  background: #fbfcfd;
+}
+.portal-details dt {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--portal-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.portal-details dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink, #16233a);
+}
+.portal-section {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--portal-line);
+}
+.portal-refs {
+  margin: 0.4rem 0 0;
+  padding-left: 1.15rem;
+}
+.portal-refs li {
+  padding-block: 0.2rem;
+  border-bottom: 0;
+  font-size: 0.86rem;
 }
 @media (max-width: 35rem) {
   .cq-portal {
