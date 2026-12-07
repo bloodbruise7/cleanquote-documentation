@@ -48,9 +48,9 @@ It is a standalone Next.js application on one Cloudflare Worker with its own Sup
 
 **State on December 7, 2026** (a snapshot; [read the current state](#read-the-current-state-without-changing-anything) before you rely on it):
 
-- The build is on `build/support-portal`, with [PR #1](https://github.com/bloodbruise7/cleanquote-documentation/pull/1) into `main`. The PR had not been merged, so Workers Builds had not deployed this build from `main`.
-- The Worker and the custom domain exist. The committed `PORTAL_LIVE` is `"false"`, so the public gets an HTTP 503 with `noindex`.
-- The first six migrations are applied to the documentation project. Thirteen more are waiting ([go-live step 2](docs/operator-release.md#go-live-checklist)).
+- The build is merged to `main` ([PR #1](https://github.com/bloodbruise7/cleanquote-documentation/pull/1)) and Workers Builds deploys it.
+- The owner opened the site on December 7, 2026: the committed `PORTAL_LIVE` is `"true"`. To close it again, see [rollback](docs/operator-release.md#go-live-checklist) (step 12).
+- All 20 migrations are applied to the documentation project ([go-live step 2](docs/operator-release.md#go-live-checklist)).
 - 8 guides plus a getting-started index are in source.
 - The single sign-on bridge is built and switched off.
 - Going live follows the [go-live checklist](docs/operator-release.md#go-live-checklist), with the owner's approval at each outward step.
@@ -421,7 +421,10 @@ More symptoms (login loops, missing ticket form, missing alerts, agent claim err
 
 Also tracked, with how to reverse each decision, in [docs/decisions.md](docs/decisions.md#open-items).
 
-- **Credentials to rotate** (names only): the Cloudflare API token used for Workers Builds (it has Workers Routes Write on the zone), the documentation operator token (prefix `cq_op_`), and the SendGrid key named "CleanQuote Documentation". The rotation steps for runtime secrets are in [rotate a secret](docs/operator-release.md#rotate-a-secret).
+- **Credentials** (names only):
+  - The Workers Builds API token was replaced on December 7, 2026 by "cleanquote-documentation build token (2026-12-07)"; the old one had already been deleted or rolled.
+  - The Worker's `SENDGRID_API_KEY` is now a mail-send-only key, "CleanQuote Help Center (mail send only, 2026-12-07)". The old "CleanQuote Documentation" key still exists in SendGrid, unused; delete it to finish that rotation.
+  - The documentation operator token (prefix `cq_op_`) still needs rotating. The rotation steps for runtime secrets are in [rotate a secret](docs/operator-release.md#rotate-a-secret).
 - **Cloudflare plan:** confirm Workers Paid. The Free plan's 10 ms CPU limit won't run OpenNext. Also confirm the Workers Builds commands match [the expected settings](docs/operator-release.md#workers-builds-configuration).
 - **Similarity cutoff:** it stays 0.55 until `node scripts/brain-eval.mjs` runs with a real key. That is an operator task needing owner approval.
 - **`platform_admin`:** it is admitted like `ultimate_super_admin`. If the owner wants only `ultimate_super_admin`, remove `platform_admin` from `tenantRoles` and `platformRoles` in [lib/auth-membership.ts](lib/auth-membership.ts) and from `roles` in [lib/auth-sso.ts](lib/auth-sso.ts), then update the tests.

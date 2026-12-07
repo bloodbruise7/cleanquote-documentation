@@ -270,6 +270,16 @@ All entries below date from the launch build on 2026-12-07, when an orchestrator
 - **Consequences.** The go-live flip is a PR. Rollback is a revert or a Worker version rollback.
 - **How to reverse.** Revert the `PORTAL_LIVE` commit.
 
+### 2026-12-07: Site opened (PORTAL_LIVE=true)
+
+- **Context.** After the build deployed gated, the owner asked to make documentation.thecleanquote.com live and sign in there.
+- **Decision.** `PORTAL_LIVE` is committed as `"true"`. The staged walkthrough (go-live step 8) happens on the live site instead of behind the preview cookie.
+- **Consequences.**
+  - The public sees the guides; sign-in, the assistant and tickets are open to CleanQuote business members.
+  - The scheduler sends ticket email. No ticket or notification existed at the flip.
+  - The owner binding happens at the owner's first `/admin` sign-in.
+- **How to reverse.** Revert the change in a pull request, or roll back under **Deployments** in an emergency ([go-live step 12](operator-release.md#go-live-checklist)).
+
 ### 2026-12-07: Admin surfaces
 
 - **Context.** The blueprint had `/admin`, `/admin/tickets`, `/admin/settings` and `/admin/doc-gaps`, protected by checking the session email.
@@ -314,7 +324,7 @@ Each needs the owner or an operator. None blocks the code from being merged.
 | Direct tickets | The handoff notes say tickets can be opened directly; the code requires an assistant conversation (see [Tickets start from the assistant](#2026-12-07-tickets-start-from-the-assistant)). An unavailable assistant still saves a declined turn that can escalate, so outages do not block support. The one dead end: once a business reaches its 150 assistant messages for the UTC day, a member with no escalatable conversation that day cannot open a ticket until the next day. | Owner confirms which is wanted. If direct tickets are wanted, file a spec. |
 | `platform_admin` admission | It is admitted like `ultimate_super_admin`; the owner may want only `ultimate_super_admin`. | If so, remove `platform_admin` from `tenantRoles` and `platformRoles` in [lib/auth-membership.ts](../lib/auth-membership.ts) and from `roles` in [lib/auth-sso.ts](../lib/auth-sso.ts), and update the tests. |
 | Similarity cutoff | 0.55 is provisional. | Operator runs `node scripts/brain-eval.mjs` with a real key (owner approval), then decides. |
-| Credential rotation | The Cloudflare API token used for Workers Builds (it has Workers Routes Write on the zone), the documentation operator token (prefix `cq_op_`) and the SendGrid key "CleanQuote Documentation" were handled during the build. | Owner rotates them. Steps for runtime secrets are in [rotate a secret](operator-release.md#rotate-a-secret). |
+| Credential rotation | Done on December 7, 2026: a new Workers Builds token, and a new mail-send-only SendGrid key on the Worker. Still open: delete the old SendGrid key "CleanQuote Documentation", and rotate the documentation operator token (prefix `cq_op_`). | Owner. Steps for runtime secrets are in [rotate a secret](operator-release.md#rotate-a-secret). |
 | Workers plan and build settings | The Free plan's 10 ms CPU limit won't run OpenNext; the Workers Builds settings are "pending operator check". | Confirm Workers Paid and the [Workers Builds settings](operator-release.md#workers-builds-configuration). |
 | npm install scripts | npm 11 warns that `esbuild` and `workerd` scripts are not covered by `allowScripts`. | If a Workers Builds install fails, approve them in a PR. |
 | Rate-limit namespaces | `41001` and `41002` are account-wide. | Confirm no other Worker in the account uses them. |
