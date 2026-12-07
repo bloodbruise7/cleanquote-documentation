@@ -32,6 +32,30 @@
   "triggers": {
     "crons": ["*/5 * * * *"],
   },
+  // The Worker stamps this version's id into X-Docs-Version for /admin/status.
+  "version_metadata": {
+    "binding": "CF_VERSION_METADATA",
+  },
+  // Per-client limits keyed by a SHA-256 of the client network (never the raw
+  // address): anonymous semantic search (on top of the global database budget)
+  // and preview-form attempts. namespace_id is account-wide; keep these unique.
+  "ratelimits": [
+    {
+      "name": "SEMANTIC_RATE_LIMITER",
+      "namespace_id": "41001",
+      "simple": { "limit": 20, "period": 60 },
+    },
+    {
+      "name": "PREVIEW_RATE_LIMITER",
+      "namespace_id": "41002",
+      "simple": { "limit": 5, "period": 60 },
+    },
+  ],
+  // Deploys (including Workers Builds) keep dashboard-set plaintext variables
+  // that are not listed below. Variables listed below always win, so
+  // PORTAL_LIVE changes only through a reviewed commit. Secrets are never
+  // touched by a deploy. See docs/operator-release.md#portal-environment-matrix.
+  "keep_vars": true,
   "vars": {
     "DOCS_ORIGIN": "https://documentation.thecleanquote.com",
     "DOCS_SUPABASE_URL": "https://dipqlymqsddvswjvmypk.supabase.co",

@@ -1,36 +1,21 @@
 import app from './.open-next/worker.js';
 import manifest from './.open-next/docs-index.json';
 import { runScheduledIndex } from './lib/brain-index-worker.mjs';
-
-function maintenance() {
-  return new Response('CleanQuote Help Center is being prepared for launch.', {
-    status: 503,
-    headers: {
-      'Cache-Control': 'no-store',
-      'Retry-After': '3600',
-      'X-Robots-Tag': 'noindex',
-    },
-  });
-}
+import { decorate, gate, isStaged } from './lib/launch-gate.mjs';
+import { isRetentionSlot, runScheduledRetention } from './lib/ops-retention.mjs';
 
 export default {
+  // The launch gate and security headers live in lib/launch-gate.mjs.
   async fetch(request, env, context) {
-    const staged = env.PORTAL_LIVE !== 'true';
-    if (
-      staged &&
-      (!env.DOCS_PREVIEW_SECRET ||
-        request.headers.get('X-Docs-Preview') !== env.DOCS_PREVIEW_SECRET)
-    )
-      return maintenance();
-    const forwarded = new Request(request);
-    forwarded.headers.delete('X-Docs-Preview');
-    forwarded.headers.set('X-Docs-Manifest', manifest.hash);
-    const response = await app.fetch(forwarded, env, context);
-    if (!staged) return response;
-    const privateResponse = new Response(response.body, response);
-    privateResponse.headers.set('Cache-Control', 'private, no-store');
-    privateResponse.headers.set('X-Robots-Tag', 'noindex');
-    return privateResponse;
+    const staged = isStaged(env);
+    const admitted = await gate(request, env, manifest.hash, {
+      build: manifest.build?.commit,
+    });
+    const response =
+      admitted instanceof Response
+        ? admitted
+        : await app.fetch(admitted, env, context);
+    return decorate(response, staged);
   },
   async scheduled(event, env, context) {
     context.waitUntil(
@@ -38,6 +23,8 @@ export default {
         console.log(JSON.stringify(entry)),
       ),
     );
+    if (isRetentionSlot(event.scheduledTime))
+      context.waitUntil(runScheduledRetention(env));
     if (!env.CRON_SECRET || !env.SENDGRID_API_KEY || env.PORTAL_LIVE !== 'true')
       return;
     const request = new Request(env.DOCS_ORIGIN + '/api/tickets/drain', {

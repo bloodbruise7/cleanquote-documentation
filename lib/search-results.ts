@@ -3,6 +3,8 @@ export const SEMANTIC_MIN_QUERY_LENGTH = 3;
 export const SEMANTIC_MIN_WORDS = 3;
 export const SEMANTIC_DEBOUNCE_MS = 600;
 export const ASK_SIGN_IN_NOTE = 'Requires your CleanQuote account sign-in';
+/** The static keyword index exported by app/api/search/route.ts. */
+export const KEYWORD_INDEX_URL = '/api/search';
 
 export type KeywordSearchRow = {
   id?: string;

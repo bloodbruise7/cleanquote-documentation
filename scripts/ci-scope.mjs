@@ -26,6 +26,13 @@ export function classifyFiles(files) {
       continue;
     }
 
+    // tests/env-matrix.test.mjs checks the release runbook against the code,
+    // so editing it runs the app suite (Workers Builds runs it before deploy).
+    if (file === 'docs/operator-release.md') {
+      flags.app = true;
+      continue;
+    }
+
     // Operator / repository Markdown docs do not require app, SQL, or SSO builds.
     if (file === 'README.md' || /^docs\/.*\.md$/i.test(file)) {
       continue;
