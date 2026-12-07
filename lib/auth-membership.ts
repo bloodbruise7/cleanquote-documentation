@@ -58,6 +58,20 @@ export type Membership = {
   email: string;
   accountType: string;
 };
+// Only a definitive answer about this token's identity denies a sign-in: 401
+// (invalid token) or 403 session_not_found / user_not_found (the session or
+// user is gone). Every other refusal, such as 403 no_authorization, a rate
+// limit or an unexpected 4xx, means CleanQuote Auth could not answer, so the
+// caller reports "temporarily unavailable" rather than "not eligible". Reads
+// both the legacy (error_code) and 2024-01-01 (code) GoTrue error bodies.
+async function identityRejected(response: Response): Promise<boolean> {
+  if (response.status === 401) return true;
+  if (response.status !== 403) return false;
+  const body = await response.json().catch(() => null);
+  const code =
+    typeof body?.error_code === 'string' ? body.error_code : body?.code;
+  return code === 'session_not_found' || code === 'user_not_found';
+}
 export async function verifiedMembership(
   token: string,
   key: string,
@@ -78,8 +92,10 @@ export async function verifiedMembership(
       signal: AbortSignal.timeout(8000),
     });
   const auth = await get(new URL('/auth/v1/user', coreOrigin));
-  if (auth.status === 401 || auth.status === 403) return null;
-  if (!auth.ok) throw new Error('Identity service unavailable.');
+  if (!auth.ok) {
+    if (await identityRejected(auth)) return null;
+    throw new Error('Identity service unavailable.');
+  }
   const user = await auth.json();
   if (
     typeof user.id !== 'string' ||
@@ -102,6 +118,74 @@ export async function verifiedMembership(
       claims.aal !== 'aal2')
   )
     return null;
+  return profileMembership(get, user);
+}
+
+// OAuth 2.1 server access tokens (the app-origin SSO bridge, sso/worker.mjs).
+// CleanQuote Auth serves /auth/v1/user to OAuth-client tokens only as a
+// temporary exception, so this path asks the standard OIDC userinfo endpoint,
+// which verifies the token, and takes role, is_anonymous and client_id from
+// the claims of that same verified token. OAuth-server tokens are always aal1,
+// so this path cannot see second factors: the consent page refuses accounts
+// with a verified factor before approving (see docs/portal-sign-in.md).
+export async function verifiedOAuthMembership(
+  token: string,
+  key: string,
+  clientId: string,
+): Promise<Membership | null> {
+  if (
+    !publicApiKey(key) ||
+    !uuid.test(clientId) ||
+    token.length > 16384 ||
+    !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(token)
+  )
+    return null;
+  let claims;
+  try {
+    claims = JSON.parse(
+      Buffer.from(token.split('.')[1], 'base64url').toString(),
+    );
+  } catch {
+    return null;
+  }
+  if (
+    claims?.client_id !== clientId ||
+    claims.role !== 'authenticated' ||
+    claims.is_anonymous === true ||
+    typeof claims.sub !== 'string' ||
+    !uuid.test(claims.sub)
+  )
+    return null;
+  const headers = { apikey: key, Authorization: 'Bearer ' + token };
+  const get = (url: URL) =>
+    fetch(url, {
+      headers,
+      cache: 'no-store',
+      credentials: 'omit',
+      redirect: 'error',
+      signal: AbortSignal.timeout(8000),
+    });
+  const info = await get(new URL('/auth/v1/oauth/userinfo', coreOrigin));
+  if (!info.ok) {
+    if (await identityRejected(info)) return null;
+    throw new Error('Identity service unavailable.');
+  }
+  const user = await info.json();
+  if (
+    user?.sub !== claims.sub ||
+    user.email_verified !== true ||
+    typeof user.email !== 'string' ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(user.email)
+  )
+    return null;
+  return profileMembership(get, { id: claims.sub, email: user.email });
+}
+
+// The caller-scoped business membership read shared by both sign-in paths.
+async function profileMembership(
+  get: (url: URL) => Promise<Response>,
+  user: { id: string; email: string },
+): Promise<Membership | null> {
   const url = new URL('/rest/v1/profiles', coreOrigin);
   url.search = new URLSearchParams({
     select: 'id,business_id,account_type',

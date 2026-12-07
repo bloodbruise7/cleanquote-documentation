@@ -27,11 +27,16 @@ export async function POST(request: NextRequest) {
     return error(400, 'Request body must be empty.');
   }
   const nonce = request.cookies.get(nonceCookie)?.value;
-  if (!nonce || !/^[A-Za-z0-9_-]{43}$/.test(nonce))
-    return error(403, 'Start sign-in again.');
   const match = /^Bearer ([\w.-]+)$/.exec(
     request.headers.get('authorization') ?? '',
   );
+  if (!nonce || !/^[A-Za-z0-9_-]{43}$/.test(nonce)) {
+    // The password grant already created a CleanQuote session for this
+    // token. End it (scope=local) before asking the browser to start again.
+    const key = publicApiKey(process.env.CLEANQUOTE_PUBLISHABLE_KEY);
+    if (match && key) await revokeCoreSession(match[1], key);
+    return error(403, 'Start sign-in again.');
+  }
   if (!match) return error(401, 'CleanQuote sign-in is required.');
   const key = publicApiKey(process.env.CLEANQUOTE_PUBLISHABLE_KEY);
   if (!key) return error(503, 'Sign-in unavailable.');
