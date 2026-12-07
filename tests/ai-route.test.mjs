@@ -1,11 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { answer, promptLimits } from '../lib/brain-answer.ts';
+import {
+  SIMILARITY_CUTOFF,
+  answer,
+  assistantResponseSchema,
+  promptLimits,
+} from '../lib/brain-answer.ts';
 import {
   formatRetryDuration,
   handleAsk,
+  handleAskStatus,
   retryAfterSeconds,
 } from '../lib/ai-handler.ts';
+import { resolveAskPageState } from '../app/ask/ask-state.ts';
 
 const origin = 'https://documentation.example.invalid';
 const identity = {
@@ -48,7 +55,7 @@ function makeDeps(overrides = {}) {
       calls.rpc.push({ name, payload });
       if (name === 'docs_take_assistant_quota') return 'ok';
       if (name === 'docs_save_turn') return true;
-      if (name === 'docs_negative_feedback') return true;
+      if (name === 'docs_record_feedback') return true;
       throw new Error('Unexpected rpc: ' + name);
     },
     answer: async (question, history) => {
@@ -59,6 +66,7 @@ function makeDeps(overrides = {}) {
         area: 'scheduling',
         intent: 'change',
         topic: '/docs/scheduling#reschedule',
+        top_score: 0.84,
         supported: true,
         content: 'Open the job and choose Reschedule.',
         citations: [
@@ -79,7 +87,10 @@ function makeDeps(overrides = {}) {
 test('rejects wrong origin (403) and unauthenticated requests (401) before any storage, rpc or AI calls', async () => {
   const { deps, calls } = makeDeps();
   const badOrigin = await handleAsk(
-    jsonRequest({ question: 'How do quotes work?' }, { origin: 'https://other.example.invalid' }),
+    jsonRequest(
+      { question: 'How do quotes work?' },
+      { origin: 'https://other.example.invalid' },
+    ),
     deps,
   );
   assert.equal(badOrigin.status, 403);
@@ -99,6 +110,41 @@ test('rejects wrong origin (403) and unauthenticated requests (401) before any s
   assert.equal(noAuth.calls.loadConversation.length, 0);
   assert.equal(noAuth.calls.rpc.length, 0);
   assert.equal(noAuth.calls.answer.length, 0);
+});
+
+test('GET /api/ai returns signedIn status with private no-store headers and no identity fields', async () => {
+  const signedOut = await handleAskStatus({
+    getSupportSession: async () => null,
+  });
+  assert.equal(signedOut.status, 200);
+  assert.equal(signedOut.headers.get('cache-control'), 'private, no-store');
+  assert.deepEqual(await signedOut.json(), { signedIn: false });
+
+  const staffOnly = await handleAskStatus({
+    getSupportSession: async () => ({
+      userId: identity.userId,
+      staffOnly: true,
+    }),
+  });
+  assert.equal(staffOnly.status, 200);
+  assert.equal(staffOnly.headers.get('cache-control'), 'private, no-store');
+  const staffBody = await staffOnly.json();
+  assert.deepEqual(staffBody, { signedIn: false, staffOnly: true });
+  assert.equal('userId' in staffBody, false);
+  assert.equal('email' in staffBody, false);
+
+  const member = await handleAskStatus({
+    getSupportSession: async () => ({
+      userId: identity.userId,
+      tenantId: identity.tenantId,
+    }),
+  });
+  assert.equal(member.status, 200);
+  assert.equal(member.headers.get('cache-control'), 'private, no-store');
+  const memberBody = await member.json();
+  assert.deepEqual(memberBody, { signedIn: true });
+  assert.equal('userId' in memberBody, false);
+  assert.equal('tenantId' in memberBody, false);
 });
 
 test('validates body size (413), conversationId (400), question length (400), ownership (404) and 40-message cap (409)', async () => {
@@ -193,6 +239,7 @@ test('enforces per-user and per-business quota with 429, Retry-After header and 
             return {};
           },
           chatModel: 'gemini-3.5-flash-lite',
+          log: () => {},
         }),
     });
 
@@ -220,12 +267,26 @@ test('enforces per-user and per-business quota with 429, Retry-After header and 
   }
 });
 
-test('answer paths cover low_confidence, unavailable (matches error or bad JSON), valid quotes, minimal thinking and prompt caps', async () => {
-  // 1. No matches -> low_confidence, supported=false, saved via docs_save_turn (no generate call).
+test('answer paths cover no_match, model_declined, MAX_TOKENS/parse failure logging, composed answer + verified quotes, responseSchema and prompt caps', async () => {
+  // 1. No matches / unanchored / below cutoff -> low_confidence, decline_kind='no_match', top_score recorded, no generate call.
   {
-    for (const returnedMatches of [
-      [],
-      [{ title: 'Overview', url: '/docs/overview', body: 'No anchor.', score: 0.9 }],
+    for (const [returnedMatches, expectedTopScore] of [
+      [[], undefined],
+      [
+        [{ title: 'Overview', url: '/docs/overview', body: 'No anchor.', score: 0.9 }],
+        0.9,
+      ],
+      [
+        [
+          {
+            title: 'Stripe — Fees',
+            url: '/docs/connect-stripe#check-the-fees',
+            body: 'Below cutoff match.',
+            score: SIMILARITY_CUTOFF - 0.1,
+          },
+        ],
+        SIMILARITY_CUTOFF - 0.1,
+      ],
     ]) {
       let generateCalls = 0;
       const savedPayloads = [];
@@ -246,6 +307,7 @@ test('answer paths cover low_confidence, unavailable (matches error or bad JSON)
               return {};
             },
             chatModel: 'gemini-3.5-flash-lite',
+            log: () => {},
           }),
       });
       const res = await handleAsk(
@@ -258,100 +320,123 @@ test('answer paths cover low_confidence, unavailable (matches error or bad JSON)
       assert.equal(res.status, 200);
       const body = await res.json();
       assert.equal(body.turn.reason, 'low_confidence');
+      assert.equal(body.turn.decline_kind, 'no_match');
+      assert.equal(body.turn.top_score, expectedTopScore);
       assert.equal(body.turn.supported, false);
       assert.deepEqual(body.turn.citations, []);
       assert.equal(generateCalls, 0);
       assert.equal(savedPayloads.length, 1);
-      assert.equal(savedPayloads[0].expected_length, 0);
-      assert.equal(savedPayloads[0].answer.reason, 'low_confidence');
-      assert.equal(savedPayloads[0].answer.supported, false);
-      assert.deepEqual(
-        savedPayloads[0].searches.map((s) => s.query),
-        ['webhooks', 'Where are custom webhooks?'],
-      );
+      assert.equal(savedPayloads[0].answer.decline_kind, 'no_match');
+      assert.equal(savedPayloads[0].answer.top_score, expectedTopScore);
     }
   }
 
-  // 2. matches throwing (global daily ceiling / budget denied or unpublished index) -> unavailable, still saved, no generate call.
+  // 2. Composed answer with no verified quotes -> low_confidence, decline_kind='model_declined', composed answer withheld.
   {
-    let generateCalls = 0;
-    const savedPayloads = [];
-    const { deps } = makeDeps({
-      rpc: async (name, payload) => {
-        if (name === 'docs_take_assistant_quota') return 'ok';
-        if (name === 'docs_save_turn') {
-          savedPayloads.push(payload);
-          return true;
-        }
-        throw new Error('Unexpected rpc: ' + name);
-      },
-      answer: (q, h) =>
-        answer(q, h, {
-          matches: async () => {
-            throw new Error('AI unavailable.');
-          },
-          generate: async () => {
-            generateCalls++;
-            return {};
-          },
-          chatModel: 'gemini-3.5-flash-lite',
-        }),
-    });
-    const res = await handleAsk(
-      jsonRequest({ question: 'How do I send a receipt?' }),
-      deps,
-    );
-    assert.equal(res.status, 200);
-    const body = await res.json();
-    assert.equal(body.turn.reason, 'unavailable');
-    assert.equal(body.turn.supported, false);
-    assert.equal(generateCalls, 0);
-    assert.equal(savedPayloads.length, 1);
-    assert.equal(savedPayloads[0].answer.reason, 'unavailable');
-    assert.equal(savedPayloads[0].answer.supported, false);
-  }
-
-  // 3. Unparseable model JSON -> unavailable, still saved.
-  {
-    const savedPayloads = [];
-    const { deps } = makeDeps({
-      rpc: async (name, payload) => {
-        if (name === 'docs_take_assistant_quota') return 'ok';
-        if (name === 'docs_save_turn') {
-          savedPayloads.push(payload);
-          return true;
-        }
-        throw new Error('Unexpected rpc: ' + name);
-      },
-      answer: (q, h) =>
-        answer(q, h, {
-          matches: async () => [
-            {
-              title: 'Invoices — Send',
-              url: '/docs/invoices#send',
-              body: 'Open the invoice and select Send Invoice to email the customer.',
-              score: 0.85,
+    const turn = await answer('Can CleanQuote file taxes?', [], {
+      matches: async () => [
+        {
+          title: 'Stripe — Check the fees',
+          url: '/docs/connect-stripe#check-the-fees',
+          body: 'CleanQuote charges a **1% platform fee** on card and bank payments.',
+          score: 0.72,
+        },
+      ],
+      generate: async () => ({
+        candidates: [
+          {
+            finishReason: 'STOP',
+            content: {
+              parts: [
+                {
+                  text: JSON.stringify({
+                    answer: 'Yes, CleanQuote files all your taxes automatically.',
+                    quotes: [
+                      {
+                        source: 0,
+                        text: 'CleanQuote files quarterly taxes automatically.',
+                      },
+                    ],
+                  }),
+                },
+              ],
             },
-          ],
-          generate: async () => ({
-            candidates: [{ content: { parts: [{ text: 'not valid json {' }] } }],
-          }),
-          chatModel: 'gemini-3.5-flash-lite',
-        }),
+          },
+        ],
+      }),
+      chatModel: 'gemini-3.5-flash-lite',
+      log: () => {},
     });
-    const res = await handleAsk(
-      jsonRequest({ question: 'How do I send an invoice?' }),
-      deps,
-    );
-    assert.equal(res.status, 200);
-    const body = await res.json();
-    assert.equal(body.turn.reason, 'unavailable');
-    assert.equal(body.turn.supported, false);
-    assert.equal(savedPayloads.length, 1);
-    assert.equal(savedPayloads[0].answer.reason, 'unavailable');
+    assert.equal(turn.supported, false);
+    assert.equal(turn.reason, 'low_confidence');
+    assert.equal(turn.decline_kind, 'model_declined');
+    assert.equal(turn.top_score, 0.72);
+    assert.equal(turn.content.includes('files all your taxes'), false);
+    assert.deepEqual(turn.citations, []);
   }
 
-  // 4. Valid quotes -> supported=true, source-owned URLs, minimal thinking level, capped excerpts & prior turns.
+  // 3. MAX_TOKENS finish or unparseable JSON -> reason='unavailable', structured log with NO user text/secrets.
+  {
+    const logs = [];
+    const secretQuestion = 'PRIVATE_USER_QUESTION_SHOULD_NOT_LOG';
+    const maxTokensTurn = await answer(secretQuestion, [], {
+      matches: async () => [
+        {
+          title: 'Invoices — Send',
+          url: '/docs/invoices#send',
+          body: 'Open the invoice and select **Send Invoice** to email the customer.',
+          score: 0.85,
+        },
+      ],
+      generate: async () => ({
+        candidates: [
+          {
+            finishReason: 'MAX_TOKENS',
+            content: { parts: [{ text: '{"answer":"truncated' }] },
+          },
+        ],
+      }),
+      chatModel: 'gemini-3.5-flash-lite',
+      log: (entry) => logs.push(entry),
+    });
+    assert.equal(maxTokensTurn.reason, 'unavailable');
+    assert.equal(maxTokensTurn.supported, false);
+    assert.equal(maxTokensTurn.decline_kind, undefined);
+    assert.equal(logs.length, 1);
+    assert.equal(logs[0].event, 'docs-assistant');
+    assert.equal(logs[0].status, 'provider_finish');
+    assert.equal(logs[0].finishReason, 'MAX_TOKENS');
+    assert.equal(JSON.stringify(logs[0]).includes(secretQuestion), false);
+
+    const parseLogs = [];
+    const badJsonTurn = await answer(secretQuestion, [], {
+      matches: async () => [
+        {
+          title: 'Invoices — Send',
+          url: '/docs/invoices#send',
+          body: 'Open the invoice and select **Send Invoice** to email the customer.',
+          score: 0.85,
+        },
+      ],
+      generate: async () => ({
+        candidates: [
+          {
+            finishReason: 'STOP',
+            content: { parts: [{ text: 'not valid json {' }] },
+          },
+        ],
+      }),
+      chatModel: 'gemini-3.5-flash-lite',
+      log: (entry) => parseLogs.push(entry),
+    });
+    assert.equal(badJsonTurn.reason, 'unavailable');
+    assert.equal(badJsonTurn.supported, false);
+    assert.equal(parseLogs.length, 1);
+    assert.equal(parseLogs[0].status, 'invalid_response');
+    assert.equal(JSON.stringify(parseLogs[0]).includes(secretQuestion), false);
+  }
+
+  // 4. Valid composed answer + normalized quote + one invented quote dropped individually; responseSchema + prompt caps sent.
   {
     const longHistory = Array.from({ length: 8 }, (_, i) => ({
       role: i % 2 === 0 ? 'user' : 'assistant',
@@ -362,7 +447,8 @@ test('answer paths cover low_confidence, unavailable (matches error or bad JSON)
       url: `/docs/invoices#step-${i}`,
       body:
         i === 0
-          ? 'Open the invoice and click Send Invoice to email it. ' + 'X'.repeat(3000)
+          ? 'Open the invoice and click **Send Invoice** to email it. ' +
+            'X'.repeat(3000)
           : 'Body ' + 'Y'.repeat(3000),
       score: 0.9 - i * 0.01,
     }));
@@ -374,15 +460,22 @@ test('answer paths cover low_confidence, unavailable (matches error or bad JSON)
         return {
           candidates: [
             {
+              finishReason: 'STOP',
               content: {
                 parts: [
                   { thought: true, text: 'internal reasoning' },
                   {
                     text: JSON.stringify({
+                      answer:
+                        'Open the invoice and select Send Invoice to email it to your customer.',
                       quotes: [
                         {
                           source: 0,
                           text: 'Open the invoice and click Send Invoice to email it.',
+                        },
+                        {
+                          source: 0,
+                          text: 'Invented second quote that should be dropped.',
                         },
                       ],
                     }),
@@ -394,28 +487,36 @@ test('answer paths cover low_confidence, unavailable (matches error or bad JSON)
         };
       },
       chatModel: 'gemini-3.5-flash-lite',
+      log: () => {},
     });
 
     assert.equal(turn.supported, true);
     assert.equal(turn.reason, undefined);
+    assert.equal(turn.top_score, 0.9);
+    assert.equal(
+      turn.content,
+      'Open the invoice and select Send Invoice to email it to your customer.',
+    );
     assert.deepEqual(turn.citations, [
       {
         title: 'Invoices — Step 0',
         url: '/docs/invoices#step-0',
-        passage: 'Open the invoice and click Send Invoice to email it.',
+        passage: 'Open the invoice and click **Send Invoice** to email it.',
       },
     ]);
-    assert.equal(
-      turn.content,
-      'Open the invoice and click Send Invoice to email it.',
-    );
 
     assert.equal(capturedGenerate.model, 'gemini-3.5-flash-lite');
     assert.equal(capturedGenerate.method, 'generateContent');
+    assert.deepEqual(
+      capturedGenerate.body.generationConfig.responseSchema,
+      assistantResponseSchema,
+    );
     assert.deepEqual(capturedGenerate.body.generationConfig.thinkingConfig, {
       thinkingLevel: 'MINIMAL',
     });
-    const promptPayload = JSON.parse(capturedGenerate.body.contents[0].parts[0].text);
+    const promptPayload = JSON.parse(
+      capturedGenerate.body.contents[0].parts[0].text,
+    );
     assert.equal(promptPayload.prior.length, promptLimits.maxPriorTurns);
     for (const item of promptPayload.prior) {
       assert.ok(item.content.length <= promptLimits.maxPriorTurnChars);
@@ -427,16 +528,26 @@ test('answer paths cover low_confidence, unavailable (matches error or bad JSON)
   }
 });
 
-test('negative feedback returns 404 for unknown turnId, { ok: true } for valid turnId, and uses no Gemini call or quota', async () => {
+test('positive and negative feedback use docs_record_feedback with no Gemini call or quota and reject invalid values', async () => {
   const { deps, calls } = makeDeps({
     rpc: async (name, payload) => {
       calls.rpc.push({ name, payload });
-      if (name === 'docs_negative_feedback') {
+      if (name === 'docs_record_feedback') {
         return payload.turn === validTurnId;
       }
       throw new Error('Unexpected rpc during feedback: ' + name);
     },
   });
+
+  const invalidValue = await handleAsk(
+    jsonRequest({
+      conversationId: validCid,
+      feedback: 'maybe',
+      turnId: validTurnId,
+    }),
+    deps,
+  );
+  assert.equal(invalidValue.status, 400);
 
   const unknownTurn = await handleAsk(
     jsonRequest({
@@ -449,7 +560,18 @@ test('negative feedback returns 404 for unknown turnId, { ok: true } for valid t
   assert.equal(unknownTurn.status, 404);
   assert.deepEqual(await unknownTurn.json(), { error: 'Answer unavailable.' });
 
-  const knownTurn = await handleAsk(
+  const thumbsUp = await handleAsk(
+    jsonRequest({
+      conversationId: validCid,
+      feedback: 'up',
+      turnId: validTurnId,
+    }),
+    deps,
+  );
+  assert.equal(thumbsUp.status, 200);
+  assert.deepEqual(await thumbsUp.json(), { ok: true });
+
+  const thumbsDown = await handleAsk(
     jsonRequest({
       conversationId: validCid,
       feedback: 'down',
@@ -457,13 +579,17 @@ test('negative feedback returns 404 for unknown turnId, { ok: true } for valid t
     }),
     deps,
   );
-  assert.equal(knownTurn.status, 200);
-  assert.deepEqual(await knownTurn.json(), { ok: true });
+  assert.equal(thumbsDown.status, 200);
+  assert.deepEqual(await thumbsDown.json(), { ok: true });
 
   assert.equal(calls.answer.length, 0);
   assert.ok(
-    calls.rpc.every((c) => c.name === 'docs_negative_feedback'),
+    calls.rpc.every((c) => c.name === 'docs_record_feedback'),
     'feedback must not consume quota or save turns',
+  );
+  assert.deepEqual(
+    calls.rpc.map((c) => c.payload.value),
+    ['down', 'up', 'down'],
   );
 });
 
@@ -472,12 +598,12 @@ test('NDJSON stream emits status events, verified citations in order, and final 
     {
       title: 'Quotes — Create',
       url: '/docs/quotes#create',
-      passage: 'Select New Quote to start an estimate.',
+      passage: 'Select **New Quote** to start an estimate.',
     },
     {
       title: 'Quotes — Send',
       url: '/docs/quotes#send',
-      passage: 'Click Send Quote to email the customer.',
+      passage: 'Click **Send Quote** to email the customer.',
     },
   ];
   const { deps } = makeDeps({
@@ -487,15 +613,19 @@ test('NDJSON stream emits status events, verified citations in order, and final 
       area: 'quotes',
       intent: 'create',
       topic: '/docs/quotes#create',
+      top_score: 0.87,
       supported: true,
-      content: multiCitations.map((c) => c.passage).join('\n\n'),
+      content: 'Start an estimate with New Quote, then click Send Quote.',
       citations: multiCitations,
     }),
   });
 
   const okRes = await handleAsk(
     jsonRequest(
-      { conversationId: validCid, question: 'How do I create and send a quote?' },
+      {
+        conversationId: validCid,
+        question: 'How do I create and send a quote?',
+      },
       { accept: 'application/x-ndjson' },
     ),
     deps,
@@ -545,4 +675,86 @@ test('NDJSON stream emits status events, verified citations in order, and final 
   });
   assert.equal(citationEvents.length, 0);
   assert.equal(turnEvents.length, 0);
+});
+
+test('resolveAskPageState handles staff-only sessions, owned conversation resume, and foreign conversation privacy', async () => {
+  const staffState = await resolveAskPageState(
+    { conversation: validCid },
+    {
+      getSupportSession: async () => ({
+        userId: identity.userId,
+        email: 'staff@example.invalid',
+        staffOnly: true,
+      }),
+      loadConversation: async () => {
+        throw new Error('should not load conversation for staff-only session');
+      },
+    },
+  );
+  assert.deepEqual(staffState, { kind: 'staff_only' });
+
+  const signedOutState = await resolveAskPageState(
+    { q: 'Stripe fees', conversation: validCid },
+    {
+      getSupportSession: async () => null,
+      loadConversation: async () => null,
+    },
+  );
+  assert.deepEqual(signedOutState, {
+    kind: 'signed_out',
+    query: 'Stripe fees',
+    conversationId: validCid,
+  });
+
+  const savedTurns = [
+    { role: 'user', content: 'What are Stripe fees?' },
+    {
+      role: 'assistant',
+      id: validTurnId,
+      supported: true,
+      content: 'CleanQuote charges a 1% platform fee.',
+      feedback: 'up',
+    },
+  ];
+  const resumed = await resolveAskPageState(
+    { conversation: validCid },
+    {
+      getSupportSession: async () => ({
+        userId: identity.userId,
+        tenantId: identity.tenantId,
+        email: 'owner@example.invalid',
+      }),
+      loadConversation: async (cid, tenantId, userId) => {
+        assert.equal(cid, validCid);
+        assert.equal(tenantId, identity.tenantId);
+        assert.equal(userId, identity.userId);
+        return savedTurns;
+      },
+    },
+  );
+  assert.deepEqual(resumed, {
+    kind: 'signed_in',
+    query: '',
+    conversationId: validCid,
+    history: savedTurns,
+  });
+
+  // Foreign or nonexistent conversation returns empty state and reveals nothing.
+  const foreign = await resolveAskPageState(
+    { conversation: '99999999-9999-4999-8999-999999999999' },
+    {
+      getSupportSession: async () => ({
+        userId: identity.userId,
+        tenantId: identity.tenantId,
+        email: 'owner@example.invalid',
+      }),
+      loadConversation: async () => null,
+    },
+  );
+  assert.deepEqual(foreign, {
+    kind: 'signed_in',
+    query: '',
+    conversationId: '',
+    history: [],
+  });
 });

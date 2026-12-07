@@ -1,13 +1,25 @@
 const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+const docsArticlePath = /^\/docs(?:\/[a-z0-9][a-z0-9-]*)+$/i;
 
 export function returnPath(value: string | undefined | null): string {
-  if (typeof value !== 'string' || value.length > 200) return '/docs';
-  const [rawPath, search] = value.split('?');
-  const path = rawPath.replace(/\/$/, '');
+  if (
+    typeof value !== 'string' ||
+    value.length > 200 ||
+    value.includes('#') ||
+    value.includes('\\')
+  )
+    return '/docs';
+  const qIndex = value.indexOf('?');
+  const rawPath = qIndex === -1 ? value : value.slice(0, qIndex);
+  const search = qIndex === -1 ? '' : value.slice(qIndex + 1);
+  const path = rawPath === '/' ? '/' : rawPath.replace(/\/$/, '');
   const ticketId = path.startsWith('/admin/tickets/')
     ? path.slice('/admin/tickets/'.length)
     : null;
   if (ticketId && uuid.test(ticketId)) return '/admin?ticket=' + ticketId;
+  if (docsArticlePath.test(path)) {
+    return search ? '/docs' : path;
+  }
   if (
     ![
       '/docs',
@@ -23,9 +35,11 @@ export function returnPath(value: string | undefined | null): string {
   const keys =
     path === '/support'
       ? ['ticket', 'conversation']
-      : path === '/admin'
-        ? ['ticket']
-        : [];
+      : path === '/ask'
+        ? ['conversation']
+        : path === '/admin'
+          ? ['ticket']
+          : [];
   for (const key of keys) {
     const id = query.get(key);
     if (id && uuid.test(id)) return path + '?' + key + '=' + id;
@@ -33,8 +47,12 @@ export function returnPath(value: string | undefined | null): string {
   return path;
 }
 
-export function readPendingQuestion(raw: string | null, now: number): string {
-  if (!raw || raw.length > 2048) return '';
+export function readPendingQuestion(
+  raw: string | null,
+  now: number,
+  maxLength = 256,
+): string {
+  if (!raw || raw.length > Math.max(2048, maxLength + 512)) return '';
   try {
     const { question, expiresAt } = JSON.parse(raw);
     if (
@@ -43,7 +61,7 @@ export function readPendingQuestion(raw: string | null, now: number): string {
       expiresAt > now &&
       expiresAt <= now + 300000
     )
-      return question.slice(0, 256);
+      return question.slice(0, maxLength);
   } catch {}
   return '';
 }

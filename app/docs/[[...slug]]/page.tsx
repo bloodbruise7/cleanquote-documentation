@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { source } from '@/lib/source';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import { getMDXComponents } from '@/components/mdx';
+import { AskPanel } from '@/components/ask-panel';
 import Link from 'next/link';
 
 type Props = { params: Promise<{ slug?: string[] }> };
@@ -35,6 +36,7 @@ export default async function Article({params}: Props) {
   const {body: Body, toc} = await page.data.load();
   return <DocsPage toc={toc}><DocsTitle>{page.data.title}</DocsTitle>
     <DocsDescription>{page.data.description}</DocsDescription><DocsBody><Body components={getMDXComponents()}/></DocsBody>
+    <AskPanel articleTitle={page.data.title} articleUrl={page.url} />
     <Link className="cq-related" href="/ask">Questions about this guide? Ask CleanQuote AI</Link>
   </DocsPage>;
 }

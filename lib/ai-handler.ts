@@ -24,6 +24,14 @@ export type AskIdentity = {
   tenantId: string;
 };
 
+export type AskStatusSession =
+  | { userId: string; tenantId: string }
+  | { userId: string; staffOnly: true };
+
+export type AskStatusDeps = {
+  getSupportSession: () => Promise<AskStatusSession | null>;
+};
+
 export type AskDeps = {
   isSameOrigin: (request: Request) => boolean;
   getIdentity: () => Promise<AskIdentity | null>;
@@ -36,6 +44,19 @@ export type AskDeps = {
   answer: (question: string, history: Turn[]) => Promise<Turn>;
   now?: () => number;
 };
+
+export async function handleAskStatus(deps: AskStatusDeps): Promise<Response> {
+  try {
+    const session = await deps.getSupportSession();
+    if (!session) return reply({ signedIn: false });
+    if ('staffOnly' in session && session.staffOnly) {
+      return reply({ signedIn: false, staffOnly: true });
+    }
+    return reply({ signedIn: true });
+  } catch {
+    return reply({ signedIn: false }, 503);
+  }
+}
 
 export function retryAfterSeconds(
   limit: 'user_limit' | 'tenant_limit',
@@ -97,14 +118,19 @@ export async function handleAsk(
       if (!existing) return reply({ error: 'Conversation unavailable.' }, 404);
       history = existing;
     }
-    if (feedback === 'down') {
+    if (feedback !== undefined) {
+      if (feedback !== 'up' && feedback !== 'down')
+        return reply({ error: 'Invalid feedback.' }, 400);
+      if (!conversationId)
+        return reply({ error: 'Invalid conversation.' }, 400);
       if (typeof turnId !== 'string' || !uuid.test(turnId))
         return reply({ error: 'Invalid answer.' }, 400);
-      const recorded = await deps.rpc('docs_negative_feedback', {
+      const recorded = await deps.rpc('docs_record_feedback', {
         cid,
         tenant: identity.tenantId,
         actor: identity.userId,
         turn: turnId,
+        value: feedback,
       });
       return recorded
         ? reply({ ok: true })
