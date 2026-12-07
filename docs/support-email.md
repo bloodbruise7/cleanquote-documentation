@@ -6,13 +6,18 @@ The committed sender is `support@sending.thecleanquote.com`. SendGrid only accep
 
 The SendGrid account is shared with the CleanQuote application's own tenant mail. Keep help-center tests rare, addressed to a controlled inbox, and clearly labeled. Preserve the provider receipt for any approved test.
 
-## Enqueue and dispatch
+## Enqueue, rendering and dispatch
 
-A ticket creation, permitted reply or applicable status change creates its outbox event in the same database transaction as the ticket action. The unique event/recipient pair suppresses duplicate notifications. Owners manage `receive_ticket_emails` under **Support settings**. Before the designated owner binds a verified account, new-ticket alerts can go to the configured initial owner address. Receiving that email has no effect on permissions.
+A ticket creation, permitted reply, assignment, customer close/reopen or applicable status change creates its outbox event in the same database transaction as the ticket action, recording `event_type` (`created`, `received`, `reply`, `status`, `assigned`, `closed`, `reopened`, or `update`) and coalescing multiple pending updates per `(ticket_id, recipient, audience)` into `coalesced_count` until claimed. The unique `(event_key, recipient)` pair suppresses duplicate notifications. Owners manage `receive_ticket_emails` under **Support settings** (`/admin/settings`), which warns if `support_recipient_emails` is empty. Before the designated owner binds a verified account, new-ticket alerts can go to the configured initial owner address. Receiving that email has no effect on permissions.
 
-The Worker scheduler runs every five minutes. While public launch is gated it can index articles but skips email dispatch. Once live and configured, the scheduled task authenticates to the drain with `CRON_SECRET`. The endpoint claims up to ten due notifications, each with its own lease. Staff eligibility is rechecked before pending staff mail is claimed. Manual GET and POST requests to the drain can send real mail.
+The Worker scheduler runs every five minutes. While public launch is gated (`PORTAL_LIVE !== 'true'`) it can index articles but skips email dispatch. Once live and configured (`CRON_SECRET` and `SENDGRID_API_KEY` set), the scheduled task authenticates to `/api/tickets/drain` with `CRON_SECRET`. The endpoint claims up to ten due notifications, each with its own lease. Staff eligibility is rechecked before pending staff mail is claimed. Manual GET and POST requests to the drain can send real mail.
 
-Messages contain the ticket number, an authenticated link and limited context. A staff alert can include the assistant's generalized area, intent and message count. The private ticket contains the full original request and transcript. Business name and plan tier are omitted when the identity source supplies no verified value. `DOCS_ORIGIN` must be the real HTTPS portal origin so recipients return to the right site.
+Email rendering (`lib/ticket-email.ts`) always sends both `text/plain` and HTML-escaped `text/html` parts with distinct subjects and opening lines per event type (and `"N new updates"` when `coalesced_count > 1`):
+
+- **Staff alerts** include the ticket number, subject, escaped truncated plain-text preview of the latest message (up to 1,000 characters), customer business ID, validated assistant taxonomy (`area`/`intent` matching `^[a-z-]{1,30}$`, dropped otherwise) with message count, and a direct link to `<DOCS_ORIGIN>/admin?ticket=<ticket_id>`.
+- **Customer emails** never include the ticket subject, message body, transcript, business ID or assistant taxonomy. They state only the event (for example, ticket received, support replied, or ticket resolved/closed/reopened), include a sign-in link to `<DOCS_ORIGIN>/support?ticket=<ticket_id>`, and explain that replying to the email reaches the support inbox but does not add to the ticket — the customer must sign in to the help center to reply.
+
+`DOCS_ORIGIN` must be the real HTTPS portal origin so recipients return to the right site.
 
 | Receipt state | Operator interpretation |
 | --- | --- |
@@ -23,7 +28,7 @@ Messages contain the ticket number, an authenticated link and limited context. A
 | `unknown` | A response was lost or a sending lease expired. An email might have been accepted. Reconcile provider activity using the delivery reference before considering another send. |
 | `cancelled` | A pending staff delivery lost its eligible recipient before dispatch. |
 
-HTTP 429 and server failures schedule bounded retries with backoff, up to eight attempts. A missing provider receipt takes the uncertain path instead of triggering another automatic send. Owners can review recent failed and uncertain rows in **Support settings**. Use private provider and outbox records for incident diagnosis.
+HTTP 429 and server failures schedule bounded retries with backoff, up to eight attempts. A missing provider receipt takes the uncertain path instead of triggering another automatic send. Owners can review recent `failed` and `unknown` rows in **Support settings** (`/admin/settings`) and use **Retry delivery** (re-queues to `pending` immediately, or merges into an already-pending notification for the same recipient and ticket) or **Dismiss** (marks `cancelled` with `reconciled by owner`) via `support_review_delivery`. Use private provider and outbox records for incident diagnosis.
 
 A count-only read-back avoids exposing email addresses or customer text:
 

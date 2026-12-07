@@ -580,13 +580,21 @@ test('owner POST with notify/member/remove calls support_configure with session 
   globalThis.fetch = async (input, init) => {
     const url = new URL(input);
     if (url.pathname === '/rest/v1/support_staff') {
+      if (url.searchParams.get('user_id') === 'eq.' + ownerUser.userId) {
+        return Response.json([
+          {
+            user_id: ownerUser.userId,
+            email: ownerUser.email,
+            role: 'owner',
+            receive_ticket_emails: true,
+          },
+        ]);
+      }
+      return Response.json([]);
+    }
+    if (url.pathname === '/rest/v1/portal_sessions') {
       return Response.json([
-        {
-          user_id: ownerUser.userId,
-          email: ownerUser.email,
-          role: 'owner',
-          receive_ticket_emails: true,
-        },
+        { email: 'NewAgent@Support.Example.Invalid' },
       ]);
     }
     if (url.pathname === '/rest/v1/rpc/support_configure') {
@@ -600,12 +608,13 @@ test('owner POST with notify/member/remove calls support_configure with session 
     throw new Error('Unexpected fetch: ' + url.href);
   };
 
+  // Mismatched form email is ignored in favor of the email resolved from portal_sessions.
   const addMember = await ticketsRoute.POST(
     formRequest('/api/tickets', {
       view: 'staff',
       action: 'member',
       user: targetUserId,
-      email: 'NewAgent@Support.Example.Invalid',
+      email: 'ignored-form-email@support.example.invalid',
       role: 'agent',
       actor: targetUserId,
       p_actor: targetUserId,
@@ -658,13 +667,12 @@ test('owner POST with notify/member/remove calls support_configure with session 
   assert.equal(notifyOff.status, 303);
   assert.equal(rpcCalls[2].p_notify, false);
 
-  // Invalid role or invalid email -> error=invalid without calling support_configure.
+  // Invalid role or missing confirm on remove -> error=invalid without calling support_configure.
   const badRole = await ticketsRoute.POST(
     formRequest('/api/tickets', {
       view: 'staff',
       action: 'member',
       user: targetUserId,
-      email: 'agent2@support.example.invalid',
       role: 'super',
     }),
   );
@@ -673,28 +681,27 @@ test('owner POST with notify/member/remove calls support_configure with session 
     badRole.headers.get('location'),
     `${TEST_DOCS_ORIGIN}/admin/settings?error=invalid`,
   );
-  const badEmail = await ticketsRoute.POST(
+  const unconfirmedRemove = await ticketsRoute.POST(
     formRequest('/api/tickets', {
       view: 'staff',
-      action: 'member',
+      action: 'remove',
       user: targetUserId,
-      email: 'not-an-email',
-      role: 'agent',
     }),
   );
-  assert.equal(badEmail.status, 303);
+  assert.equal(unconfirmedRemove.status, 303);
   assert.equal(
-    badEmail.headers.get('location'),
+    unconfirmedRemove.headers.get('location'),
     `${TEST_DOCS_ORIGIN}/admin/settings?error=invalid`,
   );
   assert.equal(rpcCalls.length, 3);
 
-  // Self-removal maps DB own_role error.
+  // Confirmed self-removal maps DB own_role error.
   const selfRemove = await ticketsRoute.POST(
     formRequest('/api/tickets', {
       view: 'staff',
       action: 'remove',
       user: ownerUser.userId,
+      confirm: 'on',
     }),
   );
   assert.equal(selfRemove.status, 303);
