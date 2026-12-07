@@ -7,6 +7,9 @@ import {
   CreditCard,
   FileSpreadsheet,
   ArrowUpRight,
+  Calculator,
+  Globe,
+  Bot,
 } from 'lucide-react';
 import { source } from '@/lib/source';
 import { GuideSearch } from '@/components/guide-search';
@@ -22,6 +25,9 @@ const icons = {
   'service-area-and-hours': MapPin,
   'invite-staff': Users,
   'connect-stripe': CreditCard,
+  'residential-cleaning-rates': Calculator,
+  'website-quote-widget': Globe,
+  'connect-ai-mcp': Bot,
 };
 export default function Home() {
   return (

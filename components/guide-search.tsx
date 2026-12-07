@@ -127,7 +127,17 @@ export function GuideSearch() {
       return;
     }
     if (e.key === 'Escape') {
-      setActiveIndex(-1);
+      // First Escape leaves the highlighted option; the next one closes the
+      // results by clearing the query (WAI-ARIA combobox pattern).
+      e.preventDefault();
+      if (activeIndex >= 0) {
+        setActiveIndex(-1);
+        return;
+      }
+      pendingEnterRef.current = null;
+      setValue('');
+      setResults([]);
+      setBusy(false);
       return;
     }
     if (e.key === 'Enter' && query.length > 0) {

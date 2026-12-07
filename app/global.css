@@ -261,7 +261,7 @@ body {
   min-height: 44px;
 }
 
-@media (max-width: 959px) {
+@media (max-width: 1039px) {
   :root {
     --fd-banner-height: 64px;
   }
@@ -279,7 +279,7 @@ body {
   }
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1040px) {
   .cq-mobile-nav {
     display: none;
   }
