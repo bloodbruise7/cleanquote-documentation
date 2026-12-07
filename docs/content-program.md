@@ -2,15 +2,18 @@
 
 ## Published-source inventory
 
-The repository contains one getting-started index plus five launch articles. “In source” means present in the build. Public availability also depends on the launch gate and the Worker version serving the domain.
+The repository contains one getting-started index plus eight published-source guides. “In source” means present in the build. Public availability also depends on the launch gate and the Worker version serving the domain.
 
 | Guide | Coverage in the current MDX |
 | --- | --- |
-| [Set up your cleaning business](../content/docs/quickstart.mdx) | Business profile, target hourly rate and next setup tasks. |
-| [Import customers from Jobber or a CSV](../content/docs/import-customers.mdx) | File preparation, matching columns, preview and batch confirmation. |
-| [Configure service areas and business hours](../content/docs/service-area-and-hours.mdx) | Location-level service coverage and operating schedule. The guide does not document a tax workflow. |
+| [Set up your cleaning business](../content/docs/quickstart.mdx) | Business profile, single vs. multi-location addresses, target hourly rate wizard (including skip and re-run paths), and next setup tasks. |
+| [Import customers from Jobber or a CSV](../content/docs/import-customers.mdx) | File preparation, preset selection, matching columns, preview and batch confirmation. |
+| [Configure service areas and business hours](../content/docs/service-area-and-hours.mdx) | Location-level distance/ZIP coverage (including limits, defaults, and owner permissions) and operating schedule. The guide does not document a tax workflow. |
 | [Invite office and cleaning staff](../content/docs/invite-staff.mdx) | Choosing roles, sending an invitation and checking the result. |
 | [Connect Stripe for card and bank payments](../content/docs/connect-stripe.mdx) | Connecting Stripe, ACH availability and the documented 1% platform fee. Check the article's scope before extending a fee statement to another payment path. |
+| [Configuring Residential House Cleaning Rates (Initial, Recurring, Deep & Move-Out)](../content/docs/residential-cleaning-rates.mdx) | Per-location residential hourly rates, built-in service curves and soil levels, $5 rounding, automatic calibration, and service descriptions/custom add-ons. |
+| [Embedding the Instant Quote & Self-Booking Widget on Your Website](../content/docs/website-quote-widget.mdx) | Multi-location widget pinning, embed snippets, automatic delivery vs. draft review, SMS opt-in, quote approval and self-booking flow, and GA4/Google Ads conversion tracking. |
+| [Connecting ChatGPT, Claude, or Codex to Your Business via CleanQuote MCP](../content/docs/connect-ai-mcp.mdx) | OAuth and bearer-token setup, standard and optional operator permissions, Phone Voice Agent and AI Booking Link separation, and revoking access. |
 
 ## Proposed coverage
 

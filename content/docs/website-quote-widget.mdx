@@ -1,0 +1,46 @@
+---
+title: Embedding the Instant Quote & Self-Booking Widget on Your Website
+description: Add CleanQuote's embeddable quote calculator to your site, choose automatic estimate delivery or draft review, and guide customers into online booking.
+---
+
+## Prepare your locations and calculators
+
+Before embedding a widget, make sure each branch has its calculators, rates, and coverage configured:
+
+1. Open **Settings → Locations**, select **Edit** on each branch, and confirm its services under **Calculators at this location**. Enable at least one calculator on a location to generate an embed code.
+2. Verify each branch's [hourly rates](/docs/residential-cleaning-rates) and [service area](/docs/service-area-and-hours).
+3. If you want to collect a deposit when customers approve their quote, [connect Stripe](/docs/connect-stripe) and configure **Deposit on new quotes** under **Settings → Business Profile** → **Quotes & Invoices**.
+
+## Copy and embed the widget code
+
+1. Open **Settings → Website Widget**. Under **Website Quote Widgets**, CleanQuote displays an embed snippet for each enabled calculator: **Residential Cleaning Calculator**, **Pressure Washing Calculator**, **Carpet Cleaning Calculator**, and **Window Cleaning Calculator**.
+2. If you operate more than one active location, use **Which location should these widgets quote for?**:
+   - Leave it on **Ask the customer** for a general website page so visitors pick their location first and get priced from that branch's rates and calculators.
+   - Select a specific location to pin the snippet to one branch on a branch-specific page.
+3. Select **Copy** on the snippet you want and paste the `<iframe>` code into your website page.
+4. Select **Preview Widget** to test the customer form before publishing.
+
+## Choose automatic delivery or draft review
+
+Above each calculator snippet, set the **Automatically send estimates** switch. This setting applies to existing embeds of that calculator across all locations:
+
+- When enabled: Website visitors answer the calculator questions and enter their contact details (**First Name**, **Last Name**, **Email**, **Phone**, and optional **Service Address**), then choose **Send Me My Estimate**. No price is shown inside the widget form itself. CleanQuote automatically creates the lead and estimate, emails a link to review it, and displays **View your estimate** on the confirmation screen.
+- When disabled: CleanQuote saves a draft estimate for review, emails the business owner, and surfaces a new sales lead on **Home** so you can review the quote before sending it.
+
+The contact form includes an unchecked SMS consent box (**Yes, text me a link to my estimate** when automatic sending is on, or **Yes, text me about my estimate request** when off). If the customer checks it, CleanQuote records SMS consent on their client record and texts the estimate link when automatic sending is on. If they leave it unchecked, the lead is saved without SMS consent and nothing is texted.
+
+## How customers approve and book online
+
+When **Automatically send estimates** is on, customers open **View your estimate** (or the emailed or texted link) to review their pricing. Once they complete any required terms acceptance (**Require customers to read and accept terms**), signature (**Require customer signature before approval**), or deposit set under **Settings → Business Profile**, they can schedule online using **Schedule your first visit**.
+
+If you also link customers to your portal using the **Customer portal link** in **Settings → Business Profile**, manage online booking policies under **Portal booking rules**. There you can set **Quote validity (days)**, **Staff review hold (hours)**, **Customer confirmation hold (hours)**, and **One-off services eligible for instant booking**. Every recurring request still requires staff approval.
+
+## Optional Google Analytics and Google Ads tracking
+
+To track widget leads as conversions, scroll to **Conversion tracking (Google Analytics & Google Ads)** on **Settings → Website Widget**:
+
+1. Enter your **GA4 measurement ID**, **Google Ads conversion ID**, and **Google Ads conversion label**. Leave a field empty to keep that destination off.
+2. Select **Save conversion tracking**.
+3. Select **Copy** on the tracking script and add it once to each website page that embeds a widget.
+
+GA4 records a `generate_lead` event that you can mark as a key event. Do not add this tracking code to pages where your website already logs conversions for widget leads, or each lead will be counted twice.
