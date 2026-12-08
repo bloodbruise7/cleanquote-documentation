@@ -218,9 +218,20 @@ All entries below date from the launch build on 2026-12-07, when an orchestrator
 - **Decision.**
   - From is "CleanQuote Support" `<support@sending.thecleanquote.com>`. Reply-To is `brandon@thecleanquote.com`. Both are committed vars.
   - Staff alerts include the ticket number, subject, an escaped excerpt of the latest message truncated to 1,000 characters, and the business ID.
-  - Customer emails never include ticket text. They state the event, link to sign in, and say that replying by email does not add to the ticket.
+  - Customer emails never include ticket text. They state the event, link to sign in, and say that replying by email does not add to the ticket. *Superseded for the ticket-received email by [2026-12-07: The ticket receipt email shows customers their own ticket](#2026-12-07-the-ticket-receipt-email-shows-customers-their-own-ticket).*
 - **Consequences.** Email replies reach the owner's inbox, not the ticket. Help-center tests must stay rare and controlled.
 - **How to reverse.** Authenticate another domain in SendGrid, then change the vars in a PR.
+
+### 2026-12-07: The ticket receipt email shows customers their own ticket
+
+- **Context.** After launch, the owner asked that a customer who opens a ticket receive a summary of it by email, in a polished HTML format.
+- **Decision.**
+  - The customer "received" email is a branded receipt with the ticket number, subject, status, submission time (UTC) and the customer's first message (escaped, at most 2,000 characters). The subject line carries the ticket subject.
+  - It is filled in only when the ticket's `customer_email`, the signed-in address that opened it, equals the recipient. Otherwise it falls back to the content-free email.
+  - Every customer email uses the branded layout. All other customer events stay content-free.
+  - No customer email ever carries the business ID, the assistant transcript or taxonomy, or staff reply text.
+- **Consequences.** The customer's own words now pass through SendGrid to their own inbox, as staff alerts already do for the owner.
+- **How to reverse.** Make `loadContext` in [app/api/tickets/drain/route.ts](../app/api/tickets/drain/route.ts) return `{}` for `received`; the renderer then sends the content-free version.
 
 ### 2026-12-07: Outbox, coalescing and retries
 

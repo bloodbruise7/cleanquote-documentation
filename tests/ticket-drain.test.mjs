@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { after, afterEach, before, beforeEach, test } from 'node:test';
 import {
+  CUSTOMER_RECEIPT_INTRO,
   CUSTOMER_REPLY_NOTICE,
   escapeHtml,
+  MAX_CUSTOMER_RECEIPT_CHARS,
   MAX_STAFF_MESSAGE_CHARS,
   renderNotification,
 } from '../lib/ticket-email.ts';
@@ -215,6 +217,189 @@ test('customer email privacy: subject, message body, transcript, tenant ID, and 
       rendered.html.includes(escapeHtml(CUSTOMER_REPLY_NOTICE)),
       `Customer ${eventType} HTML must include reply-by-email notice`,
     );
+  }
+});
+
+test('customer "received" receipt shows the customer their own subject and message, escaped, and nothing staff-only', () => {
+  const longMessage =
+    'Line one <img src=x onerror=alert(1)>\nLine two & "quotes"\n' +
+    'B'.repeat(MAX_CUSTOMER_RECEIPT_CHARS + 300);
+  const rendered = renderNotification(
+    makeJob({
+      audience: 'customer',
+      recipient: 'customer@alpha.example.invalid',
+      event_type: 'received',
+      event_key: `received:${ticketId}`,
+      ticket_number: 42,
+    }),
+    {
+      // Staff-only fields must stay out even when present.
+      subject: 'SENTINEL_STAFF_SUBJECT',
+      tenantId: 'SENTINEL_BIZ_TENANT',
+      messageText: 'SENTINEL_STAFF_MESSAGE',
+      area: 'sentinel-area',
+      intent: 'sentinel-intent',
+      receipt: {
+        subject: 'Invoice <script>alert("xss")</script> & PDF',
+        messageText: longMessage,
+        submittedAt: '2026-12-07T21:15:00.000Z',
+        status: 'open',
+      },
+    },
+    TEST_DOCS_ORIGIN,
+  );
+
+  const combined = `${rendered.subject}\n${rendered.text}\n${rendered.html}`;
+  for (const sentinel of [
+    'SENTINEL_STAFF_SUBJECT',
+    'SENTINEL_BIZ_TENANT',
+    'SENTINEL_STAFF_MESSAGE',
+    'sentinel-area',
+    'sentinel-intent',
+  ])
+    assert.equal(combined.includes(sentinel), false, `receipt leaked ${sentinel}`);
+
+  assert.equal(
+    rendered.subject,
+    'We received your CleanQuote ticket #42: Invoice <script>alert("xss")</script> & PDF',
+  );
+  assert.equal(rendered.text.split('\n')[0], 'We received your ticket #42.');
+  assert.ok(rendered.text.includes(CUSTOMER_RECEIPT_INTRO));
+  assert.ok(rendered.text.includes('Ticket: #42'));
+  assert.ok(rendered.text.includes('Subject: Invoice <script>alert("xss")</script> & PDF'));
+  assert.ok(rendered.text.includes('Status: Open'));
+  assert.ok(rendered.text.includes('Submitted: December 7, 2026 at 9:15 PM UTC'));
+  assert.ok(rendered.text.includes('Your message:\nLine one <img src=x onerror=alert(1)>\nLine two & "quotes"'));
+  assert.ok(rendered.text.includes('…'));
+  assert.equal(rendered.text.includes('B'.repeat(MAX_CUSTOMER_RECEIPT_CHARS)), false);
+  assert.ok(rendered.text.includes(rendered.href));
+  assert.ok(rendered.text.includes(CUSTOMER_REPLY_NOTICE));
+
+  // HTML: branded, escaped, with the link and the reply notice.
+  assert.equal(rendered.html.includes('<script>'), false);
+  assert.equal(rendered.html.includes('<img '), false);
+  assert.ok(rendered.html.includes('&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt; &amp; PDF'));
+  assert.ok(rendered.html.includes('Line one &lt;img src=x onerror=alert(1)&gt;\nLine two &amp; &quot;quotes&quot;'));
+  assert.ok(rendered.html.includes(escapeHtml(CUSTOMER_RECEIPT_INTRO)));
+  assert.ok(rendered.html.includes('December 7, 2026 at 9:15 PM UTC'));
+  assert.ok(rendered.html.includes(`href="${escapeHtml(rendered.href)}"`));
+  assert.ok(rendered.html.includes(escapeHtml(CUSTOMER_REPLY_NOTICE)));
+  assert.ok(rendered.html.includes('#003366'), 'brand navy header');
+  assert.ok(rendered.html.includes('#FF8C00'), 'brand orange accent');
+  assert.match(rendered.html, /^<!doctype html>/);
+
+  // An unknown status is dropped rather than shown raw.
+  const oddStatus = renderNotification(
+    makeJob({ audience: 'customer', event_type: 'received' }),
+    { receipt: { subject: 'Hello', messageText: 'Body', status: 'SENTINEL_STATUS' } },
+    TEST_DOCS_ORIGIN,
+  );
+  assert.equal(oddStatus.html.includes('SENTINEL_STATUS'), false);
+  assert.equal(oddStatus.text.includes('Status:'), false);
+
+  // A receipt never leaks into any other customer event.
+  for (const eventType of ['reply', 'status', 'closed', 'reopened', 'created', 'assigned', 'update']) {
+    const other = renderNotification(
+      makeJob({ audience: 'customer', event_type: eventType, event_key: `${eventType}:${replyId}` }),
+      { receipt: { subject: 'SENTINEL_RECEIPT_SUBJECT', messageText: 'SENTINEL_RECEIPT_BODY' } },
+      TEST_DOCS_ORIGIN,
+    );
+    const all = `${other.subject}\n${other.text}\n${other.html}`;
+    assert.equal(all.includes('SENTINEL_RECEIPT'), false, `${eventType} leaked the receipt`);
+    assert.ok(other.html.includes('#003366'), `${eventType} uses the branded layout`);
+  }
+});
+
+test('drain sends the receipt only when the ticket belongs to the recipient', async () => {
+  const sentPayloads = [];
+  const dbPaths = [];
+  let ticketEmail;
+
+  const customerJob = makeJob({
+    id: '55555555-5555-4555-8555-555555555555',
+    claim: '66666666-6666-4666-8666-666666666666',
+    audience: 'customer',
+    recipient: 'customer@alpha.example.invalid',
+    event_key: `received:${ticketId}`,
+    event_type: 'received',
+  });
+
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(input);
+    if (url.origin === TEST_DOCS_SUPABASE_URL) {
+      dbPaths.push(`${init.method ?? 'GET'} ${url.pathname}${url.search}`);
+      if (url.pathname === '/rest/v1/rpc/support_claim') return Response.json([customerJob]);
+      if (url.pathname === '/rest/v1/support_tickets') {
+        return Response.json([
+          {
+            subject: 'Receipt <b>subject</b>',
+            status: 'open',
+            created_at: '2026-12-07T21:15:00.000Z',
+            customer_email: ticketEmail,
+            tenant_id: 'biz_private_alpha',
+          },
+        ]);
+      }
+      if (url.pathname === '/rest/v1/support_replies') {
+        return Response.json([{ body: 'My own message <script>bad()</script>' }]);
+      }
+      if (url.pathname === '/rest/v1/support_notifications' && init.method === 'PATCH') {
+        return Response.json([{ id: url.searchParams.get('id').slice(3) }]);
+      }
+      throw new Error('Unexpected docsDb request: ' + url.href);
+    }
+    if (url.href === 'https://api.sendgrid.com/v3/mail/send') {
+      sentPayloads.push(JSON.parse(init.body));
+      return new Response(null, { status: 202, headers: { 'x-message-id': 'sg-receipt' } });
+    }
+    throw new Error('Unexpected fetch: ' + url.href);
+  };
+
+  const drain = () =>
+    drainRoute.POST(
+      new Request(`${TEST_DOCS_ORIGIN}/api/tickets/drain`, {
+        method: 'POST',
+        headers: { authorization: 'Bearer cron-secret-fixture' },
+      }),
+    );
+
+  // Same address (case and whitespace differ): the receipt is included.
+  ticketEmail = '  Customer@Alpha.Example.Invalid ';
+  assert.equal((await drain()).status, 200);
+  const mail = sentPayloads.pop();
+  assert.equal(mail.subject, 'We received your CleanQuote ticket #42: Receipt <b>subject</b>');
+  assert.ok(mail.content[0].value.includes('Subject: Receipt <b>subject</b>'));
+  assert.ok(mail.content[0].value.includes('My own message <script>bad()</script>'));
+  assert.ok(mail.content[0].value.includes('Status: Open'));
+  assert.ok(mail.content[1].value.includes('Receipt &lt;b&gt;subject&lt;/b&gt;'));
+  assert.ok(mail.content[1].value.includes('My own message &lt;script&gt;bad()&lt;/script&gt;'));
+  assert.equal(mail.content[1].value.includes('<script>'), false);
+  assert.equal(JSON.stringify(mail).includes('biz_private_alpha'), false);
+  assert.ok(
+    dbPaths.some(
+      (p) =>
+        p.startsWith('GET /rest/v1/support_replies?') &&
+        p.includes('author_role=eq.customer') &&
+        p.includes('order=created_at.asc%2Cid.asc'),
+    ),
+    'the receipt reads the customer\'s first message',
+  );
+  assert.ok(
+    dbPaths.some(
+      (p) => p.startsWith('GET /rest/v1/support_tickets?') && p.includes('select=subject%2Cstatus%2Ccreated_at%2Ccustomer_email'),
+    ),
+  );
+
+  // Different or missing address: the content-free email goes out instead.
+  for (const other of ['someone-else@alpha.example.invalid', undefined]) {
+    ticketEmail = other;
+    assert.equal((await drain()).status, 200);
+    const fallback = sentPayloads.pop();
+    const serialized = JSON.stringify(fallback);
+    assert.equal(serialized.includes('Receipt'), false);
+    assert.equal(serialized.includes('My own message'), false);
+    assert.equal(fallback.subject, 'We received your CleanQuote ticket #42');
+    assert.ok(fallback.content[0].value.startsWith('We received your ticket #42.'));
   }
 });
 

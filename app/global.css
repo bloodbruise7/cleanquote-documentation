@@ -324,9 +324,10 @@ body {
   letter-spacing: -0.045em;
 }
 
+/* CleanQuote brand orange (the app's brand.accent), the same as the wordmark. */
 .cq-hero em {
   font-style: normal;
-  color: #ad5400;
+  color: var(--orange);
 }
 
 .cq-search {

@@ -39,7 +39,8 @@
   color: var(--ink, #16233a);
 }
 .portal-wrap .cq-login-sso .portal-cta:hover {
-  background: #f08300;
+  /* The app's brand.accent-dark hover shade. */
+  background: #ff7700;
 }
 .cq-login .cq-login-sso p {
   margin: 0;

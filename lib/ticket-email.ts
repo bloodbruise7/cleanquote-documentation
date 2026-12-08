@@ -22,6 +22,20 @@ export type NotificationJob = {
   coalesced_count?: number;
 };
 
+/**
+ * The customer's own ticket, for the "received" receipt only. The drain loads it
+ * only after confirming the ticket's customer_email is this notification's
+ * recipient, so a customer is only ever shown what they wrote themselves.
+ */
+export type CustomerReceipt = {
+  subject?: string | null;
+  messageText?: string | null;
+  /** ISO timestamp of ticket creation. */
+  submittedAt?: string | null;
+  /** Controlled status enum ('open' | 'waiting' | 'resolved'). */
+  status?: string | null;
+};
+
 export type NotificationContext = {
   /** Staff-only fields; always ignored when rendering customer email. */
   subject?: string | null;
@@ -31,6 +45,8 @@ export type NotificationContext = {
   intent?: string | null;
   /** Controlled status enum ('open' | 'waiting' | 'resolved'). */
   ticketStatus?: string | null;
+  /** Customer "received" email only; ignored for every other event and for staff. */
+  receipt?: CustomerReceipt | null;
 };
 
 export type RenderedNotification = {
@@ -112,16 +128,179 @@ function sanitizeHeaderSegment(value: string, maxLength = MAX_HEADER_SUBJECT_CHA
   return oneLine.slice(0, Math.max(1, maxLength - 1)).trimEnd() + '…';
 }
 
+export const MAX_CUSTOMER_RECEIPT_CHARS = 2000;
+const MAX_RECEIPT_SUBJECT_IN_HEADER = 80;
+
+export const CUSTOMER_RECEIPT_INTRO =
+  "Thanks for contacting CleanQuote support. Here's a summary of what you sent. Our team will reply in the help center, and we'll email you when they do.";
+
+// Matches statusLabel(status, 'customer') in lib/ticket-view.ts.
+const CUSTOMER_STATUS_LABELS: Record<string, string> = {
+  open: 'Open',
+  waiting: 'Waiting on you',
+  resolved: 'Resolved',
+};
+
+// CleanQuote brand navy and orange (the app's tailwind brand colors). Text on
+// the orange button is ink, not white: white on #FF8C00 fails contrast.
+const EMAIL = {
+  navy: '#003366',
+  orange: '#FF8C00',
+  ink: '#16233a',
+  muted: '#5b6b82',
+  border: '#e3e8ef',
+  page: '#f4f7fb',
+  tint: '#FFF2E2',
+  font: "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif",
+};
+
+function formatSubmitted(value: string | null | undefined): string | null {
+  if (typeof value !== 'string' || !value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  // Date and time are formatted separately and joined here, because ICU
+  // versions differ in the joiner and in the space before AM/PM.
+  const day = new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+  const time = new Intl.DateTimeFormat('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: 'UTC',
+  })
+    .format(date)
+    .replace(/[  ]/g, ' ');
+  return `${day} at ${time} UTC`;
+}
+
+type ReceiptDetails = {
+  subject: string | null;
+  message: string | null;
+  status: string | null;
+  submitted: string | null;
+};
+
+function receiptDetails(receipt: CustomerReceipt | null | undefined): ReceiptDetails | null {
+  if (!receipt) return null;
+  const subject =
+    typeof receipt.subject === 'string' && receipt.subject.trim()
+      ? sanitizeHeaderSegment(receipt.subject, 180)
+      : null;
+  const message =
+    typeof receipt.messageText === 'string' && receipt.messageText.trim()
+      ? truncatePlainText(receipt.messageText, MAX_CUSTOMER_RECEIPT_CHARS)
+      : null;
+  if (!subject && !message) return null;
+  const status =
+    typeof receipt.status === 'string' && Object.hasOwn(CUSTOMER_STATUS_LABELS, receipt.status)
+      ? CUSTOMER_STATUS_LABELS[receipt.status]
+      : null;
+  return { subject, message, status, submitted: formatSubmitted(receipt.submittedAt) };
+}
+
+/**
+ * Branded, email-client-safe wrapper: table layout and inline styles only.
+ * Every argument except bodyHtml is plain text and is escaped here; bodyHtml
+ * must already be escaped by the caller.
+ */
+function customerLayout(options: {
+  title: string;
+  preheader: string;
+  headline: string;
+  bodyHtml: string;
+  href: string;
+  cta: string;
+}): string {
+  const f = EMAIL.font;
+  const href = escapeHtml(options.href);
+  return [
+    '<!doctype html>',
+    '<html lang="en"><head>',
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<meta name="color-scheme" content="light">',
+    '<meta name="supported-color-schemes" content="light">',
+    `<title>${escapeHtml(options.title)}</title>`,
+    '</head>',
+    `<body style="margin:0;padding:0;background:${EMAIL.page};">`,
+    `<div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:${EMAIL.page};">${escapeHtml(options.preheader)}</div>`,
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${EMAIL.page};">`,
+    '<tr><td align="center" style="padding:24px 12px;">',
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#ffffff;border:1px solid ${EMAIL.border};border-radius:8px;border-collapse:separate;overflow:hidden;">`,
+    `<tr><td style="background:${EMAIL.navy};border-bottom:4px solid ${EMAIL.orange};padding:20px 28px;font-family:${f};">`,
+    `<span style="font-size:22px;font-weight:700;color:#ffffff;letter-spacing:-0.01em;">Clean<span style="color:${EMAIL.orange};">Quote</span></span>`,
+    `<span style="font-size:14px;color:#c9d6e8;">&nbsp;&nbsp;Help Center</span>`,
+    '</td></tr>',
+    `<tr><td style="padding:28px;font-family:${f};font-size:16px;line-height:1.55;color:${EMAIL.ink};">`,
+    `<h1 style="margin:0 0 12px;font-size:22px;line-height:1.3;font-weight:700;color:${EMAIL.navy};">${escapeHtml(options.headline)}</h1>`,
+    options.bodyHtml,
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 12px;">',
+    `<tr><td align="center" bgcolor="${EMAIL.orange}" style="border-radius:6px;background:${EMAIL.orange};">`,
+    `<a href="${href}" style="display:inline-block;padding:13px 26px;font-family:${f};font-size:16px;font-weight:700;color:${EMAIL.ink};text-decoration:none;border-radius:6px;">${escapeHtml(options.cta)}</a>`,
+    '</td></tr></table>',
+    `<p style="margin:0;font-size:13px;color:${EMAIL.muted};">Or open this link: <a href="${href}" style="color:${EMAIL.navy};word-break:break-all;">${href}</a></p>`,
+    '</td></tr>',
+    `<tr><td style="background:${EMAIL.page};border-top:1px solid ${EMAIL.border};padding:16px 28px;font-family:${f};font-size:12px;line-height:1.5;color:${EMAIL.muted};">`,
+    `<p style="margin:0 0 6px;">${escapeHtml(CUSTOMER_REPLY_NOTICE)}</p>`,
+    '<p style="margin:0;">You are receiving this because you have a support ticket in the CleanQuote Help Center.</p>',
+    '</td></tr>',
+    '</table>',
+    '</td></tr></table>',
+    '</body></html>',
+  ].join('');
+}
+
+function receiptHtml(num: number, details: ReceiptDetails): string {
+  const rows: [string, string][] = [['Ticket', `#${num}`]];
+  if (details.subject) rows.push(['Subject', details.subject]);
+  if (details.status) rows.push(['Status', details.status]);
+  if (details.submitted) rows.push(['Submitted', details.submitted]);
+  const table = [
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:20px 0 0;border:1px solid ${EMAIL.border};border-radius:6px;border-collapse:separate;">`,
+    ...rows.map(([label, value], i) => {
+      const divider = i < rows.length - 1 ? `border-bottom:1px solid ${EMAIL.border};` : '';
+      const cell = `padding:10px 14px;vertical-align:top;${divider}`;
+      return (
+        `<tr><td style="${cell}width:110px;background:${EMAIL.page};font-size:13px;font-weight:600;color:${EMAIL.muted};">${escapeHtml(label)}</td>` +
+        `<td style="${cell}font-size:15px;color:${EMAIL.ink};word-break:break-word;">${escapeHtml(value)}</td></tr>`
+      );
+    }),
+    '</table>',
+  ].join('');
+  const message = details.message
+    ? `<p style="margin:24px 0 8px;font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:${EMAIL.muted};">Your message</p>` +
+      `<div style="margin:0;padding:14px 16px;background:${EMAIL.tint};border-left:4px solid ${EMAIL.orange};border-radius:4px;font-size:15px;line-height:1.55;color:${EMAIL.ink};white-space:pre-wrap;word-break:break-word;">${escapeHtml(details.message)}</div>`
+    : '';
+  return `<p style="margin:0;">${escapeHtml(CUSTOMER_RECEIPT_INTRO)}</p>${table}${message}`;
+}
+
+function receiptText(num: number, details: ReceiptDetails): string[] {
+  const lines = [CUSTOMER_RECEIPT_INTRO];
+  const summary = [`Ticket: #${num}`];
+  if (details.subject) summary.push(`Subject: ${details.subject}`);
+  if (details.status) summary.push(`Status: ${details.status}`);
+  if (details.submitted) summary.push(`Submitted: ${details.submitted}`);
+  lines.push(summary.join('\n'));
+  if (details.message) lines.push(`Your message:\n${details.message}`);
+  return lines;
+}
+
 function renderCustomerEmail(
   job: NotificationJob,
   eventType: NotificationEventType,
   coalescedCount: number,
   ticketStatus: string | null | undefined,
+  receipt: CustomerReceipt | null | undefined,
   href: string,
 ): RenderedNotification {
   const num = Number(job.ticket_number);
   let subject: string;
   let headline: string;
+  // Only the "received" email echoes the customer's own ticket back to them.
+  const details = eventType === 'received' ? receiptDetails(receipt) : null;
 
   switch (eventType) {
     case 'received':
@@ -171,25 +350,40 @@ function renderCustomerEmail(
   if (coalescedCount > 1) {
     subject += ` (${coalescedCount} new updates)`;
   }
+  if (details?.subject) {
+    subject += `: ${sanitizeHeaderSegment(details.subject, MAX_RECEIPT_SUBJECT_IN_HEADER)}`;
+  }
 
   const textLines = [
     headline,
     ...(coalescedLine ? [coalescedLine] : []),
+    ...(details ? receiptText(num, details) : []),
     `Sign in to view your ticket: ${href}`,
     CUSTOMER_REPLY_NOTICE,
   ];
 
-  const htmlParts = [
-    `<h2>${escapeHtml(headline)}</h2>`,
-    ...(coalescedLine ? [`<p>${escapeHtml(coalescedLine)}</p>`] : []),
-    `<p><a href="${escapeHtml(href)}">Sign in to view ticket #${escapeHtml(String(num))}</a></p>`,
-    `<p>${escapeHtml(CUSTOMER_REPLY_NOTICE)}</p>`,
-  ];
+  const bodyHtml = [
+    ...(coalescedLine ? [`<p style="margin:0 0 12px;">${escapeHtml(coalescedLine)}</p>`] : []),
+    details
+      ? receiptHtml(num, details)
+      : `<p style="margin:0;">Sign in to the CleanQuote Help Center to see the details and reply.</p>`,
+  ].join('');
+
+  const html = customerLayout({
+    title: subject,
+    preheader: details
+      ? `Ticket #${num} is in our queue. Here's a copy of what you sent.`
+      : `${headline} Sign in to the help center to see it.`,
+    headline,
+    bodyHtml,
+    href,
+    cta: `View ticket #${num}`,
+  });
 
   return {
     subject,
     text: textLines.join('\n\n'),
-    html: htmlParts.join(''),
+    html,
     href,
   };
 }
@@ -323,6 +517,7 @@ export function renderNotification(
       eventType,
       coalescedCount,
       context.ticketStatus,
+      context.receipt,
       url.href,
     );
   }

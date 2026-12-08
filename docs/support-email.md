@@ -15,7 +15,10 @@ The Worker scheduler runs every five minutes. While public launch is gated (`POR
 Email rendering (`lib/ticket-email.ts`) always sends both `text/plain` and HTML-escaped `text/html` parts with distinct subjects and opening lines per event type (and `"N new updates"` when `coalesced_count > 1`):
 
 - **Staff alerts** include the ticket number, subject, escaped truncated plain-text preview of the latest message (up to 1,000 characters), customer business ID, validated assistant taxonomy (`area`/`intent` matching `^[a-z-]{1,30}$`, dropped otherwise) with message count, and a direct link to `<DOCS_ORIGIN>/admin?ticket=<ticket_id>`.
-- **Customer emails** never include the ticket subject, message body, transcript, business ID or assistant taxonomy. They state only the event (for example, ticket received, support replied, or ticket resolved/closed/reopened), include a sign-in link to `<DOCS_ORIGIN>/support?ticket=<ticket_id>`, and explain that replying to the email reaches the support inbox but does not add to the ticket — the customer must sign in to the help center to reply.
+- **Customer emails** use a branded HTML layout: a navy CleanQuote header with an orange accent, a **View ticket** button and a plain link to `<DOCS_ORIGIN>/support?ticket=<ticket_id>`. Each explains that replying to the email reaches the support inbox but does not add to the ticket, so the customer must sign in to the help center to reply.
+  - The **received** email is a receipt. It shows the customer their own ticket: number, subject, status, submission time (UTC) and first message, escaped and truncated to 2,000 characters. The ticket subject is also added to the email subject line. The drain loads these only when the ticket's `customer_email` equals the recipient (ignoring case). Otherwise, or if the lookup fails, it sends the content-free version.
+  - Every other customer email states only the event (for example, support replied, or ticket resolved, closed or reopened).
+  - No customer email includes the business ID, the assistant transcript or taxonomy, or staff reply text.
 
 `DOCS_ORIGIN` must be the real HTTPS portal origin so recipients return to the right site.
 

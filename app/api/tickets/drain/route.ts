@@ -4,6 +4,7 @@ import { docsDb } from '@/lib/db';
 import {
   renderNotification,
   resolveEventType,
+  type CustomerReceipt,
   type NotificationContext,
   type NotificationJob,
 } from '@/lib/ticket-email';
@@ -57,12 +58,60 @@ async function loadReplyPreview(
   return row?.body ?? null;
 }
 
+// The "received" receipt echoes the customer's own subject and first message.
+// It is loaded only when the ticket's customer_email (the signed-in address
+// that opened it) is this notification's recipient; anything else gets the
+// content-free email.
+async function loadCustomerReceipt(job: NotificationJob): Promise<CustomerReceipt | null> {
+  const [ticket, first] = await Promise.all([
+    fetchJsonRow<{
+      subject?: string;
+      status?: string;
+      created_at?: string;
+      customer_email?: string;
+    }>(
+      'support_tickets?' +
+        new URLSearchParams({
+          id: 'eq.' + job.ticket_id,
+          select: 'subject,status,created_at,customer_email',
+          limit: '1',
+        }),
+    ),
+    fetchJsonRow<{ body?: string }>(
+      'support_replies?' +
+        new URLSearchParams({
+          ticket_id: 'eq.' + job.ticket_id,
+          author_role: 'eq.customer',
+          select: 'body',
+          order: 'created_at.asc,id.asc',
+          limit: '1',
+        }),
+    ),
+  ]);
+  if (
+    !ticket ||
+    typeof ticket.customer_email !== 'string' ||
+    typeof job.recipient !== 'string' ||
+    ticket.customer_email.trim().toLowerCase() !== job.recipient.trim().toLowerCase()
+  )
+    return null;
+  return {
+    subject: ticket.subject ?? null,
+    status: ticket.status ?? null,
+    submittedAt: ticket.created_at ?? null,
+    messageText: first?.body ?? null,
+  };
+}
+
 async function loadContext(job: NotificationJob): Promise<NotificationContext> {
   const eventType = resolveEventType(job);
 
-  // Customer emails NEVER include ticket subject, message text, business ID, or
-  // assistant details. Only fetch the controlled status enum for status events.
+  // Customer emails never include the business ID, the assistant transcript or
+  // the documentation taxonomy, and never anyone else's text. The one exception
+  // to "no ticket text" is the "received" receipt above, which shows customers
+  // their own subject and message. Status events fetch only the status enum.
   if (job.audience === 'customer') {
+    if (eventType === 'received') return { receipt: await loadCustomerReceipt(job) };
     if (eventType !== 'status') return {};
     const ticket = await fetchJsonRow<{ status?: string }>(
       'support_tickets?' +
