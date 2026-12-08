@@ -23,7 +23,7 @@ Breaking one of these is a failed task, however good the code is.
    - (b) turning on the Supabase OAuth 2.1 server with Authorization Path `/__docs-sso/consent` and dynamic registration off. This is done; it is inert, with zero clients;
    - (c) registering **one** documentation OAuth client. Pending;
    - (d) deploying the SSO Worker route `app.thecleanquote.com/__docs-sso/*`. Pending;
-   - (e) one clearly labeled SendGrid acceptance test from the shared account.
+   - (e) one clearly labeled SendGrid acceptance test from the shared account. Done on 2026-12-07 (HTTP 202, and the mailbox received it). It is used up, so any further send needs a fresh ask.
 
    (c) and (d) wait on the SSO prerequisites in [docs/decisions.md](docs/decisions.md#2026-12-07-single-sign-on-bridge-built-and-off-at-launch). Each still needs the owner's go-ahead at the time. Anything else that touches production needs a fresh, explicit ask.
 3. **Only the documentation project, `dipqlymqsddvswjvmypk`.** Confirm the project ref in the same command or tool call before any database action. It is not a scratch database: never run `supabase/tests` fixtures, test inserts or "quick checks" that write to it.
@@ -56,6 +56,38 @@ Breaking one of these is a failed task, however good the code is.
    - Draft PRs skip CI on purpose.
    - Local checks are the main gate.
 10. **Decisions are settled.** [docs/decisions.md](docs/decisions.md) records what the owner decided. Don't reopen one in code without the owner; propose it in your report instead.
+
+## Project map: which repository, account and project to use
+
+Use exactly these. Don't search for alternatives or guess. If something here looks out of date, check it read-only ([how](README.md#read-the-current-state-without-changing-anything)), then tell the owner.
+
+**First, if `CLAUDE.local.md` exists at the repository root, read it.** It is gitignored and holds this machine's private details: the owner's sign-in account, the logins set up on the machine, and local folder paths. A linked worktree doesn't have it, so read it from the main checkout: the first path that `git worktree list` prints. Never commit it, and never copy its contents into a tracked file, a commit message or PR text.
+
+| What | Use this | Notes |
+| --- | --- | --- |
+| Repository | GitHub [bloodbruise7/cleanquote-documentation](https://github.com/bloodbruise7/cleanquote-documentation), branch `main` | Public. Use the `gh` CLI. Every merge to `main` deploys the site. |
+| Live site | `https://documentation.thecleanquote.com` | Live (`PORTAL_LIVE=true`) since 2026-12-07. |
+| Site Worker | Cloudflare Worker `cleanquote-documentation` ([wrangler.jsonc](wrangler.jsonc)) | Workers Builds deploys it from `main` ([build settings](docs/operator-release.md#workers-builds-configuration)). Its cron runs every 5 minutes. |
+| Support owner | Bound by hand on 2026-12-07 to the owner's CleanQuote admin account ([decision](docs/decisions.md#2026-12-07-the-owner-was-bound-by-hand-to-their-cleanquote-admin-account)) | `brandon@thecleanquote.com` is only the email Reply-To and gets no ticket alerts. The bound address is in `CLAUDE.local.md`. |
+| SSO bridge Worker | Cloudflare Worker `cleanquote-documentation-sso` ([sso/wrangler.jsonc](sso/wrangler.jsonc)) | Not deployed. Its route is on the production app's domain, so deploying it needs the owner (hard rule 2). |
+| Database | Supabase project `dipqlymqsddvswjvmypk` ("CleanQuote Documentation", `us-east-1`) | The only database this repository uses. Pass this ref explicitly in every Supabase MCP or CLI call. |
+| Production database | Supabase project `jdkwdtpcodpycloktvyy` ("CleanQuote") | Never use it. The Supabase connector can see it; don't select it. |
+| Production app | `app.thecleanquote.com`, repository `TheCleanQuote/cleanquote-supabase` | Read-only. For product facts, shallow-clone it into your scratchpad. Never edit, commit to, push or switch branches in the owner's own checkouts. |
+| Email | SendGrid, the same account as the app's tenant mail. From `support@sending.thecleanquote.com`, Reply-To `brandon@thecleanquote.com` | The key is the `SENDGRID_API_KEY` Worker secret. See the [email runbook](docs/support-email.md). |
+| AI | Google Gemini API; models are set in [wrangler.jsonc](wrangler.jsonc) | The key is the `GEMINI_API_KEY` Worker secret. |
+| Bot check | Cloudflare Turnstile. The widget must allow the documentation hostname. | `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` Worker secrets. |
+| CI | Check `ci`, in GitHub Actions workflow `CI` ([ci.yml](.github/workflows/ci.yml)) | Runs on non-draft PRs to `main`. Starting it by hand with `gh workflow run` needs the owner (hard rule 4). |
+| Unanswered questions (documentation gaps) | Recorded in `doc_gaps`; the owner triages them at `/admin/doc-gaps`; agents process approved ones through the `cleanquote-doc-gaps` MCP server | See [Documentation agents (Tier 4)](#documentation-agents-tier-4), the [gap workflow](docs/documentation-gap-workflow.md) and the [agent prompt](docs/agent-doc-batch.md). |
+| Every setting | Names and storage types are in the [environment matrix](docs/operator-release.md#portal-environment-matrix) | Values never go in the repository. |
+
+Tools for each:
+
+- **GitHub:** the `gh` CLI, or T3 Code's pull request tools.
+- **Cloudflare:** `npx wrangler` from this checkout. Without the owner, run only read-only commands:
+  - `npx wrangler deployments list --name cleanquote-documentation`;
+  - `npx wrangler secret list --name cleanquote-documentation` (it prints names only);
+  - `npx wrangler tail cleanquote-documentation` (`tail` takes the Worker name as an argument, not `--name`).
+- **Supabase:** the Supabase MCP tools. Use only read-only ones (`list_migrations`, `list_tables`, `get_project`) unless the owner approved a write. Pass `dipqlymqsddvswjvmypk` as `project_id`, or as `id` for `get_project`. The connector also offers write tools; never use them without approval.
 
 ## How to work
 
@@ -126,14 +158,25 @@ Breaking one of these is a failed task, however good the code is.
 
 ## Documentation agents (Tier 4)
 
+Unanswered questions reach agents in three steps, and agents see only step 3 ([decision](docs/decisions.md#2026-12-07-owner-approved-sanitized-gaps-agents-never-touch-the-database)):
+
+1. **Recorded automatically.** The assistant declining, a thumbs-down, a ticket escalation or a resolution flagged for documentation each create a `doc_gaps` row.
+2. **The owner triages** at `/admin/doc-gaps`. They dismiss what is not a documentation problem. For the rest, they approve with a generalized question, optional sanitized notes and commit-pinned code references (`<40-character SHA>:<path>` in the app repository).
+3. **An agent writes the guide** from the approved question only.
+
 If you were started to process documentation gaps:
 
 - Use the `cleanquote-doc-gaps` MCP server and follow [docs/agent-doc-batch.md](docs/agent-doc-batch.md) exactly.
+- If that server is not available in your session, stop and tell the owner how to register it ([MCP server setup](docs/documentation-gap-workflow.md#documentation-agent-mcp-server-t3-code)).
+- Never read gap text, conversations or tickets from the database instead. Count-only queries on `dipqlymqsddvswjvmypk` are fine.
 - Never write the lease token, `DOCS_GAP_AGENT_TOKEN`, the preview secret, private source excerpts or staff context into a PR, commit, MDX file or log.
 - Release a gap whose evidence does not answer its question instead of guessing.
 
+If the owner asks for help approving a gap, they give you the generalized question they wrote. Find the app files that answer it in a fresh read-only clone of `TheCleanQuote/cleanquote-supabase`, and reply with `<full commit SHA>:<path>` references they can paste into the approval form.
+
 ## Where things are
 
+- **Which repository, Worker, Supabase project and provider accounts to use:** the [project map](#project-map-which-repository-account-and-project-to-use) above, plus `CLAUDE.local.md` on the owner's machine.
 - **System overview, routes, configuration, data model, troubleshooting:** [README.md](README.md).
 - **Release, environment matrix, go-live checklist, rotation, recovery:** [docs/operator-release.md](docs/operator-release.md).
 - **Decisions and open items:** [docs/decisions.md](docs/decisions.md). **Original plan versus the build:** [docs/blueprint-delta.md](docs/blueprint-delta.md).

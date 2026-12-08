@@ -16,7 +16,7 @@ CleanQuote's profiles_self_read policy calls app.current_rls_actor. The source m
 
 The portal accepts these CleanQuote account types, each for its own business: customer_admin, office_assistant, child_user, platform_admin and ultimate_super_admin. The list lives once in `tenantRoles` (`lib/auth-membership.ts`). The SSO receiver (`lib/auth-sso.ts`) keeps an import-free copy, and a test fails if the two ever accept different types. Any other type (customer, cleaner, unknown), a missing row, a mismatched ID, a malformed business, or a failed check prevents a portal session.
 
-Platform accounts are on the list because the platform owner (`brandon@thecleanquote.com`, the one ultimate_super_admin) has to be able to sign in so the support owner can be bound. Before this change, sign-in refused him at the membership step, so support_bootstrap never ran and nobody could reach /admin. Being a platform account grants nothing extra here. A platform account with a business is an ordinary member of that business. It sees only its own tickets, exactly like the business's other users, and /admin access still comes only from the support staff directory and owner binding.
+Platform accounts are on the list because the platform owner's account has to be able to sign in so the support owner can be bound. Before this change, sign-in refused him at the membership step, so support_bootstrap never ran and nobody could reach /admin. Being a platform account grants nothing extra here. A platform account with a business is an ordinary member of that business. It sees only its own tickets, exactly like the business's other users, and /admin access still comes only from the support staff directory and owner binding.
 
 What the CleanQuote app (read-only clone) shows about platform accounts:
 
@@ -78,7 +78,7 @@ Native Google sign-in is not enabled. Supabase Google OAuth and Google ID-token 
 
 ## First support owner
 
-After the membership check succeeds for brandon@thecleanquote.com, the support database pins the verified CleanQuote Auth UUID and grants the initial owner membership. The binding survives staff removal and subsequent email reuse. Receiving mail gives no staff permissions. Eligible tickets submitted before the first owner sign-in are queued to the default support address. Later the directory's notification preferences control recipients.
+In code, after the membership check succeeds for the bootstrap address brandon@thecleanquote.com, the support database pins the verified CleanQuote Auth UUID and grants the initial owner membership. In practice the owner has no account at that address, so on December 7, 2026 the binding was made by hand to their CleanQuote admin account, and the bootstrap is now inert ([decision](decisions.md#2026-12-07-the-owner-was-bound-by-hand-to-their-cleanquote-admin-account)). The binding survives staff removal and subsequent email reuse. Receiving mail gives no staff permissions. Eligible tickets submitted before the first owner sign-in are queued to the default support address. Later the directory's notification preferences control recipients.
 
 ## App-host single sign-on
 

@@ -154,7 +154,7 @@ All entries below date from the launch build on 2026-12-07, when an orchestrator
 - **Decision.**
   - A platform account with a business is an ordinary member of that business.
   - Without a business it gets a **staff-only session**: password sign-in only, accepted only if `support_staff` already lists that Auth user under the same email (trigger `portal_session_tenant_guard`). Customer pages treat it as signed out.
-  - The owner address `brandon@thecleanquote.com` bootstraps on first sign-in (`support_bootstrap`) and is pinned in `support_owner_binding`. A later account that reuses the email cannot take ownership.
+  - The owner address `brandon@thecleanquote.com` bootstraps on first sign-in (`support_bootstrap`) and is pinned in `support_owner_binding`. A later account that reuses the email cannot take ownership. *In practice the owner was bound by hand instead: see [2026-12-07: The owner was bound by hand to their CleanQuote admin account](#2026-12-07-the-owner-was-bound-by-hand-to-their-cleanquote-admin-account).*
 - **Consequences.** `platform_admin` is admitted exactly like `ultimate_super_admin`. See [Open items](#open-items).
 - **How to reverse.** Edit the role lists named in Open items.
 
@@ -289,8 +289,20 @@ All entries below date from the launch build on 2026-12-07, when an orchestrator
 - **Consequences.**
   - The public sees the guides; sign-in, the assistant and tickets are open to CleanQuote business members.
   - The scheduler sends ticket email. No ticket or notification existed at the flip.
-  - The owner binding happens at the owner's first `/admin` sign-in.
+  - The owner binding was planned for the owner's first `/admin` sign-in. It was made by hand instead (next entry).
 - **How to reverse.** Revert the change in a pull request, or roll back under **Deployments** in an emergency ([go-live step 12](operator-release.md#go-live-checklist)).
+
+### 2026-12-07: The owner was bound by hand to their CleanQuote admin account
+
+- **Context.** The code bootstraps the support owner from `brandon@thecleanquote.com` at first sign-in. The owner has no CleanQuote account at that address. Their only CleanQuote admin account uses a different address, which stays out of this public repository.
+- **Decision.** At the owner's request, after that account had signed in once, an operator inserted two rows by hand in the documentation project `dipqlymqsddvswjvmypk`: its `support_owner_binding` row, and a `support_staff` row with role `owner`.
+- **Consequences.**
+  - Because a binding exists, `support_bootstrap` is inert, and `support_recipient_emails` no longer falls back to `brandon@thecleanquote.com`.
+  - Staff ticket alerts go to the bound owner's address and to any staff who opt in under **Support settings**.
+  - `brandon@thecleanquote.com` is only the email Reply-To.
+  - The owner sign-in check in [go-live step 8](operator-release.md#go-live-checklist) was met this way.
+  - On the owner's machine, the bound address and other private details are in the gitignored `CLAUDE.local.md` ([project map](../AGENTS.md#project-map-which-repository-account-and-project-to-use)).
+- **How to reverse.** Only with the owner's approval: replace the binding and the owner's `support_staff` row in the documentation project.
 
 ### 2026-12-07: Admin surfaces
 
@@ -336,7 +348,7 @@ Each needs the owner or an operator. None blocks the code from being merged.
 | Direct tickets | The handoff notes say tickets can be opened directly; the code requires an assistant conversation (see [Tickets start from the assistant](#2026-12-07-tickets-start-from-the-assistant)). An unavailable assistant still saves a declined turn that can escalate, so outages do not block support. The one dead end: once a business reaches its 150 assistant messages for the UTC day, a member with no escalatable conversation that day cannot open a ticket until the next day. | Owner confirms which is wanted. If direct tickets are wanted, file a spec. |
 | `platform_admin` admission | It is admitted like `ultimate_super_admin`; the owner may want only `ultimate_super_admin`. | If so, remove `platform_admin` from `tenantRoles` and `platformRoles` in [lib/auth-membership.ts](../lib/auth-membership.ts) and from `roles` in [lib/auth-sso.ts](../lib/auth-sso.ts), and update the tests. |
 | Similarity cutoff | 0.55 is provisional. | Operator runs `node scripts/brain-eval.mjs` with a real key (owner approval), then decides. |
-| Credential rotation | Done on December 7, 2026: a new Workers Builds token, and a new mail-send-only SendGrid key on the Worker. Still open: delete the old SendGrid key "CleanQuote Documentation", and rotate the documentation operator token (prefix `cq_op_`). | Owner. Steps for runtime secrets are in [rotate a secret](operator-release.md#rotate-a-secret). |
+| Credential rotation | Done on December 7, 2026: a new Workers Builds token, and a new mail-send-only SendGrid key on the Worker. Still open: delete the old SendGrid key "CleanQuote Documentation", and rotate the CleanQuote app's MCP operator token (prefix `cq_op_`). That token belongs to the production app's MCP endpoint, not to this Worker, so the owner rotates it in CleanQuote. | Owner. |
 | Workers plan and build settings | The Free plan's 10 ms CPU limit won't run OpenNext; the Workers Builds settings are "pending operator check". | Confirm Workers Paid and the [Workers Builds settings](operator-release.md#workers-builds-configuration). |
 | npm install scripts | npm 11 warns that `esbuild` and `workerd` scripts are not covered by `allowScripts`. | If a Workers Builds install fails, approve them in a PR. |
 | Rate-limit namespaces | `41001` and `41002` are account-wide. | Confirm no other Worker in the account uses them. |
