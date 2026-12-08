@@ -224,11 +224,12 @@ All entries below date from the launch build on 2026-12-07, when an orchestrator
 
 ### 2026-12-07: The ticket receipt email shows customers their own ticket
 
-- **Context.** After launch, the owner asked that a customer who opens a ticket receive a summary of it by email, in a polished HTML format.
+- **Context.** After launch, the owner asked that a customer who opens a ticket receive a summary of it by email, in a polished HTML format, and that every email from the help center use the HTML template.
 - **Decision.**
+  - Every email the help center sends, staff alerts and customer emails alike, uses one branded HTML template (navy header, orange accent, summary table, button to the ticket), alongside the plain-text part.
   - The customer "received" email is a branded receipt with the ticket number, subject, status, submission time (UTC) and the customer's first message (escaped, at most 2,000 characters). The subject line carries the ticket subject.
   - It is filled in only when the ticket's `customer_email`, the signed-in address that opened it, equals the recipient. Otherwise it falls back to the content-free email.
-  - Every customer email uses the branded layout. All other customer events stay content-free.
+  - All other customer events stay content-free.
   - No customer email ever carries the business ID, the assistant transcript or taxonomy, or staff reply text.
 - **Consequences.** The customer's own words now pass through SendGrid to their own inbox, as staff alerts already do for the owner.
 - **How to reverse.** Make `loadContext` in [app/api/tickets/drain/route.ts](../app/api/tickets/drain/route.ts) return `{}` for `received`; the renderer then sends the content-free version.

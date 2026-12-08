@@ -172,7 +172,7 @@ function formatSubmitted(value: string | null | undefined): string | null {
     timeZone: 'UTC',
   })
     .format(date)
-    .replace(/[  ]/g, ' ');
+    .replace(/[\u00a0\u202f]/g, ' ');
   return `${day} at ${time} UTC`;
 }
 
@@ -202,17 +202,19 @@ function receiptDetails(receipt: CustomerReceipt | null | undefined): ReceiptDet
 }
 
 /**
- * Branded, email-client-safe wrapper: table layout and inline styles only.
- * Every argument except bodyHtml is plain text and is escaped here; bodyHtml
- * must already be escaped by the caller.
+ * The branded, email-client-safe wrapper every help-center email uses (staff
+ * and customer): table layout and inline styles only. Every argument except
+ * bodyHtml is plain text and is escaped here; bodyHtml must already be escaped
+ * by the caller.
  */
-function customerLayout(options: {
+function brandedLayout(options: {
   title: string;
   preheader: string;
   headline: string;
   bodyHtml: string;
   href: string;
   cta: string;
+  footer: string[];
 }): string {
   const f = EMAIL.font;
   const href = escapeHtml(options.href);
@@ -244,8 +246,10 @@ function customerLayout(options: {
     `<p style="margin:0;font-size:13px;color:${EMAIL.muted};">Or open this link: <a href="${href}" style="color:${EMAIL.navy};word-break:break-all;">${href}</a></p>`,
     '</td></tr>',
     `<tr><td style="background:${EMAIL.page};border-top:1px solid ${EMAIL.border};padding:16px 28px;font-family:${f};font-size:12px;line-height:1.5;color:${EMAIL.muted};">`,
-    `<p style="margin:0 0 6px;">${escapeHtml(CUSTOMER_REPLY_NOTICE)}</p>`,
-    '<p style="margin:0;">You are receiving this because you have a support ticket in the CleanQuote Help Center.</p>',
+    ...options.footer.map(
+      (line, i) =>
+        `<p style="margin:${i < options.footer.length - 1 ? '0 0 6px' : '0'};">${escapeHtml(line)}</p>`,
+    ),
     '</td></tr>',
     '</table>',
     '</td></tr></table>',
@@ -253,12 +257,10 @@ function customerLayout(options: {
   ].join('');
 }
 
-function receiptHtml(num: number, details: ReceiptDetails): string {
-  const rows: [string, string][] = [['Ticket', `#${num}`]];
-  if (details.subject) rows.push(['Subject', details.subject]);
-  if (details.status) rows.push(['Status', details.status]);
-  if (details.submitted) rows.push(['Submitted', details.submitted]);
-  const table = [
+/** A label/value summary table. Labels and values are plain text. */
+function detailsTable(rows: [string, string][]): string {
+  if (rows.length === 0) return '';
+  return [
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:20px 0 0;border:1px solid ${EMAIL.border};border-radius:6px;border-collapse:separate;">`,
     ...rows.map(([label, value], i) => {
       const divider = i < rows.length - 1 ? `border-bottom:1px solid ${EMAIL.border};` : '';
@@ -270,12 +272,34 @@ function receiptHtml(num: number, details: ReceiptDetails): string {
     }),
     '</table>',
   ].join('');
-  const message = details.message
-    ? `<p style="margin:24px 0 8px;font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:${EMAIL.muted};">Your message</p>` +
-      `<div style="margin:0;padding:14px 16px;background:${EMAIL.tint};border-left:4px solid ${EMAIL.orange};border-radius:4px;font-size:15px;line-height:1.55;color:${EMAIL.ink};white-space:pre-wrap;word-break:break-word;">${escapeHtml(details.message)}</div>`
-    : '';
-  return `<p style="margin:0;">${escapeHtml(CUSTOMER_RECEIPT_INTRO)}</p>${table}${message}`;
 }
+
+/** A labeled message excerpt with the orange accent bar. Both are plain text. */
+function messageBlock(label: string, text: string): string {
+  return (
+    `<p style="margin:24px 0 8px;font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:${EMAIL.muted};">${escapeHtml(label)}</p>` +
+    `<div style="margin:0;padding:14px 16px;background:${EMAIL.tint};border-left:4px solid ${EMAIL.orange};border-radius:4px;font-size:15px;line-height:1.55;color:${EMAIL.ink};white-space:pre-wrap;word-break:break-word;">${escapeHtml(text)}</div>`
+  );
+}
+
+function receiptHtml(num: number, details: ReceiptDetails): string {
+  const rows: [string, string][] = [['Ticket', `#${num}`]];
+  if (details.subject) rows.push(['Subject', details.subject]);
+  if (details.status) rows.push(['Status', details.status]);
+  if (details.submitted) rows.push(['Submitted', details.submitted]);
+  const message = details.message ? messageBlock('Your message', details.message) : '';
+  return `<p style="margin:0;">${escapeHtml(CUSTOMER_RECEIPT_INTRO)}</p>${detailsTable(rows)}${message}`;
+}
+
+const CUSTOMER_FOOTER = [
+  CUSTOMER_REPLY_NOTICE,
+  'You are receiving this because you have a support ticket in the CleanQuote Help Center.',
+];
+
+export const STAFF_FOOTER = [
+  'You are receiving this because you are on the CleanQuote Help Center support team.',
+  'Owners choose who gets ticket emails under Support settings in the staff portal.',
+];
 
 function receiptText(num: number, details: ReceiptDetails): string[] {
   const lines = [CUSTOMER_RECEIPT_INTRO];
@@ -369,7 +393,7 @@ function renderCustomerEmail(
       : `<p style="margin:0;">Sign in to the CleanQuote Help Center to see the details and reply.</p>`,
   ].join('');
 
-  const html = customerLayout({
+  const html = brandedLayout({
     title: subject,
     preheader: details
       ? `Ticket #${num} is in our queue. Here's a copy of what you sent.`
@@ -378,6 +402,7 @@ function renderCustomerEmail(
     bodyHtml,
     href,
     cta: `View ticket #${num}`,
+    footer: CUSTOMER_FOOTER,
   });
 
   return {
@@ -475,28 +500,35 @@ function renderStaffEmail(
   textLines.push(assistantLine);
   textLines.push(`Open in staff portal: ${href}`);
 
-  const htmlParts: string[] = [`<h2>${escapeHtml(headline)}</h2>`];
-  if (coalescedLine) htmlParts.push(`<p>${escapeHtml(coalescedLine)}</p>`);
-  if (ticketSubject) {
-    htmlParts.push(`<p><strong>Subject:</strong> ${escapeHtml(ticketSubject)}</p>`);
+  const rows: [string, string][] = [['Ticket', `#${num}`]];
+  if (ticketSubject) rows.push(['Subject', ticketSubject]);
+  if (businessId) rows.push(['Business ID', businessId]);
+  if (area && intent) {
+    rows.push(['Docs area', area]);
+    rows.push(['Customer goal', intent]);
   }
-  if (businessId) {
-    htmlParts.push(`<p><strong>Business ID:</strong> ${escapeHtml(businessId)}</p>`);
-  }
-  if (messagePreview) {
-    htmlParts.push(
-      `<p><strong>Latest message:</strong></p><blockquote style="white-space:pre-wrap">${escapeHtml(messagePreview)}</blockquote>`,
-    );
-  }
-  htmlParts.push(`<p>${escapeHtml(assistantLine)}</p>`);
-  htmlParts.push(
-    `<p><a href="${escapeHtml(href)}">Open ticket #${escapeHtml(String(num))} in staff portal</a></p>`,
-  );
+  rows.push(['Assistant chat', `${Number(job.message_count)} messages`]);
+
+  const bodyHtml = [
+    ...(coalescedLine ? [`<p style="margin:0 0 12px;">${escapeHtml(coalescedLine)}</p>`] : []),
+    detailsTable(rows),
+    ...(messagePreview ? [messageBlock('Latest message', messagePreview)] : []),
+  ].join('');
+
+  const html = brandedLayout({
+    title: subject,
+    preheader: ticketSubject ? `${headline} ${ticketSubject}` : headline,
+    headline,
+    bodyHtml,
+    href,
+    cta: `Open ticket #${num} in the staff portal`,
+    footer: STAFF_FOOTER,
+  });
 
   return {
     subject,
     text: textLines.join('\n\n'),
-    html: htmlParts.join(''),
+    html,
     href,
   };
 }

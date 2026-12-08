@@ -7,6 +7,7 @@ import {
   MAX_CUSTOMER_RECEIPT_CHARS,
   MAX_STAFF_MESSAGE_CHARS,
   renderNotification,
+  STAFF_FOOTER,
 } from '../lib/ticket-email.ts';
 import {
   registerTicketHooks,
@@ -156,6 +157,41 @@ test('renderNotification produces distinct subject and first line for every even
   assert.match(coalescedStaff.subject, /3 new updates/);
   assert.match(coalescedStaff.text, /3 new updates/);
   assert.match(coalescedStaff.html, /3 new updates/);
+});
+
+test('every email, staff and customer, for every event type, uses the branded HTML template', () => {
+  const eventTypes = ['created', 'received', 'reply', 'status', 'assigned', 'closed', 'reopened', 'update'];
+  for (const audience of ['customer', 'staff']) {
+    for (const eventType of eventTypes) {
+      for (const coalesced_count of [1, 3]) {
+        const rendered = renderNotification(
+          makeJob({
+            audience,
+            event_type: eventType,
+            event_key: `${eventType}:${replyId}`,
+            coalesced_count,
+            recipient:
+              audience === 'customer' ? 'customer@alpha.example.invalid' : 'staff@support.example.invalid',
+          }),
+          audience === 'staff'
+            ? { subject: 'Billing sync', tenantId: 'biz_alpha', messageText: 'Follow up', area: 'billing', intent: 'troubleshoot' }
+            : {},
+          TEST_DOCS_ORIGIN,
+        );
+        const label = `${audience} ${eventType} x${coalesced_count}`;
+        assert.match(rendered.html, /^<!doctype html><html lang="en">/, label);
+        assert.match(rendered.html, /<\/body><\/html>$/, label);
+        assert.ok(rendered.html.includes('<title>' + escapeHtml(rendered.subject) + '</title>'), label);
+        assert.ok(rendered.html.includes('background:#003366;border-bottom:4px solid #FF8C00'), `${label} header`);
+        assert.ok(rendered.html.includes('Clean<span style="color:#FF8C00;">Quote</span>'), `${label} wordmark`);
+        assert.ok(rendered.html.includes(`bgcolor="#FF8C00"`), `${label} button`);
+        assert.ok(rendered.html.includes(`href="${escapeHtml(rendered.href)}"`), `${label} link`);
+        const footer = audience === 'staff' ? STAFF_FOOTER : [CUSTOMER_REPLY_NOTICE];
+        for (const line of footer) assert.ok(rendered.html.includes(escapeHtml(line)), `${label} footer`);
+        if (audience === 'staff') assert.equal(rendered.html.includes(escapeHtml(CUSTOMER_REPLY_NOTICE)), false, label);
+      }
+    }
+  }
 });
 
 test('customer email privacy: subject, message body, transcript, tenant ID, and taxonomy sentinels never appear', () => {
