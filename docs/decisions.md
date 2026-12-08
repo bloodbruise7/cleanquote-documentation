@@ -227,7 +227,10 @@ All entries below date from the launch build on 2026-12-07, when an orchestrator
 - **Context.** After launch, the owner asked that a customer who opens a ticket receive a summary of it by email, in a polished HTML format, and that every email from the help center use the HTML template.
 - **Decision.**
   - Every email the help center sends, staff alerts and customer emails alike, uses one branded HTML template (navy header, orange accent, summary table, button to the ticket), alongside the plain-text part.
-  - The customer "received" email is a branded receipt with the ticket number, subject, status, submission time (UTC) and the customer's first message (escaped, at most 2,000 characters). The subject line carries the ticket subject.
+  - The customer "received" email is a branded receipt with the ticket number, subject, status, submission date and the customer's first message (escaped, at most 2,000 characters). The subject line carries the ticket subject.
+  - The receipt shows the submission **date only**, as the US Eastern calendar day. The owner chose this after review: a UTC time meant little to customers, and a UTC date reads as the next day for a ticket opened on a US evening.
+  - Every "received" email, the receipt and the content-free fallback, promises a reply time: "We usually reply within 1 business day." The owner set this on 2026-12-07; change `CUSTOMER_REPLY_EXPECTATION` in [lib/ticket-email.ts](../lib/ticket-email.ts) if the commitment changes.
+  - The template wraps its 600px card in an Outlook-only fixed-width table, because desktop Outlook for Windows ignores `max-width`.
   - It is filled in only when the ticket's `customer_email`, the signed-in address that opened it, equals the recipient. Otherwise it falls back to the content-free email.
   - All other customer events stay content-free.
   - No customer email ever carries the business ID, the assistant transcript or taxonomy, or staff reply text.

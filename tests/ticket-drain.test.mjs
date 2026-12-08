@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { after, afterEach, before, beforeEach, test } from 'node:test';
 import {
   CUSTOMER_RECEIPT_INTRO,
+  CUSTOMER_REPLY_EXPECTATION,
   CUSTOMER_REPLY_NOTICE,
   escapeHtml,
   MAX_CUSTOMER_RECEIPT_CHARS,
@@ -304,7 +305,9 @@ test('customer "received" receipt shows the customer their own subject and messa
   assert.ok(rendered.text.includes('Ticket: #42'));
   assert.ok(rendered.text.includes('Subject: Invoice <script>alert("xss")</script> & PDF'));
   assert.ok(rendered.text.includes('Status: Open'));
-  assert.ok(rendered.text.includes('Submitted: December 7, 2026 at 9:15 PM UTC'));
+  assert.ok(rendered.text.includes('Submitted: December 7, 2026\n'));
+  assert.equal(rendered.text.includes('UTC'), false, 'the receipt shows a date, not a UTC time');
+  assert.ok(rendered.text.includes(CUSTOMER_REPLY_EXPECTATION));
   assert.ok(rendered.text.includes('Your message:\nLine one <img src=x onerror=alert(1)>\nLine two & "quotes"'));
   assert.ok(rendered.text.includes('…'));
   assert.equal(rendered.text.includes('B'.repeat(MAX_CUSTOMER_RECEIPT_CHARS)), false);
@@ -317,7 +320,9 @@ test('customer "received" receipt shows the customer their own subject and messa
   assert.ok(rendered.html.includes('&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt; &amp; PDF'));
   assert.ok(rendered.html.includes('Line one &lt;img src=x onerror=alert(1)&gt;\nLine two &amp; &quot;quotes&quot;'));
   assert.ok(rendered.html.includes(escapeHtml(CUSTOMER_RECEIPT_INTRO)));
-  assert.ok(rendered.html.includes('December 7, 2026 at 9:15 PM UTC'));
+  assert.ok(rendered.html.includes('>December 7, 2026</td>'));
+  assert.equal(rendered.html.includes(' UTC'), false);
+  assert.ok(rendered.html.includes(escapeHtml(CUSTOMER_REPLY_EXPECTATION)));
   assert.ok(rendered.html.includes(`href="${escapeHtml(rendered.href)}"`));
   assert.ok(rendered.html.includes(escapeHtml(CUSTOMER_REPLY_NOTICE)));
   assert.ok(rendered.html.includes('#003366'), 'brand navy header');
@@ -343,6 +348,61 @@ test('customer "received" receipt shows the customer their own subject and messa
     const all = `${other.subject}\n${other.text}\n${other.html}`;
     assert.equal(all.includes('SENTINEL_RECEIPT'), false, `${eventType} leaked the receipt`);
     assert.ok(other.html.includes('#003366'), `${eventType} uses the branded layout`);
+    assert.equal(
+      `${other.text}\n${other.html}`.includes(CUSTOMER_REPLY_EXPECTATION),
+      false,
+      `${eventType} does not repeat the reply-time promise`,
+    );
+  }
+});
+
+test('receipt date is the US Eastern calendar day, not the UTC one', () => {
+  const dateFor = (submittedAt) =>
+    renderNotification(
+      makeJob({ audience: 'customer', event_type: 'received' }),
+      { receipt: { subject: 'Hello', messageText: 'Body', submittedAt } },
+      TEST_DOCS_ORIGIN,
+    )
+      .text.split('\n')
+      .find((line) => line.startsWith('Submitted: '));
+
+  // 10:30 PM Eastern on December 7 is already December 8 in UTC.
+  assert.equal(dateFor('2026-12-08T03:30:00.000Z'), 'Submitted: December 7, 2026');
+  // Just after midnight Eastern is the new day.
+  assert.equal(dateFor('2026-12-08T05:05:00.000Z'), 'Submitted: December 8, 2026');
+  // Summer time (EDT, UTC-4) is handled too.
+  assert.equal(dateFor('2026-07-04T03:30:00.000Z'), 'Submitted: July 3, 2026');
+  // A bad timestamp drops the row instead of printing "Invalid Date".
+  assert.equal(dateFor('not-a-date'), undefined);
+});
+
+test('content-free received email still states the reply time', () => {
+  const rendered = renderNotification(
+    makeJob({ audience: 'customer', event_type: 'received' }),
+    {},
+    TEST_DOCS_ORIGIN,
+  );
+  assert.ok(rendered.text.includes(CUSTOMER_REPLY_EXPECTATION));
+  assert.ok(rendered.html.includes(escapeHtml(CUSTOMER_REPLY_EXPECTATION)));
+});
+
+test('every email has an Outlook-only fixed-width wrapper around the card', () => {
+  for (const [audience, eventType] of [
+    ['customer', 'received'],
+    ['customer', 'reply'],
+    ['staff', 'created'],
+  ]) {
+    const { html } = renderNotification(
+      makeJob({ audience, event_type: eventType }),
+      {},
+      TEST_DOCS_ORIGIN,
+    );
+    const open = html.indexOf('<!--[if mso]><table role="presentation" width="600"');
+    const card = html.indexOf('max-width:600px');
+    const close = html.indexOf('<!--[if mso]></td></tr></table><![endif]-->');
+    assert.ok(open > -1 && card > open && close > card, `${audience}/${eventType} wraps the card for Outlook`);
+    assert.equal(html.split('<!--[if mso]>').length - 1, 2, 'one opening and one closing conditional');
+    assert.ok(html.includes('mso-padding-alt:13px 26px'), 'the button keeps its padding in Outlook');
   }
 });
 
