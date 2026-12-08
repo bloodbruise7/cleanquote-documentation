@@ -15,7 +15,7 @@ This table records the implementation and provider observations available during
 | Sign-in | The sign-in-only core membership lookup is authorized. The portal source implements the caller-scoped membership check, the sliding documentation session (60 minutes idle, 8 hours at most) and verified owner binding. The repository contains an approved separate app-origin SSO Worker; it stays disabled at launch. | Verify a real controlled sign-in, denial after sign-out, deep-link return and correct customer/staff access. SSO has its own steps in [identity integration](portal-sign-in.md). |
 | Ticket email | The SendGrid key was checked for `mail.send` scope. The account authenticates `sending.thecleanquote.com` and `app.thecleanquote.com`. The committed sender `support@sending.thecleanquote.com` is on the authenticated sending subdomain, with Reply-To `brandon@thecleanquote.com`. | One controlled acceptance (HTTP 202 with a message ID, [go-live step 7](#go-live-checklist)) and separate mailbox delivery evidence. |
 | Turnstile | Ticket creation validates token success, action and hostname. | Confirm deployed widget configuration for the docs hostname with a controlled submission. |
-| Publication | The committed Worker configuration uses `PORTAL_LIVE=false`. The staged gate also prevents scheduled email delivery. | Complete the go-live checklist, then flip `PORTAL_LIVE` through a reviewed PR. |
+| Publication | The owner opened the site on December 7, 2026 (`PORTAL_LIVE=true`), before the staged walkthrough: the walkthrough checks in step 8 now happen on the live site. No ticket or notification existed at the flip, so nothing queued was sent. | Owner signs in at `/admin` to bind the owner; run step 11. |
 
 ## Locations and access
 

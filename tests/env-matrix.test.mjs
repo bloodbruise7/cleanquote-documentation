@@ -147,7 +147,9 @@ test('secrets are never committed, and deploys keep dashboard-only variables', (
       if ((portal.get(name) ?? sso.get(name)) === 'Secret')
         assert.equal(Object.hasOwn(config.vars ?? {}, name), false, name + ' must not be a committed var');
   assert.equal(portalConfig.keep_vars, true);
-  assert.equal(portalConfig.vars.PORTAL_LIVE, 'false', 'the committed launch state stays gated');
+  // The owner opened the site on 2026-12-07. Changing the launch state again
+  // (closing it) means changing this assertion in the same reviewed commit.
+  assert.equal(portalConfig.vars.PORTAL_LIVE, 'true', 'the committed launch state is live');
   const ids = (portalConfig.ratelimits ?? []).map((r) => r.namespace_id);
   assert.equal(new Set(ids).size, ids.length, 'rate-limit namespaces are distinct');
   for (const r of portalConfig.ratelimits) assert.ok([10, 60].includes(r.simple.period));

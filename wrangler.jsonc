@@ -61,7 +61,7 @@
     "DOCS_SUPABASE_URL": "https://dipqlymqsddvswjvmypk.supabase.co",
     "GEMINI_EMBEDDING_MODEL": "gemini-embedding-2",
     "GEMINI_CHAT_MODEL": "gemini-3.5-flash-lite",
-    "PORTAL_LIVE": "false",
+    "PORTAL_LIVE": "true",
     "SUPPORT_FROM_EMAIL": "support@sending.thecleanquote.com",
     "SUPPORT_REPLY_TO_EMAIL": "brandon@thecleanquote.com",
   },
