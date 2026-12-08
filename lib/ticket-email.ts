@@ -131,8 +131,20 @@ function sanitizeHeaderSegment(value: string, maxLength = MAX_HEADER_SUBJECT_CHA
 export const MAX_CUSTOMER_RECEIPT_CHARS = 2000;
 const MAX_RECEIPT_SUBJECT_IN_HEADER = 80;
 
+/** The response time the owner commits to (docs/decisions.md, the receipt email). */
+export const CUSTOMER_REPLY_EXPECTATION = 'We usually reply within 1 business day.';
+
 export const CUSTOMER_RECEIPT_INTRO =
-  "Thanks for contacting CleanQuote support. Here's a summary of what you sent. Our team will reply in the help center, and we'll email you when they do.";
+  "Thanks for contacting CleanQuote support. Here's a summary of what you sent. " +
+  CUSTOMER_REPLY_EXPECTATION +
+  " Our reply will be in the help center, and we'll email you when it's there.";
+
+/**
+ * The receipt shows only the submission date, in US Eastern time, where
+ * CleanQuote support works. A UTC date would read as the next day for a ticket
+ * opened on a US evening.
+ */
+export const RECEIPT_DATE_TIME_ZONE = 'America/New_York';
 
 // Matches statusLabel(status, 'customer') in lib/ticket-view.ts.
 const CUSTOMER_STATUS_LABELS: Record<string, string> = {
@@ -158,22 +170,12 @@ function formatSubmitted(value: string | null | undefined): string | null {
   if (typeof value !== 'string' || !value) return null;
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return null;
-  // Date and time are formatted separately and joined here, because ICU
-  // versions differ in the joiner and in the space before AM/PM.
-  const day = new Intl.DateTimeFormat('en-US', {
+  return new Intl.DateTimeFormat('en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
-    timeZone: 'UTC',
+    timeZone: RECEIPT_DATE_TIME_ZONE,
   }).format(date);
-  const time = new Intl.DateTimeFormat('en-US', {
-    hour: 'numeric',
-    minute: '2-digit',
-    timeZone: 'UTC',
-  })
-    .format(date)
-    .replace(/[\u00a0\u202f]/g, ' ');
-  return `${day} at ${time} UTC`;
 }
 
 type ReceiptDetails = {
@@ -231,6 +233,9 @@ function brandedLayout(options: {
     `<div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:${EMAIL.page};">${escapeHtml(options.preheader)}</div>`,
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${EMAIL.page};">`,
     '<tr><td align="center" style="padding:24px 12px;">',
+    // Desktop Outlook for Windows ignores max-width, so it gets a fixed 600px
+    // wrapper of its own. Every other client skips these conditional comments.
+    '<!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->',
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#ffffff;border:1px solid ${EMAIL.border};border-radius:8px;border-collapse:separate;overflow:hidden;">`,
     `<tr><td style="background:${EMAIL.navy};border-bottom:4px solid ${EMAIL.orange};padding:20px 28px;font-family:${f};">`,
     `<span style="font-size:22px;font-weight:700;color:#ffffff;letter-spacing:-0.01em;">Clean<span style="color:${EMAIL.orange};">Quote</span></span>`,
@@ -240,7 +245,8 @@ function brandedLayout(options: {
     `<h1 style="margin:0 0 12px;font-size:22px;line-height:1.3;font-weight:700;color:${EMAIL.navy};">${escapeHtml(options.headline)}</h1>`,
     options.bodyHtml,
     '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 12px;">',
-    `<tr><td align="center" bgcolor="${EMAIL.orange}" style="border-radius:6px;background:${EMAIL.orange};">`,
+    `<tr><td align="center" bgcolor="${EMAIL.orange}" style="border-radius:6px;background:${EMAIL.orange};mso-padding-alt:13px 26px;">`,
+    // Outlook ignores padding on links; mso-padding-alt pads the cell instead.
     `<a href="${href}" style="display:inline-block;padding:13px 26px;font-family:${f};font-size:16px;font-weight:700;color:${EMAIL.ink};text-decoration:none;border-radius:6px;">${escapeHtml(options.cta)}</a>`,
     '</td></tr></table>',
     `<p style="margin:0;font-size:13px;color:${EMAIL.muted};">Or open this link: <a href="${href}" style="color:${EMAIL.navy};word-break:break-all;">${href}</a></p>`,
@@ -252,6 +258,7 @@ function brandedLayout(options: {
     ),
     '</td></tr>',
     '</table>',
+    '<!--[if mso]></td></tr></table><![endif]-->',
     '</td></tr></table>',
     '</body></html>',
   ].join('');
@@ -382,6 +389,7 @@ function renderCustomerEmail(
     headline,
     ...(coalescedLine ? [coalescedLine] : []),
     ...(details ? receiptText(num, details) : []),
+    ...(eventType === 'received' && !details ? [CUSTOMER_REPLY_EXPECTATION] : []),
     `Sign in to view your ticket: ${href}`,
     CUSTOMER_REPLY_NOTICE,
   ];
@@ -390,7 +398,7 @@ function renderCustomerEmail(
     ...(coalescedLine ? [`<p style="margin:0 0 12px;">${escapeHtml(coalescedLine)}</p>`] : []),
     details
       ? receiptHtml(num, details)
-      : `<p style="margin:0;">Sign in to the CleanQuote Help Center to see the details and reply.</p>`,
+      : `<p style="margin:0;">${eventType === 'received' ? `${escapeHtml(CUSTOMER_REPLY_EXPECTATION)} ` : ''}Sign in to the CleanQuote Help Center to see the details and reply.</p>`,
   ].join('');
 
   const html = brandedLayout({
