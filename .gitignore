@@ -31,3 +31,6 @@ next-env.d.ts
 .dev.vars*
 supabase/.temp/
 .token-saver/
+
+# Machine-local notes for AI sessions (owner account, local paths). Never commit.
+/CLAUDE.local.md
