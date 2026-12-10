@@ -1,0 +1,55 @@
+---
+title: How the Schedule Organizer decides who goes where
+description: Understand how the Schedule Organizer weighs locks, client priorities, crew size, availability, home base, and travel—and how to review and apply its plan.
+---
+
+## What stays fixed before anything moves
+
+When you run the Schedule Organizer for a single location, CleanQuote does not wipe your calendar and start over. It builds a proposal around existing commitments so recurring routes stay steady. Only owners and office assistants can run or apply changes. For the setup clicks in **Organize Schedule**, see [Optimize routes and assignments with the Schedule Organizer](/docs/scheduling/run-schedule-organizer-and-routing).
+
+Before proposing any move, the organizer treats these appointments as fixed obstacles:
+
+- Individually locked visits (padlock icon), invoiced visits, archived visits, and non-cleaning tasks never move.
+- Scheduled one-offs stay pinned at their exact date, time, and crew while **Keep one-off appointments locked** is checked (default). Unscheduled one-offs are still placed.
+- Visits manually booked outside your saved business hours—or whose hours or time zone cannot be verified—stay untouched under **Kept as scheduled**.
+- Visits with a one-visit crew exception keep their exact approved crew; if that crew cannot fit, CleanQuote flags the visit for manual scheduling instead of swapping cleaners.
+- Existing visits that already fit business hours, staff availability, and allowed crew rules stay in place first, moving later only if a bounded route check proves real drive-time savings.
+
+Hard rules never bend: the organizer never double-books a cleaner, never puts two visits of the same job on the same day, keeps already-scheduled visits in their original week (unscheduled visits can use any day in your 1-to-7-day range), and enforces local business hours plus each cleaner's weekly availability and work locations—including bookings for shared staff at another branch.
+
+## How priorities, crew size, and availability work
+
+When visits need placement or repair—such as an unscheduled visit, a conflict after a call-out, or a newly booked deep clean—recurring visits place before one-offs:
+
+- CleanQuote sizes crews from estimated labor hours at up to 7 hours per cleaner. A 5-hour weekly clean fits one cleaner; a 9-hour move-out clean requires at least 2 cleaners. Active cleaning teams schedule as complete units rather than splitting apart. If a labor estimate is missing, the organizer keeps the booked duration.
+- For recurring visits, the job's own schedule day tries first, followed by the client's **Preferred days** in rank order. CleanQuote evaluates days, **Arrival window 1** and **Arrival window 2**, and **Preferred Cleaner** and **Backup Cleaner** in the client's **Priority 1**, **Priority 2**, and **Priority 3** order.
+- When **Priority 1** is **Preferred Cleaner** and a primary or backup cleaner or team is saved, that rule is hard. The organizer exhausts every valid day and window for the primary choice before trying **Backup Cleaner**. If neither fits, it flags the visit for manual scheduling rather than assigning someone else. Helpers may still join when labor hours require extra people.
+- If normal preference combinations fail, the organizer tries relaxing lower priorities (keeping cleaner-first hard when set) or expanding the crew on an existing visit with known labor hours to shorten it and open room. Relaxed results are marked **Needs review**.
+
+## How ties are broken: workload, home base, and travel
+
+When multiple slots satisfy a client's preferences equally, the organizer avoids changing a scheduled visit's date first, then breaks ties in order:
+
+1. Spread work to available cleaners: crews with no visits yet that day rank ahead of already-booked crews.
+2. Check home base proximity for the first stop: among open crews with an admin-only **Home base** saved under **Settings → Team Members**, the cleaner or crew closer to that first address wins.
+3. Reduce paid gaps and travel: CleanQuote favors the least idle gap between stops and shorter driving legs.
+
+Every placed visit reserves cleaning time and outgoing travel rounded up together to the next 15-minute mark, plus a 15-minute buffer. When **Allow for driving time between jobs** is on under **Settings → Team Members**, CleanQuote uses real Google Maps drive times (allowing at least 30 minutes between stops) and runs a route-refinement pass that proposes a bounded single-visit move only when complete map data shows net minutes saved across every affected cleaner-day. Turning that setting off—or hitting a leg Google Maps cannot confirm—uses a 30-minute driving allowance instead.
+
+## Review and apply the proposal safely
+
+Nothing changes until you apply from **Review organizer changes**, and customers are never notified automatically.
+
+1. Check **Drive time** and expand **By cleaner and day** to compare stops and driving minutes (shown only for days with complete Google Maps data; a cleaning team riding the same stops counts once).
+2. If **Addresses to check** lists **Not found**, **Can’t read**, **Check address**, or **Using a suggested place**, select an address, pick the right map place, and select **Run again**. This never overwrites the customer's saved address text.
+3. Review **Proposed changes** (**Current** versus **Proposed**, plus **Cleaning**, **Drive**, and **Buffer** timing). Watch for **Partial match**, **Needs review**, **Split required**, and **Can’t be placed** badges, and expand **No change needed** or **Kept as scheduled** to verify untouched visits.
+4. Use **Select all**, **Clear**, or individual checkboxes to pick up to 250 changes, and choose whether to mark unplaced visits as unscheduled.
+5. Select the apply button. CleanQuote checks your exact checked selection before saving anything. If unchecking a move creates a conflict, nothing is saved yet—affected rows adjust and gain an **Updated** badge so you can review again. Once confirmed, the server re-verifies revisions, business hours, and crews before saving the batch together.
+
+## Related guides
+
+- [Optimize routes and assignments with the Schedule Organizer](/docs/scheduling/run-schedule-organizer-and-routing)
+- [Why client scheduling preferences make or break your schedule](/docs/scheduling/why-client-preferences-matter)
+- [Lock a visit time or change the crew for one visit](/docs/scheduling/lock-visits-and-crew-exceptions)
+- [Set cleaner weekly availability, work locations, and home base](/docs/team-and-payroll/set-cleaner-availability-and-home-base)
+- [Save a client's preferred cleaner, days, and arrival window](/docs/clients/set-client-scheduling-preferences)
