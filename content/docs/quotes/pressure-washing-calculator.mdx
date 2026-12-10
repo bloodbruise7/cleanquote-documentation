@@ -1,0 +1,59 @@
+---
+title: Quote pressure washing with the pressure washing calculator
+description: Price driveways, siding, decks, fences, and roofs using tiered production rates, surface multipliers, chemical recovery, setup buffers, and minimums.
+---
+
+## Configure branch rates and chemical recovery
+
+Use the **Pressure Washing** calculator to quote exterior flatwork, siding, decks, fences, and roofs with labor, setup time, chemical recovery, and service minimums built in. Owners enable the calculator and set rates per branch; owners and office assistants build and save quotes in **Calculator**.
+
+Before quoting pressure washing at a branch, owners can configure its settings under **Settings → Locations** → **Edit** → **Pricing and calculators**:
+
+1. Under **Calculators at this location**, make sure **Pressure Washing** is checked.
+2. Under **Hourly rates**, review or enter **Pressure washing ($/hr)**. Until you set a separate pressure washing rate for the branch, CleanQuote starts from the location's residential hourly rate (or the business default). Enter a positive hourly rate rather than clearing the field to blank.
+3. Optionally expand **Chemical recovery rates** to override per-square-foot chemical recovery (`$/sqft`, added on top of labor) or leave fields blank to inherit built-in defaults:
+   - **PW — surface cleaning**: $0.02/sqft
+   - **PW — house washing**: $0.04/sqft
+   - **PW — deck & fence**: $0.06/sqft
+   - **PW — roof cleaning**: $0.08/sqft
+
+Then open **Calculator**, choose a single branch if the location switcher is on **All Locations**, and select the **Pressure Washing** tab.
+
+## Pick a service and measure each surface correctly
+
+Under **Pick a service.**, select one of the four exterior services, then complete **Service details.**. Each service expects a specific measurement:
+
+- **Surface Cleaning** (driveways, walkways, concrete): Choose **Surface Material** (**Concrete / Asphalt** 1.0× or **Pavers / Brick** 1.35×) and enter **Area Square Footage**.
+- **House Washing**: Choose **Number of Stories** (**1 Story** 1.0×, **2 Stories** 1.5×, **3 Stories** 2.0×), **Siding Material** (**Vinyl / Aluminum** 1.0×, **Brick / Stucco** 1.4×, **Wood / Hardie / Composite** 1.6×), and **Access & Landscaping** (**Easy** 1.0×, **Moderate** 1.15×, **Difficult** 1.3×). Enter **Exterior Wall Square Footage**—measure exterior walls (home perimeter × wall height per story), not interior floor plan.
+- **Deck & Fence**: Under **What are you cleaning?**, pick **Deck**, **Fence**, or **Both**:
+  - For a deck, choose **Deck Material** (**Wood** 1.0×, **Composite** 1.25×, **Concrete Patio** 0.75×). If you answer **Yes** to **Does the deck have railings?**, enter **Railing Linear Feet** (adds 3 minutes / 0.05 hr per linear foot).
+  - For a fence, choose **Fence Type** (**Privacy — 1 Side** 1.0×, **Privacy — Both Sides** 1.75×, **Picket / Rail** 1.5×). Measure **Surface Square Footage** as linear feet × fence height (and length × width for decks).
+  - Selecting **Both** asks for **Deck Square Footage** and **Fence Square Footage** separately. CleanQuote prices the deck and fence independently—each with its own setup buffer and minimum—and saves two line items (**Pressure Washing: Deck Cleaning** and **Pressure Washing: Fence Cleaning**) on one quote.
+- **Roof Cleaning**: Choose **Roof Pitch** (**Low (2:12–4:12)** 1.1×, **Average (5:12–8:12)** 1.25×, **Steep (9:12–12:12)** 1.5×, **Very Steep (13:12+)** 1.75×) and **Number of Stories** (**1 Story** 1.0×, **2 Stories** 1.3×, **3 Stories** 1.7×). Enter **Home Footprint Square Footage** (floor plan)—CleanQuote automatically multiplies footprint by the roof-pitch factor to compute actual roof area for both cleaning hours and chemical recovery.
+
+## How tiered hours, soil, chemical recovery, and minimums work
+
+CleanQuote converts square footage into cleaning hours using graduated production tiers so larger jobs clean faster per square foot (**Surface Cleaning**: 400–850 sqft/hr; **House Washing**: 350–450 sqft/hr; **Deck & Fence**: 200–350 sqft/hr; **Roof Cleaning**: 350–500 sqft/hr).
+
+Under **Surface soil level.**, select **Regular** (1.0×), **Dirty** (1.33×), **Very Dirty** (1.66×), or **Extremely Dirty** (2.0×). Cleaning hours are multiplied by soil level, the service-specific factors above, and your location's **Pressure Washing** calibration offsets (once the branch has 25 completed one-off pressure washing visits with tracked hours).
+
+CleanQuote then adds:
+
+- **Setup buffer**: 30 minutes for **Surface Cleaning** and **Deck & Fence**, 45 minutes for **House Washing**, and 1 hour for **Roof Cleaning**.
+- **Labor**: Total hours (cleaning time plus setup buffer) × your pressure washing hourly rate.
+- **Chemical recovery**: Your per-square-foot chemical rate × area (using pitch-adjusted roof area for **Roof Cleaning** and raw square footage for the other services).
+- Minimum job price: Built-in service minimums protect small jobs—$125 for **Surface Cleaning**, $200 for **House Washing**, $150 for **Deck & Fence**, and $275 for **Roof Cleaning** (platform defaults, not separate fields in **Settings → Locations**). When the minimum applies, **Minimum job price applied** appears. If **Round calculator prices to the nearest $5** is enabled, the total rounds to $5 (never below the rounded minimum) and estimated hours adjust to match.
+
+## Review the breakdown and save the quote
+
+Under **Quoted price.**, review **Estimated Time** (**Team of 1**, **Team of 2**, **Team of 3**), **Time** (**Cleaning time**, **Setup buffer**, **Total time**), **Price** (**Labor**, **Chemical recovery**, **Total**), and **Effective hourly rate** (plus side-by-side **Deck Cleaning** and **Fence Cleaning** panels when quoting **Both**).
+
+Select **Save Quote** to attach a client and property and open the quote editor. If a homeowner wants two different services on one quote (such as a driveway wash and a house wash), save one calculation and add the second service as a line item in the quote editor with its estimated time and price.
+
+## Related guides
+
+- [Quote carpet cleaning, window cleaning, and pressure washing](/docs/quotes/carpet-window-pressure-washing-calculators)
+- [Turn on carpet, window, and pressure washing services](/docs/getting-started/enable-specialty-service-categories)
+- [Edit quote line items, custom add-ons, and optional choices](/docs/quotes/edit-quote-line-items-and-options)
+- [Set service times on line items and custom services](/docs/quotes/set-service-times-on-line-items)
+- [Review pricing calibration recommendations and scope drift](/docs/quotes/pricing-calibration-and-scope-drift)

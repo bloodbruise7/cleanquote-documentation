@@ -1,0 +1,70 @@
+---
+title: Quote carpet cleaning with the carpet calculator
+description: Price residential rooms, stairs, pet-stain enzyme treatments, or commercial carpet square footage with setup buffers, chemical recovery, and minimums.
+---
+
+## Check branch rates, minimums, and chemical recovery
+
+Use the **Carpet Cleaning** calculator to quote standalone carpet jobs or carpet upsells alongside house cleaning. Owners enable the calculator and configure rates per branch; owners and office assistants build and save quotes from **Calculator**.
+
+Before quoting carpet cleaning at a branch, owners can review its pricing defaults under **Settings → Locations** → **Edit** → **Pricing and calculators**:
+
+1. Under **Calculators at this location**, make sure **Carpet Cleaning** is checked.
+2. Under **Hourly rates**, review **Carpet — residential ($/hr)** ($75/hr default), **Carpet — commercial ($/hr)** ($75/hr default), **Carpet — residential minimum ($)** ($150 default), and **Carpet — commercial minimum ($)** ($250 default). Leave any field blank to inherit the platform default shown inside it.
+3. Optionally expand **Chemical recovery rates** to override **Carpet — chemical / solution** ($0.04/sqft default), added on top of labor.
+
+To start a quote, open **Calculator**, choose a single branch if the location switcher is on **All Locations**, and select the **Carpet Cleaning** tab.
+
+## Price residential rooms, stairs, and pet stains
+
+1. Under **Choose carpet mode.**, select **Residential**.
+2. Under **Rooms to clean.**, use the steppers to count each carpeted area. Built-in active cleaning times are:
+   - **Bedroom**: 28 minutes
+   - **Living Room**: 48 minutes
+   - **Den / Study**: 37 minutes
+   - **Combo Room**: 48 minutes
+   - **Hallway**: 11 minutes
+   - **Walk-in Closet**: 8 minutes
+   - **Stairway**: 2.7 minutes per step. When you add a stairway, adjust **Steps** as needed (default is 13 steps, about 35 minutes).
+3. Under **Pet-stain areas (optional)**, select **Add pet-stain area** for each affected room, type a room label, and enter **Spots**. For each area, CleanQuote compares spot-by-spot treatment (8 minutes labor plus $4 enzyme material per spot) against whole-room enzyme treatment (25 minutes labor plus $12 enzyme material) and automatically picks whichever total costs less. You can also price a pet-stain-only visit without adding rooms.
+
+Area rugs and upholstery do not have built-in rows in the carpet calculator. To include area rugs, protector treatments, or upholstery on the same estimate, save the carpet quote first and add a custom line item or saved service in the quote editor with its own **Estimated Time for Service**.
+
+## Price commercial carpet by square footage
+
+1. Under **Choose carpet mode.**, select **Commercial**.
+2. Under **Job size.**, enter **Total Carpeted Square Footage**.
+
+Commercial jobs use graduated production tiers so larger open floors calculate faster per square foot: the first 1,000 square feet calculate at 350 sqft/hr, 1,001–2,000 at 390 sqft/hr, 2,001–4,000 at 430 sqft/hr, and everything over 4,000 at 470 sqft/hr.
+
+## How soil level, setup time, chemical recovery, and minimums work
+
+Under **Carpet soil level.**, pick the condition that matches the carpet:
+
+- **Regular** (1.0×): Standard soiling
+- **Dirty** (1.33×): Noticeable soiling
+- **Very Dirty** (1.66×): Heavy soiling
+- **Extremely Dirty** (2.0×): Severe or deep-clean buildup
+
+Soil level multiplies room or commercial cleaning time (and combines with branch **Carpet** calibration offsets once the location completes 25 tracked one-off carpet visits). Pet-enzyme treatment time is not multiplied by the room soil level.
+
+CleanQuote then builds the total in four steps:
+
+- **Setup buffer**: Adds 25 minutes in both residential and commercial modes for hose setup, pre-inspection, and pack-up.
+- **Labor**: Multiplies total hours (active clean time plus setup buffer) by the branch's residential or commercial hourly rate.
+- **Material recovery** and **Chemical recovery**: Adds flat enzyme material costs for residential pet treatments plus per-square-foot cleaning solution recovery (using entered square footage in commercial mode, or built-in estimated room square footage in residential mode—stairways add no per-square-foot chemical recovery).
+- Minimums and rounding: If the subtotal is below the branch's residential or commercial minimum, CleanQuote applies the minimum and displays **Minimum job price applied**. If **Round calculator prices to the nearest $5** is enabled in **Settings → Business Profile**, the quoted price rounds to $5 (never below the rounded minimum) and estimated hours adjust to match.
+
+## Review the estimate and add it to a quote
+
+Under **Quoted price.**, review **Estimated Time** (**Team of 1**, **Team of 2**, **Team of 3**), the **Time** and **Price** breakdowns, **Effective hourly rate** (colored green at or above target, amber from 90% up to target, red below 90%), and **Effective $/sqft** for commercial jobs.
+
+Select **Save Quote** to attach a new or existing client and property, then select **Continue to Quote**. CleanQuote creates a draft quote containing a **Residential Carpet Cleaning** or **Commercial Carpet Cleaning** line item with your default description from **Settings → Services** and the calculated hours and price. From the quote editor, you can add area rugs, bundle other services, or send the quote by email or SMS.
+
+## Related guides
+
+- [Quote carpet cleaning, window cleaning, and pressure washing](/docs/quotes/carpet-window-pressure-washing-calculators)
+- [Turn on carpet, window, and pressure washing services](/docs/getting-started/enable-specialty-service-categories)
+- [Edit quote line items, custom add-ons, and optional choices](/docs/quotes/edit-quote-line-items-and-options)
+- [Set service times on line items and custom services](/docs/quotes/set-service-times-on-line-items)
+- [Review pricing calibration recommendations and scope drift](/docs/quotes/pricing-calibration-and-scope-drift)
