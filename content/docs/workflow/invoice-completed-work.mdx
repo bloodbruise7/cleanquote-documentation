@@ -18,7 +18,7 @@ When a cleaner finishes a visit in the field, the completed visit is ready to bi
 
 1. **Home → Needs Attention** (**Money** column): Open a completed visit needing an invoice and select **Create Invoice**.
 2. **Schedule** or the job page: Open the completed visit and select **Create Invoice** (or open a monthly job's **Monthly invoices** panel to generate a draft for a month with uninvoiced completed visits).
-3. **Complete Visit** dialog (office staff): If an owner or office assistant completes a per-visit job directly from the calendar, choose **Invoice Now** to create and open the draft immediately, or **Invoice Later** to leave it in **Needs Attention**.
+3. **Complete Visit** dialog (office staff): If an owner or office assistant completes a per-visit job directly from the calendar, choose **Invoice Now** to create and open the draft immediately, or **Invoice Later** (which leaves it in **Needs Attention**, unless **Auto-invoice completed jobs** is on and this is the final visit of a one-off job).
 4. **Reports → Unbilled Visits**: Catch any completed visits that still need an invoice across your business.
 
 If the client already paid a deposit on the quote, CleanQuote applies that deposit credit automatically to the invoice balance.
@@ -30,7 +30,12 @@ To save office clicks on busy days, owners can enable automatic draft creation:
 1. Open **Settings → Automations**.
 2. Turn on **Auto-invoice completed jobs**.
 
-When this switch is on, completing a job creates an unsent draft invoice automatically, and monthly recurring jobs receive one draft invoice automatically after each month ends (while automations are enabled). CleanQuote never sends or charges an automatic invoice without your review. Open the draft from **Invoices** or the job's **Monthly invoices** panel (**Review and send**) to check line items before sending.
+How automatic draft creation works:
+
+- A cleaner completing a visit in the field does **not** trigger **Auto-invoice completed jobs** — office staff invoice cleaner-completed visits manually (or let monthly invoicing draft them at month-end).
+- With **Auto-invoice completed jobs** turned on, CleanQuote creates an unsent draft invoice automatically when an owner or office assistant completes the final visit of a one-off job using **Invoice Later** (or closes an uninvoiced job).
+- Monthly recurring jobs receive one consolidated unsent draft invoice automatically after each calendar month ends while **Message automations** are on (and your subscription is active).
+- CleanQuote never sends or charges an automatic invoice without your review. Open the draft from **Invoices** or the job's **Monthly invoices** panel (**Review and send**) to check line items before sending.
 
 ## Review, edit, and send the invoice
 
@@ -38,7 +43,7 @@ Inside the invoice editor:
 
 1. Verify line items, service dates, issue date, due date, discounts, and any applied deposit or account credit.
 2. Select **More Actions → Download PDF** anytime if you need a printable copy.
-3. Select **Save & Send** and choose **Save & Send Email** or **Save & Send SMS** (to re-send later, use **Save & Re-send**).
+3. On an unsent invoice, select **Save & Send** and choose **Save & Send Email** or **Save & Send SMS** (to re-send an already-sent unpaid invoice later, choose **More Actions → Save & Re-send**).
 4. Pick which client contacts should receive the invoice, review the message, and confirm sending.
 
 Delivery status lines appear on the invoice so you can verify whether the email or text was delivered.

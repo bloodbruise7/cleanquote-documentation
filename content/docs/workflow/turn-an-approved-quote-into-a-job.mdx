@@ -7,7 +7,7 @@ description: "Approve a quote online or on a customer's behalf, convert it into 
 
 A quote moves to approved in one of two ways:
 
-- Customer approval online: The customer opens their quote link, selects any optional add-ons or required frequency choices, accepts your terms and draws a signature if required, pays any required deposit, and selects **Approve Quote** (or **Approve Quote & Pay**). After approval, the quote page shows **Schedule your first visit** so the customer can pick an open slot themselves.
+- Customer approval online: The customer opens their quote link, selects any optional add-ons or required frequency choices, accepts your terms and types or draws a signature if required, pays any required deposit, and selects **Approve Quote** (or **Approve Quote & Pay**). After approval, the quote page opens **Schedule your first visit** so the customer can pick an open slot themselves (respecting the minimum advance lead time of at least 4 days ahead; large services needing a multi-cleaner crew prompt the customer to call your office to schedule).
 - Approve on the customer's behalf: If a client such as Jordan calls and says yes over the phone, an owner or office assistant opens the quote and selects **More Actions → Mark as Approved**. If the quote includes optional line items, pick the services the customer approved in **Mark Quote as Approved?**, confirm the **Approved total**, and select **Yes, Mark Approved**. CleanQuote does not email the customer when you approve on their behalf.
 
 Once a quote is approved, its line items lock so the agreed scope stays intact. Selecting **Edit** on an approved quote warns that its status will return to unsent and it will need approval again.
@@ -19,20 +19,20 @@ Only owners and office assistants can create and schedule jobs.
 1. Open the approved quote and select **Convert to Job** (if a job was already booked from this quote, the button reads **Book Another Job**).
 2. Confirm the client and service property. CleanQuote carries over the approved line items and their **Estimated Time for Service**.
 3. Configure the schedule:
-   - Single service type: Choose **One-Off Job** or **Recurring Job**. For a recurring job, pick the recurrence frequency (**Weekly**, **Bi-Weekly**, **Monthly**, or custom schedule) and choose **Invoicing** as **After each visit** (default) or **Monthly — one invoice for the month's visits**.
+   - Single service type: Choose **One-Off Job** or **Recurring Job**. For a recurring job, pick a **Recurrence Pattern** (**Daily**, **Weekly**, **Bi-Weekly**, **Monthly**, **Custom**, or **As needed - we won't prompt you**) and choose **Invoicing** as **After each visit** (default) or **Monthly — one invoice for the month's visits**.
    - Initial clean plus recurring service: When an approved quote includes both an initial or deep clean and an ongoing recurring plan, CleanQuote shows **One-Off Job Scheduling** and **Recurring Job Scheduling** together so you can book the initial reset visit and start the recurring series in one flow. Use **Skip Scheduling One-Off** or **Skip Scheduling Recurring** if you only want to schedule one of them now.
-4. Pick the start date and arrival time, or select **Find Best Slot** to open Smart Schedule and compare open slots that fit the client's arrival window and minimize drive time.
-5. Assign individual cleaners or a cleaning team. CleanQuote automatically calculates the end time by dividing the total estimated service hours across the assigned crew size (for example, 4 labor hours with a two-person team schedules a 2-hour visit).
+4. Pick the start date and arrival time, or select **Find Best Slot** to open Smart Schedule and compare open slots from tomorrow onward that fit the client's arrival window and minimize drive time (same-day bookings must be entered manually).
+5. Assign individual cleaners or a cleaning team. CleanQuote automatically calculates **End Time** by dividing total estimated service hours across the assigned crew size, adding travel time (using a 30-minute allowance if driving data is unavailable), rounding cleaning plus travel time up to the next 15-minute mark, and adding a 15-minute buffer. You can also type a custom end time and use **Reset to auto-calculated** anytime.
 6. Review any scheduling conflict warnings, then select **Create Job** (or **Create Jobs** when scheduling both an initial clean and a recurring series).
 
 ## Send the booking confirmation
 
-After the job is created, CleanQuote prompts you to send a booking confirmation (you can also send or re-send one anytime from the job page under **More Actions → Send Booking Confirmation**):
+After the job is created, CleanQuote displays a confirmation banner with **Review & send** (you can also send or re-send a confirmation anytime from an active job under **More Actions → Send Booking Confirmation**). CleanQuote never sends booking confirmations automatically:
 
-1. Review the email or SMS confirmation preview and pick which saved client contacts should receive it.
-2. Send the confirmation. CleanQuote logs when the confirmation was sent and who sent it.
+1. Review the email or SMS confirmation preview (confirmations cover the job's next upcoming visit only) and pick which saved client contacts should receive it.
+2. Select **Send Confirmation**. CleanQuote logs when the confirmation was sent and who sent it.
 
-Booking confirmations require at least one scheduled visit on the job. Customize the default wording under **Settings → Message Templates**.
+Booking confirmations require an active, non-archived job with at least one upcoming scheduled visit. Customize the default wording under **Settings → Message Templates**.
 
 ## What happens next
 
