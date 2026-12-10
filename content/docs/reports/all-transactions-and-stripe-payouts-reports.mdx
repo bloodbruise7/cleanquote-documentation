@@ -28,7 +28,7 @@ Expand **Report coverage and calculation notes** at the top of **All Transaction
 - Applying prepaid balance or referral service credit to an invoice appears in **All Transactions** as a $0 non-cash activity row so you can audit it without double-counting cash collected.
 - Recorded expenses and payroll are separate from Stripe processor movements and may overlap with the same underlying cost. The summary tiles are category totals, not a bank balance or consolidated cash-flow statement.
 - If a paid payroll period included team members with paid hours but no hourly rate, their pay was frozen at $0, and CleanQuote displays a warning that **Payroll marked paid** is understated.
-- If Stripe is not connected, **Stripe fees**, **CleanQuote payment fee**, and **Payouts to bank** are unavailable, and cumulative refunds or open disputes without Stripe's dated ledger make refund and **Collected** totals unavailable.
+- If Stripe is not connected and the period includes Stripe payments, **Stripe fees**, **CleanQuote payment fee**, and **Payouts to bank** are unavailable. Without Stripe's dated ledger, payments with cumulative refunds lacking individual refund dates or disputes without complete dispute records also cause **Refunds & chargebacks** and **Collected** totals to be withheld as unavailable.
 
 ## Match bank deposits in Stripe Payouts
 
