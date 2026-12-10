@@ -9,7 +9,7 @@ If your cleaning business uses an external call-coaching, QA, or analytics app, 
 
 Before creating a connection, confirm these prerequisites:
 
-- Only the business owner (or a platform administrator with Communications Hub admin access) can manage **Call recording & transcripts** and **Transcript connections**.
+- Only the business owner can manage **Call recording & transcripts** and **Transcript connections**.
 - Call transcripts must be enabled for your business, with an active Communications Hub, recording enabled with a reviewed caller notice, a verified **Transcription pricing** selection, and an approved [Call Transcription Budget](/docs/ai-and-integrations/ai-usage-and-limits).
 
 ## Create a Transcript connection
@@ -33,7 +33,7 @@ When enabled, your receiver can query quote approval and confirmed booking statu
 
 ## Receive signed webhooks and fetch full transcripts
 
-Transcript connections deliver events only for calls created after the connection was created and matching its location scope. CleanQuote pushes two event types:
+Transcript connections deliver webhook events published after the connection was created for non-expired calls matching its location scope. CleanQuote pushes two event types:
 
 - `call.transcript.ready`: sent when a call's first transcript revision is published.
 - `call.transcript.corrected`: sent when a later transcript revision is published.
@@ -57,7 +57,7 @@ Using your 64-character hex **Retrieval token** (rate-limited at 120 requests pe
 
 CleanQuote removes recordings and transcripts automatically after your configured retention period in **Call recording & transcripts** (default 90 days; shortening retention also expires older calls sooner after you confirm the impact). Once a call expires, its transcript and audio are no longer available through CleanQuote's retrieval endpoint — copies already delivered to your external app follow that app's own retention policy.
 
-To stop deliveries and disable a receiver immediately, select **Revoke** next to the connection under **Transcript connections**. Select **Refresh connections** anytime to check active and revoked connections.
+To stop deliveries and disable a receiver immediately, select **Revoke** *(your connection name)* next to the connection under **Transcript connections**. Select **Refresh connections** anytime to check active and revoked connections.
 
 ## Related guides
 
