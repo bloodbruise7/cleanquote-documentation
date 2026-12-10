@@ -1,0 +1,39 @@
+---
+title: Set and update employee hourly pay rates
+description: Enter or update hourly pay rates with effective dates so Payroll and Job Profitability calculate labor costs accurately.
+---
+
+## Who can view and edit pay rates
+
+Only the **Business Owner** can set or update employee hourly pay rates. **Office Staff** can see saved pay rates on **Payroll** (and in reports if granted **Reports access**), but they cannot edit rates. **Cleaning Staff** never see pay rates or payroll.
+
+## Set an initial hourly pay rate or schedule a raise
+
+CleanQuote stores pay rates as a dated history rather than overwriting old rates, so updating a cleaner's wage never rewrites earlier payroll periods or past job profitability.
+
+1. Open **Settings → Team Members** and expand the team member under **Active Team Members**.
+2. Locate **Pay rate**. If no rate is saved yet, it shows **Not set — payroll shows $0 for this member**.
+3. Select **Set rate** (or **Change rate** to record a new rate).
+4. Enter the **Hourly rate ($)** (0 or more).
+5. Choose the **Effective from** date (defaults to today). You can enter a future date to schedule an upcoming raise in advance, and CleanQuote displays the upcoming rate and effective date alongside the current rate.
+6. Select **Save**. If a connection drop interrupts a save, select **Retry original rate** to confirm the pending change.
+
+Pay rates can be set only after a team member has accepted their invitation and appears under **Active Team Members**.
+
+## How pay rates feed into Payroll and Job Profitability
+
+- **Payroll**: For each pay period, CleanQuote applies each member's latest hourly rate whose **Effective from** date is on or before the pay period's end date. Gross pay equals total paid hours (including any manual minute adjustment) multiplied by that rate, rounded to the nearest cent.
+- **Job Profitability**: In **Reports → Job Profitability**, CleanQuote calculates each completed visit's labor cost by multiplying every cleaner's logged visit hours by the rate in effect on that visit's service date. If a cleaner who worked a visit has no pay rate effective on or before the service date, that visit is flagged as missing a pay rate and excluded from costed profit totals until a rate is set.
+
+## Catch missing pay rates before confirming payroll
+
+Before confirming a pay period on **Payroll**, check for the missing-rate warning banner at the top of the period table and scan the **Rate** column for any row showing **not set**. Any member without an effective rate shows $0.00 gross pay even when they have logged paid hours.
+
+If an office staff member spots a missing rate while preparing an open period, they should ask the **Business Owner** to add it under **Settings → Team Members** before confirming the period. Because an **Open** period computes live from current timesheets and rates, the member's gross pay updates as soon as the rate is saved.
+
+## Related guides
+
+- [Review, confirm, mark paid, and export payroll](/docs/team-and-payroll/run-confirm-and-export-payroll)
+- [Configure break, lunch, and pay-period rules](/docs/team-and-payroll/configure-breaks-lunches-and-pay-periods)
+- [Analyze job profitability and business expenses](/docs/reports/job-profitability-and-expenses-reports)
+- [Understand team roles and feature permissions](/docs/team-and-payroll/team-roles-and-permissions)

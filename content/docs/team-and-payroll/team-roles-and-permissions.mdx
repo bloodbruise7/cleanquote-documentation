@@ -1,0 +1,52 @@
+---
+title: Understand team roles and feature permissions
+description: Compare Business Owner, Office Staff, and Cleaning Staff roles, and grant or revoke access to reports, timesheets, communications, and marketing.
+---
+
+## Compare the three team roles
+
+CleanQuote uses three roles to control what each person sees in the navigation menu and what actions they can take. You assign a role when you invite someone and can adjust it later from **Settings → Team Members**.
+
+- **Business Owner**: Full access to every part of the business, including **Settings**, billing and subscription seats, Stripe payouts and disputes, deleting recorded payments, setting employee pay rates, marking payroll paid, and reopening confirmed pay periods.
+- **Office Staff**: Runs day-to-day operations. They can open **Home**, **Schedule**, **Clients**, **Calculator**, **Quotes**, **Jobs**, **Invoices**, **Tasks**, **Pipeline**, **Expenses** (all business expenses), **Timesheets** (their own by default), and **Payroll** (reviewing hours, adjusting paid time, exporting CSV, and confirming ended periods). They cannot open **Settings**, view Stripe payouts, delete recorded payments, set pay rates, mark payroll paid, or reopen confirmed payroll periods.
+- **Cleaning Staff**: Designed for cleaners in the field. They land directly on **Schedule** (never **Home**) and can open **Schedule**, **Tasks**, **Timesheets** (their own), **Expenses** (only expenses they submit themselves), and **Account**. On visits assigned to them, they can run timers, fill out checklists, and add visit notes.
+
+If your business has more than one location, you can also narrow which branches each staff member sees. See [Set cleaner weekly availability, work locations, and home base](/docs/team-and-payroll/set-cleaner-availability-and-home-base).
+
+## Grant or revoke per-person feature permissions
+
+Only the **Business Owner** can change team permissions. Open **Settings → Team Members**, scroll to **Active Team Members**, and expand the person's name.
+
+Depending on the person's role and which add-ons or features are active for your business, you can toggle these controls:
+
+- **Communications Hub**: On by default for **Office Staff**, off by default for **Cleaning Staff**, and **Always on** for the **Business Owner**. Turning it on for a cleaner lets them read and send texts and place outbound calls in **Messages**, but cleaners never receive incoming calls. Changes take effect once the Communications Hub add-on is active and the person reloads CleanQuote.
+- **Manage team timesheets** (**Office Staff** only, off by default): Lets the office staff member view, add, and edit other team members' time entries on **Timesheets**. Pay rates and owner-only payroll actions remain restricted.
+- **Reports access** (**Office Staff** only, off by default): Lets the person open **Reports** and view every report, including financial, payroll cost, and pay-rate figures. Summary reports cover all locations, while list reports remain limited to the person's assigned locations. They see the change after reloading.
+- **Marketing & growth access** (off by default for **Office Staff** and **Cleaning Staff**; shown when growth features are enabled for your business):
+  - **Marketing**: Lets the person create and send campaigns, view results, export data, and update referral rewards.
+  - **Financial reports**: Lets the person view money figures inside reports.
+  - **Call transcripts**: Shown only when call transcripts are enabled for your business; also requires **Communications Hub** access and an active Communications Hub subscription.
+
+Switches save automatically. If another session edited a member's growth permissions at the same time, select **Refresh access** to load the latest saved settings before making another change.
+
+## Change a team member's role or schedule color
+
+1. Open **Settings → Team Members** and expand the person under **Active Team Members**.
+2. To change their role, pick **Office Staff** or **Cleaning Staff** from the role dropdown next to their details.
+   - Moving someone from **Office Staff** down to **Cleaning Staff** asks you to confirm with **Change role**. Their access to clients, quotes, jobs, and invoices is removed immediately, while any records they already created stay in CleanQuote.
+3. To change how their assigned visits appear on the calendar, pick a color under **Schedule Color**.
+
+## Remove a team member
+
+1. Open **Settings → Team Members** and expand the person under **Active Team Members**.
+2. Select **Remove**, review the confirmation dialog, and choose **Remove member**.
+
+Removing a team member deletes their account and sign-in immediately and cannot be undone. Their historical timesheets remain in CleanQuote, and you can invite the same email address again later if they return. On Enterprise plans with extra paid seats beyond the 15 included members, removing a member automatically reduces your extra seat count.
+
+## Related guides
+
+- [Invite office and cleaning staff](/docs/invite-staff)
+- [Set cleaner weekly availability, work locations, and home base](/docs/team-and-payroll/set-cleaner-availability-and-home-base)
+- [Review, edit, and audit team timesheets](/docs/team-and-payroll/review-and-edit-team-timesheets)
+- [Set up the Communications Hub, phone numbers, and A2P SMS registration](/docs/communication-marketing/set-up-communications-hub-and-a2p)
+- [Manage your CleanQuote plan, extra seats, and add-on billing](/docs/account-and-help/manage-cleanquote-subscription-and-seats)
