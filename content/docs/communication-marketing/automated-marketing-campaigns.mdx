@@ -1,0 +1,69 @@
+---
+title: Set up automated marketing campaigns
+description: Learn how automated marketing campaigns differ from one-time sends, choose triggers, audiences, and exit rules, and safely edit, pause, or stop them.
+---
+
+## How automated campaigns differ from one-time campaigns
+
+In **Marketing → Campaigns**, every campaign uses one of two modes under **Type**:
+
+- **One-time**: sends a single message (email or text) to everyone currently on your chosen lists, either **Right away** or **Schedule for later**, with optional **Send in batches** pacing over multiple days.
+- **Automated**: stays **Running** continuously and enrolls customers individually whenever they match your trigger after you turn the campaign on. Customers who triggered that event earlier are never messaged retroactively. Unlike one-time sends, automated campaigns let you chain 1 to 20 steps—mixing **Email** and **Text**—spaced by **Minutes**, **Hours**, or **Days** up to 365 days total across the sequence.
+
+Automated marketing campaigns complement **Settings → Automations**: **Settings → Automations** runs operational messages (appointment reminders, rating requests, Google review asks, overdue invoice reminders, and pipeline stage rules), while **Marketing → Campaigns** (**Automated**) runs ongoing promotional, nurture, and win-back sequences tied to **Audiences** lists, rich email templates, marketing contact caps, and attribution tracking in **Marketing → Results**.
+
+## Choose a trigger and target audiences
+
+Business owners and staff with the **Marketing** permission can create campaigns. Sending **Text** steps also requires an active **Communications Hub** with an approved phone number.
+
+1. Open **Marketing → Campaigns** and select **New campaign**.
+2. Enter a **Campaign name** (up to 100 characters) and select **Automated** under **Type**.
+3. Under **Start when a customer**, choose one of seven triggers:
+   - **Joins a selected list** (fires whenever a customer enters one of your chosen smart or manual lists after the campaign turns on)
+   - **Is added as a new customer**
+   - **Is sent a quote**
+   - **Accepts a quote**
+   - **Books a visit**
+   - **Has a visit completed**
+   - **Makes a referral that qualifies**
+4. Under **Who gets it**, check at least one list (up to 20; a customer on multiple chosen lists enters only once). For every trigger—including event triggers like **Has a visit completed**—the customer must also be on a selected list to enroll.
+5. Optionally expand **Don’t send to (optional)** to exclude up to 20 non-overlapping lists; exclusions always win.
+
+Two practical setups for cleaning businesses:
+
+- Convert one-time cleans to recurring: trigger **Has a visit completed**, choose **One-time customers only** under **Who gets it**, then send an email 2 days later explaining recurring savings and a short text 7 days later.
+- Win back quiet households: trigger **Joins a selected list**, choose **No visit in 60 days** under **Who gets it** and **Recurring customers** under **Don’t send to**, then send a welcome-back email right away and a second email 10 days later.
+
+## Build message steps, timing, and stop conditions
+
+Under **Messages**, build your sequence step by step:
+
+1. Set the wait time in **Days**, **Hours**, or **Minutes**: Message 1 waits after the customer starts (`0` sends right away during sending hours), and each later step waits after the previous message. CleanQuote displays the cumulative timing for each step.
+2. Pick **Email** or **Text**:
+   - **Email**: choose a saved email, or select **Write a new email** or edit the chosen template directly (saving updates that template everywhere it is used). You can also select **Send test to me** right from the step.
+   - **Text**: optionally choose a template under **Start from a saved text** (which copies the wording into the step without altering the saved template) or write up to 1,600 characters with merge fields; `"Reply STOP to opt out."` is appended automatically.
+3. Select **Add message** for up to 20 steps, and use **Move up** or **Remove message** to refine the order.
+4. Expand **More options** to set exit and repeat rules:
+   - **Offer ends (optional)**: stops any unsent messages after that date and time.
+   - **Stop when the customer books**: exits the customer from remaining steps once they book a visit.
+   - **Stop when the customer replies**: exits remaining steps when CleanQuote captures a reply.
+   - **Let a customer start this again later**: allows re-enrollment after **Days before they can start again** (1 to 365 days; defaults to 30 when checked).
+
+Unsubscribes, SMS opt-outs, **Do Not Disturb** / Do Not Contact, your sending hours (8:00 AM–9:00 PM in each customer's time zone), and your 7-day email and text limits in **Marketing → Marketing settings** are always re-checked before every step sends.
+
+## Preview, turn on, edit, pause, or stop a campaign
+
+Use **Preview with a customer** in the **Preview** panel to inspect every step with a real customer's first name and branch before launching.
+
+- Save or launch: select **Save draft** to finish later, or **Turn on** to open the confirmation summary. Review **Sending rules** (including SMS segment estimates and daily text allowance when enabled), check the one-time SMS consent box if any step sends texts, and confirm.
+- Edit while running or paused: make your edits, select **Save changes**, and then select **Apply changes** (or **Apply changes and resume** if paused). Changes apply only to messages that have not gone out yet.
+- Pause and resume: select **Pause** → **Pause campaign** to hold unsent messages while keeping sent statuses intact; select **Resume** when ready to continue.
+- Stop permanently: select **Stop** → **Stop campaign** (or **Campaign options** → **Cancel campaign** on a saved draft). All unsent messages are cancelled permanently, sent messages stay in history, and the campaign becomes read-only.
+
+## Related guides
+
+- [The Marketing suite: how every part fits together](/docs/communication-marketing/marketing-suite-overview)
+- [Segment customer lists and send email or SMS marketing campaigns](/docs/communication-marketing/build-audience-lists-and-campaigns)
+- [Design marketing emails with templates and the photo library](/docs/communication-marketing/marketing-templates-and-photo-library)
+- [Configure your marketing sender domain and track campaign results](/docs/communication-marketing/configure-marketing-sender-and-results)
+- [Every automation in Settings → Automations, explained](/docs/communication-marketing/automations-settings-guide)
