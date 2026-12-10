@@ -22,7 +22,7 @@ If two records share a name or phone number but belong to different households, 
 
 1. On a duplicate pair, select **Review recommendation** to open **Review client merge**.
 2. Check which record CleanQuote recommends under **Keep** and which record appears under **Merge in**, along with the reason for the recommendation. If you want to keep the other profile instead, select **Keep the other client instead**.
-3. Read any highlighted blockers near the top. If a blocker is listed, **Merge clients** stays disabled until that issue is resolved.
+3. Read any highlighted blockers near the top (such as both clients having separate payment profiles, an open payment setup or request, or an unconfirmed message delivery). If a blocker is listed, **Merge clients** stays disabled until that issue is resolved.
 4. Under **Choose details where they differ**, use each dropdown to pick **Keep** or **Use other** for every conflicting field.
 5. Verify the **Combined contact** summary, which shows the resulting display name, primary email and phone, **Additional emails**, **Additional phones**, saved address count, **Tags**, **Primary-phone SMS consent** status, and **Automated messages** opt-out status.
 6. Check **Records moving to the kept client** and any listed warnings to see every quote, job, invoice, and related record transferring to the surviving client.
@@ -33,7 +33,7 @@ If two records share a name or phone number but belong to different households, 
 1. Check **I reviewed these clients and confirm they are the same customer. Merge them and remove the duplicate.**
 2. Select **Merge clients** (or **Refresh preview** first if either profile may have changed while you were reviewing).
 
-CleanQuote combines the records into the kept client and permanently removes the duplicate profile. If a network interruption leaves a merge unconfirmed, keep the dialog open and select **Retry this merge** so CleanQuote safely checks and completes the original merge request.
+CleanQuote combines the records into the kept client and permanently removes the duplicate profile. Existing SMS consent is never expanded, opt-outs are preserved, and existing Customer Portal sessions and pending SMS consent links for both clients expire. If a network interruption leaves a merge unconfirmed, keep the dialog open and select **Retry this merge** so CleanQuote safely checks and completes the original merge request.
 
 ## Related guides
 
