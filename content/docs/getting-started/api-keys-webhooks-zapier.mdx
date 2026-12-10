@@ -14,7 +14,7 @@ API keys authenticate inbound contact writes into CleanQuote. CleanQuote stores 
 3. Enter a **Label** (defaults to `Zapier` if left blank) and select **Create key**.
 4. In the **Your new API key** dialog, copy the key right away and store it somewhere secure, then select **Done**. You cannot view the full key again after closing the dialog.
 
-In the API keys list, each key shows its **Label**, short prefix under **Key**, **Last used** timestamp, an **Active** switch to pause or re-enable it, and a delete button (**Delete key**). Deleting a key cannot be undone and revokes it immediately.
+In the API keys list, each key shows its **Label**, short prefix under **Key**, **Last used** timestamp, an **Active** switch to pause or re-enable it, and a trash button to delete it (confirmed with **Delete key**). Deleting a key cannot be undone and revokes it immediately.
 
 ## Connect inbound leads with Zapier
 
@@ -41,8 +41,8 @@ Customer SMS consent is separate from carrier A2P registration; in **Settings �
 ## Create outbound webhooks and choose events
 
 1. Select **Outbound Webhooks** inside **Settings → API & Webhooks**.
-2. Enter a **Label** and a **Target URL (HTTPS)** (only `https://` URLs are accepted).
-3. Under **Event types**, select at least one event to subscribe to:
+2. Enter a **Label** (defaults to `Webhook` if left blank) and a **Target URL (HTTPS)** (only `https://` URLs are accepted).
+3. Under **Event types**, select at least one event to subscribe to (`opportunity.stage_changed` is pre-selected by default):
    - `customer.created`
    - `customer.updated`
    - `opportunity.stage_changed`
@@ -59,9 +59,9 @@ Every webhook delivery is signed with HMAC-SHA256 in the `X-CleanQuote-Signature
 
 ## Test webhooks and check the Delivery Log
 
-From the **Outbound Webhooks** table, you can pause any endpoint with its **Active** switch, delete it, or select the paper-plane button (**Send test event**) to dispatch a `test.ping` event.
+From the **Outbound Webhooks** table, you can pause any endpoint with its **Active** switch, delete it immediately with its trash button, or select the paper-plane icon button (titled **Send test event**) to dispatch a `test.ping` event.
 
-Open **Delivery Log** to review up to 50 recent webhook deliveries, including **Event**, **Status** (`success`, `pending`, `failed`, or `exhausted`), HTTP response **Code**, **Attempts**, and timestamp (**When**). Click any row to inspect the **Event ID**, **Next retry** time, **Last error**, and full **Payload sent** (with **Copy JSON**). If a delivery shows **exhausted**, it failed after 5 attempts—verify the target URL and check your receiving system before replaying an event.
+Open **Delivery Log** to review up to 50 recent webhook deliveries, including **Event**, **Status** (`success`, `pending`, `failed`, or `exhausted`), HTTP response **Code**, **Attempts**, and timestamp (**When**). Click any row to inspect the **Event ID**, **Next retry** time, **Last error**, and full **Payload sent** (with **Copy JSON**). If a delivery shows `exhausted`, it failed after 5 attempts—verify the target URL and check your receiving system before replaying an event.
 
 ## Related guides
 
