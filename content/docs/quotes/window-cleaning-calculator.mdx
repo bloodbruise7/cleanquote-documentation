@@ -1,0 +1,55 @@
+---
+title: Quote window cleaning with the window calculator
+description: Price exterior-only or interior-and-exterior window cleaning by window size and glass condition, apply minimums, and add extras like screens or tracks.
+---
+
+## Check your branch rate and minimum
+
+Use the **Window Cleaning** calculator to quote standalone exterior or interior-and-exterior window jobs based on window counts and glass condition. Owners enable the calculator and set rates per branch; owners and office assistants create and save quotes from **Calculator**.
+
+Before quoting windows at a branch, owners can verify settings under **Settings → Locations** → **Edit** → **Pricing and calculators**:
+
+1. Under **Calculators at this location**, make sure **Window Cleaning** is checked.
+2. Under **Hourly rates**, review **Window cleaning ($/hr)** ($85/hr default) and **Window cleaning minimum ($)** ($150 default). Leave either field blank to inherit the platform default shown inside the field.
+
+Then open **Calculator**, pick a single branch if the location switcher is set to **All Locations**, and select the **Window Cleaning** tab.
+
+## How cleaning type, window counts, and glass condition calculate the price
+
+CleanQuote's window calculator is purely time-first—there is no separate chemical recovery fee. It builds the estimate across three inputs:
+
+1. **Cleaning type.**: Choose **Exterior Only** or **Interior + Exterior**.
+2. **Window counts by size.**: Count **Small**, **Medium**, and **Large** windows using the steppers or number inputs. Built-in active cleaning times per window are:
+   - **Exterior Only**: Small 2.4 minutes (0.04 hr), Medium 3.6 minutes (0.06 hr), Large 4.8 minutes (0.08 hr).
+   - **Interior + Exterior**: Small 5.4 minutes (0.09 hr), Medium 7.8 minutes (0.13 hr), Large 10.5 minutes (0.175 hr).
+3. **Glass condition.**: Select the condition of the glass:
+   - **Regular** (1.0×): Standard cleaning.
+   - **Dirty** (1.5×): Heavy buildup (+50% active cleaning time).
+   - **Construction** (2.0×): Post-build paint or stucco overspray (doubles active cleaning time).
+
+CleanQuote multiplies active cleaning time by the glass-condition factor and any location **Window** calibration offsets (once the branch has 25 completed one-off window visits with tracked time), then adds a built-in 20-minute **Setup buffer** for equipment staging and pack-up. Total hours are multiplied by the branch's hourly rate for **Labor**.
+
+If the calculated labor falls below the branch's job minimum, CleanQuote applies the floor and displays **Minimum job price applied**. When **Round calculator prices to the nearest $5** is enabled in **Settings → Business Profile**, the price rounds to the nearest $5 (never below the rounded minimum) and estimated hours adjust proportionally.
+
+## How to handle screens, tracks, and multi-story homes
+
+The **Window Cleaning** calculator prices glass counts, cleaning side (**Exterior Only** vs. **Interior + Exterior**), and glass condition—it does not include separate built-in inputs for screen washing, deep track detailing, hard-water stain removal, or multi-story ladder work.
+
+When a home needs those extras or takes longer due to second- or third-story access, use either of two supported workflows after saving the base window quote:
+
+- Add reusable custom services (recommended): Owners can create saved templates in **Settings → Services** (such as screen washing, deep track cleaning, or high-ladder access) with an **Estimated Time for Service** and either a fixed **Service Price (Optional)** or **Use Target Hourly Rate**. On any open window quote, select **+ New Line Item** to pull those add-ons in—and check **Mark as Optional** if you want to offer screens or tracks as an optional upgrade.
+- Adjust the window line item directly: In the quote editor, update **Estimated Time for Service**, clarify the scope in the description (for example, noting second-story ladder access), and adjust the price. Note that manually editing the estimated time on a calculator-priced line reduces that visit's calibration learning weight to 50%.
+
+## Review the estimate and save the quote
+
+Under **Quoted price.**, review **Estimated Time** (**Team of 1**, **Team of 2**, **Team of 3**), the **Time** breakdown (**Total windows**, **Active clean time**, **Setup buffer**, **Total time**), **Price** (**Labor** and **Total**), and **Effective hourly rate** (colored green at or above target, amber at 90%–99%, red below 90%).
+
+Select **Save Quote** to attach a new or existing client and service property, then select **Continue to Quote**. CleanQuote saves a draft quote with an **Exterior Window Cleaning** or **Interior + Exterior Window Cleaning** line item using your default description from **Settings → Services**, ready for any add-ons and delivery by email or text.
+
+## Related guides
+
+- [Quote carpet cleaning, window cleaning, and pressure washing](/docs/quotes/carpet-window-pressure-washing-calculators)
+- [Turn on carpet, window, and pressure washing services](/docs/getting-started/enable-specialty-service-categories)
+- [Edit quote line items, custom add-ons, and optional choices](/docs/quotes/edit-quote-line-items-and-options)
+- [Set service times on line items and custom services](/docs/quotes/set-service-times-on-line-items)
+- [Review pricing calibration recommendations and scope drift](/docs/quotes/pricing-calibration-and-scope-drift)
