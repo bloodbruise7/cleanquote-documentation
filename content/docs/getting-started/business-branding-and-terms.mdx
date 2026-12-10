@@ -26,7 +26,7 @@ CleanQuote uploads the file immediately and displays a preview thumbnail next to
 
 Scroll to **Quotes & Invoices** to set the starting rules for every new quote and invoice:
 
-- **Require customer signature before approval:** Turn this switch on if customers must draw a digital signature on the quote link before they can approve it. Approved quotes display a thumbnail of the signature.
+- **Require customer signature before approval:** Turn this switch on if customers must type or draw an electronic signature on the quote link before they can approve it. Approved quotes display the saved signature.
 - **Quotes valid for (days):** Enter a whole number from 1 to 365 (defaults to 30 if not customized). Unanswered quotes are archived after this many days.
 - **Invoices due (days after issue):** Enter a whole number from 0 to 365 (defaults to 30 if not customized). This applies to monthly invoices; invoices for a single visit are due the next day.
 - **Deposit on new quotes:** Turn this switch on to pre-fill a deposit requirement on every new quote. Choose **Deposit type** as **Fixed amount ($)** or **Percentage of quote (%)**, then enter **Deposit amount ($)** or **Deposit percentage (%)** (up to 100%). You can still change or remove the deposit on any individual quote.
@@ -37,7 +37,7 @@ If you have not finished connecting Stripe under **Settings → Payments**, the 
 
 1. Scroll to **Terms & Conditions** on **Settings → Business Profile**.
 2. Set the **Require customers to read and accept terms** switch:
-   - When on (the default), customers must scroll through your terms and check the agreement box before approving a quote or paying a deposit.
+   - When on (the default), short terms display in full and long terms display a **Read full terms** button; customers must review the terms (opening **Read full terms** for longer agreements) and check **I understand and agree to the terms and conditions** before approving a quote or paying a deposit.
    - When off, your terms still appear in full on the quote, but no acceptance checkbox is required.
 3. Type or paste your contract or service disclaimer into the text box.
 

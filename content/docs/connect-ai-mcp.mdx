@@ -54,11 +54,19 @@ Calculating, saving, sending, and scheduling are separate actions: saving a quot
 
 CleanQuote keeps automated phone agents and customer self-service separate from your operator connection:
 
-- **Phone Voice Agent** — under **Phone Voice Agent**, select **Generate Voice Agent Token** for a phone AI agent such as ElevenLabs Agents. This voice-scoped connection can look up and create customers, run calculators, send estimates, and tentatively book jobs; bookings land on your schedule marked **Verbally Approved** with a dashboard reminder for your team to call and collect any deposit. It cannot see your pipeline, team, job list, or reports. In ElevenLabs, open **Tools → Add MCP server**, paste **Your Server URL**, paste the **Voice Agent Token** (starting with `Bearer`) into **Secret Token**, and choose **HTTP streamable** transport.
-- **AI Booking Link** — this section appears only when the feature is turned on for your business, and only the business owner can manage it. It gives customers' own AI assistants, such as ChatGPT or Claude, a link where they can check your [service area](/docs/service-area-and-hours) and price a cleaning with your calculators, without directory access to your other clients. Once the customer confirms their email, their AI can approve the quote, pay any deposit, and book. Those bookings land on your schedule as tentative, with a card on **Home** for your team to confirm. Turn on **Take quotes and bookings through this link**, resolve anything listed under **Ready to take bookings**, and share your link using the **Website footer link**, **Website head tags**, **AI catalog file**, or **Google Business Profile** steps shown on that screen.
+- **Phone Voice Agent** — under **Phone Voice Agent**, select **Generate Voice Agent Token** for a phone AI agent such as ElevenLabs Agents. This voice-scoped connection can look up and create customers, run calculators, send estimates, and tentatively book jobs at least two open business days out; bookings land on your schedule marked **Verbally Approved** with a follow-up item on **Home** for your team to confirm and collect any deposit. It cannot see your pipeline, team, job list, invoices, or reports. See [Set up a Phone Voice Agent for quoting and tentative bookings](/docs/ai-and-integrations/set-up-phone-voice-agent) for ElevenLabs setup steps.
+- **AI Booking Link** — appears only when enabled for your business (owner-only). It gives customers' own AI assistants, such as ChatGPT or Claude, a public link to check your [service area](/docs/service-area-and-hours), price a cleaning, and—once the customer confirms their email—approve the quote, pay any deposit, and place a tentative booking for your team to confirm on **Home**, without directory access to other clients. See [Set up and share your AI Booking Link](/docs/scheduling/use-ai-booking-link) for readiness checks, daily booking limits, and website publishing options.
 
 ## Manage and revoke connections
 
 Open **Active Connections** on **Settings → AI Connections** to see each connected client, its connection tier, when it was last used, and, for operator connections, any additional permissions it does not have.
 
 Existing connections keep the permissions they were issued. To add optional permissions later, reconnect your AI client and select them on the approval page, or generate a new token with those permissions. Select **Revoke** next to any connection to stop its access immediately, including any older connection you no longer use.
+
+## Related guides
+
+- [CleanQuote's AI tools and how they fit together](/docs/ai-and-integrations/ai-tools-overview)
+- [Use connected AI assistants for daily office work](/docs/ai-and-integrations/use-ai-assistants-for-daily-office-work)
+- [Set up a Phone Voice Agent for quoting and tentative bookings](/docs/ai-and-integrations/set-up-phone-voice-agent)
+- [Set up and share your AI Booking Link](/docs/scheduling/use-ai-booking-link)
+- [Build and verify outbound webhook integrations](/docs/ai-and-integrations/outbound-webhooks)

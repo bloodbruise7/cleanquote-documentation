@@ -20,9 +20,9 @@ CleanQuote multiplies your location's target hourly rate by estimated labor hour
 - **Recurring** maintenance plans: **Weekly Cleaning**, **Bi-Weekly Cleaning**, and **Monthly Cleaning**, paired with a one-time **Initial Cleaning** reset visit.
 - Intensive one-time services: **Deep Cleaning** and **Move In/Out** (shown as **Move In/Out Cleaning** in your service descriptions).
 
-Base hours come from the home's square footage (anchored across 1,000 to 8,000 square feet, with smaller homes scaling gently below 1,000 square feet). From that baseline, the calculator adjusts estimated hours for extra bathrooms above the expected count for the home size, pets (a built-in +5% factor), inside-oven cleaning (45 minutes built-in), and inside-refrigerator cleaning (60 minutes built-in). Inside oven and inside refrigerator are already built into **Move In/Out** rather than added separately.
+Base hours come from the home's square footage (anchored across 1,000 to 8,000 square feet, with smaller homes scaling gently below 1,000 square feet). From that baseline, the calculator adjusts estimated hours for extra bathrooms above the expected count for the home size, pets (a built-in +5% factor), inside-oven cleaning (45 minutes built-in, scaled by soil level, pets, and calibration), and inside-refrigerator cleaning (60 minutes built-in, scaled the same way). Both appliance add-ons apply to **Initial Cleaning** and **Deep Cleaning** automatically, and to recurring visits only when you opt in on the quote; inside oven and inside refrigerator are already built into **Move In/Out** rather than added separately.
 
-Home condition adjusts labor time using five soil levels: **Pristine** (-10% default), **Regular** (standard), **Dirty** (+10% default), **Very Dirty** (+25% default), and **Extremely Dirty** (+50% default).
+Home condition adjusts labor time using five soil levels: **Pristine** (-10% default), **Regular** (standard), **Dirty** (+10% default), **Very Dirty** (+25% default), and **Extremely Dirty** (+50% default). By default, soil level adjusts only **Initial Cleaning**, **Deep Cleaning**, and **Move In/Out** unless you check **Apply soil level to recurring services (Weekly, Bi-weekly, Monthly)** on the quote. For the full math behind every input, see [How the residential cleaning calculator works](/docs/quotes/residential-calculator-explained).
 
 To display cleaner round totals, open **Settings → Business Profile** and turn on **Round calculator prices to the nearest $5**. This applies to every location and adjusts estimated time along with the price before taxes, discounts, and fees. Existing quotes and actual tracked time stay unchanged.
 
@@ -39,3 +39,11 @@ When a recommendation needs your approval, review the current and recommended of
 Open **Settings → Services** and use **Select Service** to edit the customer-facing description that appears on quotes and invoices for **Initial Cleaning**, **Weekly Cleaning**, **Bi-Weekly Cleaning**, **Monthly Cleaning**, **Deep Cleaning**, or **Move In/Out Cleaning**.
 
 To offer custom add-ons or flat-rate services, select **Create New Service**. Enter an estimated service time, then either enter a fixed **Service Price (Optional)** or check **Use Target Hourly Rate** so the price automatically calculates from that location's hourly rate multiplied by the service time.
+
+## Related guides
+
+- [How the residential cleaning calculator works](/docs/quotes/residential-calculator-explained)
+- [Create a residential cleaning quote with the pricing calculator](/docs/quotes/create-residential-cleaning-quote)
+- [Review pricing calibration recommendations and scope drift](/docs/quotes/pricing-calibration-and-scope-drift)
+- [Set service times on line items and custom services](/docs/quotes/set-service-times-on-line-items)
+- [Turn on carpet, window, and pressure washing services](/docs/getting-started/enable-specialty-service-categories)
