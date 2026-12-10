@@ -67,8 +67,13 @@ test('offline retrieval evaluation computes recall@1, recall@3, spreads, and cut
   );
   const manifest = await loadManifest('content/docs');
 
-  // Build orthogonal synthetic basis vectors for chunks (768 dims).
-  const dims = 768;
+  // Build orthogonal synthetic basis vectors for chunks. Noise dimensions sit
+  // after every chunk dimension so they never collide as the guide set grows.
+  const chunkCount = manifest.chunks.length;
+  const dims = Math.max(
+    768,
+    chunkCount + evalSet.inScope.length + evalSet.outOfScope.length,
+  );
   const basis = (index) => {
     const v = new Array(dims).fill(0);
     v[index % dims] = 1;
@@ -89,11 +94,14 @@ test('offline retrieval evaluation computes recall@1, recall@3, spreads, and cut
   // In-scope queries align closely (cosine ~0.82) with their expected anchored chunk.
   for (const [n, item] of evalSet.inScope.entries()) {
     const targetIdx = urlToIndex.get(item.expectedUrls[0]);
-    queryVectors.set(item.id, mix(targetIdx, 0.82, 300 + n));
+    queryVectors.set(item.id, mix(targetIdx, 0.82, chunkCount + n));
   }
   // Out-of-scope queries stay below SIMILARITY_CUTOFF (cosine ~0.35).
   for (const [n, item] of evalSet.outOfScope.entries()) {
-    queryVectors.set(item.id, mix(0, 0.35, 500 + n));
+    queryVectors.set(
+      item.id,
+      mix(0, 0.35, chunkCount + evalSet.inScope.length + n),
+    );
   }
 
   assert.equal(SIMILARITY_CUTOFF, 0.55);
