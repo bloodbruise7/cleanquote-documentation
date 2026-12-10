@@ -1,0 +1,61 @@
+---
+title: Monitor visit data, team capacity, cancellations, and expiring cards
+description: Export visits and upcoming booked value in Visit Data, check open hours in Team Capacity, track Cancellations, and catch Expiring Cards.
+---
+
+## Filter, total, and export visits in Visit Data
+
+Use **Reports → Visit Data** (titled **Visit Data Report**) to inspect completed, upcoming, cancelled, or unscheduled visits, forecast booked value by week, and export clean CSV data.
+
+1. Open **Reports → Visit Data**.
+2. Filter by location, **Search customers...**, date range (**Last 30 Days** through **Last Year**, **Next 30 Days**, **Next 90 Days**, or **Custom Range**), and **Status** (**Scheduled**, **In Progress**, **Completed**, **Cancelled**, **Unscheduled**).
+3. Review columns including **Job #**, **Customer**, **Date**, **Status**, **Service**, **Type** (recurring or one-off), **Location**, **Est. Time**, **Allowed Time** (estimate plus extra time approved on the visit's sent invoice), **Actual Time**, **Value**, and **Invoiced**.
+4. Check the total rows at the bottom: **Revenue** (completed visits), **Booked** (scheduled visits dated today or later and not completed), and **Cancelled value** (cancelled and skipped visits).
+5. Scroll below the table for **Booked by week** (upcoming **Booked** visits grouped by Monday **Week starting**, showing **Visits**, **Booked value**, and **Unpriced** count) and **Needs attention** (past open visits not marked completed, plus upcoming visits whose job is paused, cancelled, completed, or archived—excluded from **Booked**).
+6. Use **Columns** to pick visible fields and select **Export CSV** to download all matching rows.
+
+## Spot open crew hours in Team Capacity & Utilization
+
+Use **Reports → Team Capacity & Utilization** to see how many bookable cleaner hours you have open over upcoming weeks and where schedules are overbooked or unassigned.
+
+1. Open **Reports → Team Capacity & Utilization**. By default, the report covers the next 30 days (today through 29 days ahead).
+2. Adjust **Date preset**, **Start date**, **End date**, or **Location** as needed.
+3. Check the four summary tiles: **Known available hours**, **Known assigned hours**, **Known remaining hours**, and **Team utilization %** (assigned visit hours divided by available hours, excluding rows with unknown hours).
+4. Review each cleaner-day row for **Date**, **Cleaner**, **Available hours**, **Assigned hours, all locations**, **Assigned hours, selected location**, **Task hours**, **Remaining hours**, **Utilization %**, **Visits**, and **Status** (such as **Available schedule**, **Over capacity**, **Overlapping visits**, **Needs assignment**, **Missing visit times**, **Missing task times**, or **Missing availability**).
+5. Watch for **Unassigned visits** rows marked **Needs assignment** so no upcoming cleaning goes out without a crew. Use **Group summary** (for example by **Cleaner** or **Status**) or **Export CSV** for staffing reviews.
+
+Keep these capacity rules in mind when reading open hours:
+
+- Owners and office staff count on the cleaning roster unless **Available to Clean** is switched off in **Settings → Team Members**.
+- **Available hours** combine each cleaner's weekly availability with business hours (unset staff hours default to 08:00–17:00). Assignments at other locations still consume that cleaner's daily capacity.
+- Scheduled, in-progress, and completed visits count (charging each assigned cleaner the visit's start-to-end duration). Calendar tasks inside available hours subtract from **Remaining hours**, and an all-day task takes the entire available day.
+- Drive time, one-off time off, and recurring visits not yet generated (roughly six months out and beyond) are not subtracted, so **Remaining hours** is an estimate.
+
+## Track lost and moved work in Cancellations & Skipped Visits
+
+Use **Reports → Cancellations & Skipped Visits** to monitor how much revenue is lost to cancellations or skips versus moved to another day.
+
+1. Open **Reports → Cancellations & Skipped Visits** and choose your date range and **Location**.
+2. Check the **Cancellation rate** line at the top (cancelled or skipped visits divided by all non-archived visits scheduled in the period by original date; table filters do not change this rate).
+3. Review the summary tiles: **Lost value (cancelled + skipped)**, **Rescheduled value** (work moved to another date, not lost), **Late cancellations (under 48 h notice)**, and **Recorded events**.
+4. Inspect each row's **Service date**, **Customer**, **Location**, **Service**, **Event** (**Cancelled**, **Skipped**, or **Rescheduled**), **Changed at**, **Original visit value**, **Notice days**, **Rescheduled date**, and **How it happened** (**Job paused**, **Job cancelled**, **Job closed**, **Visit deleted**, **Customer cancelled (portal)**, or **Not recorded**).
+5. Filter by **How it happened** or **Event**, select **View** on a row to open the customer or job, or select **Export CSV**.
+
+If a cancellation is later undone—or a paused or closed job is resumed or reopened and recreates the visit on the same date—CleanQuote removes it from the lost-visit list so it is not double-counted.
+
+## Catch expiring client cards in Expiring Cards
+
+Use **Reports → Expiring Cards** to reach out to recurring and active clients before a saved card fails at billing time.
+
+1. Open **Reports → Expiring Cards**. This report always covers **All locations**, because saved cards belong to the customer rather than a single branch.
+2. Review the table of cards expiring within the next 60 days plus already-expired cards belonging to customers with active jobs. Columns show **Customer**, **Email**, **Card**, **Expires**, **Days Left**, and **Active Jobs**.
+3. Prioritize rows with a warning icon under **Active Jobs**: CleanQuote flags a customer's default card when it is expiring or expired (non-default cards are labeled **Not default card**). Cards remain usable through the last day of their expiration month.
+4. Use **Previous** and **Next** to page through larger lists, then contact listed customers to update their card in the Customer Portal or over the phone.
+
+## Related guides
+
+- [Set cleaner weekly availability, work locations, and home base](/docs/team-and-payroll/set-cleaner-availability-and-home-base)
+- [Reschedule, skip, or cancel a single visit](/docs/scheduling/reschedule-skip-or-cancel-visit)
+- [Save and manage client cards and bank accounts on file](/docs/invoices-payments/save-and-manage-client-payment-methods)
+- [Track recurring revenue (MRR/ARR) and customer retention](/docs/reports/recurring-jobs-mrr-and-retention-reports)
+- [Use Business Insights and filter reports by location](/docs/reports/business-insights-and-reports-hub)

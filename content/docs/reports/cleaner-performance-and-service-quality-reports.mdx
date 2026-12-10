@@ -1,0 +1,63 @@
+---
+title: Measure cleaner ratings, efficiency, and recleans
+description: Compare cleaners by customer satisfaction, estimated vs. actual hours, on-time starts, and recleans in Cleaner Performance and Service Quality & Recleans.
+---
+
+## Rank cleaners by rating and efficiency in Cleaner Performance
+
+Use **Reports → Cleaner Performance** to see how your cleaners compare on customer ratings, speed against estimated hours, revenue per labor hour, punctuality, and quality issues in one place.
+
+1. Open **Reports → Cleaner Performance**. The report opens on **Last 90 Days** by default.
+2. Choose a date range (**Last 30 Days**, **Last 90 Days**, **Last 6 Months**, **This Year**, **Last Year**, **All Time**, or **Custom Dates** with **Start date** and **End date**) and select a location if you manage multiple branches.
+3. Check the four summary cards at the top:
+   - **Ratings Given**: total 1–10 customer ratings submitted in the date range (each visit's rating counts once even when multiple cleaners shared the visit).
+   - **Overall Satisfaction**: total rating points received divided by total points possible (10 per rating).
+   - **Completed Visits**: completed visits whose service date falls in the range, along with how many had both an estimate and recorded time.
+   - **Fastest vs. Estimate**: the cleaner with the lowest time variance among cleaners who have at least 5 analyzed visits in the selected range.
+4. Review the ranked cleaner table. Cleaners are ordered by **Satisfaction** (high to low), then by rating count; cleaners without ratings appear at the bottom with `—`. Columns include **Cleaner**, **Ratings**, **Points**, **Satisfaction**, **Visits**, **Est. Hours**, **Actual Hours**, **Variance**, **Revenue / Labor Hr**, **On-Time Starts**, and **Recleans / Complaints**.
+5. Select **Export CSV** to download the cleaner summary table.
+
+Expand **How the score is calculated** on the page whenever you need a quick reference to the rules behind each column:
+
+- CleanQuote credits whoever recorded time on a visit (visit timer or timesheet). If nobody logged time, credit goes to the assigned crew.
+- When two or more cleaners work a rated visit, each cleaner receives the full 1–10 rating toward their **Points** and **Satisfaction**.
+- On team visits, **Est. Hours** (including extra billable time approved on the visit's invoice) and invoiced revenue (before tax, card surcharge, and tips) are split equally among the cleaners who logged time on the visit.
+- **Variance** compares total **Actual Hours** against total **Est. Hours** on visits with both an estimate and recorded time. Imported visits, visits flagged for review, and visits with a running timer are excluded. Negative percentages mean faster than estimated.
+- **On-Time Starts** counts a visit as on time when the cleaner's timer started within the first 2 hours of the scheduled start time (starting early counts as on time). Restarted or edited timers and visits without a scheduled start time are excluded.
+
+## Inspect per-visit details for any cleaner
+
+Click any cleaner's row (or the expand button on the right) in **Cleaner Performance** to open their visit-by-visit breakdown.
+
+- Review **Service Date**, **Client**, **Service**, **Est. Hours**, **Actual Hours**, **Variance**, **Start** (**On time** or minutes late), and **Rating**.
+- Click **Service Date** or **Variance** in the sub-table header to sort that cleaner's visits and spot which cleanings ran significantly over estimate.
+
+## Track ratings, complaints, and recleans in Service Quality & Recleans
+
+Use **Reports → Service Quality & Recleans** to audit customer feedback, log complaints or recleans, and track how quickly issues are resolved.
+
+1. Open **Reports → Service Quality & Recleans**, set your **Date preset** or **Start date** and **End date**, and choose a **Location** if needed.
+2. Check the headline metrics above the cards: **Average customer rating** (on the 1–10 scale), **% of completed visits rated**, and **Recleans as % of completed visits**. Both percentages cover completed visits with a service date in the selected range and ignore table filters.
+3. Review the summary tiles for **Ratings / issues**, **Known correction cost**, and **Ratings of 6 or lower**.
+4. Filter or search the table by **Type** (**Customer rating**, **Complaint**, or **Reclean**), **Status** (**Rated**, **Open**, **In progress**, or **Resolved**), or cleaner, and select **Export CSV** when needed.
+
+## Record or update a complaint or reclean
+
+You can log a quality issue directly inside **Reports → Service Quality & Recleans** (or from a visit's **Service quality / recleans** section by office staff and owners):
+
+1. On **Reports → Service Quality & Recleans**, expand **Record a complaint or reclean**.
+2. Use **Find original visit** and choose the **Original visit** in the current date range.
+3. Select **Issue type** (**Complaint** or **Reclean**) and **Status** (**Open**, **In progress**, or **Resolved**).
+4. Enter **Issue / reason** and, when marking an issue **Resolved**, fill in **Resolution**.
+5. Optionally enter a **Recorded correction cost (USD, optional)** and link a return **Reclean visit (optional)** for the same customer.
+6. Select **Save issue**.
+
+To update an existing complaint or reclean later, select **View** on its row in **Service Quality & Recleans**, edit the status or resolution, and select **Save issue**. **Resolution hours** measure the elapsed time from when the issue was recorded to when it was first marked resolved (so an issue entered as already resolved shows `0`). Correction costs are tracked for quality reporting and are not automatically added to **Expenses**.
+
+## Related guides
+
+- [Request post-visit ratings and Google reviews automatically](/docs/communication-marketing/collect-visit-ratings-and-google-reviews)
+- [Analyze job profitability and business expenses](/docs/reports/job-profitability-and-expenses-reports)
+- [Review pricing calibration recommendations and scope drift](/docs/quotes/pricing-calibration-and-scope-drift)
+- [Start and stop visit timers when cleaning](/docs/field-work/clock-in-and-out-of-visits)
+- [Fix blocked timers, missing data, and workspace loading issues](/docs/account-and-help/troubleshoot-timers-and-data-quality)
