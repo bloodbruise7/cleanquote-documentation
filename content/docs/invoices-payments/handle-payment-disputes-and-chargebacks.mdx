@@ -1,0 +1,60 @@
+---
+title: Respond to Stripe payment disputes and chargebacks
+description: Review open Stripe disputes in payment settings, upload supporting documents, submit evidence before the deadline, and recover unconfirmed attempts.
+---
+
+## Find open disputes and check deadlines
+
+When a customer challenges a card charge with their bank, Stripe opens a payment dispute (chargeback) with a strict response deadline. You can review dispute details, attach proof of completed cleaning work, and submit your response directly from CleanQuote. Managing disputes is limited to business owners and admins and requires an active Stripe connection.
+
+1. Open **Settings → Payments** and select the **Disputes** section. When disputes need attention, the section title displays the open count (for example, **Disputes (1)**).
+2. Under **Payment Disputes**, review the list of open and past cases. Each row shows the disputed amount, currency, status badge, reason, and date created.
+3. Select a dispute to open **Dispute Details**, where you can check the **Response Due** date and any **Linked Records** (the associated invoice and customer).
+
+Dispute status badges tell you where each case stands:
+
+- **Needs Response**: Action is required before the **Response Due** date. Both formal disputes and early inquiries needing a response use this label.
+- **Under Review**: Evidence has been submitted and the card issuer is deciding the case.
+- **Won** / **Lost**: The card issuer issued a final decision.
+- **Charge Refunded** / **Closed**: The charge was refunded or an inquiry warning closed without a chargeback.
+
+## Prepare evidence and upload supporting documents
+
+While a dispute is in **Needs Response**, fill in the **Evidence** section. Your text entries autosave as a draft while you work.
+
+1. Complete the relevant fields:
+   - **Product / Service Description**: summarize the cleaning service delivered.
+   - **Customer Name**, **Customer Email**, and **Service Date**: confirm who booked the work and when it was performed.
+   - **Customer Communication**: paste or summarize key messages showing the customer booked, confirmed, or discussed the service.
+   - **Refund Policy**: state your cancellation or refund terms.
+   - **Additional Details**: add any other facts that support your case.
+2. Under **Supporting Documents**, select **Upload File** to attach proof such as signed quotes, completed visit checklists, receipts, or message screenshots.
+   - Accepted formats: PDF, PNG, or JPG.
+   - File limits: maximum 5MB per file, and all submitted evidence together must total no more than 4.5MB.
+   - Files upload directly to Stripe as dispute evidence.
+3. Choose the matching category in the dropdown beside each uploaded file: **Service documentation**, **Customer communication**, **Refund policy**, **Receipt**, **Customer signature**, or **Other supporting document**.
+4. To leave an uploaded file out of your submission, select the trash icon beside it before submitting.
+
+## Submit evidence to Stripe
+
+1. Review all text fields and attached files carefully—once submitted, the card issuer uses this package to decide the dispute.
+2. Select **Submit Evidence**.
+3. In the **Send this evidence to Stripe?** dialog, confirm by choosing **Submit evidence**.
+
+When Stripe confirms receipt, CleanQuote verifies acceptance and updates the dispute status to **Under Review**.
+
+## Recover an unconfirmed submission or file upload
+
+If a connection hiccup occurs while uploading a file or submitting evidence, CleanQuote pauses further attempts so you do not submit duplicate evidence:
+
+- **Evidence submission needs review**: Select **Check submission outcome** first to verify whether Stripe already accepted your response. Only if you checked the Stripe request record, waited at least five minutes, and confirmed Stripe did not accept it should you expand **Provider confirmed no acceptance**, enter a note in **Provider reference or review note**, check **I checked the provider record and confirmed this attempt was not accepted.**, and select **Allow a new submission**.
+- **File upload needs review**: Review the original upload attempt in Stripe. If Stripe accepted the file, expand **Stripe accepted the file**, enter the **Stripe file reference**, enter your review note, check the confirmation box, and choose **Verify and recover file** (or **Record accepted file as unused**). If Stripe confirmed it was not accepted after waiting at least five minutes, expand **Stripe confirmed no acceptance** and select **Allow a new upload**.
+
+If the outcome is still uncertain, leave the attempt on hold rather than forcing a retry.
+
+## Related guides
+
+- [Connect Stripe for card and bank payments](/docs/connect-stripe)
+- [Monitor Stripe payouts and request instant payouts](/docs/invoices-payments/track-stripe-payouts-and-instant-payouts)
+- [Fill out checklists, attach photos, and capture signatures on a visit](/docs/field-work/complete-visit-checklists-and-photos)
+- [How customers review, sign, and book from a quote](/docs/quotes/customer-quote-approval-and-booking)

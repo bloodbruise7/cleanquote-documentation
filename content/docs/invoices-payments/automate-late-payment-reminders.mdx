@@ -1,0 +1,57 @@
+---
+title: Set up automatic overdue invoice reminders
+description: Enable and customize overdue invoice reminder automations, adjust reminder templates and schedules, review held reminders, and opt out specific clients.
+---
+
+## Turn on overdue invoice reminder rules
+
+Chasing late payments takes time away from booking and cleaning. CleanQuote can automatically email or text clients when an invoice passes its due date, and it stops sending reminders as soon as the invoice is paid. Configuring business-wide reminders in **Settings** is limited to business owners and admins.
+
+CleanQuote includes three ready-made overdue invoice automations that start turned off so nothing goes out before you review them.
+
+1. Open **Settings → Automations**.
+2. Make sure the top **Message automations** switch is turned on. When it is paused, no automation rules send.
+3. Scroll to **Built-In Templates** and look for the three overdue invoice rules:
+   - **Late Payment Reminder - 3 Days** (defaults to 3 days after the due date, Email, weekdays)
+   - **Late Payment Reminder - 7 Days** (defaults to 7 days after the due date, SMS + Email, weekdays)
+   - **Late Payment Reminder - 14 Days** (defaults to 14 days after the due date, SMS + Email, weekdays)
+4. Toggle on each reminder rule you want to use, or open a rule to edit its timing, channel (**Email**, **SMS**, or **Both**), send window, allowed days of the week, and message wording.
+5. To add another follow-up milestone, select **New Automation**, choose **Event-Based** → **Invoice Overdue** under **When customer is in stage:**, enter the number of days after the due date, and save. Voicemail drops are not available for **Invoice Overdue** triggers.
+
+Automated SMS reminders require the Communications Hub add-on with approved A2P registration and your own business phone number. Until that setup is complete, automated texting stays locked—set your overdue reminder rules to **Email** so customers still receive notices.
+
+## Customize default late payment templates and schedules
+
+You can also review and edit CleanQuote's default late payment copy in **Settings → Message Templates**:
+
+1. Open **Settings → Message Templates** and select **Late Payment Reminders**.
+2. Edit **Email Subject**, **Email Body**, and (when Communications Hub SMS customization is unlocked) **SMS Template**. Use merge tags such as `{{Customer First Name}}`, `{{Invoice Number}}`, `{{Invoice Total}}`, `{{Due Date}}`, `{{Days Overdue}}`, and `{{Invoice Link}}`.
+3. Under **Reminder Schedule (days overdue)**, enter comma-separated days after the due date (for example, `3, 7, 14`). One reminder is sent at each milestone.
+4. Select **Preview** to inspect the rendered email, or **Reset to platform defaults** to restore CleanQuote's standard wording. Changes autosave.
+
+When a built-in rule in **Settings → Automations** has been customized, you can revert it back to CleanQuote's current template at any time using **Reset to platform template**.
+
+## Review payment reminders needing manual attention
+
+If an overdue reminder email cannot be confirmed as accepted by the email provider, CleanQuote places that recipient on hold rather than risking a duplicate send.
+
+1. Open **Settings → Automations** and scroll to **Delivery review and recovery** → **Payment reminders needing review** (owner/admin access only).
+2. Select **Review outcome** on any held attempt.
+3. Check the provider reference in your email provider record, enter what you found in **Provider record or review note**, and check **I checked the provider record and confirmed the outcome.**
+4. Choose **Record accepted** (to close the attempt without resending), **Confirmed not accepted — allow new attempt** (to queue one fresh attempt for that recipient after re-checking the invoice), or **Keep on hold** if the outcome is still uncertain.
+
+## Turn off payment reminders for a specific client
+
+Owners, admins, and office assistants can stop overdue reminders for an individual client without changing business-wide settings:
+
+1. Open **Clients** and select the client's profile.
+2. Find the **Communication Preferences** card.
+3. Switch **Payment reminders** off to stop only late/overdue invoice reminders, or switch **Do Not Disturb** on to block all outgoing emails, texts, and calls (including manual sends).
+
+## Related guides
+
+- [Create, customize, and send invoices by email or text](/docs/invoices-payments/create-and-send-invoices)
+- [Build automated follow-ups, visit reminders, and stage rules](/docs/communication-marketing/set-up-automated-followups-and-reminders)
+- [Customize quote, invoice, and booking confirmation templates](/docs/communication-marketing/customize-message-templates)
+- [Manage per-client reminder switches and Do Not Disturb](/docs/clients/client-communication-preferences-and-dnd)
+- [Set up the Communications Hub, phone numbers, and A2P SMS registration](/docs/communication-marketing/set-up-communications-hub-and-a2p)

@@ -1,0 +1,49 @@
+---
+title: Save and manage client cards and bank accounts on file
+description: Securely store client cards or bank accounts through Stripe, set a default method, let customers manage cards in the portal, and spot expiring cards.
+---
+
+## Save a payment method from a client profile
+
+Saving a client's card or bank account makes recurring billing faster and cuts down on late invoices. CleanQuote stores payment methods directly in Stripe and never keeps raw card numbers. Business owners, admins, and office assistants can add, set defaults for, and remove saved payment methods once Stripe is connected and active.
+
+1. Open **Clients** and select the client's profile.
+2. Scroll to the **Payments & balance** card and find **Saved payment methods**.
+3. Select **Add payment method**. (You can also select **Add Payment Method** inside an invoice's **Record Payment** card when **Credit/Debit Card** is chosen.)
+4. Enter the card or bank details in the Stripe form and select **Add Payment Method**.
+
+If the client adds a bank account that requires micro-deposit verification, the form displays a **Verify bank account with Stripe** link and a **Check setup status** button. The bank account is not saved until Stripe confirms verification.
+
+## Set a default or remove an old payment method
+
+On the client's **Payments & balance** card, each saved method displays its brand or bank name, last four digits, and expiration date (for cards). The active default carries a **Default** badge.
+
+- To change the default, select **Set Default** on any non-default card or bank account.
+- To remove a method, select **Delete** on a non-default method, then confirm **Remove payment method**.
+
+On the staff client profile, **Delete** is hidden on the current **Default** payment method so you do not accidentally leave a client without a fallback. To remove the default card, save the replacement method first, select **Set Default** on the new one, and then delete the old card.
+
+## How customers manage saved methods in the Customer Portal
+
+Clients can add, switch, or remove their own saved payment methods in the Customer Portal:
+
+1. Open the Customer Portal and go to the **Invoices** tab.
+2. Scroll to **Saved payment methods**.
+3. To add a new method, check **I agree to save my payment method with this business for future payments I choose to make.**, select **Add payment method**, enter the card or bank details, and choose **Save payment method**. Saving a method does not charge the customer immediately or enable automatic billing.
+4. To switch the primary method, select **Make default**.
+5. To delete a method, select **Remove** and then **Confirm removal**. Removing a payment method does not change past payments or open invoices.
+
+If a bank verification or save request is still pending in the portal, customers can select **Check request status** or **Cancel save request**.
+
+## Catch expiring cards before billing fails
+
+Open **Reports → Expiring Cards** to find saved cards that need updating. Owners and admins always have access; office assistants can open it if granted report access in **Settings → Team Members**.
+
+The report lists every saved card expiring within the next 60 days, plus already-expired cards belonging to customers with active jobs. Cards work through the last day of their expiration month. Because saved cards belong to the customer rather than a single branch, this report always spans all locations. Only a customer's **Default** card is flagged with a warning badge and active-job alert; non-default cards appear labeled **Not default card**.
+
+## Related guides
+
+- [Connect Stripe for card and bank payments](/docs/connect-stripe)
+- [Charge a saved card on file or record cash and check payments](/docs/invoices-payments/charge-card-on-file-and-record-payments)
+- [Share and manage the self-service Customer Portal](/docs/clients/client-portal-setup-and-experience)
+- [Monitor visit data, team capacity, cancellations, and expiring cards](/docs/reports/visit-data-capacity-cancellations-and-expiring-cards)
