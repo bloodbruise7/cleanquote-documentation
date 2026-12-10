@@ -1,0 +1,58 @@
+---
+title: Review account changes in the Activity Log
+description: Track workspace edits, filter entries in the Activity Log, and inspect per-record change history on clients, quotes, jobs, and invoices.
+---
+
+## Who can view the Activity Log
+
+The Activity Log helps you see who edited a quote, rescheduled a visit, recorded a payment, or updated a client record.
+
+- Business owners (admins): Can open the workspace-wide **Activity log** and per-record **History** cards, including Stripe payout events.
+- Office staff: Can open the workspace-wide **Activity log** and per-record **History** cards for their accessible locations, except payout events (which remain owner-only).
+- Cleaners: Do not have access to the workspace **Activity log** or per-record **History** cards.
+
+The workspace **Activity log** is available while your business has an active subscription or free trial.
+
+## Open and filter the workspace Activity Log
+
+1. On desktop, select the bell icon (**Activity log**) in the top header bar. A red dot on the bell indicates new unread activity. On mobile, open the navigation menu and select **Activity Log**.
+2. Review the newest entries at the top of the **Activity log** dialog.
+3. To narrow the list, open the filter menu (set to **All activity** by default) and choose a specific action type from the entries currently loaded.
+4. Select **Refresh** to fetch the latest entries right away (the dialog also refreshes automatically every 30 seconds while open).
+5. To look further back in time, scroll to the bottom and select **Load older activity**.
+
+## Read an activity entry
+
+Each entry in the **Activity log** or a record's **History** card shows:
+
+- Action badge: What happened (such as a status update, schedule change, or sent document).
+- Timestamp: When the change happened, shown in your business timezone.
+- Linked records: The customer, quote, job, or invoice involved. Select any linked record name to jump straight to that page (when viewing from the workspace **Activity log**, clicking a link also closes the dialog).
+- Field changes and facts: Specific edits shown in `old → new` format, plus added or removed items on list fields. For entries with many changed fields or long text, select **Show all** to expand every detail and **Show less** to collapse it again.
+- Actor: Listed at the bottom as "By" followed by the team member's name (or system action).
+
+To keep the log readable, CleanQuote hides internal bookkeeping updates and folds duplicate status echoes into the main event rather than showing two rows for one action.
+
+## Inspect per-record edit history
+
+When you are investigating a specific client, quote, job, or invoice, you do not have to scroll through the entire workspace feed:
+
+1. Open the client, quote, job, or invoice page.
+2. Scroll to the **History** card and select **View history**.
+3. Review the chronological changes for that record. Select **Refresh** to check for updates or **Load older changes** to fetch earlier pages.
+4. Select **Hide history** when you are finished.
+
+On printouts of quotes and invoices, the **History** card is automatically hidden.
+
+## Common issues
+
+- Activity or history failed to load: If you see an alert that activity or history could not be loaded, select **Refresh** to try again.
+- Filter option is missing an action type: The filter dropdown lists action types present in the pages you have loaded so far. Select **Load older activity** if you are searching for an older event type.
+- Older edits are not listed: Some very early records or legacy changes may not appear in per-record **History** (CleanQuote displays a note at the bottom of the list when no earlier pages remain).
+
+## Related guides
+
+- [Understand team roles and feature permissions](/docs/team-and-payroll/team-roles-and-permissions)
+- [Review, edit, and audit team timesheets](/docs/team-and-payroll/review-and-edit-team-timesheets)
+- [Check why a customer email or text was not delivered](/docs/account-and-help/troubleshoot-email-and-sms-delivery)
+- [Use the Home dashboard to run your day](/docs/getting-started/home-dashboard-overview)
