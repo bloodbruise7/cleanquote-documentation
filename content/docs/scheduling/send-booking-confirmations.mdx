@@ -1,0 +1,51 @@
+---
+title: Send booking confirmations after scheduling a job
+description: Preview and send booking confirmation emails or texts for a job's next visit, check who last sent one, and customize your default confirmation templates.
+---
+
+## Open Send Booking Confirmation
+
+After scheduling a new cleaning or adjusting an upcoming appointment, you can send a booking confirmation by email, text, or both so the customer has their visit date and arrival window in writing. CleanQuote never sends booking confirmations automatically—your team always reviews and clicks **Send Confirmation** first. Owners and office assistants can send booking confirmations; cleaning staff cannot.
+
+You can open the **Send Booking Confirmation** dialog in two ways:
+
+- **Right after creating a job:** When you save a new job, CleanQuote shows a confirmation banner asking if you want to send a booking confirmation. Select **Review & send** to open the job and launch the dialog right away. (If you created both a one-off initial job and a recurring job together, **Review & send** opens the first job so you confirm the initial visit.)
+- **From any active job:** Open **Jobs**, open the job, and select **More Actions → Send Booking Confirmation**.
+
+**Send Booking Confirmation** is only available on active, non-archived jobs that have an upcoming scheduled visit. Closed, cancelled, paused, or archived jobs hide the option, and active jobs with no future visits show **No upcoming visit to confirm**.
+
+## Review, edit, and send the confirmation
+
+1. Check the visit summary card at the top (**Visit** for one-off jobs or **Next visit** for recurring jobs). Confirmations always cover the job's next upcoming visit only, showing the date, arrival window, service type, customer name, and job number.
+2. If someone on your team already sent a confirmation for this job, a history line directly under the summary shows who last sent it, whether it went by email or text, and the date and time.
+3. Choose your delivery channels: **Email**, **Text**, or both. CleanQuote automatically checks whichever channels have saved contact recipients for the client.
+4. For **Email**:
+   - Confirm the email addresses under **Send to**.
+   - Edit **Subject** (up to 200 characters) and **Message** (up to 10,000 characters) if you want to add a personal note. The message is sent as written inside your business's branded email layout.
+5. For **Text**:
+   - Confirm the phone numbers under **Send to**.
+   - Review **Text Preview**, which shows the complete message including any required footer appended by CleanQuote.
+   - If your account has an active Communications Hub with approved A2P 10DLC SMS registration, you can edit **Message** (up to 1,600 characters). Until SMS customization is unlocked, the text uses CleanQuote's platform wording.
+6. Select **Send Confirmation**.
+
+## Common edge cases while sending
+
+- **Visit moved while the dialog was open:** Before sending, CleanQuote verifies that the job's next visit has not changed. If someone rescheduled or edited that visit while you were reviewing, CleanQuote stops the send, shows a notice, and reloads the updated visit details so you can review before sending.
+- **Partial delivery:** If you send by both email and text (or to multiple phone numbers) and one channel fails, CleanQuote marks the successful channel or numbers as **Sent** and skips them if you retry, so customers do not receive duplicate messages.
+- **Unconfirmed delivery:** If a network error prevents CleanQuote from confirming whether an email or text went through, check **Settings → Automations** (for email) or **Messages** (for text) before sending again.
+
+## Customize default booking confirmation templates
+
+Only business owners can edit default message templates:
+
+1. Open **Settings → Message Templates** and scroll to **Booking Confirmation**.
+2. Edit **Email Subject**, **Email Body**, and **SMS Template** (when SMS editing is unlocked). Use the variable menu to insert merge tags such as `{{Customer First Name}}`, `{{Visit Date}}`, and `{{Arrival Window}}`.
+3. Changes save automatically. Use the preview button to check how the email looks with sample data, or reset any field back to CleanQuote's platform default anytime.
+
+## Related guides
+
+- [Create one-off and recurring cleaning jobs](/docs/scheduling/create-one-off-and-recurring-jobs)
+- [Customize quote, invoice, and booking confirmation templates](/docs/communication-marketing/customize-message-templates)
+- [Build automated follow-ups, visit reminders, and stage rules](/docs/communication-marketing/set-up-automated-followups-and-reminders)
+- [Organize clients with additional contacts, tags, and notes](/docs/clients/client-contacts-tags-and-notes)
+- [Set up the Communications Hub, phone numbers, and A2P SMS registration](/docs/communication-marketing/set-up-communications-hub-and-a2p)

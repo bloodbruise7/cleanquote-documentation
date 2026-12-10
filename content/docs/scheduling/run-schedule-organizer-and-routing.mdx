@@ -1,0 +1,54 @@
+---
+title: Optimize routes and assignments with the Schedule Organizer
+description: Run the Schedule Organizer for a 1 to 7 day window, review proposed moves and drive-time savings, fix address matches, and handle unscheduled visits.
+---
+
+## Choose your date window and setup options
+
+The Schedule Organizer analyzes your calendar for a single location, arranges visits to honor client scheduling preferences and minimize driving time, and builds a proposal you can review before anything changes. Only owners and office assistants can run the organizer.
+
+1. Open **Schedule** and make sure a single location is selected in the top header. **Organize** is disabled when **All Locations** is selected or while you are in **Month** view—switch to **Week** or **Day** view first.
+2. Select **Organize** in the toolbar to open **Organize Schedule**.
+3. Set **Start date** and **End date**. You can organize 1 to 7 days at a time from today onward (the end date can be at most 6 days after the start date). The dialog defaults to the dates currently shown on your calendar.
+4. If your start date falls within the next 5 days, check **Include the next 5 days** to acknowledge that customers in that window may already have received visit reminders, or move your start date out past the 5-day window.
+5. Review **Keep one-off appointments locked**, which is checked by default so one-off jobs stay pinned at their exact date, time, and crew while recurring work organizes around them. Unscheduled one-offs are still placed. If you uncheck it, confirm **Unlock one-offs** on the warning dialog.
+6. Select **Run Organizer**. Busy weeks can take a minute or two; you can select **Cancel** at any time without changing your schedule.
+
+## How the organizer places visits
+
+When building a proposal, the Schedule Organizer follows a strict order of rules:
+
+- **Fixed visits stay put:** Individually locked visits (including recurring visits), visits with a one-visit crew exception, visits manually placed outside business hours, and locked one-off appointments remain untouched.
+- **Recurring visits place first:** A recurring job's own scheduled day is its first-choice day, with the client's saved second-choice day as a fallback. Preferred cleaner and arrival-window preferences are honored in the client's priority order.
+- **Balanced workloads and shorter drives:** When multiple options satisfy a client's preferences equally, the organizer first spreads work across available cleaners, then reduces paid gaps and travel using Google Maps drive times. If you saved a cleaner's home base address, the organizer uses it to choose their first stop of the day.
+- **Capacity and buffers:** The organizer checks business hours, each cleaner's weekly availability, crew size (jobs over 7 estimated labor hours require more than one cleaner), and travel buffers of at least 30 minutes (or a 30-minute allowance when drive data is unavailable). Existing appointments stay in their original week, while unscheduled work can use any day in your chosen range.
+
+Customers are never notified automatically when you run or apply the organizer.
+
+## Review drive-time savings and fix address issues
+
+When analysis finishes, **Review organizer changes** opens with a summary of how many changes are ready, need review, cannot be placed, or were kept as scheduled:
+
+- **Drive time summary:** When complete Google Maps data is available, the top card shows total drive time before and after along with minutes saved. Expand **By cleaner and day** to compare each cleaner's or team's stops and driving minutes (a team riding together counts once).
+- **Addresses to check:** If any property address could not be found, could not be read, or matched loosely on Google Maps, an **Addresses to check** panel appears. Select an address, pick the right map place, and select **Run again** to recalculate routes with the corrected point. Picking a routing place does not overwrite the customer's saved address text.
+
+## Select and apply changes
+
+Under **Proposed changes**, every proposed move starts checked and compares **Current** against **Proposed** dates, times, and crews. Expand **No change needed** or **Kept as scheduled** at the bottom to inspect visits that did not move.
+
+- Use **Select all**, **Clear**, or individual checkboxes to choose which moves to keep. You can apply up to 250 changes at a time.
+- Watch for status badges: **Partial match** (some client preferences were relaxed), **Needs review** (manual scheduling required—existing appointment kept unless checked), **Split required** (a very large visit split across multiple visits), and **Can't be placed**.
+- If any visits could not fit, keep the checkbox at the bottom checked to mark those unplaced visits as unscheduled (moving them to the **Unscheduled** panel for manual placement), or uncheck it to leave them where they are.
+- Select the apply button (which displays the count of selected changes). CleanQuote verifies your exact selection before saving. If a conflict appears when partial changes are checked, CleanQuote updates affected rows with an **Updated** badge so you can review again before committing.
+
+## Resolve unscheduled visits
+
+Visits marked unscheduled appear in the **Unscheduled** panel below the **Schedule** calendar. From there, drag a card onto **Day** or **Week** view, open the visit to assign a date and time manually, or open the job and select **Find Best Slot** on the unscheduled visit.
+
+## Related guides
+
+- [Find the best open slot with Smart Schedule](/docs/scheduling/find-open-slots-with-smart-schedule)
+- [Lock a visit time or change the crew for one visit](/docs/scheduling/lock-visits-and-crew-exceptions)
+- [Save a client's preferred cleaner, days, and arrival window](/docs/clients/set-client-scheduling-preferences)
+- [Set cleaner weekly availability, work locations, and home base](/docs/team-and-payroll/set-cleaner-availability-and-home-base)
+- [View, filter, and drag visits on the Schedule calendar](/docs/scheduling/navigate-the-schedule-calendar)
