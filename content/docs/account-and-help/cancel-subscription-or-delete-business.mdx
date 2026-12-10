@@ -20,7 +20,7 @@ Business owners cancel their CleanQuote subscription through the Stripe billing 
 1. Open **Settings → Subscription & Billing** (under **Account**).
 2. In the **Subscription Status** card, select **Manage Subscription on Stripe**.
 3. Follow Stripe's cancellation steps inside the billing portal to cancel your CleanQuote subscription.
-4. When you return to CleanQuote after your subscription is marked **CANCELLED**, CleanQuote displays a brief feedback screen (**Before you go — what made you cancel?**). Choose a reason (with optional details if you pick **Something else**) and submit it, or select **Skip**.
+4. When you return to CleanQuote after your subscription is marked **CANCELLED**, CleanQuote displays a brief feedback screen (**Before you go — what made you cancel?**). Choose a reason (with optional details if you pick **Something else**) and select **Submit Feedback**, or select **Skip**.
 
 ## What happens when your subscription ends
 
@@ -44,10 +44,10 @@ When CleanQuote support starts a permanent business deletion, CleanQuote:
 
 - Immediately locks the business workspace against any new changes.
 - Releases provisioned business phone numbers so carrier billing stops.
-- Cancels the business's Stripe subscription.
+- Cancels the business's CleanQuote Stripe subscription (your connected Stripe account for collecting customer payments is not deleted).
 - Permanently purges all business records, team user sign-ins, and uploaded files in resumable background batches until the business record is removed.
 
-Permanent business deletion cannot be undone once started.
+If your business has a separate **Communications Hub** subscription, it must be cancelled or reconciled before permanent deletion can proceed. Permanent business deletion cannot be undone once started.
 
 ## Related guides
 
