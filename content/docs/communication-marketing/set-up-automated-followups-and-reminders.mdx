@@ -1,0 +1,64 @@
+---
+title: Build automated follow-ups, visit reminders, and stage rules
+description: Create and customize automated quote follow-ups, appointment reminders, pipeline stage messages, voicemail drops, and follow-up tasks in Settings.
+---
+
+## Turn on automations and built-in workflow switches
+
+Automations handle routine outreach—such as following up on unanswered quotes, reminding customers before cleanings, or checking in after a visit—without office staff sending messages by hand. Only business owners can access **Settings → Automations**.
+
+At the top of **Settings → Automations**, you control three business-wide switches:
+
+- **Message automations**: the master switch for all email, SMS, and voicemail rules. Turning it off pauses all rules while keeping each rule's configuration intact.
+- **Quote follow-up reminder**: creates an internal follow-up task when a sent quote gets no response for your chosen number of days (1 to 60 days; default 5).
+- **Auto-invoice completed jobs**: automatically creates an unsent draft invoice when a job is completed (or one draft invoice after month end for monthly-invoiced jobs while automations are on). These drafts are never sent automatically.
+
+## Customize built-in templates or create a custom rule
+
+CleanQuote includes **Built-In Templates** (marked **Built-in**, which cannot be deleted) alongside **Your Automations** for custom rules. Your plan allows up to 25 total rules (or up to 50 rules on the Team Authority plan).
+
+To edit an existing rule, select its edit icon; to add a new one, select **New Automation**:
+
+1. Enter a **Rule Name** (for example, `Quote Follow-Up Day 3`).
+2. Under **Trigger**, choose **When customer is in stage:**
+   - **Pipeline Stages**: **New Lead**, **Quote Sent**, **Quote Approved**, **Job Booked**, **Recurring**, **Cancelled**, or **Declined**.
+   - **Event-Based**: **Visit Completed**, **Upcoming Visit (reminder)**, or **Invoice Overdue**.
+3. Set **Delay:** in **Minutes**, **Hours**, or **Days** (up to 365 days, 8,760 hours, or 525,600 minutes).
+4. Under **Action**, select **Send:**
+   - **Email**: available on every plan. Enter **Email Subject:** and **Email Body:** and use the merge-tag picker to insert variables.
+   - **SMS** or **Both**: requires an active Communications Hub add-on with approved A2P registration. Without it, automated texting is disabled—except for the built-in SMS appointment reminder, which can still send on CleanQuote's shared number using CleanQuote's standard wording. **Upcoming Visit (reminder)** rules are single-channel (**SMS** or **Email**, not **Both**).
+   - **Voicemail**: available on custom rules for pipeline stages only (not **Visit Completed**, **Upcoming Visit (reminder)**, or **Invoice Overdue**), once your Communications Hub setup is complete. Upload an audio recording to deliver a voicemail drop.
+5. Set the sending schedule:
+   - Choose start and end times (half-hour increments from 6:00 AM to 10:30 PM; start must be before end).
+   - Optionally set **Desired send time (optional):** within that window (otherwise messages send at window start).
+   - Check at least one day under **On days:** (**Mon** through **Sun**).
+6. For a new rule, select **Create rule**. Existing rules autosave as you edit, and you can select **Done** when finished.
+
+New rules apply to future events only—customers already in that stage do not retroactively receive them.
+
+## Understand automatic stop conditions and resets
+
+CleanQuote automatically stops scheduled automations when they no longer apply:
+
+- Pipeline-stage rules stop automatically as soon as the customer moves to a different stage.
+- **Invoice Overdue** rules stop automatically once the invoice is paid.
+- **Visit Completed** and **Upcoming Visit (reminder)** rules fire once per visit. For **Upcoming Visit (reminder)**, saved customer numbers can receive reminder texts without recorded marketing SMS consent, though opt-outs and Do Not Disturb still block sending.
+
+On any **Built-In Templates** rule you have modified, select **Reset to platform template** to restore CleanQuote's current wording, delay, channel, and send window without changing whether the rule is switched on. Custom rules can be removed permanently with **Delete Rule**.
+
+## Review scheduled deliveries and pause per client
+
+Business owners can audit automation delivery under **Delivery review and recovery** at the bottom of **Settings → Automations**:
+
+- Open **Scheduled message review** and filter **Show** by **Needs review**, **Cleared alerts**, **Waiting to send**, **Not sent**, or **Accepted for sending**. Clearing a failed alert records that you reviewed it without resending the message.
+- Review overdue invoice alerts, document email logs, and automated voicemail history in the companion cards in the same section.
+
+To pause automations for a single customer or lead without turning off business rules, toggle **Visit reminders**, **Payment reminders**, **Marketing & automations**, or **Do Not Disturb** on the client's profile, or pause stage automations inside their pipeline opportunity.
+
+## Related guides
+
+- [Request post-visit ratings and Google reviews automatically](/docs/communication-marketing/collect-visit-ratings-and-google-reviews)
+- [Customize quote, invoice, and booking confirmation templates](/docs/communication-marketing/customize-message-templates)
+- [Manage per-client reminder switches and Do Not Disturb](/docs/clients/client-communication-preferences-and-dnd)
+- [Track leads and opportunities in the sales pipeline](/docs/clients/track-leads-in-sales-pipeline)
+- [Set up automatic overdue invoice reminders](/docs/invoices-payments/automate-late-payment-reminders)
