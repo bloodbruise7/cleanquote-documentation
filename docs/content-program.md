@@ -2,7 +2,11 @@
 
 ## Published-source inventory
 
-The repository contains one getting-started index plus eight published-source guides. “In source” means present in the build. Public availability also depends on the launch gate and the Worker version serving the domain.
+The repository contains one index plus 130 published-source guides: 8 root setup guides and 122 guides in 12 category folders. “In source” means present in the build. Public availability also depends on the launch gate and the Worker version serving the domain.
+
+Every category guide was written against the CleanQuote app at commit `db60cccc9bbb29375c0578ae535cb3ee41c6475d` in a read-only clone, fact-checked by an independent reviewer folder by folder, and then reconciled across folders. The root setup guides were re-verified against the same commit. Re-verify a guide against the current app before extending it.
+
+### Root setup guides
 
 | Guide | Coverage in the current MDX |
 | --- | --- |
@@ -15,18 +19,30 @@ The repository contains one getting-started index plus eight published-source gu
 | [Embedding the Instant Quote & Self-Booking Widget on Your Website](../content/docs/website-quote-widget.mdx) | Multi-location widget pinning, embed snippets, automatic delivery vs. draft review, SMS opt-in, quote approval and self-booking flow, and GA4/Google Ads conversion tracking. |
 | [Connecting ChatGPT, Claude, or Codex to Your Business via CleanQuote MCP](../content/docs/connect-ai-mcp.mdx) | OAuth and bearer-token setup, standard and optional operator permissions, Phone Voice Agent and AI Booking Link separation, and revoking access. |
 
-## Proposed coverage
+### Category folders
 
-Gemini supplied an editorial outline. These topics are candidates for source investigation. An outline entry does not establish that the product ships a feature or that a business outcome is guaranteed.
+| Category | Guides | Coverage |
+| --- | --- | --- |
+| [Start here: lead to paid](../content/docs/workflow/) | 10 | The seven-step path from first call to paid invoice: capturing a lead, the calculator, the quote, converting to a job with visits, the crew working the visit, invoicing, payment and follow-up, plus floating notes and running a recurring client. |
+| [Getting started](../content/docs/getting-started/) | 9 | Home dashboard, branding and terms, multiple locations, installing the app on a phone, checklists, specialty calculators, search and Quick Create, email notifications, and API keys, Zapier and webhooks. |
+| [Clients and leads](../content/docs/clients/) | 9 | Client profiles, multiple properties, the sales pipeline, scheduling preferences, the Customer Portal (including customer reschedule and cancel), merging duplicates, contacts, tags and notes, and communication preferences and Do Not Disturb. |
+| [Quotes and pricing](../content/docs/quotes/) | 15 | Residential and specialty calculators (carpet, window, pressure washing), line items and service times, sending and tracking, customer approval and booking, deposits, approving on a client's behalf, calibration and scope drift, portal booking rules and quote presentations. |
+| [Jobs and scheduling](../content/docs/scheduling/) | 12 | One-off and recurring jobs, the Schedule calendar, rescheduling and skipping visits, the Schedule Organizer and why client preferences matter, Smart Schedule, locks and crew exceptions, pausing and closing jobs, booking confirmations, tasks and the AI Booking Link. |
+| [Cleaners in the field](../content/docs/field-work/) | 8 | The cleaner's mobile schedule, visit timers, On My Way texts, directions, checklists and photos, completing a visit, field expenses and staff work texts. |
+| [Team, timesheets and payroll](../content/docs/team-and-payroll/) | 10 | Roles and permissions, availability and home base, teams, break, lunch and pay-period rules, general time, team timesheets, pay rates, payroll, expenses and reimbursements, and why accurate time tracking matters. |
+| [Invoices and payments](../content/docs/invoices-payments/) | 11 | Creating and sending invoices, online payment, charging a card on file and recording payments, saved payment methods, monthly invoicing, overdue reminders, prepaid balances, card surcharging, Stripe payouts, disputes and QuickBooks export. |
+| [Messaging, reviews and marketing](../content/docs/communication-marketing/) | 15 | The Communications Hub add-on and A2P registration, texting, calls and voicemail, call routing and recordings, message templates, automations, ratings and Google reviews, and the Marketing suite (audiences, templates, campaigns, automated campaigns, sender and results, referrals). |
+| [Reports and insights](../content/docs/reports/) | 8 | Business Insights and the reports hub, transactions and payouts, receivables and unbilled visits, recurring revenue and retention, cleaner performance and service quality, job profitability and expenses, quotes, lead sources and lifetime value, visit data, capacity, cancellations and expiring cards. |
+| [AI, website and integrations](../content/docs/ai-and-integrations/) | 7 | How the AI tools fit together, the Phone Voice Agent, AI usage limits, using AI assistants for office work, outbound webhooks, inbound leads from Zapier and forms, and call transcript connections. |
+| [Account, security and troubleshooting](../content/docs/account-and-help/) | 8 | Profile, password and Google sign-in, sign-in troubleshooting, subscription and seats, email and text delivery, the Activity Log, timers and data quality, business referrals, and cancelling or deleting a business. |
 
-| Group | Outline supplied |
-| --- | --- |
-| Getting Started · 5 | Quickstart, customer import, service area/business hours/tax settings, staff role invitations, Stripe and the 1% fee. The five source articles above cover the verified portions. |
-| Pricing Calculators and Website Booking · 6 | Self-calibration, residential pricing, carpet calculators, window/pressure-washing calculators, embedded self-booking, deposits and booking windows. |
-| Schedule Organizer and Field Operations · 6 | Priorities 1–3, organizer/review, Google Maps routing, partial matches and unscheduled work, cleaner mobile workflows and live timers, floating call-center notes. |
-| Timesheets and Payroll · 3 | Breaks/lunch/pay periods, reviewing and approving timesheets, payroll CSV/Gusto. |
-| Communications and Marketing · 6 | Dedicated number, quote/visit/check-in automations, employee 1–10 quality scores, Google reviews and AI replies, email/SMS campaigns, referrals and Visa rewards. |
-| AI and MCP · 3 named | Connecting AI clients, MCP head tags/web booking, permissions and revoking tokens. The outline announced four topics but supplied three. The fourth remains unspecified. |
+The [docs index](../content/docs/index.mdx) leads with the lead-to-paid path, and [navigation metadata](../content/docs/meta.json) groups the root guides and Getting started under "Set up CleanQuote" and the rest under "Run your business".
+
+## Known gaps
+
+- Sales tax has no configurable settings workflow in the app at the verified commit, so no guide documents one.
+- Platform-admin tools, SIP desk phones and marketing, legal or redirect pages are out of scope for customer guides.
+- New questions arrive through the [documentation gap queue](operator-workflows.md#documentation-gap-to-published-guide).
 
 ## Add or revise a guide
 

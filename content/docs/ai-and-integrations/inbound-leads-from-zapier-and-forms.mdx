@@ -1,0 +1,71 @@
+---
+title: Send inbound leads from Zapier, CRMs, and custom forms
+description: Authenticate with a CleanQuote API key to create or update leads from Zapier, GoHighLevel, or custom website forms, map fields, and pass SMS consent.
+---
+
+## Create an API key and copy your inbound URL
+
+If you capture leads through your own website form, Facebook lead ads, Zapier, or GoHighLevel instead of CleanQuote's [Website Quote Widget](/docs/website-quote-widget), push them into CleanQuote through the inbound customer endpoint. Only the business owner (or a platform administrator) can open **Settings → API & Webhooks** to create, pause, or delete API keys.
+
+1. Open **Settings → API & Webhooks** and select **API Keys**.
+2. Copy your **Inbound endpoint URL** (used as the `POST` target in Zapier, GoHighLevel, or your form server).
+3. Under **Label**, enter a clear name (for example `Zapier` or `Website Quote Form`) and select **Create key**.
+4. Copy **Your new API key** right away — CleanQuote stores only a hash and will not show the full key again.
+
+Send the key in the `Authorization: Bearer <your-api-key>` HTTP header (the endpoint also accepts `X-API-Key: <your-api-key>`). Keep the key private on your server or inside Zapier — never place an API key in public browser JavaScript. Pause a key anytime with its **Active** switch, or delete it to revoke access immediately.
+
+## Map lead fields in Zapier or another tool
+
+Inside **Settings → API & Webhooks** → **API Keys**, expand **How to connect with Zapier — step by step** anytime for the in-app checklist:
+
+1. In Zapier, add a **Webhooks by Zapier** action as the final step and choose the **POST** event.
+2. Paste your **Inbound endpoint URL** into **URL** and set **Payload Type** to **Json**.
+3. Under **Data**, map your trigger values to CleanQuote's accepted JSON keys:
+   - Required strings: `first_name` and `last_name` (up to 200 characters each).
+   - Optional contact and address strings: `email`, `phone`, `street`, `city`, `state`, `zip_code`, and `external_id` (your CRM's unique contact ID).
+   - Optional routing strings: `pipeline_stage` (defaults to `new_lead` on create; accepted values are `new_lead`, `quote_sent`, `quote_approved`, `job_booked`, `recurring`, `completed`, `cancelled`, and `declined`) and `location` (a branch nickname, matched case-insensitively first, or a `location_id`).
+4. Leave **Wrap Request In Array** set to **No** and **Unflatten** set to **Yes**.
+5. Under **Headers**, add `Authorization` with value `Bearer YOUR_API_KEY_HERE`.
+6. Select **Continue**, then **Test step** and confirm the new lead appears in your Pipeline and Activity Log.
+
+## How matching, locations, alerts, and limits work
+
+- Automatic upsert matching: CleanQuote checks for an existing client in order — `external_id`, then `email`, then normalized 10-digit `phone`. When a match is found, CleanQuote updates only the fields you supplied (merging address fields onto the primary address) rather than creating a duplicate. If more than one existing customer shares the same email address or phone number, CleanQuote returns HTTP `409` so you can disambiguate with `external_id` (duplicate `external_id` matches also return HTTP `409`).
+- Multi-location assignment: passing `location` with a branch nickname (such as `Northside` for Maple Street Cleaning's north branch) assigns the lead to that active branch. If no active branch matches, the lead is still saved without error. If two active branches share the exact same nickname, CleanQuote returns HTTP `409` so you can pass `location_id` instead.
+- New lead notifications: newly created leads trigger your **New lead** email alert under **Settings → Notifications** (updates to existing clients do not).
+- Echo suppression and rate limits: inbound writes suppress outbound customer echo webhooks for 5 seconds to prevent sync loops. Each API key allows up to 300 requests per minute and 5,000 requests per hour (HTTP `429` includes `Retry-After` so Zapier retries automatically), with a 64 KB maximum JSON body.
+
+## Record valid SMS consent from a custom website form
+
+If your custom website form includes an optional unchecked SMS checkbox, send the visitor's answer alongside their contact details from your server or integration service. Under **Custom website form SMS approval**, expand **Show consent fields and example** to review the exact fields:
+
+```json
+{
+  "first_name": "Jordan",
+  "last_name": "Rivera",
+  "email": "jordan@example.invalid",
+  "phone": "<customer-phone-number>",
+  "sms_consent": true,
+  "sms_consent_at": "2026-09-21T14:30:00Z",
+  "sms_consent_url": "https://maple-street-cleaning.example.invalid/quote",
+  "sms_consent_text": "Replace with the exact SMS disclosure the customer agreed to.",
+  "submission_id": "replace-with-your-unique-form-submission-id"
+}
+```
+
+Follow these consent rules strictly:
+
+- Map `sms_consent` to the customer's actual checkbox answer as a JSON boolean (`true` or `false`). Never hard-code `true`.
+- When `sms_consent` is `true`, also send a single valid `phone` number, `sms_consent_at` (ISO 8601 timestamp with timezone, not in the future), `sms_consent_url` (public `https://` form URL with no credentials), `sms_consent_text` (exact disclosure the customer agreed to), and a unique `submission_id`. Keep the same `submission_id` and field values on every retry.
+- Omitting `sms_consent` or sending `false` leaves existing permission unchanged. A form submission can never clear a previous customer opt-out (`STOP`).
+- Check `sms_consent_status` in the JSON response (`recorded`, `already_processed`, `blocked_opt_out`, `existing_newer_consent`, or `not_provided`) and `sms_consent_active` for the effective permission state.
+
+Customer SMS consent is separate from carrier A2P 10DLC approval — describe your custom form and provide its public URL as opt-in evidence during SMS registration.
+
+## Related guides
+
+- [Connect Zapier, custom lead forms, and webhooks](/docs/getting-started/api-keys-webhooks-zapier)
+- [Build and verify outbound webhook integrations](/docs/ai-and-integrations/outbound-webhooks)
+- [Embed the Instant Quote & Self-Booking Widget on your website](/docs/website-quote-widget)
+- [Set up the Communications Hub, phone numbers, and A2P SMS registration](/docs/communication-marketing/set-up-communications-hub-and-a2p)
+- [Choose which business alerts send email notifications](/docs/getting-started/configure-email-notifications)

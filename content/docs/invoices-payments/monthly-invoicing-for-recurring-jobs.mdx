@@ -1,0 +1,53 @@
+---
+title: Switch recurring jobs between per-visit and monthly invoicing
+description: Bill recurring cleaning clients on one consolidated monthly draft invoice instead of after every visit, and manage unbilled monthly visits.
+---
+
+## Choose an invoicing frequency on a new recurring job
+
+By default, CleanQuote invoices each completed cleaning visit individually. For recurring clients who prefer one bill at the end of the month, you can switch a job to monthly invoicing so all completed visits for that calendar month appear on a single draft invoice with their service dates. Business owners, admins, and office assistants can configure and generate monthly invoices.
+
+When creating a recurring job from **Jobs** or **New → New Job**:
+
+1. Set **Job Type** to **Recurring Job** and configure the recurring schedule.
+2. Under **Invoicing**, choose either:
+   - **After each visit** (default): one invoice per completed visit.
+   - **Monthly — one invoice for the month’s visits**: completed visits are grouped onto one draft invoice after the last day of each month.
+3. Finish setting up the crew, line items, and dates, then save the job.
+
+## Switch an existing recurring job to or from monthly invoicing
+
+1. Open the recurring job from **Jobs**.
+2. In the summary card at the top, find **Invoicing** and select **Edit invoice settings**.
+3. Under **Invoice frequency**, choose **After each visit** or **Monthly, on the last day of the month**.
+4. Review the preview notes showing what will happen to any completed visits that have not been invoiced yet. Invoices already created never change.
+5. Select **Save**. If you have unsaved edits elsewhere on the job form, save those first.
+
+## When monthly invoicing is unavailable
+
+Monthly invoicing is only available on eligible recurring jobs:
+
+- One-off jobs are always invoiced after each visit. If you convert an existing monthly job into a **One-Off Job**, saving changes its frequency back to **After each visit** while leaving existing invoices untouched.
+- Jobs booked through the Customer Portal cannot use monthly invoicing and are always invoiced after each visit.
+
+## Review and generate monthly draft invoices
+
+On any job set to monthly invoicing, CleanQuote adds an **Invoicing** card with a **Monthly invoices** section:
+
+- Automatic month-end drafts: While **Message automations** are on in **Settings → Automations** and your subscription is active, CleanQuote automatically creates one draft invoice after the last day of each month listing every completed, uninvoiced visit from that month grouped by service date. Nothing is sent or charged automatically.
+- Unsent drafts: Ready drafts appear in **Monthly invoices** with a **Review and send** button that opens the invoice editor.
+- Manual draft creation: For an earlier uninvoiced month, select the month's create button (such as **Create October invoice**). To bill the current month early before month-end, select **Create invoice now**. You can also select **Create Invoice** on any completed visit of a monthly job to create the grouped monthly draft for that month's eligible completed visits.
+- Due dates: Monthly invoices default to due after the number of days set in **Settings → Business Profile** under **Quotes & Invoices** → **Invoices due (days after issue)** (unlike single-visit invoices, which default to due the next day).
+
+## Handle automatic-run alerts and common issues
+
+- Automatic creation off: If **Message automations** are turned off or your subscription is inactive, the **Invoicing** card explains that monthly drafts are not created automatically and prompts you to create each month's draft manually from the job.
+- Failed automatic draft: If a month-end draft could not be created (for example, because the job's price needed review), an alert appears at the top of **Monthly invoices** showing the reason. Fix any pricing issue on the job, save, and select **Try again**.
+- Switching from per-visit to monthly with uninvoiced visits: Uninvoiced completed visits from the current month are included on the current month's draft; uninvoiced completed visits from last month are picked up by the next automatic run (within about 15 minutes) when eligible; older uninvoiced months stay available to generate manually from the job.
+
+## Related guides
+
+- [Create, customize, and send invoices by email or text](/docs/invoices-payments/create-and-send-invoices)
+- [Create one-off and recurring cleaning jobs](/docs/scheduling/create-one-off-and-recurring-jobs)
+- [Find unpaid balances and completed visits that still need invoices](/docs/reports/receivables-unbilled-and-invoice-reports)
+- [Set up automatic overdue invoice reminders](/docs/invoices-payments/automate-late-payment-reminders)

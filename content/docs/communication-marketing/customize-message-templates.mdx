@@ -1,0 +1,60 @@
+---
+title: Customize quote, invoice, and booking confirmation templates
+description: Edit CleanQuote's default email and SMS templates for quotes, booking confirmations, invoices, receipts, late payment reminders, and visit texts.
+---
+
+## Open Message Templates and review what you can customize
+
+CleanQuote comes with ready-to-use email and SMS templates for every stage of a job. Business owners can customize the wording in **Settings → Message Templates** while keeping automatic saving and one-click reversion back to platform defaults.
+
+Each section explains when its message is sent:
+
+- **Quotes**: **Email Template** and **SMS Template** sent when you email or text a quote.
+- **Booking Confirmation**: **Email Subject**, **Email Body**, and **SMS Template** sent manually from a scheduled job's **More Actions** menu (never sent automatically; staff can also tweak the message before sending).
+- **Invoices**: **Email Template** and **SMS Template** sent when you email or text an invoice.
+- **Payment Receipts**: **Email Subject**, **Email Body**, and **SMS Template** sent automatically when a customer's payment is received.
+- **Late Payment Reminders**: **Email Subject**, **Email Body**, **SMS Template**, and **Reminder Schedule (days overdue)** (comma-separated milestones such as `3, 7, 14` days past the due date).
+- **On My Way**: **SMS Template** sent when cleaners or staff tap **On My Way** from the schedule.
+- **Your Name in Messages**: controls how `{{Current User}}` appears across quotes, booking confirmations, invoices, and On My Way texts.
+- **Customer Rating**: **SMS Template** sent after a completed visit to invite a customer rating using `{{Rating Link}}`.
+
+## Edit templates, insert merge tags, and preview output
+
+1. Open **Settings → Message Templates** and scroll to the section you want to update.
+2. Edit the **Email Subject**, **Email Body**, **Email Template**, or **SMS Template** field. Changes save automatically a moment after you stop typing.
+3. Insert merge tags in double curly braces (such as `{{Customer First Name}}`, `{{Business Name}}`, `{{Arrival Window}}`, `{{Invoice Link}}`, or `{{Current User}}`) from the editor's variable menu or by checking the **Variable Reference** section at the bottom of the page.
+   - For **Booking Confirmation**, use only the variables offered in that section's picker (such as `{{Visit Date}}`, `{{Arrival Window}}`, and `{{Visit Service Type}}`); CleanQuote strips unsupported tags before customers see the message.
+   - Keep SMS templates under 160 characters when possible for single-segment delivery.
+4. Select **Preview** in any email-enabled section to open **Template Preview** and inspect how the subject and body render with sample data before sending to real clients.
+
+To change how your team's names appear whenever `{{Current User}}` is used:
+
+1. Scroll to **Your Name in Messages**.
+2. Under **Display format for `{{Current User}}`**, choose **First name + last initial**, **Full name**, or **First name only**. CleanQuote shows a live example using your own profile name.
+
+## Why SMS templates may be locked
+
+Editing any **SMS Template** field requires an active Communications Hub add-on with approved A2P 10DLC carrier registration.
+
+Until A2P registration is approved:
+
+- SMS template editors, their individual revert controls, and the **Reset to platform defaults** buttons on SMS-only sections (**On My Way** and **Customer Rating**) remain disabled. On sections that include email fields, **Reset to platform defaults** stays available for email and schedule settings.
+- Quotes, invoices, and other texts continue to send using CleanQuote's default SMS wording.
+- Select **Set up the Communications Hub** in the lock notice to check or finish registration in **Settings → SMS & Communications**.
+
+Email templates and **Your Name in Messages** are always editable even without the Communications Hub.
+
+## Reset templates to CleanQuote defaults
+
+Every field starts inherited from CleanQuote's platform defaults, shown by its default status badge. Once you edit a field, your custom text overrides the default.
+
+- To revert a single field, select the revert control on that field's badge.
+- To restore an entire section (for example, all **Quotes** or **Booking Confirmation** fields), select **Reset to platform defaults** at the top of that section. Changes save automatically, and the section resumes following CleanQuote's platform defaults.
+
+## Related guides
+
+- [Set up the Communications Hub, phone numbers, and A2P SMS registration](/docs/communication-marketing/set-up-communications-hub-and-a2p)
+- [Build automated follow-ups, visit reminders, and stage rules](/docs/communication-marketing/set-up-automated-followups-and-reminders)
+- [Send quotes by email or text and track quote status](/docs/quotes/send-and-track-quotes)
+- [Send booking confirmations after scheduling a job](/docs/scheduling/send-booking-confirmations)
+- [Set up automatic overdue invoice reminders](/docs/invoices-payments/automate-late-payment-reminders)

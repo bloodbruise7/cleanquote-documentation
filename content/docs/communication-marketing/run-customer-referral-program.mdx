@@ -1,0 +1,50 @@
+---
+title: Launch a customer referral program and track rewards
+description: Configure customer referral rewards and friend discounts, automate referral asks after cleanings, review eligibility, and track credits and payouts.
+---
+
+## Configure referral rewards and friend discounts
+
+CleanQuote's customer referral program lets you reward existing clients with account credit or gift cards—and optionally discount their referred friend's first clean—while tracking qualification automatically. The referral program is part of the Marketing add-on. Business owners configure **Referral settings**; staff with Marketing permission can manage referral asks and review referral activity.
+
+1. Open **Marketing → Referrals** and select **Program settings**.
+2. Under **Referral settings**, choose at least one reward before turning the program on:
+   - **Initial reward**: check **Initial reward**, enter **Initial reward amount**, and pick **Initial reward type** (**Gift card** or **Account credit**).
+   - **Ongoing percentage reward**: check **Ongoing percentage reward**, enter **Ongoing percentage (%)** (0.1% increments from 0.1% to 25% of eligible fully paid service revenue), choose **Ongoing reward type** (**Gift card** or **Account credit**), and set **Ongoing payout threshold**. Earnings issue automatically whenever the balance reaches the threshold; any remainder stays in the referrer's balance.
+   - **Account credit expiration (days, optional)**: if either reward uses **Account credit**, optionally set how many days until unused credit expires (leave blank for no expiration). Account credit applies automatically to the referrer's next invoice.
+   - **Discount for the friend**: check **Friend discount**, choose **Discount type** (**$ off** or **% off**), and enter **Amount off** or **Percent off (%)** (1 to 100%). The discount comes off the friend's first invoice automatically once (a percentage applies to services before tax).
+3. Set **Qualification window** (**30 days**, **60 days**, or **90 days** from when the referred customer's profile was first created, including as a lead) and **Reward currency**. Ongoing rewards, account credit, and friend discounts require **USD**; non-USD currencies currently support initial gift-card-only offers.
+4. If you offer gift cards, choose how to deliver them under **Gift cards**:
+   - **I deliver gift cards myself**: earned gift cards queue in the **Rewards** work list so your team can record each manual delivery.
+   - **Send them to my gift card connection**: pick a **Reward connection** webhook endpoint subscribed to referral reward readiness (configured in **Settings → API & Webhooks**), select which **Referrer contact details** and **Referred customer contact details** to share, and select **Create callback credentials** to copy the one-time **Callback key** and **Signing secret**.
+5. Review **Offer preview** and check **Turn on the referral program**. Changes save automatically. Each referral locks in the offer terms active when it was attached, so updating settings later never alters existing referrals.
+
+## Automate referral asks and send to a customer list
+
+Scroll to **Asking for referrals** inside **Marketing → Referrals → Program settings** (you can also switch individual triggers on or off in **Settings → Automations** once configured):
+
+1. Under **When to ask**, enable any combination of triggers:
+   - **After a visit rating of** (choose 1 to 10 **or higher (out of 10)**)
+   - **After the customer’s** Nth **completed visit**
+   - **After a completed visit**
+2. Set **Wait before asking** (**Right away** up to **7 days later**) and **Ask the same customer at most once every** to control repeat frequency.
+3. Under **Message**, pick **Email** or **Text message** (up to 480 characters; `"Reply STOP to opt out."` is appended automatically, requires a one-time SMS acknowledgment, and requires an active Communications Hub with approved A2P registration). Use **Insert:** (**First name**, **Business name**, **Referral link**) to compose the message—the referral link is required. Sending hours and contact limits from **Marketing → Marketing settings** apply automatically.
+4. To invite an existing audience right away, use **Ask a list now**: pick a saved **List**, select **Check list** to preview eligible recipients (skipping recently asked customers), and select **Send now** to confirm.
+
+Customers can also find and share their referral link anytime in the Customer Portal, and you can insert **Customer referral link** into **Email**, **Text**, and **Quote blocks** templates.
+
+## Track attribution, review holds, and manage rewards
+
+On **Marketing → Referrals**, use the **Referrals** and **Rewards** tabs to run day-to-day operations:
+
+- **Referrals**: filter by **From** / **To**, **Dates by** (**Referral attached** or **Referral qualified**), **Status**, and **Location**, or select **Export CSV**. A referral qualifies once the referred friend's first cleaning is completed and fully paid within the qualification window.
+- **Review and actions**: expand **Review and actions** on any flagged referral to resolve household-identity checks, verify earlier service history, or attach a referrer to an existing lead before qualifying service within its original window.
+- **Rewards**: view **Earnings and credit balances** for each referrer (**Total earned**, **Ongoing earnings awaiting threshold**, **Awaiting reward delivery**, **Rewards issued**, **Service credit issued**, **Service credit used**, **Service credit available**, and **Unused service credit expired**) alongside **Reward delivery records**. Record manual gift card deliveries for rows marked **Awaiting manual delivery**, or reconcile provider outcomes for rows marked **Provider outcome pending** or **Delivery failed — review needed**.
+
+## Related guides
+
+- [Segment customer lists and send email or SMS marketing campaigns](/docs/communication-marketing/build-audience-lists-and-campaigns)
+- [Request post-visit ratings and Google reviews automatically](/docs/communication-marketing/collect-visit-ratings-and-google-reviews)
+- [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history)
+- [Share and manage the self-service Customer Portal](/docs/clients/client-portal-setup-and-experience)
+- [Connect Zapier, custom lead forms, and webhooks](/docs/getting-started/api-keys-webhooks-zapier)

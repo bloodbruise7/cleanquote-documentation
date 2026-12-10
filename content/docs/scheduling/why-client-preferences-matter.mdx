@@ -1,0 +1,48 @@
+---
+title: Why client scheduling preferences make or break your schedule
+description: Learn which client scheduling preferences guide the Schedule Organizer and Smart Schedule, what happens when they are missing, and how to audit your clients.
+---
+
+## Which client preferences feed CleanQuote's schedulers
+
+In a recurring-heavy cleaning business—where most weekly revenue comes from weekly, bi-weekly, and monthly households—CleanQuote's schedulers are only as smart as the preferences saved on each client profile. Owners and office assistants manage these fields under **Clients**; cleaning staff cannot open client profiles. For step-by-step form instructions, see [Save a client's preferred cleaner, days, and arrival window](/docs/clients/set-client-scheduling-preferences).
+
+Each field in **Scheduling Preferences** feeds CleanQuote in a specific way:
+
+- **Preferred Cleaner** and **Backup Cleaner** let you pick an individual cleaner or an active cleaning team (teams stay together as a unit). These feed *both* the Schedule Organizer and **Find Best Slot** (Smart Schedule), as well as Customer Portal rescheduling.
+- **Preferred days** record every weekday the client accepts, ranked from first choice down. The Schedule Organizer uses them for unscheduled work and fallbacks from a recurring job's regular day.
+- **Arrival window 1** and **Arrival window 2** map **Arrive from** and **Window length** to specific days under **Applies on**. Cleanings can finish after the arrival window as long as cleaning time, driving, and the 15-minute buffer fit the crew's hours. These windows guide the Schedule Organizer.
+- **Scheduling priorities** rank **Priority 1** and **Priority 2** across **Preferred Day**, **Arrival Window**, and **Preferred Cleaner** (**Priority 3** fills in automatically), telling the organizer what to protect first.
+
+When office staff run **Find Best Slot** on a phone call, **Customer's preferred day**, **Other acceptable days this week**, and **Customer's arrival window** are temporary for that search and never overwrite saved preferences. Even so, Smart Schedule still enforces the client's saved **Preferred Cleaner**, **Backup Cleaner**, and cleaner-first priority in the background—protecting a recurring client's favorite crew during quick phone reschedules.
+
+## What happens when preferences are missing or outdated
+
+Blank or stale **Scheduling Preferences** are the top cause of awkward proposals or unplaced visits:
+
+- If a recurring client—say, the Rivera household on a bi-weekly Tuesday clean with Jordan—shows **No scheduling preferences set.**, the organizer still keeps their recurring job's day, time, and crew when Tuesday is clear. The moment Jordan calls out or a move-out clean crowds Tuesday, CleanQuote has no saved backup day, backup cleaner, or priority order to guide a repair, so it optimizes strictly for open capacity and drive time.
+- When **Priority 1** is **Preferred Cleaner**, CleanQuote must include **Preferred Cleaner** or **Backup Cleaner** (helpers may still join when labor hours require a larger crew). If Jordan is booked and **Backup Cleaner** is left on **No backup**, the organizer marks the visit **Needs review** and keeps the existing appointment in place for manual scheduling rather than auto-unscheduling it, and **Find Best Slot** returns no matching slots until you schedule manually. Adding a **Backup Cleaner** gives CleanQuote an approved fallback.
+- If a saved cleaner leaves, is switched to **Not Available to Clean**, or their team is retired, **Scheduling Preferences** marks that choice unavailable. Automated scheduling cannot place visits with that saved target until you choose a replacement.
+- Older profiles saved before day-mapped windows show a saved legacy window notice and ask you to map days when editing, ensuring each window only applies on the right weekdays.
+- Entering a 1-hour window when a client is comfortable with a 2-to-3-hour window removes room for the organizer to cluster nearby homes and cut drive time.
+
+## How to audit and fill in client preferences
+
+CleanQuote does not have a filter on **Clients** for missing preferences, so start your audit with recurring work where preferences pay off every week:
+
+1. Open **Jobs** and filter to **Active** and **Recurring** (or open **Reports → Recurring Jobs** if you have report access) to work through active weekly, bi-weekly, and monthly households first.
+2. Open each client profile and check **Scheduling Preferences** for **No scheduling preferences set.**, unavailable cleaners or teams, or saved legacy windows.
+3. Select **Edit** on **Scheduling Preferences**, pick a **Preferred Cleaner**, and—especially when **Priority 1** is **Preferred Cleaner**—add a **Backup Cleaner**.
+4. Check every accepted weekday under **Preferred days** in rank order, check **Use this window** on **Arrival window 1** (and **Arrival window 2** if days differ), and map the days under **Applies on**.
+5. Set **Priority 1** and **Priority 2** to match what that client cares about most, then select **Save**.
+6. To track progress across a large client list, add a temporary client tag (such as `prefs-checked`) as you finish each profile and filter by tags on **Clients**.
+
+Going forward, capture preferences during intake by expanding **Scheduling Preferences (optional)** when creating a new client, or right after a new recurring client finishes their initial clean and confirms their favorite crew and day. Keep gate codes and pet reminders in internal notes—only the structured fields in **Scheduling Preferences** feed the Schedule Organizer and Smart Schedule.
+
+## Related guides
+
+- [Save a client's preferred cleaner, days, and arrival window](/docs/clients/set-client-scheduling-preferences)
+- [How the Schedule Organizer decides who goes where](/docs/scheduling/schedule-organizer-deep-dive)
+- [Optimize routes and assignments with the Schedule Organizer](/docs/scheduling/run-schedule-organizer-and-routing)
+- [Find the best open slot with Smart Schedule](/docs/scheduling/find-open-slots-with-smart-schedule)
+- [Organize clients with additional contacts, tags, and notes](/docs/clients/client-contacts-tags-and-notes)

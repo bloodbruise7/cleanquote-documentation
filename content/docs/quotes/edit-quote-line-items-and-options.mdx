@@ -1,0 +1,60 @@
+---
+title: Edit quote line items, custom add-ons, and optional choices
+description: Adjust service descriptions, times, and prices on a quote, add custom or non-service items, reorder rows, and set optional or required customer choices.
+---
+
+## Edit existing line items
+
+After saving a calculation or starting a quote from scratch, use the quote editor to fine-tune line items, add custom fees or add-ons, and structure customer choices before sending. Owners and office assistants can edit open quotes.
+
+Open a quote from **Quotes** (or continue directly after clicking **Continue to Quote** in **Calculator**). On any open quote, you can adjust:
+
+- **Quote Title**: Click the title field near the top of the quote to rename what appears on the customer's document.
+- Service description: Edit the text box inside any line item card to clarify what is included for that home.
+- **Estimated Time for Service**: Update the hours (`hr`) and minutes (`min`) for any service line item. Scheduling uses the sum of estimated service times across approved line items. If you manually edit the estimated time on a calculator-priced item, CleanQuote notes that the visit will carry a reduced learning weight for pricing calibration.
+- Price: Edit the dollar amount on the right side of each line item card. If a line item uses a saved service template priced at your target hourly rate, changing its estimated time recalculates the price automatically.
+- **Discount**: Below the line items, choose `$` or `%` and enter a discount amount to update **Subtotal** and **Total Estimate**.
+
+## Add custom line items or non-service fees
+
+1. Scroll below the existing line items and select **+ New Line Item**.
+2. Type a custom service name, or select one of your saved services from the dropdown to pull in its description, estimated time, and price from **Settings → Services**.
+3. Enter **Estimated Time for Service**, a description, and a price.
+4. For fees, supplies, or flat adjustments that do not add onsite labor time (such as a parking fee or key fee), check **This line item is not a service**. CleanQuote saves the item with zero labor hours so it does not inflate visit duration on the schedule.
+
+Leave **This line item is not a service** unchecked for any task that takes crew time onsite so your calendar and route estimates stay accurate.
+
+## Reorder or remove line items
+
+- To reorder: On desktop screens, drag the grip handle on the left side of a line item card up or down to change the order customers see on the quote.
+- To remove: Select the trash icon on a line item card to remove it from the quote.
+
+## Set optional add-ons and required customer choices
+
+You can let clients pick extras or choose between service packages directly on the quote link:
+
+- Optional add-ons: Check **Mark as Optional** on a line item. An **Optional** badge appears, and the item is excluded from the required **Total Estimate** unless the client selects it.
+- Required customer choices: After checking **Mark as Optional**, check **Require Customer Selection** on two or more items (for example, **Weekly Cleaning**, **Bi-Weekly Cleaning**, and **Monthly Cleaning**). The customer must pick at least one required choice—or one frequency when choosing among recurring plans—before they can approve the quote.
+
+If you check **Require Customer Selection** on only one line item, CleanQuote treats it as included rather than displaying it as a choice.
+
+Select **Save** to keep your edits on the quote, or select **Save & Send** when you are ready to deliver it.
+
+## Why approved quotes lock their line items
+
+Once a quote is **Approved**, CleanQuote switches its line items to read-only and displays only the services the customer accepted. This protects the agreed scope and prevents accidental changes to signed or deposit-backed quotes.
+
+If a client asks to revise an approved quote before it is booked:
+
+1. Open the quote and select **Edit** in the top action bar.
+2. In **Edit Approved Quote?**, select **Yes** to confirm.
+3. CleanQuote changes the quote status from **Approved** back to **Unsent** and unlocks the line items.
+4. Make your updates and send the quote again so the client can approve the new version.
+
+## Related guides
+
+- [Set service times on line items and custom services](/docs/quotes/set-service-times-on-line-items)
+- [Create a residential cleaning quote with the pricing calculator](/docs/quotes/create-residential-cleaning-quote)
+- [Send quotes by email or text and track quote status](/docs/quotes/send-and-track-quotes)
+- [How customers review, sign, and book from a quote](/docs/quotes/customer-quote-approval-and-booking)
+- [Mark a quote approved or declined on a client's behalf](/docs/quotes/approve-or-decline-quote-for-client)

@@ -1,0 +1,52 @@
+---
+title: Fix blocked timers, missing data, and workspace loading issues
+description: Unblock disabled visit and timesheet timers, clear missing-data warnings on the Home dashboard, and recover from temporary loading errors.
+---
+
+## Why a visit or timesheet timer is blocked
+
+When a start or stop timer button on **Timesheets** is disabled, CleanQuote displays the exact reason directly beside the disabled button so cleaners and office staff do not have to hunt for a notice at the top of the page.
+
+Two situations require a manual click to unblock the timer:
+
+- Unconfirmed time change: CleanQuote displays a message that your last time change was not confirmed. Select **Recover previous time change** beside the timer (or **Recover earlier change** in the banner at the top of the page) to verify and clear the pending change.
+- Saved timer stop needs review: If a timer stop saved offline or during a flaky connection needs confirmation before another timer can start, CleanQuote shows the recorded stop time and a **Check reviewed timer** button. Select **Check reviewed timer** to resolve it and unlock the timer buttons.
+
+Other timer holds clear automatically or reflect account rules:
+
+- Syncing a saved timer stop or connection interrupted: CleanQuote retries automatically once your phone or browser reconnects. You can also select **Retry sync** in the top banner once signal returns.
+- Payroll is closed for this day: Once a pay period is confirmed in **Payroll**, time entries for that day are locked and cannot be changed unless an owner reopens the period (before marking it paid).
+- View-only access: If you are viewing another team member's timesheet without permission to edit their time, timer controls stay disabled.
+- Loading, saving, or getting the device ready: Wait a moment while CleanQuote finishes loading the timesheet or reading saved timer stops on your device.
+
+## Clear missing-data warnings on the Home dashboard
+
+CleanQuote surfaces missing visit data and scheduling gaps in the **Needs Attention** card on **Home** (available to owners and office staff) under the **Quotes & activity** column. Keeping these items clear ensures your reports, schedule risk detection, and pricing calibration stay accurate.
+
+Common data-quality warnings and how to clear them:
+
+- **Actual time not entered:** Flags completed visits from the last 90 days that have no recorded actual time (missing actual time weakens calibration accuracy and time tracking reports). Select **Open Visit** to enter the actual cleaning time.
+- **No cleaner assigned:** Flags upcoming visits over the next 30 days (including overnight spillover) without an assigned cleaner. Select **Assign Cleaner** to assign a person or team.
+- **No start time:** Flags upcoming visits over the next 30 days missing a scheduled start time. Select **Open Job** or **Open Schedule** to set a start time.
+- **Overlapping visits** or **Visit times need checking:** Flags double-booked cleaners or visits with missing or unclear times over the next 30 days. Select **Review Job** or **Open Schedule** to resolve the overlap.
+- **No cleaners assigned** or **Paused job — no cleaners assigned:** Flags ongoing jobs that need an assigned crew. Select **Assign Cleaners** to assign a crew.
+- **No upcoming visit:** Flags active recurring jobs that do not have a next visit scheduled. Select **Schedule Visit** to add one.
+- **Visit off the calendar:** Flags unscheduled visits that still need a date and time. Select **Reschedule** to place them on the calendar.
+
+Each column in **Needs Attention** displays five rows at a time; select **Show all warnings** or the column's show-all button to expand the rest in place, and **Show fewer** to collapse them again. Once every item is resolved, the card displays **All Clear**.
+
+## Recover from temporary workspace loading issues
+
+If CleanQuote runs into a network interruption or app update, you can usually recover without losing your sign-in:
+
+- **Your workspace is temporarily unavailable:** CleanQuote could not load your workspace, while your sign-in remains active. Check your connection and select **Try Again**.
+- **Something went wrong:** If a full screen fails to load (for example, after a brief connection drop), select **Try Again** or **Refresh Page**. On the **Home** dashboard, if only a single card hits an error, that card displays its own retry option without blanking the rest of the page.
+- **CleanQuote has been updated:** When a new version of CleanQuote is released while you have the app open, a notification prompts you to save your work and select **Refresh now** (or **Later** to dismiss). If you are on an active call in the Communications Hub, CleanQuote automatically defers the refresh until your call ends so your call is not dropped.
+
+## Related guides
+
+- [Start and stop visit timers when cleaning](/docs/field-work/clock-in-and-out-of-visits)
+- [Log general time, breaks, and lunches on timesheets](/docs/team-and-payroll/track-general-time-breaks-and-lunches)
+- [Review, edit, and audit team timesheets](/docs/team-and-payroll/review-and-edit-team-timesheets)
+- [Use the Home dashboard to run your day](/docs/getting-started/home-dashboard-overview)
+- [Fix sign-in issues, password resets, and team invite links](/docs/account-and-help/troubleshoot-login-and-password-reset)

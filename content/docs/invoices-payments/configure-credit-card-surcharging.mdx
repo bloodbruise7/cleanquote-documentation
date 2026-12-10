@@ -1,0 +1,46 @@
+---
+title: Pass credit card fees to clients with card surcharging
+description: Enable credit card surcharging in payment settings, accept compliance terms, set a surcharge percentage, and understand how surcharges appear at checkout.
+---
+
+## Turn on card surcharging and accept compliance terms
+
+If you want to offset credit card processing fees, CleanQuote lets you add an optional surcharge percentage to card payments while keeping bank transfers surcharge-free. Card surcharging requires an active Stripe account and can only be turned on or edited by business owners and admins in **Settings → Payments**.
+
+1. Open **Settings → Payments** and stay on the **Stripe Account** section.
+2. Scroll to **Payment Methods** and switch **Card Processing Surcharge** on.
+3. Review the **Card Surcharge Disclosure & Acceptance** dialog carefully. By turning surcharging on, you confirm responsibility for:
+   - Complying with federal, state, and local surcharging laws (some states restrict or prohibit credit card surcharges).
+   - Following card network rules, including providing at least 30 days' advance notice to card networks and your acquiring bank, disclosing the surcharge at checkout, and staying within card network maximums (such as 3% for Visa and 4% for Mastercard) and your effective processing rate.
+   - Disclosing the surcharge as a separate line item to customers.
+   - Excluding debit and prepaid cards from credit card surcharges under federal law and network rules.
+4. Check the agreement checkbox and select **Accept & Enable Surcharge**. CleanQuote records who accepted the disclosure and when.
+
+## Set your surcharge percentage
+
+Once **Card Processing Surcharge** is enabled, the **Surcharge Percentage** field appears directly underneath:
+
+1. Enter a percentage between `0` and `4` (in `0.1`% increments). CleanQuote autosaves your change.
+2. Check your state laws and card network limits before choosing a rate.
+3. If you customized the rate (marked **Customized**) and want to return to CleanQuote's default value, select **Revert to platform default** beside **Surcharge Percentage**.
+
+Note that **Card Processing Surcharge** is a customer-facing setting and is separate from CleanQuote's 1% payment fee and Stripe's processing fees. See [Connect Stripe for card and bank payments](/docs/connect-stripe) for platform fee details.
+
+## How surcharges appear on payments and invoices
+
+When surcharging is active:
+
+- Online invoice checkout: Under **Pay Now**, customers see **Amount due**, **Card Surcharge**, and **Total to Pay**, plus a notice explaining the percentage applied to card payments. If you also enable **ACH Bank Transfer** in **Settings → Payments**, customers can choose **Bank account (ACH) — no card surcharge** to avoid the fee. Surcharges are calculated on the invoice balance due, not on optional customer tips.
+- Charging a saved card on file: Inside an invoice's **Record Payment** card, selecting **Credit/Debit Card** displays **Balance Due**, **Card Surcharge**, and **Total Charge**. Before the card is charged, CleanQuote opens **Confirm Card Charge** so your team can verify the surcharge amount and select **Charge Card**. Saved bank accounts are never surcharged.
+- Invoice totals and receipts: Any collected surcharge is displayed on its own **Credit card surcharge** line above the payment entry, and QuickBooks payment exports exclude surcharges from invoice payment revenue amounts.
+
+## Turn off card surcharging
+
+To stop charging a card surcharge, return to **Settings → Payments** and toggle **Card Processing Surcharge** off. Disabling the switch leaves your saved **Surcharge Percentage** intact so you do not have to re-enter it if you turn surcharging back on later.
+
+## Related guides
+
+- [Connect Stripe for card and bank payments](/docs/connect-stripe)
+- [How customers view and pay invoices online](/docs/invoices-payments/how-customers-pay-invoices-online)
+- [Charge a saved card on file or record cash and check payments](/docs/invoices-payments/charge-card-on-file-and-record-payments)
+- [Export invoices, customers, payments, and expenses for QuickBooks](/docs/invoices-payments/export-data-for-quickbooks)

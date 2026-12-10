@@ -1,0 +1,52 @@
+---
+title: Why accurate visit and job time tracking matters
+description: How tracked visit times drive pricing calibration, scope drift, payroll, job profitability, and cleaner performance, and what breaks when time is missing.
+---
+
+## Why every visit needs real tracked hours
+
+Every time a cleaner starts and stops a visit timer, CleanQuote feeds that single record into five parts of your business: pricing calibration, scope drift tracking, payroll, job profitability, and cleaner performance.
+
+CleanQuote calculates a visit's actual labor hours by summing every cleaner's stopped visit timer (plus any visit-linked entry added on **Timesheets**). It never falls back to the quoted estimate when nobody clocks in. If it did, missing timers would quietly confirm your estimates instead of showing how long jobs truly take.
+
+Two habits keep that data trustworthy:
+
+- Have every cleaner on a crew run their own timer. When two cleaners from Maple Street Cleaning spend two hours at the Rivera household, both cleaners need to run their own visit timer (tap **Start Timer** and **Stop Timer** on the visit, or stop from **Timesheets** using **Stop Visit Timer** on the active timer card or **Stop** on the visit row) so CleanQuote records 4.00 total labor hours rather than 2.00.
+- Keep visit time separate from general time. Use visit timers for on-site cleaning and **General Time** on **Timesheets** for driving, restocking, or office tasks. Both pay the cleaner on **Payroll**, but only visit-linked time feeds calibration, job profitability, and cleaner efficiency.
+
+## How visit time drives pricing calibration and scope drift
+
+CleanQuote compares your calculator's estimated hours against actual tracked visit hours per location so quotes adjust to how fast your crews really clean.
+
+- Automatic calibration: Each location needs 25 qualifying completed visits with tracked hours for its first calibration and for each subsequent cycle across residential, carpet, window, and pressure washing calculators. For residential cleaning, each service type also needs at least 15 sample equivalents before its own offset moves. CleanQuote targets a healthy buffer where crews finish 5% to 12% faster than quoted. When crews consistently run over estimate, CleanQuote adjusts estimates upward automatically; when crews finish faster than that healthy buffer, it recommends a downward adjustment for owner approval under **Settings → Pricing & Calibration** (or automatically applies a capped downward reduction if crews finish more than 25% faster than estimated).
+- Outlier protection: Visits that take under half (0.5×) or over the cap of their estimate (2.0× for standard services, or 2.5× for **Deep Clean** and **Move In/Out**) are left out of calibration averages so one forgotten timer or extreme house cannot skew your rates. You can inspect excluded visits under **Set aside — not counted** inside **Calibration History**.
+- Multi-visit one-off jobs and custom services: When a large one-off clean spans two days, CleanQuote sums actual time across all of its visits and compares that total once against the job estimate. Custom-service visits are excluded from calculator calibration because their hours are manually estimated.
+- Dashboard visibility: On **Home**, tracked visit times power the **Pricing Engine** card, **Time Accuracy** (7-day and 30-day actual versus estimated or invoice-allowed hours, plus **By Service Type** once a service has at least three qualifying visits), and **Scope Drift & Calibration** (highlighting services running over estimate or on a thin buffer).
+
+## How visit time feeds payroll, profitability, and performance
+
+The same visit entries flow directly into your financial and team reports:
+
+- Payroll: Crew pay comes from actual clocked timesheet entries—completed (stopped) visit time, general time, and paid breaks or lunches—never from estimated line-item times. Running timers are excluded until stopped, and an unstopped work timer automatically stops at midnight at the end of the workday in the work location's time zone, which inflates gross pay until a manager fixes it on **Timesheets**.
+- Job profitability: In **Reports → Job Profitability**, CleanQuote multiplies each cleaner's visit-linked hours by their hourly pay rate effective on that visit's service date. General time not linked to a visit is not counted here. If a completed visit has **Missing recorded labor**, a **Timer still running**, or a **Missing pay rate**, CleanQuote includes it in total **Revenue** only and excludes it from **Labor cost**, **Contribution**, and **Margin %** so incomplete records never distort your margins.
+- Cleaner performance: In **Reports → Cleaner Performance**, CleanQuote calculates **Est. Hours**, **Actual Hours**, **Variance**, **Revenue / Labor Hr**, and **On-Time Starts** (timer started within two hours of the scheduled start; early counts as on time) from completed visits with both an estimate and recorded time. On team visits, the visit's estimate and revenue split equally among the cleaners who logged time. **Fastest vs. Estimate** compares cleaners with at least five analyzed visits.
+
+## What breaks when times are missing or wrong
+
+Small tracking gaps ripple across every report above:
+
+- Completed visit with no logged time: Appears on **Home** under **Needs Attention** (**Quotes & activity**) as **Actual time not entered** for visits completed in the last 90 days (with an **Open Visit** button). It shows **Missing recorded labor** in **Job Profitability**, is skipped by **Time Accuracy**, **Cleaner Performance**, and calibration, and leaves the cleaner short on **Payroll** unless logged as general time.
+- Timer left running after finishing: **Complete Visit** stays locked while any teammate's timer is running (**Complete unlocks once every timer is stopped**). If left running past midnight, the overnight sweep stops it at midnight in the workday's time zone—inflating **Payroll** and pushing the visit past the calibration cap into **Set aside — not counted**.
+- Only one cleaner on a crew clocks in: Total labor hours look artificially low, pushing calibration to underestimate future jobs. On **Cleaner Performance**, the cleaner who clocked in absorbs the entire visit estimate and looks unrealistically fast, while the teammate who forgot gets zero credit and missing visit hours on **Payroll**.
+- On-site work logged as general time: The cleaner is still paid on **Payroll**, but the visit looks untimed everywhere else—triggering **Actual time not entered**, leaving it out of **Job Profitability** labor costs, and starving calibration.
+- Manually edited or restarted timers: Adding or fixing missed time in **Timesheets → Team timesheets** restores payroll, profitability, and calibration, though restarted or edited timers are not counted in **On-Time Starts** on **Cleaner Performance**. Deleting a visit's only time entry removes that visit from calibration and profitability costs.
+
+Before confirming **Payroll**, clear **Actual time not entered** items on **Home**, fix any midnight auto-stops in **Timesheets → Team timesheets**, and coach crews to run their own visit timers on every job.
+
+## Related guides
+
+- [Start and stop visit timers when cleaning](/docs/field-work/clock-in-and-out-of-visits)
+- [Review, edit, and audit team timesheets](/docs/team-and-payroll/review-and-edit-team-timesheets)
+- [Review pricing calibration recommendations and scope drift](/docs/quotes/pricing-calibration-and-scope-drift)
+- [Analyze job profitability and business expenses](/docs/reports/job-profitability-and-expenses-reports)
+- [Measure cleaner ratings, efficiency, and recleans](/docs/reports/cleaner-performance-and-service-quality-reports)

@@ -51,7 +51,7 @@ It is a standalone Next.js application on one Cloudflare Worker with its own Sup
 - The build is merged to `main` ([PR #1](https://github.com/bloodbruise7/cleanquote-documentation/pull/1)) and Workers Builds deploys it.
 - The owner opened the site on December 7, 2026: the committed `PORTAL_LIVE` is `"true"`. To close it again, see [rollback](docs/operator-release.md#go-live-checklist) (step 12).
 - All 20 migrations are applied to the documentation project ([go-live step 2](docs/operator-release.md#go-live-checklist)).
-- 8 guides plus a getting-started index are in source.
+- 130 guides plus an index are in source (December 10, 2026): 8 root setup guides and 12 category folders, listed in [docs/content-program.md](docs/content-program.md).
 - The single sign-on bridge is built and switched off.
 - Going live follows the [go-live checklist](docs/operator-release.md#go-live-checklist), with the owner's approval at each outward step.
 

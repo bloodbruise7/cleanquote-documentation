@@ -1,0 +1,66 @@
+---
+title: Review, confirm, mark paid, and export payroll
+description: Tour every part of the Payroll page, follow the end-to-end pay-period routine, add minute adjustments, lock timesheets, mark periods paid, and export CSV.
+---
+
+## Tour of the Payroll page
+
+**Payroll** calculates crew pay from actual clocked (completed) time entries on your team's timesheets—never from estimated job or line-item times. Multi-location companies see all branches combined here rather than filtered by the top location switcher, and pay-period dates follow your business time zone.
+
+Both the **Business Owner** and **Office Staff** can open **Payroll**, review hours, add adjustments, export CSV files, and confirm ended periods. Only the **Business Owner** can change the pay schedule, set pay rates, reopen a confirmed period, or mark a period paid.
+
+From top to bottom, the page has four sections:
+
+1. Page header and schedule line: Below **Payroll**, CleanQuote displays your active pay schedule from **Settings → Timesheets**. The **Business Owner** also sees a **Pay schedule** button to open those settings directly.
+2. Pay-period strip: A horizontal row showing up to the 8 most recent pay periods on your current schedule (newest first), plus any **Confirmed** or **Paid** periods from an older schedule labeled **earlier schedule** so past runs stay visible if you change pay frequency. Each card previews the date range, status badge, total gross pay, paid hours, and member count. On load, CleanQuote selects the newest ended unpaid period automatically (or the current period if earlier periods are already paid).
+3. Period status header and actions: Inside the selected period card, the header shows the date range, status badge, and status line:
+   - **Open**: Live totals that recalculate as timesheets or pay rates change. While a period is still in progress, the status line gives the end date and **Confirm period** stays disabled until on or after that date.
+   - **Confirmed**: Shows the confirmation timestamp. Totals are frozen and every timesheet in the period is locked against edits. The **Business Owner** sees **Reopen** and **Mark paid**; **Office Staff** see a notice that the business owner marks periods paid.
+   - **Paid**: Shows the paid date and a **Paid** badge. The period is permanently closed as your record of what was paid.
+   - **Export CSV** sits in this action bar and activates whenever the period has entries to export (logged hours or a manual adjustment).
+4. Warning banners and member table: If anyone with logged hours lacks an hourly rate, a warning banner states how many members are affected (linking the owner to **Settings → Team Members**). If rapid switching between periods prevents a period from refreshing, a warning banner notes that totals may be out of date and will refresh shortly.
+
+## Read the payroll table and calculation rules
+
+The table lists every team member (sorted alphabetically) who logged completed time or has a manual adjustment during the period, including inactive or removed staff who worked those dates. On narrow screens, the **Member** column stays pinned on the left while the hour columns scroll sideways.
+
+- **Member**: Team member name, with any adjustment note shown underneath.
+- **Regular**: General (non-visit) work hours.
+- **Visits**: On-site cleaning visit hours.
+- **Break** and **Lunch**: Paid break and paid lunch hours (per your rules in **Settings → Timesheets**).
+- **Unpaid**: Unpaid break and lunch hours (shown for visibility; excluded from gross pay).
+- **Adjustment**: Signed manual time adjustment for this period (deductions highlight in red; zero shows as `—`).
+- **Paid hours**: Combined paid work, paid breaks, paid lunches, and adjustments, displayed to two decimal places.
+- **Rate** and **Gross**: The member's latest hourly pay rate with an **Effective from** date on or before the period's end date, and gross pay rounded to the nearest cent. A negative adjustment never lowers gross pay below $0.00.
+
+A **Total** row at the bottom sums every column and member count. Running timers are excluded until stopped. Any member without an effective pay rate shows **not set** under **Rate** and $0.00 under **Gross** until the **Business Owner** adds their rate under **Settings → Team Members**.
+
+**Payroll** calculates straight-time gross pay from paid hours and hourly rates—it does not compute overtime multipliers or include staff expense reimbursements. Track and settle reimbursements separately on **Expenses**, and handle overtime rules, taxes, and withholdings in your payroll provider.
+
+## Add a manual paid-time adjustment
+
+While a period is **Open**, you can add or deduct minutes for a team member (such as travel time or a quick correction) without editing their underlying timesheets:
+
+1. Select the edit (pencil) icon at the right end of the member's row to open **Adjust paid time**.
+2. Enter **Minutes (use a minus sign to deduct)** as a whole number (positive to add time, negative to subtract time).
+3. Enter a **Note** explaining the adjustment (shown under the member's name on the table and in the CSV export).
+4. Select **Save adjustment**.
+
+## End-to-end routine for a pay period
+
+Follow this routine after each pay period closes (**Office Staff** with **Manage team timesheets** enabled can prepare steps 1 through 5, while only the **Business Owner** can add missing pay rates, reopen a confirmed period, or mark a period paid):
+
+1. Clean up timesheets first: Review **Timesheets → Team timesheets** for running timers, midnight auto-stops, or missing visit entries so everyone's hours are accurate before locking them.
+2. Check rates and totals: Open **Payroll**, confirm the ended **Open** period is selected, fix any missing-rate warning under **Settings → Team Members**, and review the **Total** row.
+3. Add adjustments: Use **Adjust paid time** for one-off paid-minute corrections that should not alter underlying timesheets.
+4. Confirm the period: On or after the period's end date, select **Confirm period** and confirm in the dialog. Totals freeze and every timesheet inside the period locks. If you catch a missed clock-out or rate mistake before paying out, the **Business Owner** can select **Reopen** → **Reopen period** to unlock timesheets, fix the error, and confirm again.
+5. Export CSV and pay your team: Select **Export CSV** to download a file named for the period's dates with columns for **Member**, **Regular hours**, **Visit hours**, **Paid break hours**, **Paid lunch hours**, **Unpaid hours**, **Adjustment hours**, **Paid hours**, **Hourly rate**, **Gross pay**, and **Adjustment note**, then run payroll in your payroll provider. Every payroll CSV download is logged under **Settings → Accounting export**.
+6. Mark paid and settle reimbursements: Once wages are paid out, the **Business Owner** selects **Mark paid** → **Mark paid**. Paid periods cannot be reopened or changed. Settle any out-of-pocket supply reimbursements separately under **Expenses**.
+
+## Related guides
+
+- [Why accurate visit and job time tracking matters](/docs/team-and-payroll/why-accurate-time-tracking-matters)
+- [Configure break, lunch, and pay-period rules](/docs/team-and-payroll/configure-breaks-lunches-and-pay-periods)
+- [Set and update employee hourly pay rates](/docs/team-and-payroll/set-team-pay-rates)
+- [Review, edit, and audit team timesheets](/docs/team-and-payroll/review-and-edit-team-timesheets)
+- [Track business expenses, categories, and staff reimbursements](/docs/team-and-payroll/manage-business-expenses-and-reimbursements)

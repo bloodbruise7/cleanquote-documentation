@@ -1,0 +1,51 @@
+---
+title: Set up and share your AI Booking Link
+description: Turn on your AI Booking Link, customize your link name, set a daily booking limit, configure location service areas, and publish snippets for AI assistants.
+---
+
+## Check readiness and location service areas
+
+Your **AI Booking Link** gives customers' own AI assistants—such as ChatGPT or Claude—a public link where they can check whether you serve an address, calculate a cleaning price with your calculators, and, once the customer confirms their email, approve the quote, pay any deposit, and book. Those bookings land on your schedule as tentative, with a card on **Home** for your team to confirm.
+
+This section appears under **Settings → AI Connections** only when the AI Booking Link feature is turned on for your business, and only the business owner can manage it. If you want an AI agent to answer your business phone (such as ElevenLabs Agents), use the separate **Phone Voice Agent** section on **Settings → AI Connections**—see [Set up a Phone Voice Agent for quoting and tentative bookings](/docs/ai-and-integrations/set-up-phone-voice-agent).
+
+Before customers' AI assistants can quote and book, every requirement under **Ready to take bookings** must pass:
+
+1. Open **Settings → AI Connections** and scroll to **AI Booking Link**.
+2. Review the checklist under **Ready to take bookings**. If anything is marked missing, follow its link to fix it (such as **Open Subscription & Billing**, **Open Locations**, **Open Business Profile**, or **Open Team Members**).
+3. Under **Settings → Locations**, edit each active location and confirm:
+   - The location has a street address with either a ZIP code or a city and state. Customers' AI assistants cannot book a location without a valid address.
+   - Under **Service area**, choose **A distance from this location** (straight-line **Distance** from 1 to 250 miles; new locations start at 20 miles) or **A list of ZIP codes** (up to 500 five-digit **ZIP codes** separated by commas, spaces, or new lines). Changes save automatically when you leave the field.
+
+## Turn on your link and customize your link name
+
+1. In **Settings → AI Connections**, go to **AI Booking Link** and switch on **Take quotes and bookings through this link**. The status line directly underneath confirms whether AI assistants can get quotes only, both quote and book, or if items still need setup. When switched off, customers' AI assistants see your business phone number instead.
+2. Under **Your AI booking link**, review your hosted link (`https://ai.thecleanquote.com/<your-link-name>`). Select **Copy** to copy it or **Open** to preview it in a new tab.
+3. To customize the address, select **Change link name**, enter a **Link name** of 3 to 40 lowercase letters, numbers, and single hyphens between words (reserved names are blocked), and select **Save link name**. Your previous link keeps working and forwards automatically to the new one, and nobody else can take it.
+
+## Set a daily booking limit
+
+To cap how many AI-booked jobs can land on your schedule in one day:
+
+1. Scroll to **Daily booking limit** at the bottom of the **AI Booking Link** section.
+2. Enter a whole number from 1 to 500 **bookings a day** and select **Save limit**.
+
+Once your link reaches that limit for the day, it continues giving quotes but stops accepting additional bookings until the next day.
+
+## Share your link where AI assistants look
+
+Under **Share your link**, CleanQuote provides four copy-ready ways to publish your booking link:
+
+- **Website footer link:** Select **Copy** and add the link to your website footer next to your phone number.
+- **Website head tags:** Select **Copy** and paste the tags into the `<head>` of your home page so AI assistants and search engines can discover your booking link and server card.
+- **AI catalog file:** If you control your website's files, select **Copy** and publish the JSON file at `/.well-known/ai-catalog.json` on your domain.
+- **Google Business Profile:** Follow the four steps shown under **Google Business Profile**—search for your business while signed in to the Google account that manages it, choose **Edit profile**, open the **Contact** section, paste your AI booking link into the **Booking link** (or Appointment links) field, and save. Google can take a few days to display the change.
+
+## Related guides
+
+- [Connect ChatGPT, Claude, or Codex via CleanQuote MCP](/docs/connect-ai-mcp)
+- [Set up a Phone Voice Agent for quoting and tentative bookings](/docs/ai-and-integrations/set-up-phone-voice-agent)
+- [Configure service areas and business hours](/docs/service-area-and-hours)
+- [Embedding the Instant Quote & Self-Booking Widget on Your Website](/docs/website-quote-widget)
+- [Use the Home dashboard to run your day](/docs/getting-started/home-dashboard-overview)
+- [Set up and switch between multiple business locations](/docs/getting-started/manage-multiple-locations)

@@ -1,0 +1,71 @@
+---
+title: Set portal self-booking rules and review customer quote requests
+description: Configure Customer Portal booking holds, ZIP coverage rules, and instant-booking eligibility, then review incoming quote and booked-change requests.
+---
+
+## Configure Portal booking rules
+
+When customers request quotes or changes through your Customer Portal, portal booking rules and coverage settings control which requests book immediately and which wait for staff review. Only owners can change **Portal booking rules** and **Portal service coverage** under **Settings → Business Profile**; owners and office assistants can review incoming requests under **Quotes**.
+
+Open **Settings → Business Profile** and scroll to **Portal booking rules**. Changes save automatically and apply to new quotes and reservation windows (existing offers keep their agreed price and deadline, and holds always respect your booking cutoff):
+
+1. Set timing windows in whole numbers:
+   - **Quote validity (days)** (1–365): How long a submitted portal price stays valid.
+   - **Staff review hold (hours)** (1–168): How long a requested appointment slot can be held while your office reviews it.
+   - **Customer confirmation hold (hours)** (1–168): How long a customer has to confirm your final offer before the hold expires.
+2. Under **One-off services eligible for instant booking**, check any one-off services customers may confirm without staff review (**Initial house cleaning**, **Deep house cleaning**, **Move-in / move-out cleaning**, **Pressure washing**, **Carpet cleaning**, or **Window cleaning**). Leave every box unchecked to require staff review for all requests.
+3. Under **Eligible customers**, choose who can use instant booking:
+   - **Only customers selected below**: Search with **Find a customer by name** and **Find customer** to add up to 200 customers. If no customers are selected, every request requires staff review.
+   - **All verified customers, including new leads**: Allows any verified portal user to use instant booking for eligible one-off services.
+
+Every recurring request always requires staff approval. Even for eligible one-off services, instant booking still requires an enabled service, a supported property, an available crew, customer confirmation, and any required deposit.
+
+## Manage Portal service coverage and property reviews
+
+On **Settings → Business Profile**, scroll to **Portal service coverage** to define which postal codes each branch serves. Properties in unconfigured or overlapping postal areas require your review before a customer can request a price.
+
+### Add or toggle postal coverage rules
+
+1. Choose **Service location**, **Country** (**United States** or **Canada**), and enter a **ZIP or postal code**.
+2. Set **Coverage** to **Served** or **Not served**, then select **Add coverage rule**.
+3. Use **Disable** or **Enable** next to any saved rule to turn it off or back on.
+
+### Resolve Customer review requests
+
+Under **Customer review requests**, pending property items appear with no appointment reserved yet:
+
+- **Coverage review**: Select **Review coverage**. Under **Coverage decision for this property**, choose **Service location**, set **Decision** to **In service area** or **Outside service area**, enter a **Reason**, and select **Record decision**.
+- **Apply an address change to existing work**: Select **Review appointment addresses** to review and apply a customer's address update to selected upcoming visits.
+
+Expand **Recent profile and property changes** to inspect an audit log of customer contact, property, and coverage updates.
+
+## Review incoming Customer Portal quote requests
+
+Owners and office assistants review portal requests from **Quotes**:
+
+1. Open **Quotes** and select **Requests** to open **Customer requests**.
+2. Select **Review portal requests** to list requests awaiting action in your location scope.
+3. If a request is a custom recurring house cleaning that requires staff pricing, complete **Price custom recurring house cleaning** first: enter **Price per recurring visit**, **Total labor hours per recurring visit**, and **Pricing reason (internal)**, then select **Save recurring price for review** (the first cleaning stays at its quoted price).
+4. Review or choose **First appointment**, **Start time**, and an optional **Review note (internal)**, then select **Create final offer** to recheck availability and hold the full plan for customer confirmation, or select **Decline request** to decline and release any held slot.
+5. If an active offer awaits confirmation and has no payment history, you can select **Review offer change** and **Create replacement offer** (or **Keep current offer**).
+
+When viewing a portal-originated quote in the quote editor, use the **Requests** workflow above to manage offers, holds, and deadlines.
+
+## Review customer-requested changes on booked work
+
+When a customer submits a change request for already-booked work from the Customer Portal, existing appointments remain booked until you prepare a revised offer and the customer accepts it.
+
+1. In **Quotes → Requests**, select **Review booked changes**.
+2. Review each item's change type (**Recurring frequency**, **Appointment schedule**, or **Service details**), effective date, customer message, and status (**Awaiting staff review** or **Awaiting customer acceptance**).
+3. Select **Price requested change** (or **Revise proposed service**), select the **Revised service** details (and custom recurring price/hours if applicable), and select **Calculate revised price**.
+4. Enter **Pricing reason (internal)** and select **Save price for reviewed offer**, then schedule and send the reviewed offer for customer acceptance.
+
+CleanQuote carries any existing deposit forward with no second deposit required—price differences settle on the invoice, and any overpayments are flagged for staff review.
+
+## Related guides
+
+- [Share and manage the self-service Customer Portal](/docs/clients/client-portal-setup-and-experience)
+- [Configure service areas and business hours](/docs/service-area-and-hours)
+- [Embedding the instant quote & self-booking widget on your website](/docs/website-quote-widget)
+- [Add and edit multiple service properties for a client](/docs/clients/manage-multiple-client-properties)
+- [Send quotes by email or text and track quote status](/docs/quotes/send-and-track-quotes)

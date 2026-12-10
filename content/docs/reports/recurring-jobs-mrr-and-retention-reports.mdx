@@ -1,0 +1,57 @@
+---
+title: Track recurring revenue (MRR/ARR) and customer retention
+description: Monitor projected MRR and ARR by frequency in Recurring Jobs, catch missing next visits in Recurring Customer Retention, and compare One-Off Jobs.
+---
+
+## Review projected MRR and ARR in Recurring Jobs
+
+Use **Reports → Recurring Jobs** (titled **Recurring Jobs Report**) to see the projected monthly value of your active recurring book alongside every recurring and as-needed job.
+
+1. Open **Reports → Recurring Jobs**. If you have multiple locations, choose **All Locations** or a single branch from the location selector.
+2. Check the **Recurring revenue** summary at the top of the page. These KPIs always reflect every active recurring job at the selected location regardless of the table filters below:
+   - **Active Recurring Jobs**: active recurring jobs whose end date has not passed.
+   - **Projected MRR**: sum of each active job's regular per-visit price (before tax) multiplied by its average visits per month.
+   - **Projected ARR**: **Projected MRR** multiplied by 12.
+   - **Avg Monthly Value / Job**: average monthly value across active jobs that have both a readable schedule and a per-visit price.
+3. Review the frequency breakdown cards directly below the KPIs (**Multi-Day Weekly**, **Weekly**, **Bi-Weekly**, **Monthly**, and **Custom Interval**). Each card shows active job count, **Avg per visit**, and **Projected MRR**.
+
+**Projected MRR** is a forward-looking projection based on regular undiscounted per-visit pricing (first-visit quote discounts are not carried into recurring MRR), not completed revenue. If any active recurring jobs are missing a repeat schedule or per-visit price, CleanQuote shows a warning banner noting how many jobs were left out of the totals. If any job is still marked active even though its recurring end date has passed, CleanQuote lists it by name with a link to close or extend it.
+
+## Inspect each recurring job's visits and value
+
+Scroll below the **Recurring revenue** section to filter the jobs table:
+
+1. Search with **Search customers...**, choose a visit date range (**All Dates**, **Last 30 Days**, **This Month**, **Last Month**, **Last 90 Days**, **This Year**, **Last Year**, or **Custom Range**), and open **Status** (**Active**, **Paused**, **Completed**, **Cancelled**). By default, the report opens on **Active** jobs across **All Dates**. Setting a date range narrows the list to jobs that have a scheduled, in-progress, or completed visit in that range rather than when the job started.
+2. Review columns including **Job #**, **Customer**, **Start date**, **End date** (shows **Ongoing** when open-ended), **Service**, **Frequency**, **Status**, **Next visit**, **Last completed visit**, **Price per visit**, and **Monthly value**.
+3. Use **Columns** to customize visible fields and select **Export CSV** to download all matching rows.
+
+Jobs still marked active whose recurring end date has passed are hidden from the **Active** filter; check **Completed** under **Status** to inspect them labeled **Ended**.
+
+## Catch at-risk clients in Recurring Customer Retention
+
+Use **Reports → Recurring Customer Retention** to measure how many recurring customers stayed active over a period and to spot active recurring jobs that have no upcoming visit on the calendar.
+
+1. Open **Reports → Recurring Customer Retention** and pick a **Date preset** or custom **Start date** and **End date** (plus **Location** if applicable).
+2. Review the facts line (**Starting recurring customers**, **Ending recurring customers**, and **Active recurring customers today**) and the summary tiles: **Retention %**, **Added monthly value**, **Lost monthly value**, and **Net change in monthly recurring value**.
+3. Inspect the table rows, which classify lifecycle changes under **Change / attention**:
+   - **Added**: a customer started their first active recurring job.
+   - **Reactivated**: a paused recurring customer returned to active status.
+   - **Paused**: the customer has no active recurring job left, only a paused one (with **Days paused** tracked until they reactivate, close, or today).
+   - **Lost**: no active or paused recurring job remains (ended, cancelled, archived, deleted, changed to one-off, or past its recurring end date).
+   - **Value changed**: an active recurring customer's monthly recurring value changed while they remained active (for example, adding or ending an additional recurring job).
+   - **No next visit**: an active recurring job today with no upcoming scheduled visit, shown regardless of the selected date range.
+4. Select the **No next visit** quick filter button above the table to isolate every recurring job that needs visits generated or rescheduled, then select **View** on a row to open the **Customer** or **Job**.
+
+**Retention %** equals recurring customers active at the start of the period who are still active at the end, divided by those active at the start. Table filters change the value totals but do not change **Retention %**. If your date range starts before lifecycle history tracking began (or after today), starting/ending counts, **Retention %**, and the period value totals are shown as unavailable; expand **Report coverage and calculation notes** for the exact history start date.
+
+## Compare recurring work against One-Off Jobs
+
+Open **Reports → One-Off Jobs** (titled **One-Off Jobs Report**) to evaluate one-time cleaning volume alongside your recurring book. Pick a date range to see summary tiles for **Revenue**, **Booked**, **Cancelled**, **One-off jobs**, **Average price**, and **Went on to recurring** (how many one-off customers later started recurring cleaning), plus **By service type** and **By month** breakdowns and an exportable job table.
+
+## Related guides
+
+- [Create one-off and recurring cleaning jobs](/docs/scheduling/create-one-off-and-recurring-jobs)
+- [Pause, resume, or complete an active job](/docs/scheduling/pause-resume-or-close-jobs)
+- [Monitor visit data, team capacity, cancellations, and expiring cards](/docs/reports/visit-data-capacity-cancellations-and-expiring-cards)
+- [Track quote conversion, lead sources, and customer lifetime value](/docs/reports/quotes-lead-sources-and-customer-ltv-reports)
+- [Use Business Insights and filter reports by location](/docs/reports/business-insights-and-reports-hub)

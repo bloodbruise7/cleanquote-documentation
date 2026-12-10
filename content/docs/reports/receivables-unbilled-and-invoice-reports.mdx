@@ -1,0 +1,57 @@
+---
+title: Find unpaid balances and completed visits that still need invoices
+description: Track overdue balances in Accounts Receivable, catch uninvoiced work in Unbilled Visits, filter Invoices, and check Cash & Collections on Home.
+---
+
+## Follow up on overdue balances in Accounts Receivable
+
+Use **Reports → Accounts Receivable** to see every customer who owes money today, how overdue each balance is, and how to contact them.
+
+1. Open **Reports → Accounts Receivable**. This report shows **Outstanding balances as of today** across all dates—there is no date picker because open invoices of any age matter for collections.
+2. If you manage multiple locations, filter with **Location** or view **All Locations**.
+3. Check the summary tiles at the top: **Outstanding**, **Payment processing**, **Over 90 days**, **Missing due date**, and **Unapplied deposits**.
+4. Review the customer table, which sorts oldest overdue balances to the top. Each row shows **Customer**, **Phone**, **Email**, **Location**, **Invoices**, **Balance**, **Payment processing**, aging buckets (**Current**, **1–30 days**, **31–60 days**, **61–90 days**, **90+ days**, and **No due date**), **Last payment**, and **Unapplied deposits**.
+5. Select **View** on a customer row to open their profile or jump straight to each unpaid invoice listed with its balance and due date.
+6. Use **Search**, **Group summary**, or **Export CSV** when working through a collections list.
+
+Only issued invoices with an open balance (**Sent**, **Viewed**, **Partial**, or **Overdue**) count toward **Outstanding**. Draft, paid, cancelled, and archived invoices are excluded. Bank payments still settling appear under **Payment processing** and are not subtracted from **Outstanding** until they settle. **Unapplied deposits** are tracked separately and are not deducted until applied to an invoice.
+
+## Catch completed cleanings in Unbilled Visits
+
+Use **Reports → Unbilled Visits** to make sure completed work does not slip through without an invoice.
+
+1. Open **Reports → Unbilled Visits**. By default, **Start date** and **End date** are blank so CleanQuote lists every completed, unarchived visit with no live invoice regardless of service date.
+2. Optionally choose a **Date preset** or enter a **Start date** and **End date** to narrow by service date. Select **All unbilled visits** under **Date preset** (or clear both dates) to see the full open list again.
+3. Check **Awaiting billing** (total visit price before sales tax) and **Unbilled visits** in the summary tiles.
+4. Review each row's **Service date**, **Customer**, **Location**, **Service**, **Visit price (before tax)**, **Days since completion**, and **Billing status**:
+   - **Needs invoice**: a completed visit ready to invoice now.
+   - **Awaiting monthly invoice**: a visit on a monthly-invoiced job whose month has not ended yet.
+   - **Needs monthly invoice**: a monthly-invoiced job's visit from a prior month still waiting for its monthly invoice.
+   - **Review job invoice linkage**: a job-level invoice exists without a visit link, so check whether it already covers the visit.
+5. Select **View** on any row to open the **Customer** or **Job / visit** page and generate the invoice.
+
+A saved unsent (draft) invoice counts as an existing invoice, while void or cancelled invoices do not. Imported past visits, recleans recorded on **Service Quality & Recleans**, and free ($0) visits are automatically hidden from the list and **Awaiting billing** total; expand **Report coverage and calculation notes** to see exact counts of hidden visits.
+
+## Filter issued invoices in the Invoices report
+
+Use **Reports → Invoices** (titled **Invoice Report**) to audit invoices issued during a specific date range.
+
+1. Open **Reports → Invoices**.
+2. Filter by location, search with **Search customers...**, and pick an issue-date range (**Last 30 Days**, **This Month**, **Last Month**, **Last 90 Days**, **This Year**, **Last Year**, or **Custom Range**).
+3. Select **Status** to filter by **Unsent**, **Sent**, **Viewed**, **Paid**, **Overdue**, **Partial**, or **Cancelled**. Sent invoices past their due date in your business calendar automatically show as **Overdue**.
+4. Review the status summary cards above the table, then inspect each row's **Invoice #** (clickable to open the invoice), **Customer**, **Issue Date**, **Due Date**, **Status**, **Total**, **Paid**, **Processing**, **Balance Due**, and **Paid Date**.
+5. Use **Columns** to choose which columns appear in the table and CSV, then select **Export CSV**.
+
+The **Totals** row at the bottom counts issued invoices only (**Sent**, **Viewed**, **Partial**, **Overdue**, and **Paid**) and excludes unsent and cancelled rows. **Paid** includes settled payments only, while **Processing** shows unsettled bank payments; **Balance Due** reflects amounts after processing payments on open invoices.
+
+## Check Cash & Collections on the Home dashboard
+
+Owners and office assistants can also keep an eye on collections every morning from **Home**. The **Cash & Collections** card displays **Collected · 7d**, **Collected · 30d**, and **Expected · 30d**, followed by an **Overdue Invoices** list with **Total overdue** and color-coded overdue day badges (under 15 days, 15–30 days, and over 30 days overdue). Click a customer name or invoice number on the card to open the record directly.
+
+## Related guides
+
+- [Create, customize, and send invoices by email or text](/docs/invoices-payments/create-and-send-invoices)
+- [Switch recurring jobs between per-visit and monthly invoicing](/docs/invoices-payments/monthly-invoicing-for-recurring-jobs)
+- [Reconcile payments, refunds, and payouts in financial reports](/docs/reports/all-transactions-and-stripe-payouts-reports)
+- [Use the Home dashboard to run your day](/docs/getting-started/home-dashboard-overview)
+- [Set up automatic overdue invoice reminders](/docs/invoices-payments/automate-late-payment-reminders)

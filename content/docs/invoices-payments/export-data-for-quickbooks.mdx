@@ -1,0 +1,48 @@
+---
+title: Export invoices, customers, payments, and expenses for QuickBooks
+description: Download QuickBooks Online-ready CSV files for customers, invoices, payments, and expenses, avoid duplicate exports, and review export history.
+---
+
+## Choose a date range or export only new records
+
+When it is time for monthly bookkeeping or tax prep, you can download QuickBooks Online-ready CSV files straight from CleanQuote without retyping invoices, payments, or expenses. **Settings → Accounting export** is available to business owners and admins only. Exports cover your entire business across all locations (invoice rows include each branch's location name).
+
+1. Open **Settings → Accounting export**.
+2. Under **Date range**, choose a **Period**:
+   - **This month**
+   - **Last month**
+   - **Custom range** (pick **From** and **To** dates)
+3. To pull only records added since your previous download without overlapping earlier exports, turn on **Only rows created since my last export of this type**.
+   - When turned on, CleanQuote ignores the date range and exports everything created after the timestamp of the latest logged export for that specific file type.
+   - If a file type has never been exported before, CleanQuote uses the selected date range instead.
+
+## Download the four QuickBooks CSV files
+
+Under **Export**, CleanQuote provides four separate files matching QuickBooks Online's import screens. Each card shows which date field filters the export and when that type was last exported.
+
+1. **Export Customers** (filtered by date added): exports customer display names, contact details, tags (in **Notes**), and billing address from each customer's first property.
+2. **Export Invoices** (filtered by issue date): exports one row per billable line item, including the branch **Location** and each visit's service date on monthly invoices. Discounts appear as a separate negative line item so totals match. Draft and cancelled invoices are excluded.
+3. **Export Payments** (filtered by payment date): exports balance payments net of tips and card surcharges, quote deposits (with the quote number in **Memo**), and refunds as separate negative rows. Payment methods map to QuickBooks categories (Credit Card, Bank Transfer, Cash, Check, or Other). Promotional referral service credits are excluded from cash payments—record their accounting treatment separately in QuickBooks.
+4. **Export Expenses** (filtered by expense date): exports date, payee, category, amount, memo, linked job, and which team member to reimburse on reimbursable expenses.
+
+## Import in the right order in QuickBooks Online
+
+Import your downloaded CSV files in this order so QuickBooks Online links every transaction to the right client and bill:
+
+1. Import **Customers** first so customer names exist in QuickBooks.
+2. Import **Invoices** next (in QuickBooks Online, open **Settings → Import data → Invoices**).
+3. Import **Payments** after invoices so payments match to the right invoice numbers.
+4. Import **Expenses** into your expense register as needed.
+
+All monetary values export as plain decimals and dates export as `YYYY-MM-DD`. Each export supports up to 50,000 records per file. If a wide date range exceeds the limit, narrow the date range and export in smaller batches.
+
+## Check past downloads in Export history
+
+Scroll to **Export history** at the bottom of **Settings → Accounting export** to see your most recent logged downloads (up to 40 entries)—including **When**, **Type**, **By** (who ran it), **Range**, and **Rows** exported. This log powers the **Only rows created since my last export of this type** switch and helps you confirm what has already been handed to your bookkeeper.
+
+## Related guides
+
+- [Reconcile payments, refunds, and payouts in financial reports](/docs/reports/all-transactions-and-stripe-payouts-reports)
+- [Monitor Stripe payouts and request instant payouts](/docs/invoices-payments/track-stripe-payouts-and-instant-payouts)
+- [Track business expenses, categories, and staff reimbursements](/docs/team-and-payroll/manage-business-expenses-and-reimbursements)
+- [Create, customize, and send invoices by email or text](/docs/invoices-payments/create-and-send-invoices)

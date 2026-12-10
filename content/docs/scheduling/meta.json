@@ -1,0 +1,17 @@
+{
+  "title": "Jobs and scheduling",
+  "pages": [
+    "create-one-off-and-recurring-jobs",
+    "navigate-the-schedule-calendar",
+    "reschedule-skip-or-cancel-visit",
+    "run-schedule-organizer-and-routing",
+    "schedule-organizer-deep-dive",
+    "why-client-preferences-matter",
+    "find-open-slots-with-smart-schedule",
+    "lock-visits-and-crew-exceptions",
+    "pause-resume-or-close-jobs",
+    "send-booking-confirmations",
+    "create-and-schedule-tasks",
+    "use-ai-booking-link"
+  ]
+}

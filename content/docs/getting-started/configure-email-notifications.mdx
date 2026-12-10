@@ -1,0 +1,51 @@
+---
+title: Choose which business alerts send email notifications
+description: Send business email alerts to up to 10 recipients and toggle notifications by event category under Settings → Notifications.
+---
+
+## Add one or more notification email addresses
+
+CleanQuote emails your office when leads arrive, customers approve quotes, payments come in, or clients reschedule through the portal. You can send those alerts to multiple office inboxes and turn individual event emails on or off without losing any in-app visibility. Only business owners and admins can manage notification recipients and toggles under **Settings → Notifications**.
+
+1. Open **Settings → Notifications** and go to the **Where** section.
+2. In **Send notifications to**, enter one or more email addresses separated by semicolons (for example, `office@example.invalid; owner@example.invalid`). Commas and new lines are also accepted.
+3. Click outside the box or press Enter to save.
+
+Keep these rules in mind:
+
+- You can list up to 10 addresses. Each listed address receives its own copy of every enabled business alert.
+- Leave the box blank (or enter only your business email) to follow the business email saved in **Settings → Business Profile**. If no business email is set either, CleanQuote falls back to the owner's login email.
+- Invalid addresses or lists over 10 addresses display an inline error when you leave the box and will not save until fixed.
+
+## Toggle email alerts by event
+
+Scroll to the **What** section to turn individual event emails on or off. Changes save immediately when you flip a switch:
+
+- **Leads & bookings:** **New lead**, **Customer self-booked online**, and **AI phone agent booking**.
+- **Quotes:** **Quote approved**, **Quote changes requested**, and **Quote declined**.
+- **Customer messages:** **Customer replied** (by text or email).
+- **Customer portal:** **Customer asked for a call**, **Customer rescheduled a visit**, and **Customer cancelled a visit**.
+- **Phone:** **New voicemail**.
+- **Pricing engine:** **Calibration report or adjustment**.
+- **Payments:** **Payment received**, **Payment failed**, **Payment disputed**, **Payout failed**, and **Stripe account restricted**.
+- **Customer delivery** (when delivery tracking is enabled): **Customer message not delivered**, which alerts you if a customer email bounced, a text failed, or an email was marked as spam. Problems are grouped into at most one email every 15 minutes, and the same customer address is reported at most once a week.
+
+Each switch in the seven standard event groups (**Leads & bookings** through **Payments**) starts from CleanQuote's **Platform default**. When you flip a switch away from the default, its badge changes to **Customized** and offers **Revert to platform default** so you can restore the default behavior anytime. The **Customer message not delivered** switch under **Customer delivery** starts on by default and does not use a platform-default badge.
+
+## Which emails always go to your business email
+
+Some alerts do not follow the custom list in **Send notifications to** or cannot be turned off:
+
+- Always sent to your business email: **Payout failed** and **Stripe account restricted** alerts, plus CleanQuote billing, account, team invitation, and password emails.
+- Always emailed even with **New lead** off: Website quote requests that require you to set a price manually are always emailed so leads needing review are never missed.
+
+## Alerts still appear inside CleanQuote
+
+These switches only control email delivery. Turning an email off never hides the underlying event inside CleanQuote—items still appear on **Home** (under **Needs Attention** and **Disputes**), under **Settings → Payments**, in your **Activity Log**, and under **Settings → Delivery Report** for bounced or failed customer messages.
+
+## Related guides
+
+- [Use the Home dashboard to run your day](/docs/getting-started/home-dashboard-overview)
+- [Embedding the instant quote & self-booking widget on your website](/docs/website-quote-widget)
+- [Respond to Stripe payment disputes and chargebacks](/docs/invoices-payments/handle-payment-disputes-and-chargebacks)
+- [Enroll in staff work text alerts](/docs/field-work/cleaner-work-text-notifications)

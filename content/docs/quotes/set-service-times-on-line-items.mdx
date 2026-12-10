@@ -1,0 +1,54 @@
+---
+title: Set service times on line items and custom services
+description: Learn why every service line item requires an estimated time, how to set or edit it, and how it shapes scheduling, crew pay, and calibration.
+---
+
+## Why every service line item carries an estimated time
+
+In CleanQuote, every line item on a custom service template, quote, or job is treated as a service by default and requires an **Estimated Time for Service** (greater than zero, up to 384 hours) unless you explicitly mark **This line item is not a service**.
+
+Calculator-priced line items fill in estimated hours automatically from your branch's hourly rate and calculator rules. Requiring an estimated time on custom services and hand-added line items—such as an interior window add-on, post-construction detail, or area rug treatment—ensures that every onsite task reserves real labor hours on your schedule rather than leaving a visit undersized.
+
+Always enter total labor hours for one cleaner (for example, `3 hr` for a job that takes one cleaner 3 hours or a 2-person crew 1.5 hours). For charges that add no onsite crew time—such as a parking fee, lockbox fee, or supplies surcharge—check **This line item is not a service**. CleanQuote saves those lines with zero labor hours so they never inflate calendar slots. Note that **This line item is not a service** is only available on custom or hand-added items (or older untimed lines); calculator-generated service items always remain services.
+
+## Set default times on custom services
+
+Owners can configure reusable custom services with default times and pricing rules under **Settings → Services**:
+
+1. Open **Settings → Services** and select **Create New Service** (or pick an existing custom service under **Select Service** to edit it).
+2. Enter **Service Title** and **Service Description**.
+3. Enter **Estimated Time for Service** in `hr` and `min`, or check **This line item is not a service** for a non-labor fee.
+4. Choose how the service prices when added to a quote or job:
+   - Check **Use Target Hourly Rate** (available for services only) so CleanQuote calculates the price automatically as that location's residential target hourly rate × the estimated service time.
+   - Or leave **Use Target Hourly Rate** unchecked and enter a fixed **Service Price (Optional)** (or leave it blank to type a price each time).
+5. Select **Create Service** (changes to existing custom services save automatically).
+
+When staff pick a saved custom service from the line-item dropdown on a quote or job, CleanQuote pulls in its description, estimated time, and price automatically.
+
+## Edit service times on quotes and jobs
+
+Owners and office assistants can edit **Estimated Time for Service** directly on open quotes and jobs:
+
+- On open quotes: Open any unapproved quote from **Quotes** and update `hr` and `min` on any line item, or select **+ New Line Item** to add a custom line. If the item uses **Use Target Hourly Rate**, changing its time recalculates its price automatically; on calculator-priced or fixed-price items, the price stays unchanged. (Approved quotes lock their line items until reopened with **Edit**.)
+- On jobs: Under **Services & Pricing** when creating or editing a job, adjust `hr` and `min` on any line item. On an existing job, changing line-item times keeps fixed prices unchanged, triggers a schedule review before saving, and updates eligible future visits while leaving completed visits and existing invoices untouched.
+
+If you try to save a service line item with zero time without checking **This line item is not a service**, CleanQuote stops the save and prompts you to enter a time (up to 384 hours) or mark it as not a service.
+
+## How service times affect scheduling, crew pay, and calibration
+
+Setting realistic service times connects quoting, routing, margins, and calibration across CleanQuote:
+
+- Scheduling and routing: A visit's planned labor hours equal the sum of **Estimated Time for Service** across all non-optional service line items. CleanQuote divides total labor hours by the assigned crew size, adds outgoing drive time (or 30 minutes when drive time is unknown), rounds up to the next 15-minute mark, and adds a 15-minute buffer to calculate the scheduled end time. **Schedule**, **Find Best Slot**, **Organize Schedule**, and online self-booking all use this duration to fit visits into open crew capacity.
+- Crew pay and job profitability: Crew pay in **Payroll** is *not* calculated from estimated service times—CleanQuote calculates payroll from actual clocked time on timesheets (visit timers, general time, paid breaks and lunches, plus any payroll adjustments) multiplied by each employee's hourly pay rate. Accurate estimated times still protect your labor budget by preventing double-booked days, reducing paid idle gaps between visits, setting clear time targets for cleaners, and keeping **Time Accuracy** on **Home**, **Cleaner Performance**, and **Job Profitability** accurate.
+- Pricing calibration:
+  - Unchanged calculator line items count at full weight (100%) when calibrating that branch and service category.
+  - Manually editing **Estimated Time for Service** on a calculator-priced line item displays **Manual time edit · 50% learning weight for this service visit**. When that visit completes, calibration counts it at half weight (0.5) and still compares actual clocked time against the calculator's original estimate so manual schedule tweaks do not distort your baseline.
+  - Purely custom services (not created by a calculator) and non-service fees carry no calculator baseline and do not shift calculator calibration offsets.
+
+## Related guides
+
+- [Edit quote line items, custom add-ons, and optional choices](/docs/quotes/edit-quote-line-items-and-options)
+- [How the residential cleaning calculator works](/docs/quotes/residential-calculator-explained)
+- [Review pricing calibration recommendations and scope drift](/docs/quotes/pricing-calibration-and-scope-drift)
+- [Create one-off and recurring cleaning jobs](/docs/scheduling/create-one-off-and-recurring-jobs)
+- [Review, confirm, mark paid, and export payroll](/docs/team-and-payroll/run-confirm-and-export-payroll)

@@ -1,0 +1,53 @@
+---
+title: Charge a saved card on file or record cash and check payments
+description: Charge a client's saved card through Stripe on an open invoice or record offline cash, check, and transfer payments, including partial payments.
+---
+
+## Open the Record Payment card
+
+When a client pays you in person, mails a check, sends a bank transfer, or authorizes you to charge their card on file, record or collect the payment directly on the invoice so your balance and ledger stay accurate. Business owners, admins, and office assistants can record payments and charge saved cards. Only business owners and admins can delete a manually recorded payment later.
+
+1. Open **Invoices** and select an unpaid or partially paid invoice.
+2. On a sent or partially paid invoice, select **Collect Payment** in the top bar to jump straight to payment recording—or on any saved unpaid invoice, scroll down to the **Record Payment** card.
+3. If you made edits to line items, discounts, or totals, select **Save invoice** first. CleanQuote locks payment collection until unsaved amount changes are saved so you never charge or record the wrong balance.
+
+## Charge a saved card on file
+
+Charging a saved card requires an active Stripe connection ([Connect Stripe for card and bank payments](/docs/connect-stripe)).
+
+1. In **Record Payment**, open **Payment Method** and select **Credit/Debit Card**.
+2. Review the **Balance Due**. If credit card surcharging is enabled in **Settings → Payments**, CleanQuote also shows the **Card Surcharge** and **Total Charge**. (Surcharges do not apply when charging a saved bank account.)
+3. Find the client's saved card in the list—or select **Add Payment Method** to save a new card through Stripe first—and select the **Charge** button (which charges the full **Balance Due** plus any applicable card surcharge).
+4. If a card surcharge applies, review the **Confirm Card Charge** dialog and select **Charge Card**.
+
+CleanQuote displays a processing overlay while Stripe confirms the charge—keep the tab open until it finishes. If the client's bank requires extra authentication, CleanQuote alerts you that the customer must finish authenticating online.
+
+## Record a cash, check, or external payment
+
+You can record offline payments in full or as partial payments:
+
+1. In **Record Payment**, choose a **Payment Method**: **Cash**, **Check**, **CashApp**, **Venmo**, **Zelle**, or **Other**.
+2. Enter the **Amount**. CleanQuote pre-fills the remaining balance due, and you can lower it to record a partial payment.
+3. If prompted, enter the **Check Number** (for checks) or **Confirmation Number** (for CashApp, Venmo, or Zelle).
+4. Select **Save Payment**.
+
+For a fast full payment from the **Invoices** list, open the row's actions menu, choose **Mark as Paid**, pick **How was it paid?** (**Cash**, **Check**, **Card (recorded manually)**, **Cash App**, **Venmo**, or **Zelle**), and select **Record payment**.
+
+## Partial payments, receipts, refunds, and deleting mistakes
+
+When a payment covers only part of the balance, the invoice status changes to **Partially Paid** and the remaining **Balance Due** updates automatically. Every payment appears in the invoice's **Transaction History** section right below **Record Payment**.
+
+Select any transaction in **Transaction History** to open **Transaction Details**, where you can:
+
+- **Resend receipt** to any email address saved on the client's profile.
+- **Issue Refund** (full or partial) with a **Refund Reason** (**Duplicate**, **Fraudulent**, **Requested by Customer**, or **Other**).
+- **Delete payment** (owners and admins only) for manually recorded offline payments entered by mistake. Stripe payments cannot be deleted—issue a refund instead.
+
+If a network timeout interrupts a manual payment recording, CleanQuote holds the attempt and shows **Retry Saved Payment** so you can verify it without creating a duplicate entry.
+
+## Related guides
+
+- [Save and manage client cards and bank accounts on file](/docs/invoices-payments/save-and-manage-client-payment-methods)
+- [Pass credit card fees to clients with card surcharging](/docs/invoices-payments/configure-credit-card-surcharging)
+- [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history)
+- [Create, customize, and send invoices by email or text](/docs/invoices-payments/create-and-send-invoices)

@@ -1,0 +1,65 @@
+---
+title: Set up and switch between multiple business locations
+description: Add branch locations with their own addresses, timezones, rates, and service areas, switch locations in the top bar, and assign staff access.
+---
+
+## Add a new branch location
+
+If your cleaning company serves more than one metro area or operates multiple branches, you can manage each branch as its own location inside one CleanQuote account. Every location has its own address, timezone, service area, enabled calculators, hourly rates, and independent pricing calibration, while customers, quotes, jobs, and visits are tagged to a location. Only business owners and admins can add or edit locations under **Settings → Locations**.
+
+1. Open **Settings → Locations** and select **Add Location**.
+2. Enter a **Nickname** for the branch (for example, the city or territory name).
+3. Enter a starting **Hourly rate** for the location, or leave the pre-filled business rate and refine it with the wizard.
+4. Under **Seed calibration from**, choose how the new location should start its pricing calibration:
+   - **Start fresh (platform defaults)** to begin from CleanQuote's baseline curves.
+   - **Copy from** an existing location to inherit that branch's calibration data.
+5. Select **Create** to save the branch immediately, or **Add location & set rate with Wizard** to create the branch and walk through the Profitable Rate Wizard for that location.
+
+Once your business has more than one location, street addresses are managed per branch under **Settings → Locations** rather than in **Settings → Business Profile**.
+
+## Configure a location's address, timezone, phone, and service area
+
+1. In **Settings → Locations**, select **Edit** next to the location you want to configure.
+2. Under **Location details**, update the **Nickname** and **Address** (**Street address**, **City**, **State**, **ZIP code**). Check **Show this address on estimates, invoices, and the AI connection** if you want the branch address visible to customers and AI assistants.
+3. Under **Scheduling and reviews**:
+   - Choose a **Timezone**, or leave **Use the account timezone** so the branch follows your **Settings → Business Profile** timezone. Each location applies your business hours in its own timezone, and uses it for booking availability, employee workdays, and payroll dates.
+   - Optionally enter a branch-specific **Google review link** (must be an HTTPS link). Leave it blank to fall back to the business-wide link in **Business Profile**.
+   - For non-main branches, use the **Active** switch to deactivate a closed or paused branch. Inactive locations are hidden from location switchers. The location marked **Main** cannot be deactivated.
+4. Under **Main phone number** (requires the active Communications Hub add-on), choose which business phone number texts and calls that location's customers, or leave **None (use the business primary)**.
+5. Under **Service area**, set coverage by distance (1 to 250 miles, defaulting to 20 miles) or up to 500 five-digit **ZIP codes**. See [configure service areas and business hours](/docs/service-area-and-hours) for details.
+6. Under **Pricing and calculators**, choose which calculators are enabled at that branch and set its per-service hourly rates, minimums, and chemical recovery rates.
+
+Location details, service area, phone assignment, and pricing all save automatically as you edit them. Select **Done** (or **Close editor**) when finished.
+
+## Use the Location Switcher and All Locations view
+
+Whenever you are assigned to at least one location, CleanQuote shows a location dropdown at the top left of the desktop header and directly beneath the mobile header.
+
+Selecting a branch—or **All Locations**—updates your view across CleanQuote and remembers your choice for your user account.
+
+## Which pages work with All Locations versus a single location
+
+Most overview and list pages support **All Locations**, while actions that rely on branch-specific pricing or routing require a single location:
+
+- **Home:** Works in both modes. In **All Locations**, the dashboard aggregates your assigned branches and hides the two per-location calibration cards (**Scope Drift & Calibration** and **Pricing Engine**).
+- **Schedule:** Viewing the calendar works in **All Locations** (using your business timezone), but running the Schedule Organizer requires selecting a specific location first.
+- **Calculator:** Always requires a single location so quotes use the right branch's rates, calculators, and calibration. If you open **Calculator** while set to **All Locations**, CleanQuote displays a **Select a Location** prompt where you pick a branch before quoting.
+- New jobs: When creating a job, you must pick a specific location if one is not already selected.
+- **Website Widget:** Under **Settings → Website Widget**, multi-location businesses can leave embeds on **Ask the customer** or pin a snippet to one branch.
+
+## Assign team members to locations
+
+When your business has two or more locations, owners control which branches each team member can access:
+
+1. Open **Settings → Team Members** and expand an active team member under **Active Team Members** (or open **Member settings** when sending an invitation, or edit a pending invitation).
+2. Under **Location Access**, select each location pill to grant or remove access for that person. For active team members, changes save immediately.
+
+Office staff and cleaners see only records and schedules belonging to their assigned locations. If an office assistant is not assigned to any active location, **Home** alerts them that no locations have been assigned yet.
+
+## Related guides
+
+- [Configure service areas and business hours](/docs/service-area-and-hours)
+- [Configuring residential house cleaning rates](/docs/residential-cleaning-rates)
+- [Turn on carpet, window, and pressure washing services](/docs/getting-started/enable-specialty-service-categories)
+- [Set cleaner weekly availability, work locations, and home base](/docs/team-and-payroll/set-cleaner-availability-and-home-base)
+- [Embedding the instant quote & self-booking widget on your website](/docs/website-quote-widget)

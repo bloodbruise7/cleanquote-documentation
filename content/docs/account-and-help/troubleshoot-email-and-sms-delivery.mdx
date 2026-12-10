@@ -1,0 +1,74 @@
+---
+title: Check why a customer email or text was not delivered
+description: Diagnose bounced emails, undelivered texts, carrier A2P registration blocks, and customer opt-outs using Delivery Report and Communication History.
+---
+
+## Check your 30-day Delivery Report
+
+When a client says they never received a quote, invoice, or reminder, start by checking whether the email provider or phone carrier reported a delivery problem.
+
+Business owners can open **Settings → Delivery Report**. The **Last 30 days** section shows separate totals for **Email** and **Texts**:
+
+- **Sent:** Messages CleanQuote handed off to the email provider or carrier.
+- **Delivered:** Messages confirmed delivered by the provider or carrier.
+- **Not delivered:** Messages that bounced, were dropped, were blocked, or failed delivery.
+- **Delayed:** Messages temporarily deferred by the receiving mail server or carrier.
+
+Two details help you read these numbers accurately:
+
+- For **Texts**, some mobile carriers never send delivery receipts. Those messages count as **Sent** rather than **Not delivered**, and plain SMS messages never report whether a customer read them.
+- For **Email**, CleanQuote notes if any delivered messages were marked as spam by the customer. Viewed quotes and invoices still show as viewed on their own pages.
+
+Below the totals, the **May be incorrect** section lists email addresses and phone numbers whose last message could not be delivered (for example, a bounced email, an invalid address, a spam report, a number not in service, or a landline that cannot receive texts).
+
+1. Select **Open customer** on a flagged row to review or update the client's email address or phone number.
+2. Select **Dismiss** once you have checked an item if you want to clear it from the list manually.
+
+Flagged entries clear on their own as soon as a later message gets through or you update the address or phone number. A flag never blocks you from sending again. To get email alerts when delivery problems occur, turn them on under **Settings → Notifications**.
+
+## Inspect per-message status on a client profile
+
+Both owners and office staff can check individual messages on a client's profile:
+
+1. Open **Clients** and select the customer.
+2. Scroll to the **Latest Communication** card, which lists recent emails and texts (including visit checklists).
+3. Check the status next to each entry:
+   - **Delivered:** Confirmed delivered by the provider or carrier.
+   - **Accepted for sending** or **Sent · delivery unconfirmed:** Handed off for sending, with no final delivery confirmation recorded. Acceptance for sending does not guarantee delivery to the inbox.
+   - **Delayed:** Temporarily deferred by the receiving server or carrier.
+   - **Bounced** or **Not delivered:** Delivery failed.
+   - **Delivered · marked as spam:** The email was delivered and later marked as spam by the recipient.
+   - **Not sent:** Cancelled before delivery.
+4. Select any message row to open the full **Email Message** or **SMS Message** dialog and verify the exact **From**, **To**, **Date**, **Status**, and message body.
+
+## Check A2P 10DLC status if outbound texts are not going through
+
+If outbound SMS texts from your dedicated business number are restricted or failing, check your carrier registration status (owners only):
+
+1. Open **Settings → SMS & Communications**.
+2. Look at the **Registration Pending Carrier Approval** or **Registration Needs Attention** panel, which tracks three carrier-reviewed stages:
+   - Step 1 — **Business details** (legal business name, EIN, and address)
+   - Step 2 — **Brand** (carrier brand review)
+   - Step 3 — **Texting approval** (carrier approval for how you text customers)
+3. Select **Check Status** to refresh the latest carrier results and advance setup when a stage is approved.
+4. If a stage shows **Failed**, read the **Failure reason** box. When your business profile failed before a carrier brand or campaign was created, you can select **Prepare corrected details** to submit updated business details while keeping your phone number, Communications Hub subscription, and message history. If **Brand** or **Texting approval** failed, follow the on-screen instructions or contact support with the failure reason.
+
+Texts from your own business number only start after all three stages show **Approved**.
+
+## Check customer Do Not Disturb and reminder switches
+
+A message may never have been sent because the customer opted out or has reminders turned off. On the customer's profile, check the **Communication Preferences** card:
+
+- **Do Not Disturb:** Blocks all outgoing emails, texts, and calls, including manual sends. When **Do Not Disturb** is on, the other switches below it are disabled.
+- **Visit reminders:** Controls upcoming-visit reminder messages.
+- **Payment reminders:** Controls late and overdue invoice reminders.
+- **Marketing & automations:** Controls automated texts, emails, and voicemail drops from your automation rules.
+
+Make sure you have the customer's permission before turning **Do Not Disturb** off or re-enabling automated messages.
+
+## Related guides
+
+- [Manage per-client reminder switches and Do Not Disturb](/docs/clients/client-communication-preferences-and-dnd)
+- [Set up the Communications Hub, phone numbers, and A2P SMS registration](/docs/communication-marketing/set-up-communications-hub-and-a2p)
+- [Choose which business alerts send email notifications](/docs/getting-started/configure-email-notifications)
+- [Build automated follow-ups, visit reminders, and stage rules](/docs/communication-marketing/set-up-automated-followups-and-reminders)

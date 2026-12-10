@@ -1,0 +1,74 @@
+---
+title: Send quotes by email or text and track quote status
+description: Filter and manage quotes on the Quotes page, send quotes by email or SMS to selected client contacts, and track delivery, views, and requested changes.
+---
+
+## Search and filter quotes on the Quotes page
+
+Use **Quotes** to manage drafts, send quotes by email or text message, and monitor which estimates have been viewed, approved, or returned with change requests. Owners and office assistants can access **Quotes** and send quotes to clients.
+
+Open **Quotes** from the navigation menu. The summary bar at the top displays recent counts for **Total Quotes**, **Approved**, **Declined**, and **Pending** scoped to the branch selected in the top-bar location switcher (or **All Locations**).
+
+To narrow the list:
+
+- Use the search bar to search by quote number, customer name, email, address, or phone number.
+- Select a quick status chip: **All**, **Unsent**, **Awaiting Response** (sent and viewed quotes), **Changes Requested**, **Approved — not booked**, **Booked**, or **Declined**.
+- Use **Date Range**, **Filter by Status**, sales person, and **Sort by** (**Newest First**, **Oldest First**, **Sort by Status (Ascending)**, or **Sort by Status (Descending)**). On mobile, select **More filters** to expand these controls.
+- Select **Show Archived** (or **Show Active** to return) to view older quotes that have been archived.
+
+Select **Create New Quote** to start a blank quote from scratch, or click any row to open the quote editor.
+
+## Send a quote by email or SMS
+
+You can send a quote from the quote editor or directly from a row's actions menu on **Quotes**:
+
+### From inside a quote
+
+1. Open the quote and review the line items, totals, and optional deposit settings.
+2. Select **More Actions → Preview as Client** if you want to check the hosted customer view first.
+3. Select **Save & Send**, then choose **Save & Send Email** or **Save & Send SMS**.
+
+### From the Quotes list
+
+1. Open the three-dot **Actions** menu on a quote row.
+2. Choose **Send by Email** or **Send by Text** (options are disabled if the client has no email or phone number on file).
+
+### Confirm recipients and message before sending
+
+- Email (**Confirm Email Message**): Check one or more addresses under **Send To (Select one or more)**. CleanQuote loads live addresses from the client record, including additional contacts. Edit the **Email Message** if needed, then select **Save & Send Email** (or **Send Email** when sending from the **Quotes** list).
+- SMS (**Confirm SMS Message**): Check one or more phone numbers under **Send To (Select one or more)**. Review the message and **Text Preview**—CleanQuote automatically appends the quote link and opt-out footer. Customizing SMS text requires an active Communications Hub with approved A2P registration; otherwise, the message body uses your locked default text. Select **Save & Send SMS** (or **Send SMS** when sending from the **Quotes** list) to send.
+
+If you delivered a quote in person or outside CleanQuote, open **More Actions** (or the row **Actions** menu) and choose **Mark as Sent** so your pipeline reflects it.
+
+## Understand quote statuses and delivery lines
+
+CleanQuote updates each quote's status badge as the client interacts with it:
+
+- **Unsent**: Saved quote that has not been sent yet.
+- **Sent**: Sent to the client by email or SMS, or marked sent manually.
+- **Viewed**: The client opened their hosted quote link.
+- **Changes Requested**: The client submitted edits or questions from the quote link.
+- **Approved**: Approved by the client online or marked approved by staff.
+- **Verbally Approved**: Approved verbally through an AI/voice workflow.
+- **Booked**: Converted into a scheduled job.
+- **Declined**: Declined by the client or marked declined by staff.
+- **Expired** or **Archived**: No longer active for customer approval.
+
+Inside an open quote, delivery status lines appear near the top whenever the email or SMS provider reports delivery progress (such as delivered or failed). From either **More Actions** inside a quote or the row **Actions** menu on **Quotes**, you can select **Create Similar Quote** to duplicate an existing quote as a fresh unsent draft. From the row **Actions** menu on **Quotes**, you can also select **Archive Quote** or **Un-archive Quote**.
+
+## Handle customer-requested changes
+
+When a customer clicks **Request Changes** on their quote link, the quote moves to **Changes Requested** and surfaces in your **Changes Requested** chip on **Quotes** (and on the Home dashboard).
+
+1. Open the quote from **Quotes**.
+2. Read the client's message inside the **Customer Requested Changes** banner.
+3. Update line items, descriptions, prices, or discounts as needed.
+4. Select **Save & Send** to deliver the revised quote back to the client.
+
+## Related guides
+
+- [Edit quote line items, custom add-ons, and optional choices](/docs/quotes/edit-quote-line-items-and-options)
+- [How customers review, sign, and book from a quote](/docs/quotes/customer-quote-approval-and-booking)
+- [Mark a quote approved or declined on a client's behalf](/docs/quotes/approve-or-decline-quote-for-client)
+- [Customize quote, invoice, and booking confirmation templates](/docs/communication-marketing/customize-message-templates)
+- [Set up the Communications Hub, phone numbers, and A2P SMS registration](/docs/communication-marketing/set-up-communications-hub-and-a2p)

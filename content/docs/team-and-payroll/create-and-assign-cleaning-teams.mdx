@@ -1,0 +1,52 @@
+---
+title: Create cleaning teams and assign crews to jobs
+description: Group cleaners who regularly work together into a cleaning team, assign them to jobs and tasks, and review schedule impact before editing or deleting a team.
+---
+
+## Create a cleaning team
+
+Cleaning teams let you group two or more people who regularly clean together so you can schedule them as a unit while keeping everyone's individual accounts, personal calendars, and timesheets intact.
+
+1. Open **Settings → Team Members** (available to the **Business Owner**).
+2. In the **Cleaning teams** section at the top of the page, select **Create team**.
+3. Enter a **Team name** (for example, "Team Alpha" or "North Crew").
+4. Use **Find people** if needed and check at least two team members.
+   - Only active people marked **Available to Clean** can be added to a cleaning team.
+   - Each person can belong to only one cleaning team at a time; anyone already assigned to another crew is disabled and labeled with their current team.
+5. Select **Review changes**. Creating a new team does not alter existing jobs or client preferences.
+6. Confirm by selecting **Create team**.
+
+## Assign a cleaning team to jobs, visits, and tasks
+
+Once created, your cleaning teams appear under **Teams** alongside **Individuals** in the assignment picker on jobs, visits, shared tasks, and client scheduling preferences.
+
+- On jobs and visits, select the team name under **Teams** to assign the entire crew together. If you pick an individual who belongs to a cleaning team on a job or visit, CleanQuote automatically selects their whole team. To use a smaller crew for a single visit without changing the job's regular team, create a one-visit crew exception from that visit.
+- On **Tasks**, the **Business Owner** and **Office Staff** can assign a cleaning team or specific individuals (picking an individual who belongs to a team on a task assigns only that person rather than the whole crew). **Cleaning Staff** can assign tasks only to themselves.
+- On a client profile, you can select a cleaning team as a client's preferred or backup crew.
+
+## Edit or delete a cleaning team and review schedule impact
+
+When you change who belongs to a team or delete a team, CleanQuote runs an impact review before applying the change so nothing on your schedule catches you off guard.
+
+1. In **Settings → Team Members** under **Cleaning teams**, select **Edit** to rename the team or add/remove members, or select **Delete team** to retire it.
+   - A team must always have at least two members. If a member is later marked unavailable for cleaning, remove them before saving, or use **Delete team** to disband the crew.
+2. Select **Review changes** (or proceed directly to the impact dialog when deleting).
+3. Review the summary of affected records:
+   - The before-and-after crew count and totals for affected jobs, visits, customers, shared tasks, and recurring task schedules.
+   - Any visit duration changes caused by a larger or smaller crew, plus any scheduling conflicts.
+   - Use **Previous records** and **Next records** to page through individual affected records.
+4. If the change introduces scheduling conflicts, check **Save these changes. I will resolve the scheduling conflicts.** before confirming.
+5. Select **Save team** (or **Delete team**).
+
+## What happens when you edit or delete a team
+
+- When you edit members, work already assigned to the team updates to match the new crew, while protected records keep their saved crew. If an edit would push any single record over the 100-person assignment limit, CleanQuote blocks the save until you reassign that record and select **Refresh review**.
+- When you delete a team, the team is removed from upcoming work while any other people or teams assigned alongside it remain, and every employee account and historical record stays intact. Any job left with zero assignees is flagged on **Home** for reassignment. Future shared tasks and recurring task schedules assigned *only* to the deleted team are deleted as well, while past history is preserved.
+- If your connection drops while saving, CleanQuote displays **Retry original save** so you can confirm the previous change before editing teams again.
+
+## Related guides
+
+- [Set cleaner weekly availability, work locations, and home base](/docs/team-and-payroll/set-cleaner-availability-and-home-base)
+- [Create one-off and recurring cleaning jobs](/docs/scheduling/create-one-off-and-recurring-jobs)
+- [Lock a visit time or change the crew for one visit](/docs/scheduling/lock-visits-and-crew-exceptions)
+- [Save a client's preferred cleaner, days, and arrival window](/docs/clients/set-client-scheduling-preferences)

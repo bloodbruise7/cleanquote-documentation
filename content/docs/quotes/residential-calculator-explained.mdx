@@ -1,0 +1,47 @@
+---
+title: How the residential cleaning calculator works
+description: Understand how CleanQuote turns square footage, bathrooms, pets, soil level, add-ons, and calibration into residential labor hours and prices.
+---
+
+## How base hours and price are calculated
+
+CleanQuote's residential calculator estimates total one-cleaner labor hours first, then multiplies those hours by the branch's target hourly rate (**Residential cleaning ($/hr)** under **Settings → Locations**). Every branch has its own hourly rate and calibration offsets, so multi-location teams should pick the right branch in the location switcher before starting an estimate.
+
+Base labor hours come from six built-in square-footage curves—one each for **Initial Cleaning**, **Weekly Cleaning**, **Bi-Weekly Cleaning**, **Monthly Cleaning**, **Deep Cleaning**, and **Move In/Out**. Each curve is anchored across 1,000 to 8,000 livable square feet. Homes smaller than 1,000 square feet scale gently downward below the 1,000-square-foot anchor so small apartments do not get underpriced, while larger homes continue scaling smoothly up the curve.
+
+Once your branch has completed visits with tracked time and run calibration, its location-specific **Calibrated pricing** offsets (per service type and per soil level) multiply into the estimated hours automatically. If you turned on **Round calculator prices to the nearest $5** under **Settings → Business Profile**, CleanQuote rounds each calculated price to the nearest $5 and adjusts the estimated hours proportionally so `hours × hourly rate` stays aligned.
+
+## What each home input adds to the estimate
+
+Each field under **Tell us about the home.** plays a specific role in the calculation:
+
+- **Square Feet**: The primary driver of base hours. Always enter livable interior square footage rather than lot size.
+- **Bathrooms** (use `.5` for half baths): CleanQuote compares the home's bathroom count against an expected baseline for its size—up to 1,000 sqft expects 1 bath; 1,001–1,500 expects 2; 1,501–2,500 expects 3; and 2,501–3,500 expects 4. Only bathrooms *above* that expected count add extra percentage time (built-in defaults: +8% for 1 extra full bath, +14% for 2, +19% for 3, and +23% for 4 or more; an extra half bath adds half of the next full-bath step: +4%, +3%, +2.5%, or +2%). For homes over 3,500 square feet, bathrooms are already factored into the square-footage curve with no separate surcharge.
+- **Bedrooms**: Recorded for property context and raises your **Quote Confidence:** score, but does not apply a separate time multiplier.
+- **Pets in the Home?**: Selecting **Yes** adds a built-in +5% multiplier across the job to account for pet hair, dander, and extra vacuuming.
+- **Inside Oven Cleaning?** and **Inside Refrigerator Cleaning?**: Built-in add-ons of 45 minutes (oven) and 60 minutes (refrigerator), scaled by soil level, pets, and calibration. Both apply to **Initial Cleaning** and **Deep Cleaning** automatically, and to recurring visits only if you select **Yes** to **Apply oven cleaning to all recurring visits?** or **Apply refrigerator cleaning to all recurring visits?**. **Move In/Out** already includes both appliances and clears these toggles so they are never double-counted.
+- Soil level: Choose **Pristine** (-10% default), **Regular** (standard), **Dirty** (+10% default), **Very Dirty** (+25% default), or **Extremely Dirty** (+50% default). By default, soil level adjusts only **Initial Cleaning**, **Deep Cleaning**, and **Move In/Out**, assuming recurring maintenance starts after a reset clean. Check **Apply soil level to recurring services (Weekly, Bi-weekly, Monthly)** only when recurring visits themselves will face heavier buildup—for example, if a client skips an initial reset clean.
+
+## Reading Estimated Time, optional choices, and Quote Confidence
+
+Under **Review and save your quote.**, each selected service displays a **Pricing Estimate** card:
+
+- **Estimated Time**: Shows total one-cleaner labor hours alongside wall-clock estimates for **Team of 1**, **Team of 2**, and **Team of 3**. Your quoted price stays the same regardless of crew size—CleanQuote divides labor hours by team size when placing the visit on the schedule.
+- **Mark as Optional**: When you quote a reset clean (**Initial Cleaning**, **Deep Cleaning**, or **Move In/Out**) alongside recurring plans (**Weekly Cleaning**, **Bi-Weekly Cleaning**, **Monthly Cleaning**), CleanQuote automatically marks the recurring frequencies optional so **Total Estimate** does not sum all three plans together. Toggle **Mark as Optional** on any card to adjust what counts in the required total.
+- **Quote Confidence:** (0%–100%): Summarizes how much detail supports the estimate—35% for **Square Feet**, 15% for a selected service, 10% for soil level, 12% for **Bathrooms**, 8% for **Bedrooms**, 5% for **Pets in the Home?**, 3% each for oven and refrigerator, and 9% if the branch has calibration data. Scores display as **Low confidence — add more details** (up to 50%), **Good confidence** (51%–75%), **Strong confidence** (76%–90%), or **Excellent confidence** (over 90%).
+
+## Tips for phone calls and walkthroughs
+
+- Confirm the branch first if you operate multiple locations so the right hourly rate and calibration apply.
+- On a phone call, if a homeowner is unsure of livable square footage, ask them to check a real estate listing or lease rather than guessing from room count.
+- Select **No** explicitly for pets, oven, and refrigerator when they do not apply—leaving them unanswered lowers **Quote Confidence:**.
+- Pick the soil level as if your crew were cleaning the home today. If a walkthrough looks **Extremely Dirty**, note the calculator's prompt to consider a site assessment before sending a binding quote.
+- For step-by-step instructions on saving the draft and attaching a client, see [Create a residential cleaning quote with the pricing calculator](/docs/quotes/create-residential-cleaning-quote).
+
+## Related guides
+
+- [Create a residential cleaning quote with the pricing calculator](/docs/quotes/create-residential-cleaning-quote)
+- [Configuring residential house cleaning rates](/docs/residential-cleaning-rates)
+- [Set service times on line items and custom services](/docs/quotes/set-service-times-on-line-items)
+- [Review pricing calibration recommendations and scope drift](/docs/quotes/pricing-calibration-and-scope-drift)
+- [Embedding the instant quote & self-booking widget on your website](/docs/website-quote-widget)

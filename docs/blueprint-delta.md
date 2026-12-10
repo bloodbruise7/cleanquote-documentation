@@ -54,7 +54,7 @@ This document records, section by section, what was built as specified, what cha
 | 5 (Tier 3). `/admin/doc-gaps` lists pending items | Six-stage triage. Owner-only approve, revoke and reopen; private triage notes. | | Changed |
 | 6 (Tier 4). MCP or CLI tools `get_pending_doc_gaps(limit=10)` and `mark_doc_gap_status` using the service-role key | A zero-dependency stdio MCP server and a CLI calling `POST /api/ai/gaps` with a scoped token: queue summary, claim one gap (2-hour lease), verify evidence references, record the PR, release. | Agents never hold database credentials and only see owner-approved, sanitized gaps. | Changed |
 | 6 (Tier 4). Agents read the app repository, draft MDX, open a PR; the merge deploys and embeds | [agent-doc-batch.md](agent-doc-batch.md) is the prompt. Workers Builds deploys `main`; the cron embeds. The owner confirms publication in `/admin/doc-gaps`. | | As specified |
-| 7. Thirty-article starter map | 8 verified guides plus a getting-started index. The rest is the backlog in [content-program.md](content-program.md). | Each guide must be verified against the app source. Launch scope was set to "full ticketing and a handful of guides". | Deferred |
+| 7. Thirty-article starter map | 130 guides plus an index, in 12 category folders, each verified against the app source at a pinned commit and independently fact-checked ([content-program.md](content-program.md)). | Launch shipped 8 guides; the full set followed on December 10, 2026. | Done |
 | "MCP-Brain" | The pgvector index and `lib/brain*.ts`, used by the assistant and semantic search. It is not exposed as an MCP server; only the gap queue is. | Retrieval is a server feature; no agent needs direct access to it. | Changed |
 
 ## Added beyond the blueprint
@@ -72,7 +72,6 @@ This document records, section by section, what was built as specified, what cha
 | Item | Where it stands |
 | --- | --- |
 | Silent single sign-on from the app | The bridge is built and off. It needs an OAuth client registration, an SSO Worker deploy, a public key and a real-account test ([decisions](decisions.md#2026-12-07-single-sign-on-bridge-built-and-off-at-launch)). |
-| Remaining starter articles | Backlog in [content-program.md](content-program.md), fed by the gap queue. |
 | Sign-in for accounts with two-step verification | The "TOTP in docs login" spec. |
 | Data-driven home page and categories, auto-resolving stale tickets, a local stack/dev harness, staged end-to-end tests | Separate specs, not started. |
 | Live calibration of the similarity cutoff | `node scripts/brain-eval.mjs` with a real key (operator, owner approval). |
