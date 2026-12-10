@@ -8,7 +8,7 @@ description: Charge a client's saved card through Stripe on an open invoice or r
 When a client pays you in person, mails a check, sends a bank transfer, or authorizes you to charge their card on file, record or collect the payment directly on the invoice so your balance and ledger stay accurate. Business owners, admins, and office assistants can record payments and charge saved cards. Only business owners and admins can delete a manually recorded payment later.
 
 1. Open **Invoices** and select an unpaid or partially paid invoice.
-2. Select **Collect Payment** in the top bar (or scroll down to the **Record Payment** card).
+2. On a sent or partially paid invoice, select **Collect Payment** in the top bar to jump straight to payment recording—or on any saved unpaid invoice, scroll down to the **Record Payment** card.
 3. If you made edits to line items, discounts, or totals, select **Save invoice** first. CleanQuote locks payment collection until unsaved amount changes are saved so you never charge or record the wrong balance.
 
 ## Charge a saved card on file
@@ -17,7 +17,7 @@ Charging a saved card requires an active Stripe connection ([Connect Stripe for 
 
 1. In **Record Payment**, open **Payment Method** and select **Credit/Debit Card**.
 2. Review the **Balance Due**. If credit card surcharging is enabled in **Settings → Payments**, CleanQuote also shows the **Card Surcharge** and **Total Charge**. (Surcharges do not apply when charging a saved bank account.)
-3. Find the client's saved card in the list—or select **Add Payment Method** to save a new card through Stripe first—and select **Charge**.
+3. Find the client's saved card in the list—or select **Add Payment Method** to save a new card through Stripe first—and select the **Charge** button (which charges the full **Balance Due** plus any applicable card surcharge).
 4. If a card surcharge applies, review the **Confirm Card Charge** dialog and select **Charge Card**.
 
 CleanQuote displays a processing overlay while Stripe confirms the charge—keep the tab open until it finishes. If the client's bank requires extra authentication, CleanQuote alerts you that the customer must finish authenticating online.
