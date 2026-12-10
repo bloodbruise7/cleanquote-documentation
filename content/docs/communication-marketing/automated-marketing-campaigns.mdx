@@ -32,7 +32,7 @@ Business owners and staff with the **Marketing** permission can create campaigns
 Two practical setups for cleaning businesses:
 
 - Convert one-time cleans to recurring: trigger **Has a visit completed**, choose **One-time customers only** under **Who gets it**, then send an email 2 days later explaining recurring savings and a short text 7 days later.
-- Win back quiet households: trigger **Joins a selected list**, choose **No visit in 60 days** under **Who gets it** and **Recurring customers** under **Don’t send to**, then send a welcome-back email right away and a second email 10 days later.
+- Win back quiet households: trigger **Joins a selected list**, choose **No visit in 60 days** under **Who gets it** and **Recurring customers** under **Don’t send to (optional)**, then send a welcome-back email right away and a second email 10 days later.
 
 ## Build message steps, timing, and stop conditions
 
@@ -44,7 +44,7 @@ Under **Messages**, build your sequence step by step:
    - **Text**: optionally choose a template under **Start from a saved text** (which copies the wording into the step without altering the saved template) or write up to 1,600 characters with merge fields; `"Reply STOP to opt out."` is appended automatically.
 3. Select **Add message** for up to 20 steps, and use **Move up** or **Remove message** to refine the order.
 4. Expand **More options** to set exit and repeat rules:
-   - **Offer ends (optional)**: stops any unsent messages after that date and time.
+   - **Offer ends** (optional, in your local time zone): stops any unsent messages after that date and time.
    - **Stop when the customer books**: exits the customer from remaining steps once they book a visit.
    - **Stop when the customer replies**: exits remaining steps when CleanQuote captures a reply.
    - **Let a customer start this again later**: allows re-enrollment after **Days before they can start again** (1 to 365 days; defaults to 30 when checked).
