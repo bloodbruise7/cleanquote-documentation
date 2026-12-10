@@ -11,7 +11,7 @@ Use **Reports → Visit Data** (titled **Visit Data Report**) to inspect complet
 2. Filter by location, **Search customers...**, date range (**Last 30 Days** through **Last Year**, **Next 30 Days**, **Next 90 Days**, or **Custom Range**), and **Status** (**Scheduled**, **In Progress**, **Completed**, **Cancelled**, **Unscheduled**).
 3. Review columns including **Job #**, **Customer**, **Date**, **Status**, **Service**, **Type** (recurring or one-off), **Location**, **Est. Time**, **Allowed Time** (estimate plus extra time approved on the visit's sent invoice), **Actual Time**, **Value**, and **Invoiced**.
 4. Check the total rows at the bottom: **Revenue** (completed visits), **Booked** (scheduled visits dated today or later and not completed), and **Cancelled value** (cancelled and skipped visits).
-5. Scroll below the table for **Booked by week** (upcoming **Booked** visits grouped by Monday **Week starting**, showing **Visits**, **Booked value**, and **Unpriced** count) and **Needs attention** (past open visits not marked completed, plus upcoming visits whose job is paused, cancelled, completed, or archived—excluded from **Booked**).
+5. Scroll below the table for **Booked by week** (upcoming **Booked** visits grouped by Monday **Week starting**, showing **Visits**, **Booked value**, and **Unpriced** count) and **Needs attention** (past open visits not marked completed, plus open visits whose job is paused, cancelled, completed, or archived—excluded from all totals).
 6. Use **Columns** to pick visible fields and select **Export CSV** to download all matching rows.
 
 ## Spot open crew hours in Team Capacity & Utilization
@@ -49,7 +49,7 @@ Use **Reports → Expiring Cards** to reach out to recurring and active clients 
 
 1. Open **Reports → Expiring Cards**. This report always covers **All locations**, because saved cards belong to the customer rather than a single branch.
 2. Review the table of cards expiring within the next 60 days plus already-expired cards belonging to customers with active jobs. Columns show **Customer**, **Email**, **Card**, **Expires**, **Days Left**, and **Active Jobs**.
-3. Prioritize rows with a warning icon under **Active Jobs**: CleanQuote flags a customer's default card when it is expiring or expired (non-default cards are labeled **Not default card**). Cards remain usable through the last day of their expiration month.
+3. Prioritize rows with a warning icon under **Active Jobs**: CleanQuote flags a customer's default card with a warning icon under **Active Jobs** when they have at least one active job (non-default cards are labeled **Not default card** under **Days Left**). Cards remain usable through the last day of their expiration month.
 4. Use **Previous** and **Next** to page through larger lists, then contact listed customers to update their card in the Customer Portal or over the phone.
 
 ## Related guides

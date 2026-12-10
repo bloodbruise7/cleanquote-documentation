@@ -20,7 +20,7 @@ If your business has two or more locations assigned to your account, a location 
 
 1. Choose **All Locations** or select a single location from the dropdown on **Reports**.
 2. Open any report card to launch it scoped to that location.
-3. Switch locations again inside individual reports using their **Location** selector without returning to the hub.
+3. Switch locations again inside individual reports using their location selector without returning to the hub.
 
 Two reports always stay business-wide, even when you pick a single location on the hub: **Expiring Cards** (saved cards belong to the customer rather than a location) and **Stripe Payouts** (payouts cover your entire connected Stripe account). When a single location is selected on **Reports**, those two cards are marked **All locations**.
 
@@ -31,7 +31,7 @@ Open **Reports → Business insights** to track how the business is performing a
 1. Set the **Location**, **Reporting date**, **Period** (**Month** or **Year**), and **Comparison** (**Matching elapsed days** or **Full calendar period**).
 2. Review the date-range summary panel below the filters. CleanQuote uses complete days through yesterday in your business calendar; on the first day of a month or year, the report opens on the period that just ended.
 3. Check the **Money** section for **Revenue**, **Collected**, **Booked** (next 30 days), **Expenses**, and **Money owed** (current open and overdue balances across all dates). Business owners also see **Profit** (pulled from **Job Profitability**).
-4. Review **Needs attention** when shown. Items appear only when counts are greater than zero—such as overdue invoices, unbilled completed visits, failed or processing payments, active customers with cards expiring within 60 days, cancelled or skipped visits, or quotes with no reply for 7 days or more.
+4. Review **Needs attention** when shown. Items appear only when counts are greater than zero—such as overdue invoices, unbilled completed visits, failed or processing payments, active-job customers with a default card expired or expiring within 60 days, cancelled or skipped visits (owners only), or quotes with no reply for 7 days or more.
 5. Check **Customers and work** for **Completed visits**, **Average visit value**, **Quote conversion**, **New customers**, **New leads**, **Recurring-customer retention**, **Active recurring customers**, and **Monthly recurring value**. Owners also see **Team booked hours** for the next 14 days.
 6. Scroll to **12-month trend** for monthly USD revenue and collected payments, and **Compare locations** (when you have more than one location) to view each branch side by side for the same period. A customer can belong to more than one location, so location customer counts do not always add up to the business total.
 
@@ -41,12 +41,12 @@ Select **Comparisons and definition** on any metric card to view the **Same peri
 
 Most reports include an **Export CSV** button that exports all rows matching your current filters and date range (and on reports with a **Columns** button, the visible columns). Reports built on the suite table layout also let you filter by column values, search, choose a **Group summary**, and expand individual rows with **View** to open linked customer, invoice, quote, or job records.
 
-By default, business owners can view all reports, cleaning staff cannot be granted report access, and office assistants start with report access off. To grant an office assistant access:
+By default, business owners can view all reports, office assistants start with report access off, and cleaning staff cannot be granted **Reports access**. Standard reports and **Business insights** use two separate switches under **Settings → Team Members**:
 
 1. Open **Settings → Team Members** as the business owner.
-2. Find the office assistant under **Active Team Members**.
-3. Turn on **Reports access** so they can open **Reports** and view every report, including financial, payroll cost, and pay-rate figures. Summary reports cover all locations, while list reports stay limited to their assigned locations. Ask them to reload CleanQuote to see the change.
-4. Under **Marketing & growth access**, turn on **Financial reports** if you also want them to view money figures in **Business insights**. Owner-only links on **Business insights** (such as **Profit**, **Team booked hours**, and **Open report** / **Review** shortcuts) remain limited to business owners.
+2. Find the team member under **Active Team Members**.
+3. For an office assistant, turn on **Reports access** so they can open **Reports** and view every Financial, Customers, and Operations report, including financial, payroll cost, and pay-rate figures. Summary reports cover all locations, while list reports stay limited to their assigned locations. Ask them to reload CleanQuote to see the change.
+4. Under **Marketing & growth access**, turn on **Financial reports** if you want a staff member to open **Business insights** (off by default; without it, **Business insights** does not appear on **Reports**). To let them export CSV files from **Business insights**, turn on **Marketing** under **Marketing & growth access** as well. Owner-only cards and shortcuts on **Business insights**—**Profit**, **Team booked hours**, cancelled or skipped visit alerts in **Needs attention**, and **Open report** / **Review** links—remain limited to business owners.
 
 ## Related guides
 

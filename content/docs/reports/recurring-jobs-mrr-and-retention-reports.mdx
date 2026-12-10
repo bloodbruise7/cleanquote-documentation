@@ -21,7 +21,7 @@ Use **Reports → Recurring Jobs** (titled **Recurring Jobs Report**) to see the
 
 Scroll below the **Recurring revenue** section to filter the jobs table:
 
-1. Search with **Search customers...**, choose a **Visit dates** range (**All Dates**, **Last 30 Days**, **This Month**, **Last Month**, **Last 90 Days**, **This Year**, **Last Year**, or **Custom Range**), and open **Status** (**Active**, **Paused**, **Completed**, **Cancelled**). By default, the report opens on **Active** jobs across **All Dates**. Setting a date range narrows the list to jobs that have a scheduled, in-progress, or completed visit in that range rather than when the job started.
+1. Search with **Search customers...**, choose a visit date range (**All Dates**, **Last 30 Days**, **This Month**, **Last Month**, **Last 90 Days**, **This Year**, **Last Year**, or **Custom Range**), and open **Status** (**Active**, **Paused**, **Completed**, **Cancelled**). By default, the report opens on **Active** jobs across **All Dates**. Setting a date range narrows the list to jobs that have a scheduled, in-progress, or completed visit in that range rather than when the job started.
 2. Review columns including **Job #**, **Customer**, **Start date**, **End date** (shows **Ongoing** when open-ended), **Service**, **Frequency**, **Status**, **Next visit**, **Last completed visit**, **Price per visit**, and **Monthly value**.
 3. Use **Columns** to customize visible fields and select **Export CSV** to download all matching rows.
 
@@ -38,10 +38,11 @@ Use **Reports → Recurring Customer Retention** to measure how many recurring c
    - **Reactivated**: a paused recurring customer returned to active status.
    - **Paused**: the customer has no active recurring job left, only a paused one (with **Days paused** tracked until they reactivate, close, or today).
    - **Lost**: no active or paused recurring job remains (ended, cancelled, archived, deleted, changed to one-off, or past its recurring end date).
+   - **Value changed**: an active recurring customer's monthly recurring value changed while they remained active (for example, adding or ending an additional recurring job).
    - **No next visit**: an active recurring job today with no upcoming scheduled visit, shown regardless of the selected date range.
 4. Select the **No next visit** quick filter button above the table to isolate every recurring job that needs visits generated or rescheduled, then select **View** on a row to open the **Customer** or **Job**.
 
-**Retention %** equals recurring customers active at the start of the period who are still active at the end, divided by those active at the start. Table filters change the value totals but do not change **Retention %**. If your date range starts before lifecycle history tracking began, starting/ending counts and **Retention %** are shown as unavailable; expand **Report coverage and calculation notes** for the exact history start date.
+**Retention %** equals recurring customers active at the start of the period who are still active at the end, divided by those active at the start. Table filters change the value totals but do not change **Retention %**. If your date range starts before lifecycle history tracking began (or after today), starting/ending counts, **Retention %**, and the period value totals are shown as unavailable; expand **Report coverage and calculation notes** for the exact history start date.
 
 ## Compare recurring work against One-Off Jobs
 
