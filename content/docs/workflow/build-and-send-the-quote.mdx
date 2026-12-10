@@ -1,0 +1,52 @@
+---
+title: "Step 3: Build and send the quote"
+description: "Customize quote line items, service times, optional choices, and deposits, then send by email or text and track follow-ups."
+---
+
+## Review and customize the draft quote
+
+After you select **Save Quote** in the calculator — or start a custom quote from a client profile using **New → New Quote** — CleanQuote opens the quote editor. Owners and office assistants can edit any draft or unapproved quote here before sending it to the customer.
+
+1. Review each line item's service name, description, and price. Drag the handle on desktop to reorder items the way you want the customer to read them.
+2. Check **Estimated Time for Service** on every service item. CleanQuote requires a positive time (up to 384 hours) on every service line item because the schedule later divides total labor hours across the assigned crew to calculate visit duration.
+3. Select **+ New Line Item** to add a custom service or fee. If a line item is a fee, product, or discount rather than hands-on cleaning time, check **This line item is not a service** so it does not add hours to the calendar.
+4. To offer add-ons or side-by-side frequency options (such as weekly versus bi-weekly), mark items as optional. Check **Require Customer Selection** on items in a choice group when the customer must pick at least one option before approving (if only one item is marked that way, CleanQuote displays it as included rather than a choice).
+5. Optionally apply a **Discount** (dollar amount or percentage).
+
+## Require a deposit (optional)
+
+If Stripe is connected and active under **Settings → Payments**, you can require upfront payment on a quote:
+
+1. Toggle **Require a Deposit** on.
+2. Choose **Deposit type**: **Fixed ($)** or **Percentage (%)**.
+3. Enter **Deposit amount ($)** or **Deposit percentage (%)** and check the calculated **Deposit due at approval**.
+
+Any deposit collected online or over the phone applies automatically as a credit on the customer's invoice later. You can also set a business-wide default for new quotes under **Settings → Business Profile**.
+
+## Preview and send the quote
+
+Before sending, select **More Actions → Preview as Client** (available once the quote is saved) to see the exact branded page your customer will open.
+
+1. Select **Save** to keep the quote as a draft, or select **Save & Send** to open **Save & Send Quote**.
+2. Choose **Save & Send Email** or **Save & Send SMS**:
+   - **Confirm Email Message**: Under **Send To (Select one or more)**, choose which saved client email addresses should receive the quote, review or edit **Email Message**, and select **Save & Send Email**.
+   - **Confirm SMS Message**: Under **Send To (Select one or more)**, choose the phone recipients, check **Text Preview** (CleanQuote appends the quote link and compliance footer automatically), and select **Save & Send SMS**. Customizing SMS body text requires an active Communications Hub with approved A2P 10DLC registration.
+3. Delivery status lines appear directly below the quote header so you can confirm the message went through.
+
+## What the customer sees and how follow-ups work
+
+Your customer receives an email or text with a direct link to their quote — no account or password required. They can inspect line items, pick optional services, review terms, draw a signature if required, pay a deposit, and approve or select **Request Changes**.
+
+Sending a quote moves the client's **Pipeline** opportunity to **Quote Sent**. Because many residential leads go quiet before deciding, combine three tools so estimates do not slip through the cracks:
+
+- **Home → Needs Attention**: Surfaces quotes awaiting response or review each day.
+- **Quotes** (sidebar): Filter quotes by status (draft, sent, viewed, approved, booked, declined) and open any quote to re-send or follow up.
+- **Settings → Automations**: Turn on **Quote follow-up reminder** to create a follow-up task after a set number of days with no response (default 5 days, configurable from 1 to 60 days), and add automated stage-based email or SMS follow-ups for leads sitting in **Quote Sent**.
+
+## Related guides
+
+- [Edit quote line items, custom add-ons, and optional choices](/docs/quotes/edit-quote-line-items-and-options)
+- [Send quotes by email or text and track quote status](/docs/quotes/send-and-track-quotes)
+- [Collect a quote deposit online or over the phone](/docs/quotes/collect-quote-deposits)
+- [Build automated follow-ups, visit reminders, and stage rules](/docs/communication-marketing/set-up-automated-followups-and-reminders)
+- [Step 4: Turn an approved quote into a job with visits](/docs/workflow/turn-an-approved-quote-into-a-job)
