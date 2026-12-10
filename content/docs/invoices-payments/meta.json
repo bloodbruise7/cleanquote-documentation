@@ -1,0 +1,16 @@
+{
+  "title": "Invoices and payments",
+  "pages": [
+    "create-and-send-invoices",
+    "how-customers-pay-invoices-online",
+    "charge-card-on-file-and-record-payments",
+    "save-and-manage-client-payment-methods",
+    "monthly-invoicing-for-recurring-jobs",
+    "automate-late-payment-reminders",
+    "prepaid-balances-and-transaction-history",
+    "configure-credit-card-surcharging",
+    "track-stripe-payouts-and-instant-payouts",
+    "handle-payment-disputes-and-chargebacks",
+    "export-data-for-quickbooks"
+  ]
+}
