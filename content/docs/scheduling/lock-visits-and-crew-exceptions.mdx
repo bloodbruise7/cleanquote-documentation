@@ -1,0 +1,56 @@
+---
+title: Lock a visit time or change the crew for one visit
+description: Lock an individual visit so the Schedule Organizer and edits cannot move it, or assign an exact one-visit crew exception without changing the recurring team.
+---
+
+## Lock an individual visit
+
+Sometimes a client needs a fixed appointment time that the Schedule Organizer must not shift, or one cleaner on a two-person crew is out sick and you need a different crew for just this week's visit. CleanQuote handles both at the single-visit level without changing the rest of a recurring job. Owners and office assistants can lock visits and create crew exceptions; cleaning staff cannot.
+
+Locking protects one visit's date, time, crew, and details until you unlock it. A locked visit cannot be dragged on the **Schedule** calendar, moved by the Schedule Organizer, overwritten by **Edit Schedule**, or deleted. Cleaners can still run visit timers, fill out checklists, add work notes, and complete the visit.
+
+You can lock a visit from two places:
+
+- **From the Schedule calendar:** Click the visit card to open it and select the padlock button (**Lock visit**) in the top-right header. Save or cancel any unsaved edits first.
+- **From the job page:** Open the job, select **Edit Visit** on the visit under **Scheduled Visits**, and select **Lock visit** in the **Lock this visit** box at the top of the dialog.
+
+Locked visits show a padlock icon on the **Schedule** calendar (for owners and office staff) and a **Locked** badge under **Scheduled Visits**.
+
+## Unlock a visit and review changes
+
+Because team membership or schedules may have changed while a visit was locked, unlocking walks you through a quick review before allowing changes again:
+
+1. Open the locked visit and select **Unlock visit** (from the visit header on **Schedule** or inside **Edit Visit** on the job page).
+2. In **Unlock this visit?**, compare **Locked crew** against **Current crew** and check the **Visit end** change.
+3. Note how the crew will behave once unlocked: if the visit has an approved one-visit crew exception, that exact crew stays fixed; otherwise, the visit follows its current team membership again so future team updates apply to it.
+4. If CleanQuote flags any **Scheduling conflicts**, review them and check **I have reviewed these scheduling conflicts.**.
+5. Select **Unlock with this crew**.
+
+## Change the crew for one visit only
+
+When a job is assigned to a cleaning team, selecting or removing a team normally changes the whole team on the visit. If you only need to adjust who shows up for one specific visit—such as sending one member of a two-person team or swapping in a different cleaner—create a one-visit crew exception:
+
+1. Open the visit from **Schedule** (select **Edit**) or from the job's **Scheduled Visits** list (select **Edit Visit**). Make sure the visit is unlocked.
+2. Under **Assigned to**, uncheck a member of the assigned team (or adjust the people on an existing exact crew).
+3. CleanQuote opens the crew-change confirmation dialog showing:
+   - **Only these people will work this visit** — the exact individuals who will be assigned.
+   - **Calculated length** — how the visit's calculated duration changes (in minutes) with the new crew size. For example, dropping from two cleaners to one cleaner increases the calculated visit length automatically.
+   - Confirmation that the parent job and later visits keep their full team assignment.
+4. Enter a **Reason (optional)** if you want to note why the crew changed.
+5. Select **Use this crew for this visit**, then select **Save Changes** (on **Schedule**) or **Update Visit** (on the job page) to commit the exception and any other visit edits together.
+
+Note that if a visit has already started or has protected saved records, editing its crew updates the individual people on that visit directly without opening the crew-exception dialog.
+
+## How a crew exception affects scheduling and duration
+
+- **Automatic end time:** When the crew size changes, CleanQuote recalculates the visit's end time automatically unless you manually typed a custom end time. Select **Reset to auto-calculated** if you want to restore the calculated end time.
+- **Schedule Organizer:** The Schedule Organizer keeps an exception visit's exact crew. If that exact crew cannot fit the visit, the organizer flags it for you to resolve manually rather than swapping in someone else.
+- **Smart Schedule:** If an exception visit is unscheduled, **Find Best Slot** only accepts slots for that exact crew unless you clear the exception first.
+- **Return to the normal team:** Open the visit for editing, look under **Exact crew for this visit**, and select **Use the full assignment for this visit**, then save.
+
+## Related guides
+
+- [Reschedule, skip, or cancel a single visit](/docs/scheduling/reschedule-skip-or-cancel-visit)
+- [Optimize routes and assignments with the Schedule Organizer](/docs/scheduling/run-schedule-organizer-and-routing)
+- [Create cleaning teams and assign crews to jobs](/docs/team-and-payroll/create-and-assign-cleaning-teams)
+- [View, filter, and drag visits on the Schedule calendar](/docs/scheduling/navigate-the-schedule-calendar)
