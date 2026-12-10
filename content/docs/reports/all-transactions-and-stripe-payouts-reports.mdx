@@ -1,0 +1,60 @@
+---
+title: Reconcile payments, refunds, and payouts in financial reports
+description: Use All Transactions and Stripe Payouts to reconcile customer payments, refunds, processing fees, expenses, payroll, and bank transfers.
+---
+
+## Review customer payments and money out in All Transactions
+
+Use **Reports → All Transactions** when you want one dated ledger of customer collections alongside refunds, chargebacks, fees, payouts, expenses, paid payroll periods, and CleanQuote subscription payments.
+
+1. Open **Reports → All Transactions**.
+2. Choose a **Date preset** (**Last 30 days**, **Last 90 days**, **This month**, **Last month**, or **Next 30 days**) or enter a **Start date** and **End date** (up to 367 days).
+3. If you have multiple locations, choose **All Locations** or a single location from **Location**.
+4. Review the summary tiles at the top of the page:
+   - **Payments received**: settled customer payments, deposits, and prepayments.
+   - **Refunds & chargebacks**: settled refunds and chargebacks (dispute wins reverse the chargeback).
+   - **Collected**: **Payments received** minus **Refunds & chargebacks**.
+   - **Processing (not yet collected)**: bank (ACH) payments that have not settled yet. They can still fail, so they are never counted in **Collected** until they settle.
+   - **Recorded expenses**, **Stripe fees**, **CleanQuote payment fee**, **Payroll marked paid**, **Payouts to bank**, and **CleanQuote subscription**.
+
+Use **Search**, column filter dropdowns, or **Group summary** to narrow the ledger, or select **Failed payments** to jump straight to failed payment rows. Select **View** on any row to open its linked **Customer**, **Invoice**, **Quote**, **Job**, **Expenses**, or **Payroll** page.
+
+## Understand location scope and accounting caveats
+
+Expand **Report coverage and calculation notes** at the top of **All Transactions** whenever totals look different from your bank statement:
+
+- Payroll periods, CleanQuote subscription payments, Stripe payouts, and unallocated expenses or payments are business-wide. When you filter to a single location, **Payroll marked paid**, **Payouts to bank**, and **CleanQuote subscription** are unavailable rather than shown as zero. Choose **All Locations** to see every recorded transaction.
+- Stripe payments are dated when Stripe recorded them, so a bank payment appears on the day it started rather than the day it settled.
+- Applying prepaid balance or referral service credit to an invoice appears in **All Transactions** as a $0 non-cash activity row so you can audit it without double-counting cash collected.
+- Recorded expenses and payroll are separate from Stripe processor movements and may overlap with the same underlying cost. The summary tiles are category totals, not a bank balance or consolidated cash-flow statement.
+- If a paid payroll period included team members with paid hours but no hourly rate, their pay was frozen at $0, and CleanQuote displays a warning that **Payroll marked paid** is understated.
+- If Stripe is not connected, **Stripe fees**, **CleanQuote payment fee**, and **Payouts to bank** are unavailable, and cumulative refunds or open disputes without Stripe's dated ledger make refund and **Collected** totals unavailable.
+
+## Match bank deposits in Stripe Payouts
+
+Use **Reports → Stripe Payouts** to reconcile deposits hitting your bank account against the underlying Stripe charges, refunds, disputes, and fees. You must have Stripe connected under **Settings → Payments** to view payout data.
+
+1. Open **Reports → Stripe Payouts**. Payouts are always business-wide across all locations.
+2. Choose a date range. Payouts are listed by **Expected arrival** in your business calendar.
+3. Check the summary tiles for **Paid out**, **Payouts pending / in transit**, and **Processing fees** (combining Stripe's processing fees and CleanQuote's payment fee for automatic payouts that are paid, pending, or in transit).
+4. Review columns for **Expected arrival**, **Created**, **Payout**, **Type** (**Automatic** or **Manual**), **Method**, **Status**, **Paid to**, **Failure reason**, **Currency**, **Amount**, and **Processing fees**.
+5. Select **View** on any payout row to open its payout detail view and see the constituent transactions Stripe included in that payout, along with **Gross activity**, **Processing fees**, **Net activity**, and the **Reconciliation difference** (for reconciled automatic payouts). Select **Back to payouts** to return to the payout list.
+
+Keep a few payout rules in mind when reconciling:
+
+- Payout totals are not the same as **Collected**: payouts transfer net money from your Stripe balance to your bank after processing fees, refunds, and disputes, and follow bank arrival dates.
+- Stripe does not provide a constituent-transaction breakdown for manual or instant payouts, so their **Processing fees** show as **Unavailable** and are excluded from the fee total.
+- CleanQuote itemizes processing fees for up to 100 automatic payouts at a time. If your range exceeds that limit, choose a shorter date range so fee totals can load.
+- To check your current Stripe balance and customer payments still processing, select **Open Settings → Payments** near the top of the report.
+
+## Export filtered rows for monthly bookkeeping
+
+Select **Export CSV** on either **All Transactions** or **Stripe Payouts** to download all rows matching your current date range, search, and filters. If you import bookkeeping data into QuickBooks Online, you can also download dedicated QuickBooks-ready CSV files from **Settings → Accounting export**.
+
+## Related guides
+
+- [Monitor Stripe payouts and request instant payouts](/docs/invoices-payments/track-stripe-payouts-and-instant-payouts)
+- [Connect Stripe for card and bank payments](/docs/connect-stripe)
+- [Export invoices, customers, payments, and expenses for QuickBooks](/docs/invoices-payments/export-data-for-quickbooks)
+- [Find unpaid balances and completed visits that still need invoices](/docs/reports/receivables-unbilled-and-invoice-reports)
+- [Use Business Insights and filter reports by location](/docs/reports/business-insights-and-reports-hub)

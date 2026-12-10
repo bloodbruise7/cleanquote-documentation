@@ -1,0 +1,61 @@
+---
+title: Track quote conversion, lead sources, and customer lifetime value
+description: Measure quote win rates in Quotes, compare channel ROI in Lead Source Performance, rank top clients in Customer LTV, and monitor Pipeline & Conversion.
+---
+
+## Review conversion rates and values in the Quotes report
+
+Use **Reports → Quotes** (titled **Quote Report**) to track how effectively sent quotes turn into booked work and how much pipeline value sits in won, open, and lost quotes.
+
+1. Open **Reports → Quotes**.
+2. Filter by location, **Search customers...**, date range (**Last 30 Days** through **Custom Range**), **Status**, quote type (**All Types**, **One-Off**, or **Recurring**), and **Salesperson**.
+3. Review the conversion cards at the top:
+   - **Overall Conversion**: with **All Types** selected, counts distinct customers with a quote first sent (or a direct booking) in the period who approved or booked. Selecting **One-Off** or **Recurring** switches this card to quote counts.
+   - **One-Off Conversion** and **Recurring Conversion**: share of quotes first sent in the period (archived included) that are now approved or booked.
+4. Review the value cards underneath: **Won Value** (approved, booked, or verbally approved), **Open Value** (sent, viewed, or changes requested), and **Lost Value** (declined, expired, or archived without being won).
+5. Inspect the table of quotes created in the period (**Quote #**, **Customer**, **Email**, **Phone**, **Created**, **Type**, **Status**, **Sent By**, **Value**), customize fields with **Columns**, and select **Export CSV**.
+
+Conversion and value cards use location, type, and salesperson filters, not status or customer search. Resending an older quote never moves it into a later conversion period—quotes stay in the cohort of the date they were first sent.
+
+## Compare channels and ad spend in Lead Source Performance
+
+Use **Reports → Lead Source Performance** to see which marketing channels bring in leads that actually become paying and recurring customers, and what each new customer costs.
+
+1. Open **Reports → Lead Source Performance**, pick a **Date preset** or **Start date** and **End date**, and select a **Location** if needed.
+2. Check the summary tiles (**Leads**, **Paying customers**, **Paid recurring customers**) and the channel table: **Lead source**, **Leads**, **Quotes sent**, **Quote conversion %**, **Paying customers**, **Paid recurring customers**, **Leads who paid %**, **Revenue (USD)**, **Collected (USD)**, **Processing, not collected (USD)**, **Entered spend (USD)**, **Cost / paying customer**, and **Cost / paid recurring customer**.
+3. To track acquisition cost, expand **Advertising spend** above the table:
+   - Enter the **Source** name (matching your lead source), **Month**, **Amount (USD)**, and **Location** (**Business-wide** or a specific branch), then select **Save spend**.
+   - Select **New entry** to log another source or click an existing spend chip to edit it. Enter `0` explicitly for a source that had no spend in a month.
+4. Select **View** on the referral row to open the **Customer Referrals report**, or select **Export CSV** to export the channel table.
+
+Keep two important rules in mind for **Lead Source Performance**:
+
+- **Entered spend (USD)**, **Cost / paying customer**, and **Cost / paid recurring customer** calculate only when your date range covers whole calendar months (such as **Last month**, or starting on the 1st and ending on the last day of a month) and has a spend entry for every month in that range. Entering spend here does not create an expense or payment, and business-wide spend is not split across single-location views.
+- Customer profiles created during the selected dates count as leads (including archived profiles), while customers imported from another system and your own onboarding profile are excluded.
+
+## Rank your highest-value clients in Customer LTV
+
+Use **Reports → Customer LTV** to measure lifetime settled collections per customer and compare one-off clients against recurring clients.
+
+1. Open **Reports → Customer LTV**.
+2. Check the comparison cards at the top (reflecting your selected location or all visible locations before list filters):
+   - **One-off only · average collected**: average lifetime collections for customers whose completed work is one-off only (including repeat one-offs).
+   - **Recurring · average collected**: average lifetime collections across current and former recurring customers.
+   - **Estimated recurring LTV in one year**: projected average lifetime payments per recurring customer one year from now based on the last six full months of retention and new recurring signups (when enough history exists; expand **How we estimated this** for the details).
+3. Filter the customer list by cohort (**All customers**, **Ever paid**, **Ever recurring**, or **One-off only**), location, **Search customers...**, **Customer since** date range (**All Time** through **Custom Range**), and status (**All Statuses**, **Active**, **Inactive**, **Lead**, **Archived**).
+4. Review the filtered summary tiles (**Average collected per customer**, **Median collected per customer**, **Share from top 10 customers**) and the customer table (**Customer**, **Email**, **Phone**, **Status**, **Customer Since**, **Completed Visits**, **Last Completed Visit**, **Invoices**, **Lifetime Collected**, **Processing**).
+5. Use **Columns** to customize columns, paginate with **Previous page** / **Next page**, and select **Export CSV** to download all matching rows.
+
+**Lifetime Collected** totals settled customer payments after refunds and chargebacks, while **Processing** shows bank payments not yet settled.
+
+## Monitor win rates at a glance on Home
+
+On **Home**, the **Pipeline & Conversion** card gives owners and office staff a quick pulse check without opening **Reports**. Toggle between 7-day and 30-day windows to check **Conversion**, **Decline**, and **Recurring** rates, scan the current **Pipeline Funnel · current** (**New Leads**, **Quote Sent**, **Approved**, **Booked**, **Recurring**), and expand **Decline reasons** (**Cost**, **Value**, **Cheaper**, **Other**) to see why lost quotes did not close.
+
+## Related guides
+
+- [Send quotes by email or text and track quote status](/docs/quotes/send-and-track-quotes)
+- [Track leads and opportunities in the sales pipeline](/docs/clients/track-leads-in-sales-pipeline)
+- [Launch a customer referral program and track rewards](/docs/communication-marketing/run-customer-referral-program)
+- [Track recurring revenue (MRR/ARR) and customer retention](/docs/reports/recurring-jobs-mrr-and-retention-reports)
+- [Use the Home dashboard to run your day](/docs/getting-started/home-dashboard-overview)

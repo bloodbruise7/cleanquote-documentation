@@ -1,0 +1,13 @@
+{
+  "title": "Reports and insights",
+  "pages": [
+    "business-insights-and-reports-hub",
+    "all-transactions-and-stripe-payouts-reports",
+    "receivables-unbilled-and-invoice-reports",
+    "recurring-jobs-mrr-and-retention-reports",
+    "cleaner-performance-and-service-quality-reports",
+    "job-profitability-and-expenses-reports",
+    "quotes-lead-sources-and-customer-ltv-reports",
+    "visit-data-capacity-cancellations-and-expiring-cards"
+  ]
+}

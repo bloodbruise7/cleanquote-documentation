@@ -1,0 +1,59 @@
+---
+title: Analyze job profitability and business expenses
+description: Measure visit margin after labor and job expenses in Job Profitability, and track category spend, receipts, and reimbursements in Expenses.
+---
+
+## Measure visit contribution in Job Profitability
+
+Use **Reports → Job Profitability** to see which completed cleanings and cleaners produce healthy margins after cleaner labor and job-linked expenses.
+
+1. Open **Reports → Job Profitability**.
+2. Select a **Date preset** or enter a **Start date** and **End date** (up to 367 days), and choose a **Location** if you have multiple branches.
+3. Review the six summary cards at the top. Each card states how many visits it covers so you never compare incomplete figures by mistake:
+   - **Revenue**: total revenue across all completed visits whose service date falls in the period (using what each visit's own sent invoice billed before tax and card surcharge, after invoice discounts, or the visit price if no sent invoice exists; tips are excluded).
+   - **Labor cost**: total recorded visit labor cost on visits with complete costs.
+   - **Allocated job expenses**: job-linked expenses allocated to visits with complete costs.
+   - **Contribution**: **Revenue with complete costs** minus **Labor cost** and **Allocated job expenses**.
+   - **Revenue with complete costs**: revenue specifically on visits where every cost input is present.
+   - **Margin %**: **Contribution** divided by **Revenue with complete costs**.
+4. Review the **By cleaner** table below the filters for each cleaner's **Visits**, **Hours recorded**, **Visits with complete costs**, **Labor cost**, **Revenue per labor hour**, and **Margin %**. This table updates whenever you search or filter the report.
+5. Inspect individual visits in the main table (**Service date**, **Customer**, **Location**, **Service**, **Revenue**, **Labor hours**, **Labor cost**, **Allocated expenses**, **Contribution**, **Margin %**, and **Data quality**). Select **View** on any row to jump to the customer or job, use **Group summary** to compare by service or customer, or select **Export CSV**.
+
+## Fix missing cost data and interpret margins
+
+A visit counts toward **Labor cost**, **Contribution**, and **Margin %** only when all cost inputs are complete. If a visit is missing data, its **Data quality** column tells you why so you can fix it:
+
+- **Missing recorded labor**: nobody logged visit timer or visit-linked timesheet time on the visit. General timesheet hours not linked to a visit are not counted in **Job Profitability**.
+- **Missing pay rate**: at least one worker timed on the visit had no hourly pay rate effective on that service date. Business owners can add pay rates under **Settings → Team Members**.
+- **Timer still running**: a visit timer is still active, so labor cost is withheld until it stops.
+- **Missing visit price**: the visit has no price and no sent invoice amount.
+
+Keep two accounting notes in mind when reading **Job Profitability**:
+
+- **Contribution** is before overhead, employer taxes, benefits, and payment processing fees—it deducts only direct visit labor and allocated job expenses.
+- When you link an expense to a job, CleanQuote divides it equally across all completed visits on that job (all time), so a recurring job's per-visit **Allocated expenses** can decrease as more visits complete.
+
+## Review spending by category and receipts in Expenses
+
+Use **Reports → Expenses** (titled **Expense Report**) to monitor company spending, compare expenses against revenue, check unpaid staff reimbursements, and export receipt-backed records.
+
+1. Open **Reports → Expenses**.
+2. Set **Start date**, **End date**, **Category** (**All categories** or a specific category), and your location if you run multiple branches.
+3. Check the category KPI cards at the top: **Total** (count and spend) followed by one card per category showing category spend and its percentage of **Revenue**.
+4. Review the breakdown panels:
+   - **Expenses compared with Revenue**: shows **Revenue** (completed visits scheduled in the date range before tax, tips excluded) and **Expenses as % of Revenue**.
+   - **Job-linked and overhead**: compares **Linked to a job** expenses against **Overhead, no job** expenses.
+   - **By month**: shows **Previous period** spend, total **Change**, and a monthly breakdown (**Month**, **Expenses**, and **Change vs previous month**).
+   - **Reimbursements owed to staff**: lists every unpaid reimbursable expense from any date (at the selected location), grouped by team member with **Total owed**.
+5. Scroll to the expense list (**Date**, **Name**, **Category**, **Amount**, **Job**, **Receipt**) to inspect individual entries. Reimbursable expenses show **Owed to** or **Paid back** with the reimbursement date. Select **View receipt** (or the receipt icon on desktop) to open an attached receipt.
+6. Select **Export CSV** to download all matching expenses, including category, linked job, description, receipt indicator, and reimbursement fields.
+
+When viewing a single location, **Expense Report** includes expenses linked to a job at that location and expenses filed directly under that location. Expenses with no job and no location appear only under **All Locations**.
+
+## Related guides
+
+- [Track business expenses, categories, and staff reimbursements](/docs/team-and-payroll/manage-business-expenses-and-reimbursements)
+- [Set and update employee hourly pay rates](/docs/team-and-payroll/set-team-pay-rates)
+- [Review, edit, and audit team timesheets](/docs/team-and-payroll/review-and-edit-team-timesheets)
+- [Configuring Residential House Cleaning Rates (Initial, Recurring, Deep & Move-Out)](/docs/residential-cleaning-rates)
+- [Measure cleaner ratings, efficiency, and recleans](/docs/reports/cleaner-performance-and-service-quality-reports)
