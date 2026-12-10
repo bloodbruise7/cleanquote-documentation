@@ -1,0 +1,43 @@
+---
+title: Find and merge duplicate client records
+description: Scan for duplicate client profiles, choose which record and contact details to keep, skip separate households, and safely combine history.
+---
+
+## Run a duplicate client scan
+
+Duplicate client records can happen when a customer submits a website quote under a second email address or is entered twice by hand. Merging duplicates combines their quotes, jobs, invoices, addresses, notes, and referral history into a single profile. Only business owners and admins can run duplicate scans and merge clients.
+
+1. Open **Clients** and select **Find duplicates**.
+2. CleanQuote scans every client in your business—including archived clients—and displays the total clients scanned and the number of possible duplicate pairs found.
+3. Review each pair, which shows both clients' names, primary email, primary phone, whether either record is archived, why they matched, and a confidence label:
+   - **Strong match** or **Likely match** — shared contact details strongly point to the same customer.
+   - **Needs closer review** — matching names alone require careful verification so you do not combine separate households.
+4. Use **Previous** and **Next** to page through results (25 pairs per page), or select **Scan again** to refresh the scan.
+
+## Skip pairs that belong to separate households
+
+If two records share a name or phone number but belong to different households, select **Keep separate** on the pair (or inside the merge review screen). Keeping a pair separate hides it for your current review session; selecting **Scan again** displays skipped pairs again if you want to recheck them later.
+
+## Review the merge recommendation and resolve differences
+
+1. On a duplicate pair, select **Review recommendation** to open **Review client merge**.
+2. Check which record CleanQuote recommends under **Keep** and which record appears under **Merge in**, along with the reason for the recommendation. If you want to keep the other profile instead, select **Keep the other client instead**.
+3. Read any highlighted blockers near the top. If a blocker is listed, **Merge clients** stays disabled until that issue is resolved.
+4. Under **Choose details where they differ**, use each dropdown to pick **Keep** or **Use other** for every conflicting field.
+5. Verify the **Combined contact** summary, which shows the resulting display name, primary email and phone, **Additional emails**, **Additional phones**, saved address count, **Tags**, **Primary-phone SMS consent** status, and **Automated messages** opt-out status.
+6. Check **Records moving to the kept client** and any listed warnings to see every quote, job, invoice, and related record transferring to the surviving client.
+7. If either client has referral activity, review **Referral history retained**. Sharing aliases, pending invitations, service evidence, and reward receipts follow the surviving identity; any referral conflicts must be resolved before merging.
+
+## Confirm the merge
+
+1. Check **I reviewed these clients and confirm they are the same customer. Merge them and remove the duplicate.**
+2. Select **Merge clients** (or **Refresh preview** first if either profile may have changed while you were reviewing).
+
+CleanQuote combines the records into the kept client and permanently removes the duplicate profile. If a network interruption leaves a merge unconfirmed, keep the dialog open and select **Retry this merge** so CleanQuote safely checks and completes the original merge request.
+
+## Related guides
+
+- [Add, search, and manage client profiles](/docs/clients/add-and-manage-clients)
+- [Add and edit multiple service properties for a client](/docs/clients/manage-multiple-client-properties)
+- [Organize clients with additional contacts, tags, and notes](/docs/clients/client-contacts-tags-and-notes)
+- [Import customers from Jobber or a CSV](/docs/import-customers)

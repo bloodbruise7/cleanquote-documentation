@@ -1,0 +1,14 @@
+{
+  "title": "Clients and leads",
+  "pages": [
+    "add-and-manage-clients",
+    "manage-multiple-client-properties",
+    "track-leads-in-sales-pipeline",
+    "set-client-scheduling-preferences",
+    "client-portal-setup-and-experience",
+    "customer-portal-reschedule-cancel",
+    "merge-duplicate-clients",
+    "client-contacts-tags-and-notes",
+    "client-communication-preferences-and-dnd"
+  ]
+}
