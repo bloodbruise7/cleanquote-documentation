@@ -1,0 +1,60 @@
+---
+title: Every automation in Settings → Automations, explained
+description: Understand every built-in switch, template, trigger, channel, send window, and stop condition in Settings → Automations, and which rules to enable first.
+---
+
+## What lives in Settings → Automations
+
+**Settings → Automations** is where business owners control routine follow-ups, reminders, and draft-invoice creation that run automatically in the background. Only business owners can open this tab.
+
+The page is arranged in four sections:
+
+- Top workflow switches:
+  - **Message automations**: the master switch for all message rules. Turning it off pauses every rule while keeping each rule's settings intact.
+  - **Quote follow-up reminder**: creates an internal Task when a sent quote receives no response for your chosen number of days (1 to 60 days; default 5; starts off).
+  - **Auto-invoice completed jobs**: creates an unsent draft invoice when a job completes, or one draft invoice after month end for monthly-invoiced jobs while automations are on. Drafts are never sent automatically (starts off).
+- Referral ask switches: when the Marketing add-on and customer referrals are enabled, rows appear for **Referral ask after a visit rating**, **Referral ask after a set number of visits**, and **Referral ask after a completed visit**, each linked via **Managed in Marketing** to **Marketing → Referrals** (if the referral program itself is turned off, each row notes that nothing is sent). Without Marketing, a single **Referral ask: available with Marketing** row appears instead.
+- **Built-In Templates** and **Your Automations**: CleanQuote seeds seven ready-made rules under **Built-In Templates** (marked **Built-in (cannot delete)**; you can toggle, edit, or restore them with **Reset to platform template**). Custom rules created with **New Automation** appear under **Your Automations**. Your plan supports up to 25 total rules, or up to 50 rules on the **Team Authority** plan.
+- **Delivery review and recovery**: four audit cards at the bottom—**Payment reminders needing review**, **Document emails needing review**, **Scheduled message review**, and **Voicemail history**—so you can review unconfirmed sends or skipped messages without risking duplicates.
+
+## The seven built-in templates and their defaults
+
+Every business starts with seven built-in rules. Only the two visit reminders arrive switched on by default; the other five start off until you enable them:
+
+- **Visit Reminder - Email** (starts on): triggers on **Upcoming Visit (reminder)**, 4 days before the visit, **Email** only, every day from 8:00 AM to 7:00 PM.
+- **Visit Reminder - Text** (starts on): triggers on **Upcoming Visit (reminder)**, 3 days before the visit, **SMS** only, every day from 8:00 AM to 7:00 PM. Even without the Communications Hub, this rule sends on CleanQuote's shared number using CleanQuote's standard wording (you can still adjust its timing or turn it off). Both visit reminders use `{{Arrival Window}}` so customers see their two-hour arrival window rather than an exact minute.
+- **Google Review Request** (starts off): triggers on **Visit Completed**, 2 hours after completion, **Email** by default, Mon–Sat from 9:00 AM to 5:00 PM. Uses the location's **Google review link** first, then your business profile link, enforces a 180-day per-client limit, and leaves **Minimum rating** set to **Off** by default.
+- **Customer Rating Request** (starts off): triggers on **Visit Completed**, immediately (0 days after completion), **SMS** only, every day from 8:00 AM to 8:00 PM. Sends a 1-to-10 rating link (`{{Rating Link}}`).
+- **Late Payment Reminder - 3 Days** (starts off): triggers on **Invoice Overdue**, 3 days past due, **Email**, Mon–Fri from 8:00 AM to 5:00 PM.
+- **Late Payment Reminder - 7 Days** (starts off): triggers on **Invoice Overdue**, 7 days past due, **Both** (SMS and Email), Mon–Fri from 9:00 AM to 5:00 PM.
+- **Late Payment Reminder - 14 Days** (starts off): triggers on **Invoice Overdue**, 14 days past due, **Both** (SMS and Email), Mon–Fri from 9:00 AM to 5:00 PM.
+
+## Triggers, channels, timing, and stop conditions
+
+Every rule combines four controls:
+
+- Triggers: pick a pipeline stage (**New Lead**, **Quote Sent**, **Quote Approved**, **Job Booked**, **Recurring**, **Cancelled**, or **Declined**) or an event (**Visit Completed**, **Upcoming Visit (reminder)**, or **Invoice Overdue**). New rules apply to future events only—customers already in a stage never receive messages retroactively.
+- Channels: **Email** works on every plan. **SMS** and **Both** require an active Communications Hub with approved A2P registration (except the standard-worded **Visit Reminder - Text**; **Upcoming Visit (reminder)** rules are single-channel—**SMS** or **Email**, never **Both**). **Voicemail** works on custom pipeline-stage rules once Communications Hub setup is complete, using an MP3 or WAV file (5–90 seconds, up to 5 MB).
+- Timing and send windows: set **Delay:** in **Minutes**, **Hours**, or **Days** (up to 365 days, 8,760 hours, or 525,600 minutes), choose a send window in half-hour slots from 6:00 AM to 10:30 PM, optionally set **Desired send time (optional):** inside that window (otherwise messages send at window start), and pick allowed days (**Mon**–**Sun**).
+- Stop conditions: pipeline-stage rules stop automatically as soon as the customer moves to another stage; **Invoice Overdue** rules stop as soon as the invoice is paid; **Visit Completed** and **Upcoming Visit (reminder)** rules fire once per visit. Saved customer numbers can receive upcoming visit reminder texts without recorded marketing SMS consent, though opt-outs and **Do Not Disturb** still block sending.
+
+To override rules for one client, adjust **Do Not Disturb**, **Visit reminders**, **Payment reminders**, or **Marketing & automations** under **Communication Preferences** on their client profile, or pause stage automations inside their pipeline opportunity.
+
+## Which automations to turn on first
+
+Most cleaning companies see the best results rolling automations out in four steps:
+
+1. Keep **Visit Reminder - Email** and **Visit Reminder - Text** on so clients catch schedule conflicts early and crews do not arrive at locked doors.
+2. Turn on **Quote follow-up reminder** (for example, at 5 days) so unanswered estimates become office tasks, and add one or two custom **Quote Sent** follow-ups (such as Day 2 and Day 5) that stop automatically once a client approves or declines.
+3. Turn on **Auto-invoice completed jobs** if your office reviews drafts after visits, then enable **Late Payment Reminder - 3 Days** (plus the 7-day and 14-day rules, switched to **Email** if you do not have the Communications Hub).
+4. Save your **Google review link** in **Settings → Business Profile** (and per branch in **Settings → Locations**), then enable **Google Review Request**—and **Customer Rating Request** once your Communications Hub is active.
+
+Check **Delivery review and recovery** regularly to catch texts blocked by opt-outs or unconfirmed sends. For step-by-step rule creation instructions, see [Build automated follow-ups, visit reminders, and stage rules](/docs/communication-marketing/set-up-automated-followups-and-reminders).
+
+## Related guides
+
+- [Build automated follow-ups, visit reminders, and stage rules](/docs/communication-marketing/set-up-automated-followups-and-reminders)
+- [The Communications Hub add-on: what you pay and what you get](/docs/communication-marketing/communications-hub-plan-and-features)
+- [Request post-visit ratings and Google reviews automatically](/docs/communication-marketing/collect-visit-ratings-and-google-reviews)
+- [Customize quote, invoice, and booking confirmation templates](/docs/communication-marketing/customize-message-templates)
+- [Manage per-client reminder switches and Do Not Disturb](/docs/clients/client-communication-preferences-and-dnd)
