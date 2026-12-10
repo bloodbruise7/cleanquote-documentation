@@ -1,0 +1,58 @@
+---
+title: Collect a quote deposit online or over the phone
+description: Set deposit rules on quotes, let clients pay online at approval, or key in a card over the phone with duplicate-charge protection and invoice credit.
+---
+
+## Set default or per-quote deposit rules
+
+Requiring a deposit on quotes helps secure first-time bookings and reduce last-minute cancellations. You can let customers pay the deposit online when they approve their quote link, or take their card over the phone right from the quote editor. Collecting deposits requires an active Stripe connection under **Settings → Payments**; without completed Stripe setup, CleanQuote prevents turning on new deposit requirements.
+
+- Default for new quotes (owners only): Open **Settings → Business Profile**, turn on **Deposit on new quotes**, choose **Deposit type** (**Fixed amount ($)** or **Percentage of quote (%)**), and enter **Deposit amount ($)** or **Deposit percentage (%)**. Every new quote inherits this rule, and you can override it on individual quotes.
+- On a single quote (owners and office assistants): Open any unapproved quote in **Quotes**, scroll to **Require a Deposit**, and switch it on. Choose **Deposit type** (**Fixed ($)** or **Percentage (%)**) and enter **Deposit amount ($)** or **Deposit percentage (%)**. CleanQuote calculates **Deposit due at approval** automatically. Select **Save** to keep the change.
+
+If Stripe is not active on a quote that already had a saved deposit from earlier, turn **Require a Deposit** off and save the quote if you want to allow approval without payment.
+
+## Option 1: Let the customer pay online
+
+When a quote has **Require a Deposit** turned on, the customer pays the deposit directly on their hosted quote page before the quote is confirmed:
+
+1. Send the quote using **Save & Send**, or select **Collect deposit** on the saved quote and choose **Send by text** or **Send by email** under **Customer pays online**.
+2. When the client opens the quote link and completes any required service choices, terms acceptance, and signature, the payment form unlocks automatically.
+3. The client pays with a saved card on file, a new card, or an ACH bank transfer (if enabled on your account) by selecting **Approve Quote & Pay**.
+
+Once payment succeeds, the quote marks the deposit paid, approves the quote, and displays the remaining balance due.
+
+## Option 2: Collect a deposit over the phone
+
+When a client prefers to read their card number over the phone, owners and office assistants can key it in directly from the saved quote. **Collect deposit** appears on saved quotes where a deposit is required and unpaid, Stripe is active, and the quote is not archived, declined, booked, or cancelled.
+
+1. Open the saved quote from **Quotes** and select **Collect deposit**.
+2. In the dialog, locate **Enter the card for the customer** and verify the **Deposit amount**.
+3. Check **Save card for future charges** if the client agrees to keep the card on file for future invoices.
+4. Select **Charge** to open the secure Stripe card entry form.
+5. Read the card details back to the client, confirm the charge amount, and select **Charge** to submit.
+
+If the deposit amount is zero, set a positive deposit amount on the quote and save it before opening **Collect deposit**.
+
+## How CleanQuote prevents duplicate charges
+
+Phone payments can occasionally lose connection or return an unclear status before the screen updates. You do not need to verify unfinished attempts manually in Stripe:
+
+- Before opening a fresh phone payment form, CleanQuote automatically checks any earlier unfinished phone payment attempt for that quote with Stripe.
+- If the earlier form was never completed, CleanQuote cancels it before starting a new one.
+- If the earlier charge actually went through, CleanQuote records it immediately and marks the deposit collected instead of charging again.
+- If the earlier payment is still processing, CleanQuote waits rather than creating a second charge.
+
+If a charge message asks you to press **Charge** again to check what happened, it is safe to do so—CleanQuote will not double-charge the customer.
+
+## How collected deposits apply to the final invoice
+
+Whether the customer paid online or over the phone, CleanQuote records a single deposit transaction linked to the quote. When the job is invoiced, the applied deposit deducts from the invoice total so the client's balance due reflects only the remaining amount, and the deposit appears alongside other payments in the invoice's transaction history.
+
+## Related guides
+
+- [Connect Stripe for card and bank payments](/docs/connect-stripe)
+- [How customers review, sign, and book from a quote](/docs/quotes/customer-quote-approval-and-booking)
+- [Charge a saved card on file or record cash and check payments](/docs/invoices-payments/charge-card-on-file-and-record-payments)
+- [Pass credit card fees to clients with card surcharging](/docs/invoices-payments/configure-credit-card-surcharging)
+- [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history)
