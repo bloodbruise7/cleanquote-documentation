@@ -1,7 +1,9 @@
 {
-  "title": "Getting started",
+  "title": "Help guides",
   "pages": [
     "index",
+    "workflow",
+    "---Set up CleanQuote---",
     "quickstart",
     "import-customers",
     "service-area-and-hours",
@@ -9,6 +11,18 @@
     "connect-stripe",
     "residential-cleaning-rates",
     "website-quote-widget",
-    "connect-ai-mcp"
+    "connect-ai-mcp",
+    "getting-started",
+    "---Run your business---",
+    "clients",
+    "quotes",
+    "scheduling",
+    "field-work",
+    "team-and-payroll",
+    "invoices-payments",
+    "communication-marketing",
+    "reports",
+    "ai-and-integrations",
+    "account-and-help"
   ]
 }
