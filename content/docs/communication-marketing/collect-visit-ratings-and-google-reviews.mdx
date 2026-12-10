@@ -1,0 +1,56 @@
+---
+title: Request post-visit ratings and Google reviews automatically
+description: Collect 1-to-10 customer ratings after visits, configure automated Google review invitations with the 180-day limit, and follow up on low scores.
+---
+
+## How post-visit customer ratings work
+
+CleanQuote can text customers a unique rating link after a completed visit so you can measure crew quality on every clean and catch problems early.
+
+1. Customize the post-visit rating text in **Settings → Message Templates** under **Customer Rating** (uses the `{{Rating Link}}` merge tag; editing SMS wording requires an active Communications Hub with approved A2P registration).
+2. When a customer opens their rating link, CleanQuote displays your business logo or name, asks **How did your cleaning go?**, and lists the assigned cleaner names (`Cleaned by: ...`).
+3. The customer selects a score from **1** to **10**, optionally types feedback in **Anything else you'd like to share? (optional)** (up to 500 characters), and selects **Submit Rating**.
+4. Each visit link can be rated once; revisiting a rated link confirms that feedback was already submitted.
+5. If you have configured a valid HTTPS **Google review link**, the rating page also displays **Leave a Google review** ("You can also share your experience on Google. Leaving internal feedback is optional.") so customers can jump straight to Google from the rating screen or thank-you screen.
+
+## Set your Google review links
+
+Before turning on automated Google review requests, add your Google review URLs so CleanQuote knows where to send customers:
+
+1. Open **Settings → Business Profile** and enter your business-wide HTTPS link under **Google review link** (used as the fallback whenever a branch does not have its own link).
+2. If you run multiple locations, open **Settings → Locations**, select **Edit** on each branch, and enter that branch's **Google review link**. CleanQuote uses the location's link first and falls back to your business profile link.
+
+## Configure the automated Google review rule
+
+Only business owners can edit automation rules.
+
+1. Open **Settings → Automations** and make sure **Message automations** is switched on at the top.
+2. Under **Built-In Templates**, locate the Google review request rule, switch it on, and select its edit icon.
+3. Set the **Delay:** after visit completion, choose your channel (**Email**, **SMS**, or **Both**—SMS requires an active Communications Hub with approved A2P registration), customize the message containing `{{Google Review Link}}`, and configure your send window and days.
+4. Review the optional **Minimum rating** control:
+   - By default, **Minimum rating** is **Off**, meaning every eligible customer receives the same neutral review invitation. (CleanQuote notes that Google's review policy does not allow asking only happy customers for reviews; enabling a threshold is your business's choice.)
+   - If you choose a threshold from **1/10** through **10/10**, CleanQuote checks the visit's rating right before sending and sends the invitation only when the rating meets or exceeds that score.
+   - When a threshold is set, use **Send if the visit has no rating yet** to decide whether unrated visits still receive the review request.
+
+Changes autosave on the rule. Select **Done** when finished.
+
+## Understand the 180-day limit and review tracking
+
+To avoid annoying recurring clients, CleanQuote enforces a built-in **180-day** limit on the automated Google review rule: each client receives at most one automated Google review request every 180 days.
+
+If you use the Marketing suite, you can also check a read-only summary of your active review request rule under **Marketing → Reviews → Settings** and inspect sent, waiting, skipped, or failed requests under **Marketing → Reviews → Request history**.
+
+## Follow up on customer ratings and low scores
+
+Use CleanQuote's reports to review every submitted rating, spot issues quickly, and coach your crews:
+
+- Open **Reports → Service Quality & Recleans** to review customer ratings, quality issues, recleans, and resolution status.
+- Open **Reports → Cleaner Performance** to compare each cleaner's customer satisfaction ratings beside actual hours, on-time starts, and reclean counts.
+
+## Related guides
+
+- [Connect Google Business Profile and reply to reviews](/docs/communication-marketing/connect-and-reply-to-google-reviews)
+- [Build automated follow-ups, visit reminders, and stage rules](/docs/communication-marketing/set-up-automated-followups-and-reminders)
+- [Customize quote, invoice, and booking confirmation templates](/docs/communication-marketing/customize-message-templates)
+- [Measure cleaner ratings, efficiency, and recleans](/docs/reports/cleaner-performance-and-service-quality-reports)
+- [Launch a customer referral program and track rewards](/docs/communication-marketing/run-customer-referral-program)

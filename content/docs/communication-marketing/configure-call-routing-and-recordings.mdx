@@ -1,0 +1,58 @@
+---
+title: Configure inbound call routing, call recording, and transcripts
+description: Set up inbound call routes, keypad menus, phone hours, voicemail greetings, call recording, and optional speaker-labeled call transcripts.
+---
+
+## Configure call routing and publish changes
+
+Inbound call routing lets you direct calls to office browsers, cell phones, desk SIP phones, keypad menus, after-hours routes, or voicemail. Only the business owner can configure call routing, call recording, and transcription budgets, and your business must have an active Communications Hub.
+
+1. Open **Settings → SMS & Communications** and scroll to **Call routing & phones**.
+2. Changes autosave to a draft without interrupting live calls. Use the seven tabs to build your setup:
+   - **Numbers**: set the **Default route for new or unconfigured numbers**, then choose how each line answers under **When someone calls** (**Go directly to a call route** or **Use keypad menu**). Under **Phone hours**, pick **No set hours**, **General business hours**, or that location's hours, and select a **When closed** route when hours are enabled.
+   - **Keypad menus**: pick **General** or a specific location under **Edit profile**, turn on the keypad menu, record or write the **Welcome greeting**, and select **Add choice** (up to 12 choices). For each choice, set **Press**, **Choice label**, **Send to route**, and an optional **Staff whisper (optional)** (up to 200 characters read aloud only to staff before connecting). Set **Wait for a key** (3–15 seconds), **Times to repeat the menu** (0–3), and **Then send to** for callers who do not press a valid key.
+   - **Call routes**: select a route under **Edit a call route** or choose **New route**. Set **Route name** and **Maximum time trying this route**, then select **Add step** (up to 12 steps) to define who rings in order. Each step's **Destination** can be **Selected people and their phones**, **All eligible browsers**, **Ring group**, **External phone**, **Connected SIP phone**, or **Another company number**, with a **Ring time** up to 60 seconds. For external numbers, enable **Press 1 to accept** so personal voicemail does not grab business calls. Under **Final fallback**, choose **Voicemail**, **Answering service or another number**, or **Play a closing message and end the call**.
+   - **People & groups**: expand each eligible team member (owners and office assistants with Communications Hub access; cleaners cannot receive inbound calls) and select **Configure ringing**. Turn on **Ring this person’s browser**, pick a **Ringing order** (**Browser and assigned phones together**, **Browser first, then assigned phones**, or **Assigned phones first, then browser**), enable assigned SIP phones, or select **Add forwarding phone** (up to 5 per person). Below that, select **Add group** under **Ring groups** to group staff using **Everyone together**, **In the order below**, or **Round robin · rotate the first person**.
+   - **Hours**: choose **General** or a location in **Edit profile**. For locations, turn off **Use General hours** to create an independent schedule. Enable **Use a business-hours schedule**, set **Business time zone**, and select **Add opening hours** (up to 14 windows; end times earlier than start times continue overnight).
+   - **Voicemail**: choose **General** or a location (turn off **Use General voicemail** for a location-specific greeting). Set the **Voicemail greeting**, select non-admin staff under **Who can access voicemail?** (**Additional voicemail access**), and choose who sees unread voicemail counts under **New voicemail notifications** (**Notify these users**).
+   - **SIP phones**: connect and manage desk SIP devices that can be assigned to staff or call steps.
+3. If a team member, location, number, or device was removed since your last edit, select **Remove unavailable targets from draft** and review any affected steps.
+4. Select **Preview & publish** to open **Review your call flow**, check every number and route summary, and select **Publish call routing**. Calls already in progress finish on their previous flow; new calls use the published setup immediately.
+
+For outgoing calls to work reliably, make sure your main phone number in **Settings → Business Profile** matches a connected, voice-enabled CleanQuote number.
+
+## Enable call recording and set retention
+
+If call recording and transcripts are enabled for your business, configure them in **Settings → SMS & Communications** under **Call recording & transcripts**:
+
+1. Enter or edit **Notice callers hear before recording** (up to 1,000 characters).
+2. Check **I have reviewed this notice and the consent requirements for the locations where we record calls.** Editing the notice text clears this checkbox so you confirm it again.
+3. Check **Enable recording for eligible calls**. Both the notice and the review checkbox are required before recording can be turned on.
+4. Set **Keep new recordings and transcripts for this many days** (default **90** days; allowed range 1 to 3,650 days).
+   - Increasing the period applies to future calls.
+   - Shortening the period opens **Shorten call retention?** showing how many existing calls will expire sooner. Select **Confirm shorter retention** to apply or **Keep current retention** to cancel. Content already older than the new period becomes unavailable immediately.
+5. Under **Transcription pricing**, choose a verified pricing option if shown. If no option is marked **Verified**, transcription stays on hold until pricing and data controls are verified.
+6. Optionally open **Connect your app** to manage connected transcript integrations.
+
+## Set your monthly call transcription budget
+
+Call transcription also requires an approved spending limit.
+
+1. Open **Settings → Call Transcription Budget** (or select **Review shared AI budget** inside **Call recording & transcripts**).
+2. Review **Actual usage this month**, **Reserved / awaiting confirmation**, and **Available**. Monthly budgets reset in UTC, and pending commitments carry forward.
+3. Enter your **Monthly limit in USD** and check the approval box below it to authorize transcription processing up to that limit. (If CleanQuote covers transcription costs for your business up to a set monthly cap, the page notes that your business is not billed and lets you choose a lower cap.)
+4. Changes save automatically. Select **Refresh usage** anytime to confirm current totals.
+
+## Play recordings and read speaker-labeled transcripts
+
+1. Open **Messages** and switch to the **Calls** tab.
+2. Expand any recorded call and open its call details.
+3. Under **Call details** (or **Call transcript**), select **Load recording 1** to stream audio, or scroll through the speaker-labeled transcript showing **Staff channel** and **Customer channel** speech with timestamps.
+4. If you have export permission and the transcript is ready, select **Export CSV** to download it. Select **Refresh call** if a recent call is still processing.
+
+## Related guides
+
+- [Set up the Communications Hub, phone numbers, and A2P SMS registration](/docs/communication-marketing/set-up-communications-hub-and-a2p)
+- [Text, call, and check voicemail in the Communications Hub](/docs/communication-marketing/two-way-texting-calls-and-voicemail)
+- [Understand team roles and feature permissions](/docs/team-and-payroll/team-roles-and-permissions)
+- [Set up and switch between multiple business locations](/docs/getting-started/manage-multiple-locations)
