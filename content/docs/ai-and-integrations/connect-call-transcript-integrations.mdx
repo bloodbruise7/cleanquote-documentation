@@ -1,0 +1,67 @@
+---
+title: Connect external apps to call transcripts and outcomes
+description: Create a Transcript connection to receive signed call transcript webhooks, fetch transcripts or audio with a retrieval token, and share booking outcomes.
+---
+
+## When to use Transcript connections
+
+If your cleaning business uses an external call-coaching, QA, or analytics app, **Transcript connections** push speaker-labeled call transcript updates to your receiver over signed HTTPS webhooks and provide a scoped token to fetch full transcripts, optional recordings, and quote or booking outcomes.
+
+Before creating a connection, confirm these prerequisites:
+
+- Only the business owner (or a platform administrator with Communications Hub admin access) can manage **Call recording & transcripts** and **Transcript connections**.
+- Call transcripts must be enabled for your business, with an active Communications Hub, recording enabled with a reviewed caller notice, a verified **Transcription pricing** selection, and an approved [Call Transcription Budget](/docs/ai-and-integrations/ai-usage-and-limits).
+
+## Create a Transcript connection
+
+1. Open **Settings → SMS & Communications** and go to **Call recording & transcripts**.
+2. Expand **Connect your app** to open **Transcript connections**.
+3. Enter a **Connection name** (up to 80 characters) and the **Receiver's webhook URL** (must be a public `https://` hostname on standard port 443).
+4. Under **Locations this connection can read**, choose **All locations** or pick a single branch to limit what this app can read.
+5. Optional: Check **Allow this connection to retrieve recordings too.** if your app needs call audio in addition to text transcripts.
+6. Select **Create connection**.
+7. Copy both one-time credentials — **Retrieval token** and **Webhook signing secret** — into your receiver right away, then select **Hide credentials**. CleanQuote displays them only once.
+
+## Share quote and booking status (optional)
+
+After creating a connection, you can let it read whether a recorded sales call turned into an approved quote or confirmed booking:
+
+1. Locate the active connection under **Transcript connections**.
+2. Check **Share quote and booking status with** *(your connection name)*. The setting saves automatically.
+
+When enabled, your receiver can query quote approval and confirmed booking status for customers linked to ready, non-expired calls within that connection's allowed locations. Leaving it unchecked keeps quote and booking outcomes private.
+
+## Receive signed webhooks and fetch full transcripts
+
+Transcript connections deliver events only for calls created after the connection was created and matching its location scope. CleanQuote pushes two event types:
+
+- `call.transcript.ready`: sent when a call's first transcript revision is published.
+- `call.transcript.corrected`: sent when a later transcript revision is published.
+
+Ready transcripts up to 64 KB are included inline (`content_delivery: "inline"`). Larger transcripts send metadata with `content_delivery: "authenticated_fetch"` so your receiver can fetch the full transcript using its **Retrieval token**.
+
+Transcript webhooks use CleanQuote's Version 2 signature format and send five headers:
+
+- `X-CleanQuote-Event` and `X-CleanQuote-Event-Id`
+- `X-CleanQuote-Timestamp` (Unix timestamp in seconds)
+- `X-CleanQuote-Signature-Version` (`2`)
+- `X-CleanQuote-Signature`: lowercase hex HMAC-SHA256 over `<timestamp>.<raw-body>` (the timestamp string, a literal period, and the exact raw UTF-8 JSON body) signed with your **Webhook signing secret**.
+
+Reject any webhook whose timestamp is more than 5 minutes (300 seconds) away from the current time, and verify the signature with a constant-time comparison before processing.
+
+If your receiver returns a non-2xx status or is unreachable, CleanQuote retries up to 5 total attempts with exponential backoff (starting at 5 minutes and increasing 5x per retry) before marking delivery exhausted.
+
+Using your 64-character hex **Retrieval token** (rate-limited at 120 requests per minute and 3,000 per hour), your receiver can also poll missed events in sequence (up to 10 events per page), fetch a specific call transcript, stream call audio (when recording access is enabled), or read quote and booking outcomes (when outcome sharing is enabled).
+
+## Retention and revoking access
+
+CleanQuote removes recordings and transcripts automatically after your configured retention period in **Call recording & transcripts** (default 90 days; shortening retention also expires older calls sooner after you confirm the impact). Once a call expires, its transcript and audio are no longer available through CleanQuote's retrieval endpoint — copies already delivered to your external app follow that app's own retention policy.
+
+To stop deliveries and disable a receiver immediately, select **Revoke** next to the connection under **Transcript connections**. Select **Refresh connections** anytime to check active and revoked connections.
+
+## Related guides
+
+- [Configure inbound call routing, call recording, and transcripts](/docs/communication-marketing/configure-call-routing-and-recordings)
+- [Manage your Call Transcription Budget and AI limits](/docs/ai-and-integrations/ai-usage-and-limits)
+- [Build and verify outbound webhook integrations](/docs/ai-and-integrations/outbound-webhooks)
+- [Set up the Communications Hub, phone numbers, and A2P SMS registration](/docs/communication-marketing/set-up-communications-hub-and-a2p)

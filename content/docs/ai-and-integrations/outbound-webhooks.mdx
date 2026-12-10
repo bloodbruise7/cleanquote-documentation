@@ -1,0 +1,64 @@
+---
+title: Build and verify outbound webhook integrations
+description: Subscribe to CleanQuote's signed HTTPS webhook events, understand payload contents, verify HMAC-SHA256 signatures, and handle retries and logs.
+---
+
+## Add an outbound webhook endpoint
+
+Outbound webhooks push real-time CleanQuote events to your own HTTPS server, a Zapier Catch Hook, a GoHighLevel workflow, or a custom AI agent receiver. Only the business owner (or a platform administrator) can open **Settings → API & Webhooks** to add, pause, test, or delete endpoints. For a quick setup overview, see [Connect Zapier, custom lead forms, and webhooks](/docs/getting-started/api-keys-webhooks-zapier).
+
+1. Open **Settings → API & Webhooks** and go to **Outbound Webhooks**.
+2. Enter a **Label** (for example `CRM — Sales Pipeline`) and a **Target URL (HTTPS)**.
+3. Check one or more **Event types** to subscribe to.
+4. Select **Add endpoint**.
+5. Copy the **Signing secret** immediately — CleanQuote shows it only once.
+
+Your destination URL must meet CleanQuote's transport security rules:
+
+- It must be a public `https://` hostname on standard port 443 (up to 2,048 characters).
+- Plain `http://`, custom ports, raw IP addresses, URL credentials, and local, internal, or private DNS targets are rejected.
+- CleanQuote does not follow HTTP redirects, enforces a 10-second request timeout, and caps payloads at 256 KB.
+
+## Supported events and high-level payloads
+
+CleanQuote supports nine outbound webhook event types:
+
+- `customer.created`: fires when a new customer is saved. Includes event ID, event type, customer ID, optional external ID, name, email, phone, primary address fields (`street`, `city`, `state`, `zip_code`), lead source, pipeline stage, tags, primary location ID, and creation timestamp.
+- `customer.updated`: fires when customer contact fields change (name, email, phone, primary address, or lead source) and carries the same customer snapshot fields. Inbound API writes suppress outbound echoes for 5 seconds so two-way CRM syncs do not loop.
+- `opportunity.stage_changed`: fires when a client's pipeline stage or tags change. Includes `stage`, `previous_stage`, `tags_added`, `tags_removed`, and contact fields (plus `quote_total` and `closed_reason` when triggered from an opportunity update). Ended recurring services emit `recurring_cancelled` as the stage so downstream systems can separate them from one-off cancellations (`cancelled`). Events for the same customer and stage within one minute share a deduplicated event ID.
+- `visit.completed`: fires when a cleaning visit transitions to completed. Includes visit ID, job ID, customer ID, external ID, scheduled date, completion timestamp, assigned cleaner IDs, and actual `duration_minutes` when time was tracked.
+- `sms.received`: fires after an incoming customer SMS or MMS is saved. Includes business ID, message ID, customer ID (if matched), customer phone, business phone, received timestamp, channel (`sms` or `mms`), and whether a customer match is still needed. Message text is omitted intentionally so a custom AI agent or app can verify the webhook and fetch the thread through MCP.
+- `customer_referral.qualified`, `customer_referral.corrected`, and `customer_referral.reward_ready`: customer referral lifecycle and fulfillment events for connected referral reward workflows.
+- `test.ping`: test payload (`event_id`, `event_type`, and `"CleanQuote test event"`) sent when you manually test an endpoint.
+
+## Verify signatures and deduplicate events
+
+Every outbound webhook is an `HTTP POST` with `Content-Type: application/json` and three CleanQuote headers:
+
+- `X-CleanQuote-Event`: the event type (for example `opportunity.stage_changed`).
+- `X-CleanQuote-Event-Id`: the unique identifier for this event.
+- `X-CleanQuote-Signature`: a lowercase hex-encoded HMAC-SHA256 digest computed over the exact raw UTF-8 JSON request body using the endpoint's **Signing secret**.
+
+Follow two rules in your receiver:
+
+1. Verify the signature against the raw body bytes before parsing JSON or acting on the event, using a constant-time comparison. Do not re-serialize parsed JSON before hashing, because whitespace or key-order changes break verification.
+2. Store `X-CleanQuote-Event-Id` for idempotency so a retried delivery is never processed twice.
+
+If you wire `sms.received` to wake an AI agent, verify the signature, save the event ID once, return HTTP `200`, and have your receiver start its agent to read the thread over MCP. Connecting a normal Claude or ChatGPT chat to MCP alone does not trigger automatic wakeups on incoming texts.
+
+## Retries, testing, and the Delivery Log
+
+CleanQuote treats any `2xx` HTTP response within 10 seconds as a successful delivery (`success`). Non-2xx status codes, timeouts, or unreachable HTTPS destinations mark the delivery `failed` and queue automatic retries.
+
+- Retry schedule: CleanQuote makes up to 5 total attempts with escalating waits between failures — 1 minute after attempt 1, 5 minutes after attempt 2, 30 minutes after attempt 3, and 2 hours after attempt 4. After the 5th failure, status becomes `exhausted` and retries stop.
+- Test an endpoint: under **Settings → API & Webhooks** → **Outbound Webhooks**, select the **Send test event** button on any endpoint row to send a signed `test.ping` event.
+- Inspect the **Delivery Log**: open **Delivery Log** on **Settings → API & Webhooks** and select **Refresh**. The table lists up to 50 recent deliveries with **Event**, **Status** (`success`, `pending`, `failed`, or `exhausted`), **Code**, **Attempts**, and **When**. Select any row to expand its **Event ID**, **Endpoint**, **Next retry**, **Last error**, and full JSON payload.
+
+To pause deliveries without deleting an endpoint, turn its **Active** switch off. Check your receiving system before manually replaying any unconfirmed delivery.
+
+## Related guides
+
+- [Connect Zapier, custom lead forms, and webhooks](/docs/getting-started/api-keys-webhooks-zapier)
+- [Send inbound leads from Zapier, CRMs, and custom forms](/docs/ai-and-integrations/inbound-leads-from-zapier-and-forms)
+- [Connect external apps to call transcripts and outcomes](/docs/ai-and-integrations/connect-call-transcript-integrations)
+- [Launch a customer referral program and track rewards](/docs/communication-marketing/run-customer-referral-program)

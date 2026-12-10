@@ -1,0 +1,61 @@
+---
+title: Set up a Phone Voice Agent for quoting and tentative bookings
+description: Generate a scoped Phone Voice Agent token, connect ElevenLabs or another voice AI, and see how callers get quotes and tentative bookings.
+---
+
+## Prepare before connecting a voice agent
+
+CleanQuote's **Phone Voice Agent** connection gives an external phone AI (such as ElevenLabs Agents) a dedicated, voice-scoped link to your calculators and schedule. Use it when you want an AI receptionist to answer calls, price jobs from your real rates, send estimates, and hold tentative appointments without giving it access to your full business data.
+
+Before generating a token, confirm three things:
+
+- Only the business owner (or a platform administrator) can open **Settings → AI Connections** and generate or revoke a voice token.
+- Each branch you want the voice agent to quote has its enabled calculators, [hourly rates](/docs/residential-cleaning-rates), and [service area and business hours](/docs/service-area-and-hours) configured.
+- If you want the voice agent to text estimates in addition to emailing them, confirm your Communications Hub is active and approved.
+
+## Generate a Voice Agent Token and connect ElevenLabs
+
+1. Open **Settings → AI Connections**.
+2. Under **Connect your AI**, copy **Your Server URL**.
+3. Scroll to **Phone Voice Agent** and select **Generate Voice Agent Token**.
+4. Copy **Voice Agent Token** immediately — it starts with `Bearer` and is shown only once. Treat it like a password and never paste it into the URL itself.
+5. In your ElevenLabs agent (or another MCP-compatible voice platform), open **Tools → Add MCP server**.
+6. Paste **Your Server URL** into the Server URL field.
+7. Paste **Voice Agent Token** (including `Bearer`) into **Secret Token**.
+8. Choose the **HTTP streamable** transport and save. Your voice agent loads CleanQuote's voice tool set automatically.
+
+A voice token stays active for one year unless you revoke it sooner. To disconnect an agent immediately, open **Settings → AI Connections** → **Active Connections** and select **Revoke** next to the voice connection.
+
+## What callers can do on the phone
+
+Once connected, the voice agent follows a structured workflow built for cleaning businesses:
+
+- Identify or save the caller: searches by phone number first, then by name, email, or address. If the caller is new, it saves their contact details, service address, lead source (from your saved options), and scheduling preferences.
+- Run your enabled calculators: checks the branch's enabled calculators (residential, carpet, window, or pressure washing) and asks for home size, soil level, pets, and extras such as inside oven or refrigerator before quoting. It saves a draft quote instead of guessing prices.
+- Send the estimate: emails the saved quote — and texts it using your quote template when Communications Hub is enabled — whenever the caller requests a copy. Customer SMS opt-outs and Do Not Disturb are always honored.
+- Offer arrival windows and book tentatively: searches up to five conflict-checked open slots for the caller's approved day and arrival window in that week, ranked by drive time with a 15-minute buffer between jobs. After the caller verbally approves the quote, it books a tentative job and gives the caller a two-hour arrival window (never an exact minute).
+- Leave a call summary note: saves one concise internal note on the client's record at the end of every identified call covering what the caller asked for, quoted prices, confirmed send or booking results, and office follow-up items.
+
+## Permissions, limits, and costs
+
+The voice token stays isolated from your full operator workspace:
+
+- Restricted access: the voice agent cannot see your sales pipeline, team roster, job list, invoices, saved cards, or reports, and it cannot collect deposits or charge cards.
+- Contact details required before pricing: the agent must verify a saved customer name and a usable phone number or email address before running a calculator. If a caller declines both, it can give general service information without pricing a quote.
+- Two-business-day lead time: tentative bookings must be at least two open business days out. Earlier dates or custom line items needing review are handed off for office follow-up.
+- Bundled initial and recurring quotes: when a quote pairs an initial clean with a recurring service, the agent can book both parts if the caller chooses slots for both, or book the one-off clean and leave the recurring schedule for office follow-up.
+- Rate limits and costs: voice connections allow up to 300 requests per minute and 5,000 requests per hour per account. CleanQuote does not show a separate per-minute voice fee in **Settings → AI Connections**; any voice AI or calling charges are billed by your external voice provider (such as ElevenLabs).
+
+## What happens next for your office
+
+When a caller verbally approves a quote and picks a slot, CleanQuote creates the job on your schedule, marks the quote **Verbally Approved**, and adds a follow-up card on **Home** reminding your team to call the customer, confirm the appointment, and collect any required deposit.
+
+To receive an email whenever the voice agent makes a tentative booking, open **Settings → Notifications** and make sure **AI phone agent booking** is turned on.
+
+## Related guides
+
+- [CleanQuote's AI tools and how they fit together](/docs/ai-and-integrations/ai-tools-overview)
+- [Connect ChatGPT, Claude, or Codex via CleanQuote MCP](/docs/connect-ai-mcp)
+- [Configure service areas and business hours](/docs/service-area-and-hours)
+- [Configure residential house cleaning rates](/docs/residential-cleaning-rates)
+- [Choose which business alerts send email notifications](/docs/getting-started/configure-email-notifications)
