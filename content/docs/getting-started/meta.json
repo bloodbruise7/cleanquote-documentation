@@ -1,0 +1,14 @@
+{
+  "title": "Getting started",
+  "pages": [
+    "home-dashboard-overview",
+    "business-branding-and-terms",
+    "manage-multiple-locations",
+    "install-cleanquote-app-on-phone",
+    "create-job-checklists",
+    "enable-specialty-service-categories",
+    "search-and-quick-create",
+    "configure-email-notifications",
+    "api-keys-webhooks-zapier"
+  ]
+}

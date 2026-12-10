@@ -1,0 +1,72 @@
+---
+title: Connect Zapier, custom lead forms, and webhooks
+description: Create one-time API keys for inbound leads, configure signed outbound webhooks, inspect delivery logs, and send SMS consent from custom forms.
+---
+
+## Create and manage API keys
+
+If you collect leads from third-party forms, Zapier, GoHighLevel, or your own website, **Settings → API & Webhooks** lets you send contacts into CleanQuote with an API key and push real-time CleanQuote events out to another system using signed HTTPS webhooks. Only business owners and admins can open **Settings → API & Webhooks**—if you do not build or connect external integrations, you can safely skip this page.
+
+API keys authenticate inbound contact writes into CleanQuote. CleanQuote stores only a hash of each key and reveals the full value once when it is created.
+
+1. Open **Settings → API & Webhooks** and select **API Keys**.
+2. Copy the **Inbound endpoint URL** shown at the top of the section—this is where Zapier, GoHighLevel, or your server sends `POST` requests.
+3. Enter a **Label** (defaults to `Zapier` if left blank) and select **Create key**.
+4. In the **Your new API key** dialog, copy the key right away and store it somewhere secure, then select **Done**. You cannot view the full key again after closing the dialog.
+
+In the API keys list, each key shows its **Label**, short prefix under **Key**, **Last used** timestamp, an **Active** switch to pause or re-enable it, and a delete button (**Delete key**). Deleting a key cannot be undone and revokes it immediately.
+
+## Connect inbound leads with Zapier
+
+Inside **API Keys**, expand **How to connect with Zapier — step by step** for the built-in walkthrough. At a high level:
+
+1. Create an API key above and copy it.
+2. At the end of your Zap, add a **Webhooks by Zapier** action with the **POST** event.
+3. Paste your **Inbound endpoint URL** into the **URL** field and set **Payload Type** to **Json**.
+4. Under **Data**, map your trigger fields to CleanQuote's keys: `first_name`, `last_name`, `email`, `phone`, `zip_code`, plus optional `pipeline_stage` (type `new_lead` to place the contact at the top of your pipeline) and optional `location` (the branch nickname). Leave **Wrap Request In Array** set to **No** and **Unflatten** set to **Yes**.
+5. Under **Headers**, add `Authorization` on the left and `Bearer` followed by a space and your API key on the right.
+6. Select **Continue** and **Test step**. A successful test creates the lead in **Pipeline** and records it in **Activity Log**.
+
+## Send SMS consent from a custom website form
+
+If you keep your own website form instead of CleanQuote's widget, you can submit the customer's optional SMS checkbox answer to the **Inbound endpoint URL** from your server or integration service using your private API key. Expand **Show consent fields and example** under **Custom website form SMS approval** to copy the JSON template.
+
+- Map `sms_consent` to the customer's actual checkbox value as a JSON boolean—never hard-code it to `true`.
+- When checked, include `sms_consent_at` (agreement timestamp with timezone), `sms_consent_url` (public URL of the form), `sms_consent_text` (exact SMS disclosure text the customer agreed to), and a unique `submission_id`. Keep the same `submission_id` and values if your server retries a request.
+- Leaving `sms_consent` unchecked or omitted leaves any existing consent unchanged, and a form submission cannot clear a previous customer opt-out.
+- Check `sms_consent_status` in the response (`recorded`, `already_processed`, `blocked_opt_out`, `existing_newer_consent`, or `not_provided`) alongside `sms_consent_active`.
+
+Customer SMS consent is separate from carrier A2P registration; in **Settings → SMS & Communications**, describe your custom form and provide its public URL as evidence.
+
+## Create outbound webhooks and choose events
+
+1. Select **Outbound Webhooks** inside **Settings → API & Webhooks**.
+2. Enter a **Label** and a **Target URL (HTTPS)** (only `https://` URLs are accepted).
+3. Under **Event types**, select at least one event to subscribe to:
+   - `customer.created`
+   - `customer.updated`
+   - `opportunity.stage_changed`
+   - `visit.completed`
+   - `sms.received`
+   - `customer_referral.qualified`
+   - `customer_referral.corrected`
+   - `customer_referral.reward_ready`
+   - `test.ping`
+4. Select **Add endpoint**.
+5. Copy the **Signing secret** immediately from the one-time dialog and select **Done**.
+
+Every webhook delivery is signed with HMAC-SHA256 in the `X-CleanQuote-Signature` header so your receiving server can verify authenticity. If you want a custom AI agent to react automatically when a customer texts in, subscribe a webhook receiver to `sms.received`, verify the signature, and have your app read the conversation through CleanQuote MCP (a standard ChatGPT or Claude chat connected to MCP does not trigger automatically on its own).
+
+## Test webhooks and check the Delivery Log
+
+From the **Outbound Webhooks** table, you can pause any endpoint with its **Active** switch, delete it, or select the paper-plane button (**Send test event**) to dispatch a `test.ping` event.
+
+Open **Delivery Log** to review up to 50 recent webhook deliveries, including **Event**, **Status** (`success`, `pending`, `failed`, or `exhausted`), HTTP response **Code**, **Attempts**, and timestamp (**When**). Click any row to inspect the **Event ID**, **Next retry** time, **Last error**, and full **Payload sent** (with **Copy JSON**). If a delivery shows **exhausted**, it failed after 5 attempts—verify the target URL and check your receiving system before replaying an event.
+
+## Related guides
+
+- [Embedding the instant quote & self-booking widget on your website](/docs/website-quote-widget)
+- [Connecting ChatGPT, Claude, or Codex to your business via CleanQuote MCP](/docs/connect-ai-mcp)
+- [Set up the Communications Hub, phone numbers, and A2P SMS registration](/docs/communication-marketing/set-up-communications-hub-and-a2p)
+- [Track leads and opportunities in the sales pipeline](/docs/clients/track-leads-in-sales-pipeline)
+- [Choose which business alerts send email notifications](/docs/getting-started/configure-email-notifications)

@@ -1,0 +1,60 @@
+---
+title: Customize your logo, brand colors, and terms and conditions
+description: Upload your logo, choose brand colors, configure quote and invoice defaults, and set Terms & Conditions in Settings → Business Profile.
+---
+
+## Upload or replace your business logo
+
+Your logo, brand colors, document defaults, and terms appear on the quotes, invoices, and customer-facing pages CleanQuote sends to clients. Only business owners and admins can open **Settings → Business Profile**, and every field on this page saves automatically as you edit it—check the save indicator in the top-right corner before leaving.
+
+1. Open **Settings → Business Profile** and stay in the **General** section.
+2. Under **Business logo**, select **Upload logo** (or **Replace logo** if you already uploaded one).
+3. Choose an image file (PNG, JPG, WebP, or GIF, up to 5MB).
+
+CleanQuote uploads the file immediately and displays a preview thumbnail next to the button. Your logo then appears on customer quotes and invoices. While you are in **General**, confirm your **Business name**, **Email**, **Phone**, and **Website**, which also appear on customer documents.
+
+## Pick your brand colors
+
+1. Scroll to **Brand Colors** on **Settings → Business Profile**.
+2. Set three colors for your quotes, invoices, and customer-facing pages:
+   - **Primary**
+   - **Secondary**
+   - **Accent**
+3. For each color, click the color swatch to use the picker or type a hex color code directly into the text box. A color preview bar below each input updates immediately.
+
+## Set quote and invoice defaults
+
+Scroll to **Quotes & Invoices** to set the starting rules for every new quote and invoice:
+
+- **Require customer signature before approval:** Turn this switch on if customers must draw a digital signature on the quote link before they can approve it. Approved quotes display a thumbnail of the signature.
+- **Quotes valid for (days):** Enter a whole number from 1 to 365 (defaults to 30 if not customized). Unanswered quotes are archived after this many days.
+- **Invoices due (days after issue):** Enter a whole number from 0 to 365 (defaults to 30 if not customized). This applies to monthly invoices; invoices for a single visit are due the next day.
+- **Deposit on new quotes:** Turn this switch on to pre-fill a deposit requirement on every new quote. Choose **Deposit type** as **Fixed amount ($)** or **Percentage of quote (%)**, then enter **Deposit amount ($)** or **Deposit percentage (%)** (up to 100%). You can still change or remove the deposit on any individual quote.
+
+If you have not finished connecting Stripe under **Settings → Payments**, the **Deposit on new quotes** switch stays locked until Stripe setup is complete. Existing quotes keep whatever deposit settings they already have.
+
+## Edit your Terms & Conditions
+
+1. Scroll to **Terms & Conditions** on **Settings → Business Profile**.
+2. Set the **Require customers to read and accept terms** switch:
+   - When on (the default), customers must scroll through your terms and check the agreement box before approving a quote or paying a deposit.
+   - When off, your terms still appear in full on the quote, but no acceptance checkbox is required.
+3. Type or paste your contract or service disclaimer into the text box.
+
+Your **Terms & Conditions** appear on every quote sent to customers and cannot be edited on individual quotes. Digital signatures are controlled separately by **Require customer signature before approval** above.
+
+## Understand platform defaults versus custom overrides
+
+Several fields on **Settings → Business Profile**—including **Primary**, **Secondary**, and **Accent** colors, **Quotes valid for (days)**, **Invoices due (days after issue)**, **Deposit on new quotes**, and **Terms & Conditions**—inherit CleanQuote's platform defaults until you change them.
+
+- **Platform default:** A blue **Platform default** badge means the field is using CleanQuote's default value and will continue to follow any platform-wide updates.
+- **Customized:** As soon as you edit a field to a different value, the badge changes to **Customized** and displays a **Revert to platform default** button.
+- Reverting: Select **Revert to platform default** (or clear the **Terms & Conditions** text box) to return that setting to CleanQuote's platform default.
+
+## Related guides
+
+- [Set up your cleaning business](/docs/quickstart)
+- [Connect Stripe for card and bank payments](/docs/connect-stripe)
+- [How customers review, sign, and book from a quote](/docs/quotes/customer-quote-approval-and-booking)
+- [Apply marketing layouts and quote presentations](/docs/quotes/customize-quote-presentations)
+- [Customize quote, invoice, and booking confirmation templates](/docs/communication-marketing/customize-message-templates)
