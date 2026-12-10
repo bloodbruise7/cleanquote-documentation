@@ -7,7 +7,7 @@ description: "Accept online card or ACH payments, charge a saved card on file or
 
 When you connect Stripe under **Settings → Payments**, every sent invoice link includes a **Pay Now** section where your customer can settle their balance directly — no sign-in required — or from the **Invoices** tab of your Customer Portal:
 
-- Saved card on file: If the customer already has a saved card, they can select it and pay in one click.
+- Saved card or bank account on file: If the customer already has a saved payment method, it appears pre-selected so they can pay directly with it (or switch to a different card or bank account).
 - New credit/debit card or bank account (ACH): Customers can enter a new card or pay by ACH bank transfer (when enabled). If you turned on credit card surcharging in **Settings → Payments**, CleanQuote displays **Card Surcharge** and **Total to Pay** before checkout; card surcharges do not apply to ACH bank payments.
 - Tips and processing: Customers can add an optional tip on online invoice checkout. ACH payments credit the invoice immediately while the bank processes the transfer; if the bank later returns the payment, the credit is reversed automatically.
 
@@ -27,7 +27,7 @@ Completed customer payments (balance payments, deposits, and prepayments) genera
 
 Instead of chasing unpaid invoices by hand, set up overdue follow-ups and monitor aging balances:
 
-- Open **Settings → Automations** and create or enable rules triggered on **Invoice Overdue** so CleanQuote emails or texts polite reminders on your schedule.
+- Open **Settings → Automations** and create or enable rules triggered on **Invoice Overdue** so CleanQuote emails or texts polite reminders on your schedule. To review any failed automation alerts, check **Delivery review and recovery** at the bottom of **Settings → Automations** (failed automations do not appear in **Needs Attention** on **Home**).
 - Watch **Home → Cash & Collections** and **Reports → Accounts Receivable** for aging balances.
 - If a specific client should not receive reminders, toggle off payment reminders on their client profile.
 
@@ -35,9 +35,9 @@ Instead of chasing unpaid invoices by hand, set up overdue follow-ups and monito
 
 Getting paid is only half the win — turning a happy first clean into reviews and repeat work builds steady revenue:
 
-- 1–10 post-visit ratings: Enable post-visit rating automations in **Settings → Automations** (triggered on **Visit Completed**). Customers open their rating link, see which cleaners served their home, pick a score from 1 to 10, optionally leave a comment, and select **Submit Rating**. Scores feed **Reports → Service Quality & Recleans** and **Reports → Cleaner Performance**.
+- 1–10 post-visit ratings: Customize the rating text in **Settings → Message Templates** (**Customer Rating**) and enable post-visit automations in **Settings → Automations** (triggered on **Visit Completed**). Customers open their rating link, see which cleaners served their home, pick a score from 1 to 10, optionally leave a comment, and select **Submit Rating**. Scores feed **Reports → Service Quality & Recleans** and **Reports → Cleaner Performance**.
 - Google reviews: Add your Google review link and configure your Google review automation rule (with an optional minimum rating threshold and a built-in 180-day cooldown per customer). The rating page also offers a **Leave a Google review** button when your Google review URL is configured, and connecting Google Business Profile lets you reply to reviews inside **Marketing**.
-- Rebooking and referrals: One-off customers can sign in to your Customer Portal, open **Quotes**, and submit a **New service request** for their next clean, or your office can duplicate a prior quote (**More Actions → Create Similar Quote**) or book another job. You can also turn on automated referral asks after high ratings or completed visits in **Marketing**.
+- Rebooking and referrals: One-off customers can sign in to your Customer Portal, open **Quotes**, complete the quote request form, and select **Submit request** (or select **New service request** if they already have prior submitted requests), or your office can duplicate a prior quote (**More Actions → Create Similar Quote**) or book another job. If you use the Marketing add-on, you can also turn on automated referral asks after high ratings or completed visits in **Marketing → Referrals → Program settings**.
 
 ## Related guides
 
