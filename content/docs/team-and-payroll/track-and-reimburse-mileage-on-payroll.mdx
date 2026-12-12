@@ -26,11 +26,11 @@ CleanQuote computes driving distance per person, per working day using the visit
 
 ## Review mileage on Payroll and handle "Updating…"
 
-When mileage is on (or a period already has stored miles), **Payroll** displays two extra columns next to **Gross**—**Mileage** and **Reimbursement**—kept separate from gross wages. Both **Miles** and **Mileage reimbursement** also appear at the end of **Export CSV** and in the period summary cards.
+When mileage is on (or a period already has stored miles), **Payroll** displays two extra columns next to **Gross**—**Mileage** and **Reimbursement**—kept separate from gross wages. Both **Miles** and **Mileage reimbursement** also appear at the end of **Export CSV** and in the **Total** row.
 
-- **Inspect daily legs (owners only)**: Business owners and admins can click a member's mileage figure (or **Details**) to open **Mileage breakdown**, showing every driving leg and address for each day in the period. Office assistants cannot open **Mileage breakdown** so team members' home base addresses stay private.
+- **Inspect daily legs (Business Owner only)**: The owner can select a member's miles (or **Details**) to open **Mileage breakdown**, showing every driving leg and address for each day in the period. Office staff can't open **Mileage breakdown**, so team members' home base addresses stay private.
 - **When routes are still calculating**: Any member whose routes are still being computed displays an **Updating…** badge in the **Mileage** column, and a banner at the top notes **Mileage is updating in the background…** with a **Refresh** button. Open periods refresh automatically while routes finish calculating.
-- **Confirming while mileage is updating**: If you select **Confirm period** while any day is still updating (or has an address issue), CleanQuote warns **Mileage is still updating for N people** (and lists any unfound addresses). Focus defaults to **Wait** so you can let routes finish, or you can select **Confirm anyway** to lock the period with the miles currently stored.
+- **Confirming while mileage is updating**: If you select **Confirm period** while any day is still updating (or has an address issue), CleanQuote warns **Mileage is still updating for N people** and lists any unfound addresses under **Address not found for N people**, with **Fix** buttons. While mileage is still updating, the focused button is **Wait** so you can let routes finish; with only unfound addresses it is **Cancel**. Select **Confirm anyway** to lock the period with the miles currently stored.
 
 ## Fix an address that cannot be found
 
@@ -46,7 +46,7 @@ Fixing a visit address saves a routing pin for mileage and scheduling without ch
 
 Permissions for fixing mileage addresses match CleanQuote's privacy and location rules:
 
-- **Business Owners and Admins**: Can fix all visit addresses across every location and all team member home bases, and can open **Mileage breakdown**.
+- **Business Owner**: Can fix every visit address and every team member's home base, and can open **Mileage breakdown**.
 - **Office Staff**: Can fix **visit** addresses only for visits at their assigned locations. Visit addresses outside their assigned branches display **Outside your locations**, and missing home bases display **Admin required** (or **Ask an admin to fix**)—office staff cannot view or edit home base addresses.
 - **Cleaning Staff**: Cannot view **Payroll** or mileage settings.
 

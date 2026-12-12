@@ -5,7 +5,7 @@ description: Check upcoming payout amounts and estimated arrival dates on Home, 
 
 ## Check upcoming payouts and arrival dates on Home
 
-When your Stripe account is connected and active, business owners and admins see the **Payouts** card on **Home** (office assistants and cleaners do not see this card). It shows two side-by-side summary tiles:
+When your Stripe account is connected and active, the **Business Owner** sees the **Payouts** card on **Home** (office staff and cleaners don't). It shows two side-by-side summary tiles:
 
 - **Upcoming Payouts** (labeled **Stripe Balance** if your Stripe account is set to manual payouts): Lists up to three upcoming amounts alongside when each arrives:
   - `arrives [date]` for payouts already scheduled by Stripe.
@@ -33,8 +33,8 @@ Before submitting, CleanQuote re-checks your available balance and fee on the se
 
 ## Actual fees and failed or canceled instant payouts
 
-- **After confirmation**: Once Stripe accepts the request, the confirmation receipt and **Home** status line show **Actual Stripe fee: $X** (or **Stripe fee: pending** while Stripe finishes posting the fee). Under **Settings → Payments → Payouts** → **Recent Payouts**, each instant payout also lists **Fee $X** (or **Fee pending**).
-- **Failed or canceled instant payouts**: If an instant payout fails or is canceled, Stripe refunds the instant payout fee—so CleanQuote displays **no fee** for failed or canceled instant payouts.
+- **After confirmation**: Once Stripe accepts the request, the confirmation receipt shows **Actual Stripe fee: $X** (or **Stripe fee: pending** while Stripe finishes posting it), and the **Home** card shows **Instant payout requested — $X (fee $Y)** (or **fee pending**). Under **Settings → Payments → Payouts** → **Recent Payouts**, each instant payout also lists **Fee $X** (or **Fee pending**).
+- **Failed or canceled instant payouts**: Stripe refunds the instant payout fee, and these payouts don't appear in **Recent Payouts**.
 
 ## Related guides
 

@@ -9,13 +9,13 @@ CleanQuote analyzes completed visits with tracked actual hours and compares them
 
 - **Per-location and per-category**: Each branch and service category calibrates independently using completed visits with tracked hours.
 - **25-visit threshold**: A category needs 25 qualifying completed visits with tracked hours for its first calibration cycle and for each new cycle after that. (For **Residential**, each individual service type also requires at least 15 sample equivalents before its offset is recommended to move.)
-- **First-cycle +10% cap**: Until you apply your first calibration recommendation for a category, upward adjustments are capped at `+10%`.
+- **Upward caps**: A recommendation can raise a category's estimates by at most `+10%` until an adjustment has been applied there (including any CleanQuote applied automatically before calibration became recommend-only), then by at most `+5%` per cycle.
 - **No piling up**: If a newer calibration cycle finishes before you act on an older waiting recommendation for the same item, the newer recommendation replaces the older one (which is marked **Superseded** in **Notification History**).
 - **Outliers excluded**: Visits that run far outside expectations—such as a forgotten timer or an unusually short clean—are set aside automatically so one outlier does not skew your recommendation.
 
 ## Where owners review and apply recommendations
 
-Only business owners and admins can see pending calibration prompts and apply or dismiss them. Office staff and cleaners cannot apply calibration changes (and see *"An owner or admin can apply this."* if they view calibration settings).
+Only the **Business Owner** can apply or dismiss calibration recommendations and sees the **Calibration recommendation** card on **Home**. Office staff and cleaners can't apply calibration changes.
 
 ### From the Home dashboard
 

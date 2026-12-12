@@ -13,7 +13,7 @@ Once you connect Stripe and start taking online card and bank payments, CleanQuo
    - **Pending**: funds from recent charges still settling in Stripe.
    - **Instant Available**: funds eligible for an instant payout, shown net of Stripe's estimated instant payout fee. A **Destination linked** badge confirms an instant-eligible bank account or debit card is connected.
 3. Below the balance cards, check **Customer payments processing**. This box summarizes recorded customer bank (ACH) payments still awaiting bank confirmation. Because those payments are not yet collected and can overlap with Stripe's pending balances, do not add them to the Stripe balance figures above.
-4. Scroll to **Recent Payouts** to see transfers with their expected arrival dates, **Instant** badges (for instant payouts), actual fee (**Fee $X** or **Fee pending**; no fee is shown for failed or canceled instant payouts), and status (**Pending**, **In Transit**, or **Paid**).
+4. Scroll to **Recent Payouts** to see transfers with their expected arrival dates, **Instant** badges (for instant payouts), actual fee (**Fee $X** or **Fee pending**), and status (**Pending**, **In Transit**, or **Paid**).
 
 ## Link an instant-eligible bank account or debit card
 
@@ -33,7 +33,7 @@ When your account is eligible, a payout destination is linked, and your **Instan
 4. Review the fee breakdown before confirming:
    - **Instant payout fee**: Shows the exact dollar fee from Stripe's live balance figures when paying out your full ready amount, **about $X** at the same effective rate for a smaller amount, or **No fee** if none applies.
    - **Total deducted from Stripe balance**: Your payout amount plus the instant payout fee. Because Stripe deducts the fee from your Stripe balance in addition to the payout amount, your destination receives the full **You’ll receive** amount.
-5. Select **Pay out $X (fee $Y)** (or **Pay out $X (no fee)** / **Pay out $X (fee about $Y)**). CleanQuote re-checks your live balance and fee on the server before submitting and shows **Actual Stripe fee: $X** (or **Stripe fee: pending**) on the confirmation receipt. If an instant payout fails or is canceled, Stripe refunds the fee and no fee is shown.
+5. Select **Pay out $X (fee $Y)** (or **Pay out $X (no fee)** / **Pay out $X (fee about $Y)**). CleanQuote re-checks your live balance and fee on the server before submitting and shows **Actual Stripe fee: $X** (or **Stripe fee: pending**) on the confirmation receipt.
 
 Funds typically arrive within 30 minutes, though exact timing depends on your bank. If a connection error interrupts confirmation, CleanQuote saves the pending request so reopening the dialog offers **Retry same request**—use it to check or complete the payout without creating a duplicate. If an unconfirmed request is older than 23 hours, check your payout history and contact support before starting a new payout.
 
