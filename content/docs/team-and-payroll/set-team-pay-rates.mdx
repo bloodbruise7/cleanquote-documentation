@@ -5,7 +5,7 @@ description: Enter or update hourly pay rates with effective dates so Payroll an
 
 ## Who can view and edit pay rates
 
-Only the **Business Owner** can set or update employee hourly pay rates. **Office Staff** can see saved pay rates on **Payroll** (and in reports if granted **Reports access**), but they cannot edit rates. **Cleaning Staff** never see pay rates or payroll.
+Only the **Business Owner** can set or update employee hourly pay rates. **Office Staff** can see saved pay rates on **Payroll**, see **Lifetime profit margin** on job pages, and view pay-rate figures in reports if granted **Reports access**, but they cannot edit rates. **Cleaning Staff** never see pay rates, payroll, or job profit margins.
 
 ## Set an initial hourly pay rate or schedule a raise
 
@@ -22,8 +22,8 @@ You can also pre-set a pay rate before someone accepts their invite by expanding
 
 ## How pay rates feed into Payroll and Job Profitability
 
-- **Payroll**: For each pay period, CleanQuote applies each member's latest hourly rate whose **Effective from** date is on or before the pay period's end date. Gross pay equals total paid hours (including any manual minute adjustment) multiplied by that rate, rounded to the nearest cent.
-- **Job Profitability**: In **Reports → Job Profitability**, CleanQuote calculates each completed visit's labor cost by multiplying every cleaner's logged visit hours by the rate in effect on that visit's service date. If a cleaner who worked a visit has no pay rate effective on or before the service date, that visit is flagged as missing a pay rate and excluded from costed profit totals until a rate is set.
+- **Payroll**: For each pay period, CleanQuote applies each member's latest hourly rate whose **Effective from** date is on or before the pay period's end date. Every regular, overtime, and double-time hour in that period uses that same period rate (multiplied by your overtime or double-time multiplier when enabled), rounded to the nearest cent.
+- **Job Profitability and Job view margins**: In both **Reports → Job Profitability** and the **Lifetime profit margin** section on a job page, CleanQuote calculates each visit's labor cost by multiplying every cleaner's logged visit hours by their base hourly rate in effect on that visit's service date (without overtime or double-time premiums). Visits worked before a team member's first saved rate automatically use that first saved rate; a visit is flagged as missing a pay rate only when a cleaner who worked it has no hourly pay rate set at all.
 
 ## Catch missing pay rates before confirming payroll
 
@@ -33,6 +33,8 @@ If an office staff member spots a missing rate while preparing an open period, t
 
 ## Related guides
 
+- [Configure overtime and double-time pay](/docs/team-and-payroll/configure-overtime-and-double-time-pay)
+- [Read property details, time accuracy, and lifetime profit margin on a Job](/docs/scheduling/job-view-property-and-metrics-card)
 - [Review, confirm, mark paid, and export payroll](/docs/team-and-payroll/run-confirm-and-export-payroll)
 - [Configure break, lunch, and pay-period rules](/docs/team-and-payroll/configure-breaks-lunches-and-pay-periods)
 - [Analyze job profitability and business expenses](/docs/reports/job-profitability-and-expenses-reports)

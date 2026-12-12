@@ -84,8 +84,8 @@
     },
     {
       "id": "rates-calibration",
-      "question": "How many completed visits with tracked hours are needed before automatic calibration runs?",
-      "expectedUrls": ["/docs/residential-cleaning-rates#tune-rates-automatically-with-calibration"]
+      "question": "How many completed visits with tracked hours are needed before calibration recommendations run?",
+      "expectedUrls": ["/docs/residential-cleaning-rates#review-calibration-recommendations"]
     },
     {
       "id": "rates-custom-service",

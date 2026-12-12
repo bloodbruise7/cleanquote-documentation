@@ -1,0 +1,59 @@
+---
+title: Track and reimburse driving mileage on Payroll
+description: Turn on automatic mileage calculation, set a rate per mile and home-base rules, handle updating warnings before confirming payroll, and fix addresses that cannot be found.
+---
+
+## Turn on auto-calculate mileage
+
+Automatic mileage reimbursement starts **off** for every business. Only the **Business Owner** can enable or change mileage settings.
+
+1. Open **Settings → Timesheets** (or select **Pay schedule** at the top right of **Payroll**).
+2. Scroll to the **Mileage** section and turn on **Auto-calculate mileage**.
+3. Enter **Price per mile** (required when auto-calculate mileage is on; accepts values above `$0` up to `$25` with up to 4 decimal places, such as `0.725` for 72.5¢ per mile). Check the rate your local reimbursement law requires.
+4. Optionally turn on **Include trips to and from home base** to count the drive from each team member's saved **Home base** address (under **Settings → Team Members**) to their first visit of the day and from their last visit back home.
+5. Wait for the automatic save confirmation at the top right before leaving.
+
+Changes to mileage settings or **Price per mile** update **Open** (unpaid) pay periods only. **Confirmed** and **Paid** periods never change.
+
+## How daily driving miles are calculated
+
+CleanQuote computes driving distance per person, per working day using the visits that person actually clocked into:
+
+- **Clock-in order**: Stops are ordered chronologically by clock-in time. Consecutive entries on the same visit collapse into one stop so restarting a timer at the same house does not add extra legs.
+- **Home base off vs. on**: With **Include trips to and from home base** turned off, CleanQuote counts only the drives *between* visits—so working a single visit in a day counts `0.00 mi`. With it turned on, CleanQuote adds the morning trip from home base to the first visit and the return trip from the last visit back home.
+- **Background updates**: Miles are calculated quietly in the background within seconds whenever a visit is completed, someone clocks into a visit, a time entry is added, edited, or deleted, a visit is reopened, a team member's home base changes, or mileage settings change. **Payroll** reads the stored miles immediately without making you wait.
+- **Today's return trip**: When **Include trips to and from home base** is on, the leg from a cleaner's last visit back to their home base on the current day updates automatically if they clock into another visit later that day.
+
+## Review mileage on Payroll and handle "Updating…"
+
+When mileage is on (or a period already has stored miles), **Payroll** displays two extra columns next to **Gross**—**Mileage** and **Reimbursement**—kept separate from gross wages. Both **Miles** and **Mileage reimbursement** also appear at the end of **Export CSV** and in the **Total** row.
+
+- **Inspect daily legs (Business Owner only)**: The owner can select a member's miles (or **Details**) to open **Mileage breakdown**, showing every driving leg and address for each day in the period. Office staff can't open **Mileage breakdown**, so team members' home base addresses stay private.
+- **When routes are still calculating**: Any member whose routes are still being computed displays an **Updating…** badge in the **Mileage** column, and a banner at the top notes **Mileage is updating in the background…** with a **Refresh** button. Open periods refresh automatically while routes finish calculating.
+- **Confirming while mileage is updating**: If you select **Confirm period** while any day is still updating (or has an address issue), CleanQuote warns **Mileage is still updating for N people** and lists any unfound addresses under **Address not found for N people**, with **Fix** buttons. While mileage is still updating, the focused button is **Wait** so you can let routes finish; with only unfound addresses it is **Cancel**. Select **Confirm anyway** to lock the period with the miles currently stored.
+
+## Fix an address that cannot be found
+
+If CleanQuote cannot locate a visit's property address or a team member's home base, the row shows **Address not found** in the **Mileage** column, and an alert banner appears at the top of the **Open** period (and inside the **Confirm period** dialog). CleanQuote never silently hides a missing address as zero miles.
+
+1. Select **Fix** next to the member's row, in the warning banner, in **Mileage breakdown** (owners), or directly inside the **Confirm period** dialog.
+2. In the **Fix address** or **Fix home base** dialog, search for and pick the matching place from the address picker (the same search tool used by the Schedule Organizer).
+3. Wait for the confirmation toast. CleanQuote saves the location and recalculates that day's mileage in the background.
+
+Fixing a visit address saves a routing pin for mileage and scheduling without changing the customer's saved address text (unless the visit had no address saved yet). Fixing a home base updates that team member's saved **Home base** address and recalculates their unpaid mileage days.
+
+## Who can fix which addresses
+
+Permissions for fixing mileage addresses match CleanQuote's privacy and location rules:
+
+- **Business Owner**: Can fix every visit address and every team member's home base, and can open **Mileage breakdown**.
+- **Office Staff**: Can fix **visit** addresses only for visits at their assigned locations. Visit addresses outside their assigned branches display **Outside your locations**, and missing home bases display **Admin required** (or **Ask an admin to fix**)—office staff cannot view or edit home base addresses.
+- **Cleaning Staff**: Cannot view **Payroll** or mileage settings.
+
+## Related guides
+
+- [Review, confirm, mark paid, and export payroll](/docs/team-and-payroll/run-confirm-and-export-payroll)
+- [Configure break, lunch, and pay-period rules](/docs/team-and-payroll/configure-breaks-lunches-and-pay-periods)
+- [Configure overtime and double-time pay](/docs/team-and-payroll/configure-overtime-and-double-time-pay)
+- [Set cleaner weekly availability, work locations, and home base](/docs/team-and-payroll/set-cleaner-availability-and-home-base)
+- [Understand team roles and feature permissions](/docs/team-and-payroll/team-roles-and-permissions)

@@ -1,0 +1,68 @@
+---
+title: Quote decline reasons and how they appear in reports
+description: Understand required quote decline reasons, compare what customers see versus staff-only options, and track decline trends on Home and in the Quotes report.
+---
+
+## Why every quote decline requires a reason
+
+Whenever a quote is declined in CleanQuote, a decline reason from the standard list is required and enforced on the server. There is no generic "Other" option, so every lost quote gives your team clear, consistent data on why prospects did not book.
+
+Decline reasons are required across every path:
+
+- Customers declining from their hosted quote link
+- Staff choosing **Mark as Declined** inside a quote or from the **Quotes** list
+- Staff choosing **Decline** on a **Quote Sent** card in **Sales Pipeline**
+- Declining a Customer Portal quote request
+- Declining a quote through a connected AI assistant (MCP)
+
+## Complete list of decline reasons
+
+Staff see 10 selectable decline reasons organized by category:
+
+1. **Price – Out of Budget / Too Expensive**
+2. **Price – Chose Lower-Priced Competitor**
+3. **Price – Objected to Mandatory Initial Deep Clean**
+4. **Timing – Schedule / Availability Mismatch**
+5. **Timing – Delayed / Put Project on Hold**
+6. **Scope – Service Requested Not Offered**
+7. **Fit – Disagreed with Company Policies**
+8. **Fit – Decided to Clean Themselves / Kept Current Cleaner**
+9. **Location – Outside Service Area** *(staff only)*
+10. **Red Flag / Unfit Customer** *(staff only)*
+
+Two additional labels are assigned automatically and cannot be selected manually:
+
+- **Quote Expired / Auto-Closed** (shown as **Expired (auto-closed)** in quote status badges and tables): Set automatically by CleanQuote when an unanswered quote passes your validity window. See [How quotes auto-expire and how to reopen them](/docs/quotes/quote-auto-expire-and-reopen).
+- **Not recorded (before reasons were required)** (shown as **Reason not recorded** on individual quotes and rows): Appears on older declined quotes recorded before required decline reasons were introduced. If an older quote carried a free-text note, CleanQuote shows it alongside **Reason not recorded**.
+
+## What customers see vs. staff-only reasons
+
+When a customer clicks **Decline** → **Decline Quote** on their quote link, **Why are you declining?** displays only reasons 1 through 8 in plain customer-friendly wording:
+
+1. *The price is higher than my budget*
+2. *I found a lower price elsewhere*
+3. *I don't want the required first deep clean*
+4. *Your available times don't work for me*
+5. *I'm putting this on hold for now*
+6. *I need a service you don't offer*
+7. *I don't agree with some of your policies*
+8. *I'll clean myself or keep my current cleaner*
+
+Staff-only reasons (**Location – Outside Service Area** and **Red Flag / Unfit Customer**), **Quote Expired / Auto-Closed**, and **Not recorded (before reasons were required)** never appear to customers—not on the quote page, not in customer emails, not in the Customer Portal, and not in customer-facing AI links. If staff decline a quote using a staff-only reason, the customer's quote page shows **Quote Declined** with no reason text underneath.
+
+## Where decline reasons appear in CleanQuote
+
+- **Home → Pipeline & Conversion**: When quotes sent in your selected **7d** or **30d** window were declined, expand **Decline reasons** at the bottom of the card. Reasons appear most common first with exact counts (`x of y declined`) and horizontal bars.
+- **Reports → Quotes**:
+  - **Decline Reasons (Quotes Sent in Period)** appears right beneath the conversion and value cards, showing each reason's count and percentage of declined quotes sent during that period.
+  - **Decline Reasons in Matching Quotes** summarizes reasons for the quotes currently matching your table filters.
+  - The **Decline Reason** column lists each declined quote's reason in the table and in **Export CSV** (use **Columns** to show or hide it).
+- **Quote editor and Sales Pipeline**: Declined quotes display a top banner stating the recorded decline reason, and closed **Declined** cards in **Sales Pipeline** (**Show Closed**) show the reason in the opportunity modal.
+
+## Related guides
+
+- [How quotes auto-expire and how to reopen them](/docs/quotes/quote-auto-expire-and-reopen)
+- [Mark a quote approved or declined on a client's behalf](/docs/quotes/approve-or-decline-quote-for-client)
+- [How customers review, sign, and book from a quote](/docs/quotes/customer-quote-approval-and-booking)
+- [Track quote conversion, lead sources, and customer lifetime value](/docs/reports/quotes-lead-sources-and-customer-ltv-reports)
+- [Use the Home dashboard to run your day](/docs/getting-started/home-dashboard-overview)

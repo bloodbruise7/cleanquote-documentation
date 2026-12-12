@@ -1,0 +1,47 @@
+---
+title: How quotes auto-expire and how to reopen them
+description: Set how many days sent quotes stay valid, see what happens when open quotes expire automatically, and learn how to edit and re-send declined or expired quotes.
+---
+
+## When open quotes expire automatically
+
+CleanQuote automatically closes unanswered quotes after your validity window so old pricing does not stay bookable indefinitely.
+
+1. Open **Settings → Business Profile** as the **Business Owner**.
+2. Under **Quotes & Invoices**, set **Quotes valid for (days)** to any whole number from 1 to 365 (defaults to `30` days if not customized).
+3. Wait for the automatic save indicator before leaving.
+
+Each night, CleanQuote checks open quotes that have passed your **Quotes valid for (days)** window:
+
+- **Sent and Viewed quotes**: Marked **Declined** with the automatic reason **Quote Expired / Auto-Closed** (badged **Expired (auto-closed)** in **Quotes** and **Reports → Quotes**) and archived. Every auto-expire change is recorded in the quote's history.
+- **Unsent drafts**: Archived only—never marked declined—so draft quotes never distort your decline rate or conversion reports.
+
+## What the customer sees on an expired quote
+
+If a customer opens the link to a quote that has expired or been archived, they cannot approve or book it. Instead, they see **This quote has expired** along with a message explaining that pricing is only guaranteed for a limited time and displaying your business phone number and email so they can contact you for an updated quote.
+
+## Reopen, edit, and re-send a declined or expired quote
+
+If a customer reaches back out after a quote expired or was declined, you do not have to rebuild the quote from scratch. **Only declined or expired quotes** can be reopened and re-sent this way; quotes archived in other statuses remain closed.
+
+1. Open **Quotes** and locate the quote. Because auto-expired quotes are archived automatically, select **Show Archived** in the filter bar to find expired quotes.
+2. Open the quote. A banner at the top confirms why it is closed—either **This quote expired. Edit it and send it again to reopen it.** or **Declined: [reason]. Edit it and send it again to reopen it.**
+3. If you want to adjust prices, line items, or options before sending, select **Edit**, make your changes, and select **Save**. While you edit, the quote remains **Declined** (and the customer's link still shows declined or expired) until you send it again.
+4. Select **Save & Send**.
+5. In the **Send this quote again?** dialog (*"Send this quote again? It will reopen the quote and clear the decline reason."*), select **Continue to send**.
+6. Choose email or SMS and send the quote as usual.
+
+Once sent, CleanQuote automatically:
+
+- Un-archives the quote and sets its status back to **Sent**
+- Clears the decline or expired reason (keeping the earlier decline recorded in history)
+- Restarts the **Quotes valid for (days)** clock
+- Restarts the quote's **Sales Pipeline** automations just like a fresh send, even if the opportunity had already closed on the pipeline board
+
+## Related guides
+
+- [Quote decline reasons and how they appear in reports](/docs/quotes/quote-decline-reasons-and-reporting)
+- [Send quotes by email or text and track quote status](/docs/quotes/send-and-track-quotes)
+- [Mark a quote approved or declined on a client's behalf](/docs/quotes/approve-or-decline-quote-for-client)
+- [Customize your logo, brand colors, and terms and conditions](/docs/getting-started/business-branding-and-terms)
+- [Track leads and opportunities in the sales pipeline](/docs/clients/track-leads-in-sales-pipeline)

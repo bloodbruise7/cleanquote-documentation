@@ -1,0 +1,45 @@
+---
+title: Review and apply calibration recommendations
+description: Understand how CleanQuote recommends calculator time adjustments without changing prices automatically, where owners apply or dismiss recommendations, and how history is tracked.
+---
+
+## How calibration recommendations work
+
+CleanQuote analyzes completed visits with tracked actual hours and compares them against what your calculators estimated. Every calibration run across all four calculators—**Residential**, **Pressure Washing**, **Carpet**, and **Window**—only **recommends** adjustments. Nothing changes your calculator hours or prices until a **Business Owner** reviews and applies the recommendation.
+
+- **Per-location and per-category**: Each branch and service category calibrates independently using completed visits with tracked hours.
+- **25-visit threshold**: A category needs 25 qualifying completed visits with tracked hours for its first calibration cycle and for each new cycle after that. (For **Residential**, each individual service type also requires at least 15 sample equivalents before its offset is recommended to move.)
+- **Upward caps**: A recommendation can raise a category's estimates by at most `+10%` until an adjustment has been applied there (including any CleanQuote applied automatically before calibration became recommend-only), then by at most `+5%` per cycle.
+- **No piling up**: If a newer calibration cycle finishes before you act on an older waiting recommendation for the same item, the newer recommendation replaces the older one (which is marked **Superseded** in **Notification History**).
+- **Outliers excluded**: Visits that run far outside expectations—such as a forgotten timer or an unusually short clean—are set aside automatically so one outlier does not skew your recommendation.
+
+## Where owners review and apply recommendations
+
+Only the **Business Owner** can apply or dismiss calibration recommendations and sees the **Calibration recommendation** card on **Home**. Office staff and cleaners can't apply calibration changes.
+
+### From the Home dashboard
+
+When a recommendation is waiting, a **Calibration recommendation** card appears near the top of **Home** (above **Needs Attention**) with the note *"Nothing changes until you apply it."*
+
+1. Read each bullet showing how much longer or faster your team is finishing on each service type or soil level, how many jobs were analyzed, and the recommended percentage raise or reduction.
+2. Select **Apply** to update your calculator estimates for future quotes, or select **Dismiss** to leave your calculator unchanged.
+
+### From Settings → Pricing & Calibration
+
+1. Open **Settings → Pricing & Calibration**.
+2. Choose the category tab (**Residential**, **Pressure Washing**, **Carpet**, or **Window**) and select the branch under **Location** if you have multiple locations.
+3. Inspect each **Pending** recommendation card showing the **Service** (or **Soil Level**), **Current Offset**, and **Recommended** offset.
+4. Select **Apply** to adopt the recommendation, or select **Dismiss** to keep your current calculator settings.
+
+## What happens after you apply or dismiss
+
+- **Apply**: Updates that location's calculator offsets immediately for *future* quotes only. Existing saved quotes, active jobs, and past invoices never change. The action is recorded as **Applied** in **Notification History** and **Applied by an owner or admin** in **Calibration History**.
+- **Dismiss**: Makes no changes to your calculator and marks the alert **Dismissed**. CleanQuote continues collecting completed visit data for the next cycle.
+
+## Related guides
+
+- [Review pricing calibration recommendations and scope drift](/docs/quotes/pricing-calibration-and-scope-drift)
+- [Configuring Residential House Cleaning Rates (Initial, Recurring, Deep & Move-Out)](/docs/residential-cleaning-rates)
+- [Why accurate visit and job time tracking matters](/docs/team-and-payroll/why-accurate-time-tracking-matters)
+- [Use the Home dashboard to run your day](/docs/getting-started/home-dashboard-overview)
+- [Step 2: Price the clean with the calculator](/docs/workflow/price-the-clean-with-the-calculator)

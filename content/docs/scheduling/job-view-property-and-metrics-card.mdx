@@ -1,0 +1,53 @@
+---
+title: Read property details, time accuracy, and lifetime profit margin on a Job
+description: Use the 3-section summary card on any job page to check team-only property details, job-level % of estimated time, and lifetime profit margin, and understand who can view margins.
+---
+
+## Understand the 3-section job metrics card
+
+When you open any job from **Jobs** or a client profile, a second summary card sits right below the top client/schedule/invoicing card. On wide screens it displays up to three sections side by side (and stacks cleanly into one column on phones):
+
+1. **Property details** (badged **Team only**): Displays saved property details linked from the property or originating quote—such as square footage, bedrooms, bathrooms, and pets. Customers never see this section.
+2. **% of estimated time**: Compares estimated hours against actual recorded hours for *this job's* completed visits.
+3. **Lifetime profit margin**: Shows all-time invoiced revenue, base labor cost, allocated job expenses, dollar profit, and margin percentage for *this job*.
+
+## Who can see each section
+
+Visibility is enforced on the server so pay-rate data stays protected:
+
+- **Business Owner**: Sees all three sections, including **Lifetime profit margin**, plus a **Set hourly rates in Settings → Team** link when rates are missing.
+- **Office Staff**: See all three sections—anyone who can see hourly pay rates on **Payroll** can also see **Lifetime profit margin** on a job page (without the owner-only link to edit rates).
+- **Cleaning Staff**: See only **Property details** (when property details are saved). Both **% of estimated time** and **Lifetime profit margin** are hidden.
+
+## Track % of estimated time on a job
+
+The **% of estimated time** section uses the exact same math as **Time Accuracy** on **Home**, narrowed to completed visits with recorded time on this job:
+
+1. Use the window toggle in the section header to switch between **30d**, **60d**, **90d** (default), and **Lifetime**.
+2. Compare the three tiles:
+   - **Estimated** (or **Allowance** when completed visits include custom-service invoice time adjustments)
+   - **Actual** (total recorded visit hours across all cleaners)
+   - **% of Estimate** (or **% of Allowance**): green at `105%` or below, amber from `106%` to `115%`, and red above `115%`.
+3. Check the caption beneath the bar for how many completed visits are included (and the original estimate if invoice-adjusted allowance applies).
+
+## Read Lifetime profit margin
+
+The **Lifetime profit margin** section gives you a fast profitability check for the entire history of a one-off or recurring job:
+
+- **Revenue**: Counts only sent or paid invoices (never draft invoices), including issued job-created extra invoices.
+- **Labor**: Multiplies each cleaner's actual recorded visit hours by their base hourly pay rate effective on that visit's date. Visits worked before a team member's first saved rate use that first saved rate (matching **Reports → Job Profitability**). Overtime and double-time premiums are excluded—job margins stay at base pay rates.
+- **Expenses**: Subtracts job-linked expenses allocated across the job's invoiced visits with recorded time (using the same allocation rule as **Reports → Job Profitability**).
+- **Profit** and **Margin %**: Displays `Revenue - Labor - Expenses` and the resulting margin percentage, plus a caption noting how many invoiced visits were included (and whether any invoiced visits without recorded time were excluded).
+
+### When you see "Not enough data yet"
+
+- **No invoiced visits with recorded time**: Margin appears once at least one visit on the job has both recorded visit time and a sent or paid invoice. Invoiced visits with no recorded time are excluded from both revenue and labor so missing timers never inflate your margin.
+- **Missing hourly pay rates**: If any cleaner who logged time on those visits has no hourly pay rate set at all, the card notes how many team members need rates. Business owners see a **Set hourly rates in Settings → Team** link to add them; once saved, the job's lifetime profit margin calculates automatically.
+
+## Related guides
+
+- [Create one-off and recurring cleaning jobs](/docs/scheduling/create-one-off-and-recurring-jobs)
+- [Pause, resume, complete, or cancel an active job](/docs/scheduling/pause-resume-or-close-jobs)
+- [Analyze job profitability and business expenses](/docs/reports/job-profitability-and-expenses-reports)
+- [Set and update employee hourly pay rates](/docs/team-and-payroll/set-team-pay-rates)
+- [Why accurate visit and job time tracking matters](/docs/team-and-payroll/why-accurate-time-tracking-matters)

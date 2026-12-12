@@ -2,7 +2,9 @@
   "title": "Jobs and scheduling",
   "pages": [
     "create-one-off-and-recurring-jobs",
+    "job-view-property-and-metrics-card",
     "navigate-the-schedule-calendar",
+    "horizontal-and-colored-day-views",
     "reschedule-skip-or-cancel-visit",
     "run-schedule-organizer-and-routing",
     "schedule-organizer-deep-dive",

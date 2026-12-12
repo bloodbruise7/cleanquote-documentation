@@ -1,6 +1,6 @@
 ---
 title: Review pricing calibration recommendations and scope drift
-description: Track estimated versus actual cleaning hours on Home, review calibration updates per location, and apply or keep settings across service categories.
+description: Track estimated versus actual cleaning hours on Home, review calibration recommendations per location, and apply or dismiss updates across service categories.
 ---
 
 ## How calibration learns from completed visits
@@ -10,7 +10,9 @@ CleanQuote compares the hours your calculators estimate against the actual hours
 - Each location and service category calibrates independently using completed visits with tracked hours.
 - The first calibration for each category requires 25 completed visits with tracked hours (**Residential** across recurring and one-time residential services, or 25 completed one-off visits each for **Pressure Washing**, **Carpet**, and **Window**).
 - Visits that run far outside expectations—under half of the estimate or above the outlier cap—are automatically set aside from the calculation so one unusual day does not distort your pricing. Excluded outliers remain listed in your calibration history so you can review them.
-- Approving a calibration recommendation updates *future* calculator estimates only; existing saved quotes never change.
+- Every calibration run across **Residential**, **Pressure Washing**, **Carpet**, and **Window** only recommends adjustments—nothing changes your calculator hours or prices until a **Business Owner** applies it.
+- A recommendation can raise a category's estimates by at most `+10%` until an adjustment has been applied there (including any CleanQuote applied automatically before calibration became recommend-only), then by at most `+5%` per cycle. If a newer run finishes before you act on an older pending recommendation for the same item, the newer recommendation replaces it.
+- Applying a calibration recommendation updates *future* calculator estimates only; existing saved quotes never change.
 
 ## Read Time Accuracy and Scope Drift on Home
 
@@ -25,15 +27,15 @@ Two cards on **Home** show how well your estimates match field performance:
 2. Choose a service category tab at the top: **Residential**, **Pressure Washing**, **Carpet**, or **Window** (only categories enabled for the location appear).
 3. If you manage multiple branches, pick the branch from the **Location** selector.
 4. Review the current summary card (**Calibration Version**, **Data Points Analyzed**, and **Last Calibrated**).
-5. When a recommendation awaits your review, inspect each suggested **Service**, its **Current Offset**, and its **Recommended** offset.
-6. Select **Apply Recommended Adjustment** to update future calculator pricing, or select **Keep Current Settings** to leave offsets unchanged until the next calibration cycle.
+5. When a recommendation awaits your review (also surfaced on **Home** above **Needs Attention**), inspect each suggested **Service** (or **Soil Level**), its **Current Offset**, and its **Recommended** offset.
+6. Select **Apply** to update future calculator pricing, or select **Dismiss** to leave offsets unchanged until the next calibration cycle.
 
 ## Inspect notification and calibration history
 
 Below the summary and pending recommendations, expand either collapsible panel to audit past cycles:
 
-- **Notification History**: Lists past calibration alerts and whether each was pending, approved, or kept as-is.
-- **Calibration History**: Expand any cycle row to see how many jobs were analyzed, whether it finished **Healthy — No Changes**, auto-applied updates, or generated recommendations pending review. Expanded rows also show:
+- **Notification History**: Lists past calibration alerts and whether each is **Pending**, **Applied**, **Dismissed**, or **Superseded** (replaced by a newer run).
+- **Calibration History**: Expand any cycle row to see how many jobs were analyzed, whether it finished **Healthy — No Changes**, generated recommendations pending review, or was **Applied by an owner or admin**. Expanded rows also show:
   - **Set aside — not counted**: Outlier visits excluded from the math, with customer, date, estimated hours, actual hours, and why they were excluded.
   - **Service Type Changes** or **Recommended Changes (Pending Your Review)**: Before-and-after offsets by service type.
   - **Estimated monthly impact** (for Residential) or **Estimated monthly PW impact** (for Pressure Washing) when an impact estimate of $20/mo or more is available.
@@ -42,6 +44,7 @@ Use **Show more** at the bottom of either panel to load older entries.
 
 ## Related guides
 
+- [Review and apply calibration recommendations](/docs/quotes/calibration-recommendations-and-approval)
 - [Configuring residential house cleaning rates](/docs/residential-cleaning-rates)
 - [Create a residential cleaning quote with the pricing calculator](/docs/quotes/create-residential-cleaning-quote)
 - [Quote carpet cleaning, window cleaning, and pressure washing](/docs/quotes/carpet-window-pressure-washing-calculators)

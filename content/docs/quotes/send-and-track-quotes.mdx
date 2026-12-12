@@ -51,10 +51,12 @@ CleanQuote updates each quote's status badge as the client interacts with it:
 - **Approved**: Approved by the client online or marked approved by staff.
 - **Verbally Approved**: Approved verbally through an AI/voice workflow.
 - **Booked**: Converted into a scheduled job.
-- **Declined**: Declined by the client or marked declined by staff.
-- **Expired** or **Archived**: No longer active for customer approval.
+- **Declined**: Declined by the client or marked declined by staff with a required decline reason.
+- **Expired (auto-closed)** or **Archived**: Unanswered **Sent** or **Viewed** quotes that pass your **Quotes valid for (days)** window are automatically marked declined as **Quote Expired / Auto-Closed** and archived. Unsent drafts past the window are archived only. Neither is active for customer approval.
 
-Inside an open quote, delivery status lines appear near the top whenever the email or SMS provider reports delivery progress (such as delivered or failed). From either **More Actions** inside a quote or the row **Actions** menu on **Quotes**, you can select **Create Similar Quote** to duplicate an existing quote as a fresh unsent draft. From the row **Actions** menu on **Quotes**, you can also select **Archive Quote** or **Un-archive Quote**.
+Inside an open quote, delivery status lines appear near the top with 12-hour timestamps and standard time zone codes (for example, `2:30 PM EST`) whenever the email or SMS provider reports delivery progress (such as delivered or failed). From either **More Actions** inside a quote or the row **Actions** menu on **Quotes**, you can select **Create Similar Quote** to duplicate an existing quote as a fresh unsent draft. From the row **Actions** menu on **Quotes**, you can also select **Archive Quote** or **Un-archive Quote**.
+
+To reopen a declined or expired quote (only declined or expired quotes can be reopened this way), open it—using **Show Archived** for expired quotes—select **Edit** if you want to update pricing or items, and choose **Save & Send** → **Continue to send**. Sending un-archives the quote, sets it back to **Sent**, clears the decline reason, restarts the validity window, and restarts pipeline automations.
 
 ## Handle customer-requested changes
 
@@ -67,6 +69,8 @@ When a customer clicks **Request Changes** on their quote link, the quote moves 
 
 ## Related guides
 
+- [Quote decline reasons and how they appear in reports](/docs/quotes/quote-decline-reasons-and-reporting)
+- [How quotes auto-expire and how to reopen them](/docs/quotes/quote-auto-expire-and-reopen)
 - [Edit quote line items, custom add-ons, and optional choices](/docs/quotes/edit-quote-line-items-and-options)
 - [How customers review, sign, and book from a quote](/docs/quotes/customer-quote-approval-and-booking)
 - [Mark a quote approved or declined on a client's behalf](/docs/quotes/approve-or-decline-quote-for-client)
