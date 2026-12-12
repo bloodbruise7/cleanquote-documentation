@@ -10,10 +10,10 @@ Use **Reports → Quotes** (titled **Quote Report**) to track how effectively se
 1. Open **Reports → Quotes**.
 2. Filter by location, **Search customers...**, date range (**Last 30 Days** through **Custom Range**), **Status**, quote type (**All Types**, **One-Off**, or **Recurring**), and **Salesperson**.
 3. Review the conversion cards at the top:
-   - **Overall Conversion**: with **All Types** selected, counts distinct customers with a quote first sent (or a direct booking) in the period who approved or booked. Selecting **One-Off** or **Recurring** switches this card to quote counts.
+   - **Customer conversion (incl. phone bookings)**: with **All Types** selected, counts distinct customers with a quote first sent (or a direct booking without a quote) in the period who approved or booked. Selecting **One-Off** or **Recurring** switches this card to **Quote conversion** using quote counts instead.
    - **One-Off Conversion** and **Recurring Conversion**: share of quotes first sent in the period (archived included) that are now approved or booked.
-4. Review the value cards underneath: **Won Value** (approved, booked, or verbally approved), **Open Value** (sent, viewed, or changes requested), and **Lost Value** (declined, expired, or archived without being won).
-5. Inspect the table of quotes created in the period (**Quote #**, **Customer**, **Email**, **Phone**, **Created**, **Type**, **Status**, **Sent By**, **Value**), customize fields with **Columns**, and select **Export CSV**.
+4. Review the value cards underneath—**Won Value** (approved, booked, or verbally approved), **Open Value** (sent, viewed, or changes requested), and **Lost Value** (declined, expired, or archived without being won)—along with **Decline Reasons (Quotes Sent in Period)** showing each decline reason's count and percentage.
+5. Inspect **Decline Reasons in Matching Quotes** and the table of quotes created in the period (**Quote #**, **Customer**, **Email**, **Phone**, **Created**, **Type**, **Status**, **Decline Reason**, **Sent By**, **Value**—including **Expired (auto-closed)** for auto-expired quotes and **Reason not recorded** for older declines), customize fields with **Columns**, and select **Export CSV**.
 
 Conversion and value cards use location, type, and salesperson filters, not status or customer search. Resending an older quote never moves it into a later conversion period—quotes stay in the cohort of the date they were first sent.
 
@@ -50,10 +50,12 @@ Use **Reports → Customer LTV** to measure lifetime settled collections per cus
 
 ## Monitor win rates at a glance on Home
 
-On **Home**, the **Pipeline & Conversion** card gives owners and office staff a quick pulse check without opening **Reports**. Toggle between 7-day and 30-day windows to check **Conversion**, **Decline**, and **Recurring** rates, scan the current **Pipeline Funnel · current** (**New Leads**, **Quote Sent**, **Approved**, **Booked**, **Recurring**), and expand **Decline reasons** (**Cost**, **Value**, **Cheaper**, **Other**) to see why lost quotes did not close.
+On **Home**, the **Pipeline & Conversion** card gives owners and office staff a quick pulse check on quotes sent without opening **Reports**. Toggle between **7d** and **30d** (default **30d**) to check **Quote conversion** (`x of y quotes`), **Decline** (`x of y quotes`), and **Recurring** (`x of y booked` — the share of booked quotes that are recurring), plus a `+N booked without a quote` note when direct bookings exist. Below the tiles, **Quotes sent · last 30 days (% of sent)** (or **last 7 days**) tracks **Sent**, **Approved**, **Booked**, and **Recurring**, and expanding **Decline reasons** shows each reason's count (`x of y declined`) ordered most common first. (Unlike the Home card's quote-based **Quote conversion**, **Reports → Quotes** and **Reports → Business insights** label their per-customer figure **Customer conversion (incl. phone bookings)**.)
 
 ## Related guides
 
+- [Quote decline reasons and how they appear in reports](/docs/quotes/quote-decline-reasons-and-reporting)
+- [How quotes auto-expire and how to reopen them](/docs/quotes/quote-auto-expire-and-reopen)
 - [Send quotes by email or text and track quote status](/docs/quotes/send-and-track-quotes)
 - [Track leads and opportunities in the sales pipeline](/docs/clients/track-leads-in-sales-pipeline)
 - [Launch a customer referral program and track rewards](/docs/communication-marketing/run-customer-referral-program)

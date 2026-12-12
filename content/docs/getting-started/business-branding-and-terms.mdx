@@ -27,7 +27,7 @@ CleanQuote uploads the file immediately and displays a preview thumbnail next to
 Scroll to **Quotes & Invoices** to set the starting rules for every new quote and invoice:
 
 - **Require customer signature before approval:** Turn this switch on if customers must type or draw an electronic signature on the quote link before they can approve it. Approved quotes display the saved signature.
-- **Quotes valid for (days):** Enter a whole number from 1 to 365 (defaults to 30 if not customized). Unanswered quotes are archived after this many days.
+- **Quotes valid for (days):** Enter a whole number from 1 to 365 (defaults to 30 if not customized). Unanswered **Sent** or **Viewed** quotes past this window are automatically marked declined as **Quote Expired / Auto-Closed** and archived (unsent drafts are archived only). See [How quotes auto-expire and how to reopen them](/docs/quotes/quote-auto-expire-and-reopen).
 - **Invoices due (days after issue):** Enter a whole number from 0 to 365 (defaults to 30 if not customized). This applies to monthly invoices; invoices for a single visit are due the next day.
 - **Deposit on new quotes:** Turn this switch on to pre-fill a deposit requirement on every new quote. Choose **Deposit type** as **Fixed amount ($)** or **Percentage of quote (%)**, then enter **Deposit amount ($)** or **Deposit percentage (%)** (up to 100%). You can still change or remove the deposit on any individual quote.
 
@@ -55,6 +55,7 @@ Several fields on **Settings → Business Profile**—including **Primary**, **S
 
 - [Set up your cleaning business](/docs/quickstart)
 - [Connect Stripe for card and bank payments](/docs/connect-stripe)
+- [How quotes auto-expire and how to reopen them](/docs/quotes/quote-auto-expire-and-reopen)
 - [How customers review, sign, and book from a quote](/docs/quotes/customer-quote-approval-and-booking)
 - [Apply marketing layouts and quote presentations](/docs/quotes/customize-quote-presentations)
 - [Customize quote, invoice, and booking confirmation templates](/docs/communication-marketing/customize-message-templates)

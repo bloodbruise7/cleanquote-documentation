@@ -25,21 +25,23 @@ From top to bottom, the page has four sections:
 The table lists every team member (sorted alphabetically) who logged completed time or has a manual adjustment during the period, including inactive or removed staff who worked those dates. On narrow screens, the **Member** column stays pinned on the left while the hour columns scroll sideways.
 
 - **Member**: Team member name, with any adjustment note shown underneath.
-- **Regular**: General (non-visit) work hours.
+- **General time**: General (non-visit) work hours.
 - **Visits**: On-site cleaning visit hours.
 - **Break** and **Lunch**: Paid break and paid lunch hours (per your rules in **Settings → Timesheets**).
 - **Unpaid**: Unpaid break and lunch hours (shown for visibility; excluded from gross pay).
 - **Adjustment**: Signed manual time adjustment for this period (deductions highlight in red; zero shows as `—`).
 - **Paid hours**: Combined paid work, paid breaks, paid lunches, and adjustments, displayed to two decimal places.
-- **Rate** and **Gross**: The member's latest hourly pay rate with an **Effective from** date on or before the period's end date, and gross pay rounded to the nearest cent. A negative adjustment never lowers gross pay below $0.00.
+- **Regular hours**, **Overtime hours**, and **Double time hours** *(shown when overtime is turned on or present in the period)*: Breakdown of paid hours under your rules in **Settings → Timesheets**.
+- **Rate** and **Gross**: The member's latest hourly pay rate with an **Effective from** date on or before the period's end date, and gross pay (including any overtime or double-time multipliers) rounded to the nearest cent. A negative adjustment never lowers gross pay below $0.00.
+- **Mileage** and **Reimbursement** *(shown when auto-calculate mileage is turned on or present in the period)*: Driving miles between clocked-in visits (plus optional home-base trips) and mileage reimbursement, kept separate from **Gross**. Owners can select a member's miles or **Details** to inspect daily legs; if an address cannot be found, select **Fix** to pick the right place (owners can fix all visits and home bases; office staff can fix visit addresses at their own locations only).
 
 A **Total** row at the bottom sums every column and member count. Running timers are excluded until stopped. Any member without an effective pay rate shows **not set** under **Rate** and $0.00 under **Gross** until the **Business Owner** adds their rate under **Settings → Team Members**.
 
-**Payroll** calculates straight-time gross pay from paid hours and hourly rates—it does not compute overtime multipliers or include staff expense reimbursements. Track and settle reimbursements separately on **Expenses**, and handle overtime rules, taxes, and withholdings in your payroll provider.
+Both **Overtime** and **Auto-calculate mileage** ship off by default and can be turned on per business under **Settings → Timesheets** (changes apply to **Open** periods only). Out-of-pocket supply reimbursements are still tracked and settled separately on **Expenses**, and taxes and withholdings are handled in your payroll provider.
 
 ## Add a manual paid-time adjustment
 
-While a period is **Open**, you can add or deduct minutes for a team member (such as travel time or a quick correction) without editing their underlying timesheets:
+While a period is **Open**, you can add or deduct minutes for a team member (such as travel time or a quick correction) without editing their underlying timesheets. When overtime is on, positive adjustments add **Regular hours** and negative adjustments remove the latest hours first (**Double time hours**, then **Overtime hours**, then **Regular hours**); to fix clocked shifts so overtime recalculates, edit the timesheet directly instead:
 
 1. Select the edit (pencil) icon at the right end of the member's row to open **Adjust paid time**.
 2. Enter **Minutes (use a minus sign to deduct)** as a whole number (positive to add time, negative to subtract time).
@@ -53,12 +55,14 @@ Follow this routine after each pay period closes (**Office Staff** with **Manage
 1. Clean up timesheets first: Review **Timesheets → Team timesheets** for running timers, midnight auto-stops, or missing visit entries so everyone's hours are accurate before locking them.
 2. Check rates and totals: Open **Payroll**, confirm the ended **Open** period is selected, fix any missing-rate warning under **Settings → Team Members**, and review the **Total** row.
 3. Add adjustments: Use **Adjust paid time** for one-off paid-minute corrections that should not alter underlying timesheets.
-4. Confirm the period: On or after the period's end date, select **Confirm period** and confirm in the dialog. Totals freeze and every timesheet inside the period locks. If you catch a missed clock-out or rate mistake before paying out, the **Business Owner** can select **Reopen** → **Reopen period** to unlock timesheets, fix the error, and confirm again.
-5. Export CSV and pay your team: Select **Export CSV** to download a file named for the period's dates with columns for **Member**, **Regular hours**, **Visit hours**, **Paid break hours**, **Paid lunch hours**, **Unpaid hours**, **Adjustment hours**, **Paid hours**, **Hourly rate**, **Gross pay**, and **Adjustment note**, then run payroll in your payroll provider. Every payroll CSV download is logged under **Settings → Accounting export**.
+4. Confirm the period: On or after the period's end date, select **Confirm period** and confirm in the dialog. If mileage is still calculating or has an unfound address, CleanQuote warns you and defaults to **Wait** (with **Fix** buttons for missing addresses and **Confirm anyway** if you want to lock current miles). Once confirmed, totals freeze and every timesheet inside the period locks. If you catch a missed clock-out or rate mistake before paying out, the **Business Owner** can select **Reopen** → **Reopen period** to unlock timesheets, fix the error, and confirm again.
+5. Export CSV and pay your team: Select **Export CSV** to download a file named for the period's dates with columns for **Member**, **General time hours**, **Visit hours**, **Paid break hours**, **Paid lunch hours**, **Unpaid hours**, **Adjustment hours**, **Paid hours**, **Hourly rate**, **Gross pay**, and **Adjustment note**—plus **Regular hours**, **Overtime hours**, **Double time hours**, **Regular pay**, **Overtime pay**, and **Double time pay** when overtime is on or present, and **Miles** and **Mileage reimbursement** when mileage is on or present—then run payroll in your payroll provider. Every payroll CSV download is logged under **Settings → Accounting export**.
 6. Mark paid and settle reimbursements: Once wages are paid out, the **Business Owner** selects **Mark paid** → **Mark paid**. Paid periods cannot be reopened or changed. Settle any out-of-pocket supply reimbursements separately under **Expenses**.
 
 ## Related guides
 
+- [Configure overtime and double-time pay](/docs/team-and-payroll/configure-overtime-and-double-time-pay)
+- [Track and reimburse driving mileage on Payroll](/docs/team-and-payroll/track-and-reimburse-mileage-on-payroll)
 - [Why accurate visit and job time tracking matters](/docs/team-and-payroll/why-accurate-time-tracking-matters)
 - [Configure break, lunch, and pay-period rules](/docs/team-and-payroll/configure-breaks-lunches-and-pay-periods)
 - [Set and update employee hourly pay rates](/docs/team-and-payroll/set-team-pay-rates)

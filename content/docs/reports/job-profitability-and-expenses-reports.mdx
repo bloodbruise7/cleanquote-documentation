@@ -24,13 +24,13 @@ Use **Reports → Job Profitability** to see which completed cleanings and clean
 A visit counts toward **Labor cost**, **Contribution**, and **Margin %** only when all cost inputs are complete. If a visit is missing data, its **Data quality** column tells you why so you can fix it:
 
 - **Missing recorded labor**: nobody logged visit timer or visit-linked timesheet time on the visit. General timesheet hours not linked to a visit are not counted in **Job Profitability**.
-- **Missing pay rate**: at least one worker timed on the visit had no hourly pay rate effective on that service date. Business owners can add pay rates under **Settings → Team Members**.
+- **Missing pay rate**: at least one worker timed on the visit has no hourly pay rate set at all (visits worked before a cleaner's first saved rate automatically use that first saved rate, matching the **Lifetime profit margin** card on each job page). Business owners can add pay rates under **Settings → Team Members**.
 - **Timer still running**: a visit timer is still active, so labor cost is withheld until it stops.
 - **Missing visit price**: the visit has no price and no sent invoice amount.
 
 Keep two accounting notes in mind when reading **Job Profitability**:
 
-- **Contribution** is before overhead, employer taxes, benefits, and payment processing fees—it deducts only direct visit labor and allocated job expenses.
+- **Contribution** is before overhead, employer taxes, benefits, and payment processing fees—it deducts only direct visit labor at base hourly pay rates (without overtime or double-time premiums) and allocated job expenses.
 - When you link an expense to a job, CleanQuote divides it equally across all completed visits on that job (all time), so a recurring job's per-visit **Allocated expenses** can decrease as more visits complete.
 
 ## Review spending by category and receipts in Expenses
@@ -52,6 +52,8 @@ When viewing a single location, **Expense Report** includes expenses linked to a
 
 ## Related guides
 
+- [Read property details, time accuracy, and lifetime profit margin on a Job](/docs/scheduling/job-view-property-and-metrics-card)
+- [Configure overtime and double-time pay](/docs/team-and-payroll/configure-overtime-and-double-time-pay)
 - [Track business expenses, categories, and staff reimbursements](/docs/team-and-payroll/manage-business-expenses-and-reimbursements)
 - [Set and update employee hourly pay rates](/docs/team-and-payroll/set-team-pay-rates)
 - [Review, edit, and audit team timesheets](/docs/team-and-payroll/review-and-edit-team-timesheets)

@@ -13,7 +13,10 @@
     "customer-quote-approval-and-booking",
     "collect-quote-deposits",
     "approve-or-decline-quote-for-client",
+    "quote-decline-reasons-and-reporting",
+    "quote-auto-expire-and-reopen",
     "pricing-calibration-and-scope-drift",
+    "calibration-recommendations-and-approval",
     "portal-quote-requests-and-booking-rules",
     "customize-quote-presentations"
   ]

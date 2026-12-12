@@ -1,0 +1,60 @@
+---
+title: Configure overtime and double-time pay
+description: Turn on daily, weekly, double-time, and 7th-day overtime rules in Settings → Timesheets, see how Payroll displays overtime hours and pay, and understand how adjustments and job margins work.
+---
+
+## Turn on overtime and set your work week
+
+Overtime and double time start **off** for every business, with no built-in state presets—you enter the exact rules your business uses. Only the **Business Owner** can configure overtime settings.
+
+1. Open **Settings → Timesheets** (or select **Pay schedule** at the top right of **Payroll**).
+2. Scroll to the **Overtime** section. Changes save automatically as you edit them; wait for the save indicator at the top right before leaving.
+3. Check the work-week box at the top of **Overtime**:
+   - If your **Pay period** is **Weekly** or **Every two weeks**, CleanQuote sets your work week to start on the weekday of **First day of a pay period**. Every-two-weeks periods check each 7-day work week separately rather than combining them into an 80-hour limit.
+   - If your **Pay period** is **Twice a month (1st–15th, 16th–end)** or **Monthly**, choose **Work week starts on** (Sunday through Saturday). Weekly overtime and 7-day rules count the full work week even when a week crosses two pay periods.
+   - Hours always count on the day the shift started.
+
+## Set daily, weekly, double-time, and 7th-day rules
+
+You can enable any combination of the rules below:
+
+- **Daily overtime**: Turn on **Daily overtime** and enter **Pay overtime after** (1 to 24 hours in 0.25-hour steps; defaults to 8 hours in a day).
+- **Weekly overtime**: Turn on **Weekly overtime** and enter **Pay overtime after** (1 to 168 hours in 0.25-hour steps; defaults to 40 hours in a work week). Daily overtime is counted first, and weekly overtime applies only to remaining regular hours above your weekly limit—no hour is ever counted twice. For example, with an 8-hour daily limit and 40-hour weekly limit:
+  - Working 8 hours a day for 7 days (56 hours total) counts as 40 regular hours and 16 overtime hours (unless the 7th-day rule below is also turned on).
+  - Working 10 hours on Monday and 8 hours Tuesday through Friday (42 hours total) counts as 40 regular hours and 2 overtime hours (from Monday's daily overtime).
+- **Overtime pay**: Appears whenever daily overtime, weekly overtime, or **Seventh day in a row** is on. Set the multiplier from 1 to 5 in 0.05 steps (defaults to `1.5` × the regular rate).
+- **Double time** (optional): Turn on **Double time** to add a higher tier for long workdays:
+  - **Pay double time after**: Enter 1 to 24 hours in 0.25-hour steps (defaults to 12 hours in a day). When **Daily overtime** is also on, this threshold must be higher than your daily overtime threshold.
+  - **Double-time pay**: Set the multiplier from 1 to 5 in 0.05 steps (defaults to `2` × the regular rate).
+  - **Seventh day in a row**: Toggle on if working all 7 days of a work week triggers overtime on the 7th day. The 7th day's first hours (up to your daily overtime limit, or 8 hours by default) are paid at your **Overtime pay** multiplier, and any hours beyond that on the 7th day are paid at your **Double-time pay** multiplier.
+
+As you toggle rules or adjust numbers, check the live example box at the bottom of **Overtime** to verify how a sample workday or work week breaks down.
+
+## How Payroll displays and calculates overtime
+
+When any overtime or double-time rule is turned on (or when an older period already holds overtime or double-time hours), **Payroll** adds breakdown columns to the period table:
+
+- **General time**, **Visits**, **Break**, **Lunch**, **Unpaid**, **Adjustment**, and **Paid hours** continue to show where each person's hours came from.
+- **Regular hours**, **Overtime hours**, and (when double time is enabled or present) **Double time hours** appear right after **Paid hours**.
+- **Rate** shows the member's hourly pay rate effective on or before the pay period's end date. Every regular, overtime, and double-time hour in that period uses that same period rate multiplied by the applicable multiplier.
+- **Gross** sums regular pay, overtime pay, and double-time pay, rounded to the nearest cent.
+- **Export CSV** keeps the base columns in their original positions (with **General time hours** in the second column) and appends **Regular hours**, **Overtime hours**, **Double time hours**, **Regular pay**, **Overtime pay**, and **Double time pay** at the end when overtime is on or present.
+
+Manual paid-time adjustments work predictably with overtime:
+
+- Positive adjustments add **Regular hours**.
+- Negative adjustments remove the latest premium hours first: **Double time hours**, then **Overtime hours**, then **Regular hours**.
+- To fix an actual clocked shift so daily and weekly overtime recalculate accurately, edit the time entry in **Timesheets → Team timesheets** instead of using a manual adjustment.
+
+## Locked periods and job profit margins
+
+- **Confirmed and Paid periods never change**: Turning overtime on, turning it off, or changing thresholds or multipliers affects only **Open** pay periods.
+- **Job profit margins stay at base pay**: Both the **Lifetime profit margin** section on a job page and **Reports → Job Profitability** calculate labor cost using each cleaner's base hourly pay rate—never overtime or double-time premiums.
+
+## Related guides
+
+- [Configure break, lunch, and pay-period rules](/docs/team-and-payroll/configure-breaks-lunches-and-pay-periods)
+- [Review, confirm, mark paid, and export payroll](/docs/team-and-payroll/run-confirm-and-export-payroll)
+- [Track and reimburse driving mileage on Payroll](/docs/team-and-payroll/track-and-reimburse-mileage-on-payroll)
+- [Set and update employee hourly pay rates](/docs/team-and-payroll/set-team-pay-rates)
+- [Analyze job profitability and business expenses](/docs/reports/job-profitability-and-expenses-reports)

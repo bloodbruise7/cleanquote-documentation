@@ -10,6 +10,7 @@
     "prepaid-balances-and-transaction-history",
     "configure-credit-card-surcharging",
     "track-stripe-payouts-and-instant-payouts",
+    "home-payout-card-and-instant-payout-fees",
     "handle-payment-disputes-and-chargebacks",
     "export-data-for-quickbooks"
   ]

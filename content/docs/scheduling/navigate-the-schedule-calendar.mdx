@@ -8,7 +8,7 @@ description: Switch between Day, Week, and Month views, filter by location or cl
 The **Schedule** page is your live dispatch board for cleaning visits and team tasks. Business owners and office assistants can view the full schedule for their assigned locations, filter by team member, and reschedule visits by dragging. Cleaning staff see only their own assigned visits and tasks and cannot drag visits to reschedule them.
 
 1. Open **Schedule** from the navigation menu.
-2. On desktop, switch between **Day**, **Week**, and **Month** views at the top of the toolbar. On mobile, switch between **List** and **Day** views.
+2. On desktop, switch between **Day**, **Week**, and **Month** views at the top of the toolbar. When **Day** view is active on desktop, use the **Vertical** / **Horizontal** toggle next to the view switcher to show staff as columns (**Vertical**) or as rows with time running left to right from your business start time (**Horizontal**). CleanQuote remembers your chosen Day layout on that device. On mobile, switch between **List** and **Day** views.
 3. Move through dates with the back and forward arrows, select **Today** to jump back to the current date, or click the month heading above **Schedule** to jump to any date on the calendar picker.
 4. In **Week** view, select **Hide Weekends** (or **Show Weekends**) to focus on Monday through Friday.
 5. To narrow by branch, use the location switcher in the top header. Switching to a single location is required before running **Organize**.
@@ -18,7 +18,8 @@ The **Schedule** page is your live dispatch board for cleaning visits and team t
 
 Each card on the calendar gives you a quick status summary before you click into it:
 
-- **Assignee colors:** Scheduled visits use the assigned cleaner's color when one is configured.
+- **Assignee colors:** Scheduled visits use the assigned cleaner's staff color (multi-cleaner visits use the first assignee's color) across desktop **Day** (both **Vertical** and **Horizontal**), mobile **Day**, **Week**, and **Month** views. Only the mobile **List** view stays uncolored.
+- **12-hour times:** Calendar slots, cards, conflict warnings, and customer messages display 12-hour times with standard US time zone codes where shown (for example, `2:30 PM EST`, or a GMT offset outside the 50 US states).
 - **Running timers:** A green vertical bar along the left edge of a visit card indicates a cleaner's visit timer is currently running.
 - **Completed visits:** Completed visits appear grayed out with a green checkmark and strikethrough text.
 - **Locked visits:** For owners and office staff, a padlock icon next to the customer's name shows that the visit is locked against rescheduling and the Schedule Organizer.
@@ -32,7 +33,7 @@ Click any empty time slot on the calendar to open **Create on the schedule**, wh
 Owners and office assistants can move eligible visits directly on the desktop calendar:
 
 1. Press and drag a visit card (or hold for half a second to pick it up) and move it to the target time slot or day. Press `Escape` before releasing to cancel the drag.
-2. In **Day** and **Week** views, dropping a visit updates its date and start time (snapping to the calendar slot).
+2. In **Day** (both **Vertical** and **Horizontal**) and **Week** views, dropping a visit updates its date and start time (snapping to the calendar slot). In **Horizontal** Day view, dragging sideways changes the time and dragging up or down onto another staff row reassigns only that dragged cleaner while keeping the rest of a multi-cleaner crew intact (team-sourced, exact-crew, and pending-change visits cannot be dragged to another cleaner's row).
 3. In **Month** view, dragging a scheduled visit moves it to the new date while keeping its existing start and end clock times.
 4. Release the visit to run CleanQuote's conflict check. If the new time overlaps another booking or falls outside availability, review and confirm the conflict dialog before the move saves.
 
@@ -56,6 +57,7 @@ For owners and office staff, the **Home** dashboard's **Needs Attention** card l
 
 ## Related guides
 
+- [Use the horizontal Day view, color-coded day views, and sorted mobile list](/docs/scheduling/horizontal-and-colored-day-views)
 - [Reschedule, skip, or cancel a single visit](/docs/scheduling/reschedule-skip-or-cancel-visit)
 - [Optimize routes and assignments with the Schedule Organizer](/docs/scheduling/run-schedule-organizer-and-routing)
 - [Lock a visit time or change the crew for one visit](/docs/scheduling/lock-visits-and-crew-exceptions)

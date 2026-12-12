@@ -1,0 +1,45 @@
+---
+title: Read the Home Payouts card and instant payout fees
+description: Check upcoming payout amounts and estimated arrival dates on Home, preview exact instant payout fees before confirming, and see how actual fees and failed or canceled payouts display.
+---
+
+## Check upcoming payouts and arrival dates on Home
+
+When your Stripe account is connected and active, business owners and admins see the **Payouts** card on **Home** (office assistants and cleaners do not see this card). It shows two side-by-side summary tiles:
+
+- **Upcoming Payouts** (labeled **Stripe Balance** if your Stripe account is set to manual payouts): Lists up to three upcoming amounts alongside when each arrives:
+  - `arrives [date]` for payouts already scheduled by Stripe.
+  - `arrives [date] (estimated)` for available balance funds whose arrival date is estimated from your Stripe payout schedule. For US accounts, estimated arrival dates skip US Federal Reserve bank holidays.
+  - `pending` for recent charges still settling in Stripe (no arrival date yet).
+  - `manual payouts — not scheduled` when your Stripe account uses manual payouts.
+  - If more than three items exist, a caption notes `+N more scheduled` (or `+N more`).
+- **Available for instant payout**: Displays the current funds eligible for an instant transfer.
+
+At the bottom of the card, select the instant payout button to open the **Instant payout** dialog—or, if neither your bank account nor a linked debit card supports instant payouts yet, CleanQuote prompts you to add a debit card under **Settings → Payments → Payouts**.
+
+## Preview the instant payout fee before confirming
+
+Whether you open **Instant payout** from the **Home** card or from **Settings → Payments → Payouts**, CleanQuote shows the exact dollar fee and total balance deduction before you confirm:
+
+1. Enter **Amount you’ll receive** (between `$0.50` and your ready amount for that destination, up to `$9,999` per request).
+2. Under **Pay out to**, pick your instant-eligible bank account or linked debit card.
+3. Review the three summary rows before confirming:
+   - **Instant payout fee**: Derived directly from Stripe's live balance figures for your connected account. Paying out your full ready amount shows the exact dollar fee; entering a smaller amount shows **about $X** at the same effective rate; if no fee applies to your account, it displays **No fee**.
+   - **Total deducted from Stripe balance**: Your payout amount plus the instant payout fee. Because Stripe deducts the fee from your Stripe balance in addition to the payout amount, your bank or debit card receives the full **You’ll receive** amount.
+   - **You’ll receive**: The exact amount headed to your bank or debit card.
+4. Select **Pay out $X (fee $Y)** (or **Pay out $X (no fee)** / **Pay out $X (fee about $Y)**) to confirm.
+
+Before submitting, CleanQuote re-checks your available balance and fee on the server so a stale browser tab cannot pay out at the wrong fee. If your available balance or fee changed, CleanQuote refreshes the dialog so you can review the updated figures first. Submitting is also protected against double-clicks so one click can never trigger two payouts.
+
+## Actual fees and failed or canceled instant payouts
+
+- **After confirmation**: Once Stripe accepts the request, the confirmation receipt and **Home** status line show **Actual Stripe fee: $X** (or **Stripe fee: pending** while Stripe finishes posting the fee). Under **Settings → Payments → Payouts** → **Recent Payouts**, each instant payout also lists **Fee $X** (or **Fee pending**).
+- **Failed or canceled instant payouts**: If an instant payout fails or is canceled, Stripe refunds the instant payout fee—so CleanQuote displays **no fee** for failed or canceled instant payouts.
+
+## Related guides
+
+- [Monitor Stripe payouts and request instant payouts](/docs/invoices-payments/track-stripe-payouts-and-instant-payouts)
+- [Use the Home dashboard to run your day](/docs/getting-started/home-dashboard-overview)
+- [Connect Stripe for card and bank payments](/docs/connect-stripe)
+- [Reconcile payments, refunds, and payouts in financial reports](/docs/reports/all-transactions-and-stripe-payouts-reports)
+- [Understand team roles and feature permissions](/docs/team-and-payroll/team-roles-and-permissions)

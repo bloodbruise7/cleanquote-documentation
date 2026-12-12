@@ -7,9 +7,9 @@ description: Read your daily schedule, clear Needs Attention items, track weekly
 
 Open **Home** at the start of your day to check what your crews are cleaning today, clear pending quotes or uninvoiced visits, and track weekly volume, collections, and pricing accuracy. **Home** is available to business owners and office staff; cleaning staff open directly to **Schedule** instead.
 
-At the top of **Home**, CleanQuote shows today's date, your business name, a one-line summary of the day (overdue invoices, open attention items, or a clear status, plus your pipeline conversion rate), and your active location or **All Locations**.
+At the top of **Home**, CleanQuote shows today's date, your business name, a one-line summary of the day (overdue invoices, open attention items, or a clear status, plus your **Quote conversion** rate when quotes were sent), and your active location or **All Locations**.
 
-The **Today** strip lists every scheduled visit and task for the current business day in your active location's timezone (or your business timezone when viewing **All Locations**), with open items on the left and completed items on the right. The summary line above the cards shows your visit count, combined job value, and completion progress (or your task count when no visits are scheduled).
+The **Today** strip lists every scheduled visit and task for the current business day in 12-hour time using your active location's timezone (with standard US zone codes such as `2:30 PM EST`, or your business timezone when viewing **All Locations**), with open items on the left and completed items on the right. The summary line above the cards shows your visit count, combined job value, and completion progress (or your task count when no visits are scheduled).
 
 - Live crew timers: Any visit with an active timer displays a pulsing green dot and the combined crew time elapsed so far, ticking live and refreshing automatically while someone is on the clock.
 - Open a card: Select any visit or task card to open its full details, adjust timers, edit tasks, or mark a visit complete right from **Home**.
@@ -31,26 +31,28 @@ Each column sorts urgent items first and newest items next, showing up to five r
 Right below **Today** (above **Needs Attention**) sits **Business Health**, and below **Needs Attention** sit the sales, collections, and payments cards:
 
 - **Business Health:** Shows booked **Job value** and **Visits scheduled** for **This week** (excluding cancellations), with percentage change badges comparing this week to last week.
-- **Pipeline & Conversion:** Toggle between **7d** and **30d** (default **30d**) to review **Conversion**, **Decline**, and **Recurring** percentages. Below the tiles, **Pipeline Funnel · current** shows live counts and shares across **New Leads**, **Quote Sent**, **Approved**, **Booked**, and **Recurring**. When quotes have been declined, open **Decline reasons** to view **Cost**, **Value**, **Cheaper**, and **Other**.
+- **Pipeline & Conversion:** Toggle between **7d** and **30d** (default **30d**) to measure actual quotes sent in that rolling window. The three stat tiles show **Quote conversion** (`x of y quotes`), **Decline** (`x of y quotes`), and **Recurring** (`x of y booked` — the share of booked quotes that are recurring), with a `+N booked without a quote` note below whenever direct bookings occurred without a quote. Below the tiles, **Quotes sent · last 30 days (% of sent)** (or **last 7 days**) tracks **Sent**, **Approved**, **Booked**, and **Recurring**. When quotes in the window were declined, expand **Decline reasons** to view each reason's count (`x of y declined`), ordered most common first.
 - **Cash & Collections:** Shows **Collected · 7d**, **Collected · 30d**, and **Expected · 30d**, plus **Overdue Invoices** with overdue-day badges and **Total overdue**. Select a customer name or invoice number to open that record directly.
-- **Payments**, **Payouts**, and **Disputes**: Owners without Stripe active see a **Payments** card (**Accept Online Payments**) with a **Connect Stripe** button. Once Stripe is active, owners see **Payouts** (**Upcoming Payouts**, **Available for instant payout**, and **Instant payout** or **Set Up Instant Payouts**). Open payment disputes appear in a **Disputes** card marked **Action required**, with a **Review Disputes** button for owners.
+- **Payments**, **Payouts**, and **Disputes**: Owners without Stripe active see a **Payments** card (**Accept Online Payments**) with a **Connect Stripe** button. Once Stripe is active, owners see **Payouts** with **Upcoming Payouts** (or **Stripe Balance** for manual payouts) showing amounts and expected or estimated arrival dates, **Available for instant payout**, and an instant payout button that previews the dollar fee before you confirm. Open payment disputes appear in a **Disputes** card marked **Action required**, with a **Review Disputes** button for owners.
 
 ## Monitor Time Accuracy, Scope Drift, and pricing calibration
 
 - **Time Accuracy:** Toggle between **7d** and **30d** to compare **Estimated** (or **Time allowance** when custom-service invoice time applies) against **Actual** hours and **% of Estimate** (or **% of Allowance**), plus a **By Service Type** breakdown.
 - **Scope Drift & Calibration:** Shown for a single location. Lists your last calibration date, jobs analyzed, and any drift between estimated and actual hours.
-- **Pricing Engine:** Shown for a single location. Tracks progress toward your next calibration, estimated margin impact once calibrated, and **Recent Calibration Activity**. Owners can select **Review Calibration** to inspect adjustments, and any calibration price reduction needing approval appears above **Needs Attention** for owners (**Apply the drop** or **Not now**).
+- **Pricing Engine:** Shown for a single location. Tracks progress toward your next calibration, estimated margin impact once calibrated, and **Recent Calibration Activity**. Calibration recommends adjustments without changing prices automatically; owners can select **Review Calibration** to inspect history, and any pending **Calibration recommendation** (raises or reductions) appears above **Needs Attention** for owners with **Apply** and **Dismiss** buttons.
 
 ## Switch locations and role differences
 
 Use the top-bar location menu to view one branch or **All Locations**. Because calibration runs per branch, **Scope Drift & Calibration** and **Pricing Engine** appear only when a single location is selected.
 
-Office staff see every card above narrowed to their assigned locations, except **Payouts**, the **Payments** (**Connect Stripe**) card, the calibration price-drop approval prompt, and buttons leading to owner-only settings pages (such as **Review Disputes** and **Review Calibration**). If an office assistant has no assigned locations yet, **Home** prompts them to ask an owner to assign locations under **Settings → Team Members**.
+Office staff see every card above narrowed to their assigned locations, except **Payouts**, the **Payments** (**Connect Stripe**) card, the **Calibration recommendation** prompt, and buttons leading to owner-only settings pages (such as **Review Disputes** and **Review Calibration**). If an office assistant has no assigned locations yet, **Home** prompts them to ask an owner to assign locations under **Settings → Team Members**.
 
 ## Related guides
 
 - [Set up and switch between multiple business locations](/docs/getting-started/manage-multiple-locations)
+- [Review and apply calibration recommendations](/docs/quotes/calibration-recommendations-and-approval)
 - [Review pricing calibration recommendations and scope drift](/docs/quotes/pricing-calibration-and-scope-drift)
-- [Find unpaid balances and completed visits that still need invoices](/docs/reports/receivables-unbilled-and-invoice-reports)
+- [Quote decline reasons and how they appear in reports](/docs/quotes/quote-decline-reasons-and-reporting)
+- [Read the Home Payouts card and instant payout fees](/docs/invoices-payments/home-payout-card-and-instant-payout-fees)
 - [Monitor Stripe payouts and request instant payouts](/docs/invoices-payments/track-stripe-payouts-and-instant-payouts)
 - [Understand team roles and feature permissions](/docs/team-and-payroll/team-roles-and-permissions)
