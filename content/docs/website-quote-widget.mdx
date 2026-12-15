@@ -44,16 +44,16 @@ If you also link customers to your Customer Portal using the **Customer portal l
 
 ## Bot protection and submission limits
 
-CleanQuote protects all three website estimate forms automatically against spam and automated flooding—there is no switch to turn on and no extra setup needed on your website:
+CleanQuote protects every website estimate form (residential, pressure washing, carpet, and window) automatically against spam and automated flooding—there is no switch to turn on and no extra setup needed on your website:
 
-- **Built-in Cloudflare Turnstile bot check:** Every embedded widget runs Cloudflare Turnstile in Managed mode (usually invisible to real visitors). Because the widget loads inside CleanQuote's embedded `<iframe>` on CleanQuote's own domain, embedding the snippet on your website requires no Cloudflare or domain setup on your end. If a visitor uses a strict ad blocker or Cloudflare is unreachable, CleanQuote does not block them outright—their submission uses a separate, smaller unverified allowance (2 per hour per visitor network; 5 per hour and 20 per day per business) so real customers can still get through without letting bots exhaust your main allowance.
-- **Disposable email check:** Temporary or throwaway email addresses are refused with a clear prompt to use a personal or work email. Common providers—including Gmail, Outlook, Yahoo, iCloud, Apple Hide My Email, Firefox Relay, and DuckDuckGo—are accepted normally.
+- **Built-in Cloudflare Turnstile bot check:** Every embedded widget runs a Cloudflare Turnstile check, which most real visitors pass without any extra step. Because the widget loads inside CleanQuote's embedded `<iframe>` on CleanQuote's own domain, embedding the snippet on your website requires no Cloudflare or domain setup on your end. If a visitor uses a strict ad blocker or Cloudflare is unreachable, CleanQuote does not block them outright—their submission uses a separate, smaller unverified allowance (2 per hour per visitor network; 5 per hour and 20 per day per business) so real customers can still get through without letting bots exhaust your main allowance.
+- **Disposable email check:** Temporary or throwaway email addresses are refused with *Temporary or disposable email addresses can't be used here. Please use a different email address.* Common providers—including Gmail, Outlook, Yahoo, iCloud, Apple Hide My Email, Firefox Relay, and DuckDuckGo—are accepted normally.
 - **Shared submission limits across your website forms:**
   - Per visitor network: 6 per minute, 30 per hour.
   - Per email inbox (ignoring Gmail dots and `+` tags) or phone number: 3 per minute, 8 per hour, 15 per day.
   - Per business: 25 per hour, 150 per day.
   - Notification and lookup caps: up to 20 new-lead notification emails per hour and 60 per day (leads still save after that), up to 25 estimate texts per hour per business, and up to 2,000 address lookups per day per business.
-  - Submitting the exact same request again returns the already-saved estimate without counting against the limit.
+  - If the same submission is sent twice from the same browser tab (for example, a double tap or a retry after a slow connection), CleanQuote returns the estimate it already saved without counting it again.
 
 If your business reaches its hourly or daily submission cap, visitors keep their typed details and see a friendly message (*"We're getting a lot of requests right now. Please try again in a few minutes, or call us at [your phone number]."*), and your business receives at most one alert email per day noting that the form paused and when it reopens automatically. Make sure your business or location phone number is filled in under **Settings → Business Profile** or **Settings → Locations** so visitors can call you if a cap is ever hit.
 
@@ -70,7 +70,7 @@ GA4 records a `generate_lead` event that you can mark as a key event. Do not add
 ## Related guides
 
 - [How customers review, sign, and book from a quote](/docs/quotes/customer-quote-approval-and-booking)
-- [Set portal self-booking rules and review customer quote requests](/docs/quotes/portal-quote-requests-and-booking-rules)
+- [Set portal coverage and manage customer portal quotes and requests](/docs/quotes/portal-quote-requests-and-booking-rules)
 - [Share and manage the self-service Customer Portal](/docs/clients/client-portal-setup-and-experience)
 - [Turn on carpet, window, and pressure washing services](/docs/getting-started/enable-specialty-service-categories)
 - [Send inbound leads from Zapier, CRMs, and custom forms](/docs/ai-and-integrations/inbound-leads-from-zapier-and-forms)

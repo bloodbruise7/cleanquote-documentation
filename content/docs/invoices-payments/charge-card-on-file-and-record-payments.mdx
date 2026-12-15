@@ -19,7 +19,7 @@ Charging a saved payment method requires an active Stripe connection ([Connect S
 2. Review the **Balance Due**. If credit card surcharging is enabled in **Settings → Payments**, CleanQuote also shows the **Card Surcharge** and **Total Charge**.
 3. Find the client's saved payment method in the list—or select **Add Payment Method** to save a new card or bank account through Stripe first:
    - **Saved cards** show the card brand, last four digits, and expiration date, and the **Charge** button includes any applicable card surcharge.
-   - **Saved bank accounts (ACH)** show a bank icon, **Bank account ending in …**, the bank name and account type (for example, Checking), and a note (**ACH bank payment · no card surcharge · clears in a few business days**). Card surcharges never apply to bank accounts, so the **Charge** button shows the exact **Balance Due**.
+   - **Saved bank accounts (ACH)** show a bank icon, **Bank account ending in …**, the bank name and account type (for example, Checking), and a note (**ACH bank payment · clears in a few business days**, with **no card surcharge** added when card surcharging is on). Card surcharges never apply to bank accounts, so the **Charge** button shows the exact **Balance Due**.
 4. Select **Charge** next to the saved method. If a card surcharge applies, review the **Confirm Card Charge** dialog and select **Charge Card**.
 
 CleanQuote displays a processing overlay while Stripe confirms the charge—keep the tab open until it finishes. If the client's bank requires extra authentication, CleanQuote alerts you that the customer must finish authenticating online.

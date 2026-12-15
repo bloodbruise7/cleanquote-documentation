@@ -5,7 +5,7 @@ description: Use your phone's cellular voice network for outgoing CleanQuote cal
 
 ## How cell-line calling works
 
-When you call customers from a phone, **Call from my cell line** places outgoing calls over your mobile carrier's voice network instead of browser internet calling. Carrier voice calls stay connected even if your screen locks, you switch apps, or your car's Bluetooth takes over.
+When you call customers from a phone, **Call from my cell line** places outgoing calls over your mobile carrier's voice network instead of browser internet calling. Because the call runs on your carrier's voice network instead of an internet connection, it keeps going like any normal phone call if your screen locks or you switch apps.
 
 When **Call from my cell line** is turned on, tapping **Call** anywhere in CleanQuote works in three quick steps:
 
@@ -86,9 +86,9 @@ CleanQuote **never switches off your cell-line setting or falls back to internet
 If **Call from my cell line** is turned **off** on your phone and browser internet calling is not connected, CleanQuote offers **Call through your cell instead**:
 
 - In the **Dialer**, the status area above **Calling from** shows **Call through your cell instead** alongside **Reconnect calling**.
-- If you tap **Call** from another screen while internet calling is down, a card appears saying *Internet calling isn't connected right now.* with a **Call through your cell instead** button.
+- If internet calling drops just as you start a call, a card appears saying *Internet calling isn't connected right now.* with a **Call through your cell instead** button.
 
-If your cell is already verified, tapping **Call through your cell instead** places that one call over your cell line **without turning on** your **Call from my cell line** switch. If your cell is not verified yet (or needs its 6-month confirmation), CleanQuote opens the setup or confirmation sheet first and then offers **Call \<name\> now**.
+If your cell is already verified, tapping **Call through your cell instead** places that one call over your cell line **without turning on** your **Call from my cell line** switch. If your cell is not verified yet (or needs its 6-month confirmation), CleanQuote opens the setup or confirmation sheet first. Confirming your cell turns **Call from my cell line** on, and the sheet then offers **Call \<name\> now**.
 
 ## How cell-line calls appear in call history
 
@@ -99,7 +99,7 @@ If your cell is already verified, tapping **Call through your cell instead** pla
 ## Troubleshoot cell-line calling
 
 - **Your phone did not ring or sent the call straight to voicemail:** Save the **CleanQuote calls** contact card (`CleanQuote-calls.vcf`) or add all active CleanQuote business numbers to your phone's contacts, and check iPhone **Silence Unknown Callers** or **Focus** / Do Not Disturb rules so calls from your business number can ring through.
-- **You did not receive the 6-digit verification text:** Confirm you entered a US or Canadian mobile number (not a landline, toll-free number, or CleanQuote business line). If you previously replied `STOP` to your business number or CleanQuote's shared number, reply `START` first and tap **Text a new code**. Remember the limit of 1 code per minute, 3 per hour, and 5 per day.
+- **You did not receive the 6-digit verification text:** Confirm you entered a US or Canadian mobile number (not a landline, toll-free number, or CleanQuote business line). If you previously replied `STOP` to your business number or CleanQuote's shared number, reply `START` to that number, then send the code again (**Text me a code**, or **Text a new code** if you are already on the code step). Remember the limit of 1 code per minute, 3 per hour, and 5 per day.
 - **You do not see the Call from my cell line switch:** Confirm you are using a smartphone (not a computer or tablet), that your role has Communications Hub access in **Settings → Team Members**, that your business's Communications Hub add-on is active, and that at least one voice-enabled business number is active.
 - **A call won't start or says it can't be placed:** Check that the customer does not have **Do Not Disturb** turned on, that you are not dialing your own verified cell number, and that you do not already have another call open.
 
