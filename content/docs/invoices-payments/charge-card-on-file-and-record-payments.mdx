@@ -11,23 +11,27 @@ When a client pays you in person, mails a check, sends a bank transfer, or autho
 2. On a sent or partially paid invoice, select **Collect Payment** in the top bar to jump straight to payment recording—or on any saved unpaid invoice, scroll down to the **Record Payment** card.
 3. If you made edits to line items, discounts, or totals, select **Save invoice** first. CleanQuote locks payment collection until unsaved amount changes are saved so you never charge or record the wrong balance.
 
-## Charge a saved card on file
+## Charge a saved card or bank account on file
 
-Charging a saved card requires an active Stripe connection ([Connect Stripe for card and bank payments](/docs/connect-stripe)).
+Charging a saved payment method requires an active Stripe connection ([Connect Stripe for card and bank payments](/docs/connect-stripe)).
 
 1. In **Record Payment**, open **Payment Method** and select **Credit/Debit Card**.
-2. Review the **Balance Due**. If credit card surcharging is enabled in **Settings → Payments**, CleanQuote also shows the **Card Surcharge** and **Total Charge**. (Surcharges do not apply when charging a saved bank account.)
-3. Find the client's saved card in the list—or select **Add Payment Method** to save a new card through Stripe first—and select the **Charge** button (which charges the full **Balance Due** plus any applicable card surcharge).
-4. If a card surcharge applies, review the **Confirm Card Charge** dialog and select **Charge Card**.
+2. Review the **Balance Due**. If credit card surcharging is enabled in **Settings → Payments**, CleanQuote also shows the **Card Surcharge** and **Total Charge**.
+3. Find the client's saved payment method in the list—or select **Add Payment Method** to save a new card or bank account through Stripe first:
+   - **Saved cards** show the card brand, last four digits, and expiration date, and the **Charge** button includes any applicable card surcharge.
+   - **Saved bank accounts (ACH)** show a bank icon, **Bank account ending in …**, the bank name and account type (for example, Checking), and a note (**ACH bank payment · no card surcharge · clears in a few business days**). Card surcharges never apply to bank accounts, so the **Charge** button shows the exact **Balance Due**.
+4. Select **Charge** next to the saved method. If a card surcharge applies, review the **Confirm Card Charge** dialog and select **Charge Card**.
 
 CleanQuote displays a processing overlay while Stripe confirms the charge—keep the tab open until it finishes. If the client's bank requires extra authentication, CleanQuote alerts you that the customer must finish authenticating online.
+
+If a customer's bank refuses a saved bank account—for example, because the customer revoked the bank connection in their bank's security settings or the bank's approval period expired—CleanQuote stops the attempt and displays a clear notice starting with **Nothing was charged.** When relinking can fix it, CleanQuote advises you to ask the customer to reconnect the same bank from their invoice link or Customer Portal (then charge it again), or to charge another payment method. If the bank account is closed or permanently blocked, CleanQuote advises charging a different payment method or asking the customer for another account.
 
 ## Record a cash, check, or external payment
 
 You can record offline payments in full or as partial payments:
 
 1. In **Record Payment**, choose a **Payment Method**: **Cash**, **Check**, **CashApp**, **Venmo**, **Zelle**, or **Other**.
-2. Enter the **Amount**. CleanQuote pre-fills the remaining balance due, and you can lower it to record a partial payment.
+2. Enter the **Amount**. CleanQuote pre-fills the remaining balance due, and you can lower it to record a partial payment. CleanQuote refuses offline payment amounts larger than the remaining **Balance Due**—if a customer pays more than what is owed, record the exact balance on the invoice and add the extra amount as prepaid credit on their client profile.
 3. If prompted, enter the **Check Number** (for checks) or **Confirmation Number** (for CashApp, Venmo, or Zelle).
 4. Select **Save Payment**.
 
