@@ -26,6 +26,19 @@ Before generating a token, confirm three things:
 
 A voice token stays active for one year unless you revoke it sooner. To disconnect an agent immediately, open **Settings → AI Connections** → **Active Connections** and select **Revoke** next to the voice connection.
 
+## Route incoming business calls to your voice agent
+
+If your business uses the Communications Hub, you can add your AI voice agent to CleanQuote's call routing so it rings first — without creating a CleanQuote login for it:
+
+1. Open **Settings → SMS & Communications**, scroll to **Call routing & phones**, and switch to the **People & groups** tab.
+2. Under **People and their phones**, select **Add a person**.
+3. Enter a **Name** (for example, `AI receptionist`), leave **Who is this?** set to **AI agent**, enter your voice agent's **Phone number**, and select **Add person**.
+4. In the added entry (it opens automatically), keep **Show the caller's number** turned on (on by default for **AI agent**) and **Press 1 to accept** turned off. When the AI agent rings on its own in a step, CleanQuote passes the caller's real phone number so the agent can look up the caller right away. (If the AI agent rings at the same time as team phones in a shared step or an **Everyone together** ring group, everyone sees your business number instead.)
+5. Open the **Call routes** tab, add or select the route for your business number, and place the AI agent in step 1 under **Selected people and their phones** (with your team or voicemail in later steps or **Final fallback**).
+6. Select **Preview & publish**, then **Publish call routing**.
+
+Calls answered by an added **AI agent** are labeled **AI answering agent** in **Messages → Calls**. See [Configure inbound call routing, call recording, and transcripts](/docs/communication-marketing/configure-call-routing-and-recordings) for full routing options.
+
 ## What callers can do on the phone
 
 Once connected, the voice agent follows a structured workflow built for cleaning businesses:
@@ -55,6 +68,7 @@ To receive an email whenever the voice agent makes a tentative booking, open **S
 ## Related guides
 
 - [CleanQuote's AI tools and how they fit together](/docs/ai-and-integrations/ai-tools-overview)
+- [Configure inbound call routing, call recording, and transcripts](/docs/communication-marketing/configure-call-routing-and-recordings)
 - [Connect ChatGPT, Claude, or Codex via CleanQuote MCP](/docs/connect-ai-mcp)
 - [Configure service areas and business hours](/docs/service-area-and-hours)
 - [Configure residential house cleaning rates](/docs/residential-cleaning-rates)

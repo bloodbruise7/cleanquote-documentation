@@ -16,10 +16,11 @@ If the client adds a bank account that requires micro-deposit verification, the 
 
 ## Set a default or remove an old payment method
 
-On the client's **Payments & balance** card, each saved method displays its brand or bank name, last four digits, and expiration date (for cards). The active default carries a **Default** badge.
+On the client's **Payments & balance** card, each saved card shows its card brand, last four digits, and expiration date, and each saved bank account shows a bank icon, **ACH**, the bank name, the last four digits, and **Bank account**. The active default carries a **Default** badge.
 
 - To change the default, select **Set Default** on any non-default card or bank account.
 - To remove a method, select **Delete** on a non-default method, then confirm **Remove payment method**.
+- If a customer's bank later turns off a saved ACH bank connection (for example, the customer revoked it in their bank's security settings or their bank's consent period lapsed), charging it shows **Nothing was charged.** Ask the customer to reconnect the same bank from an invoice link or the Customer Portal—relinking through Stripe's bank connection unblocks the saved account.
 
 On the staff client profile, **Delete** is hidden on the current **Default** payment method so you do not accidentally leave a client without a fallback. To remove the default card, save the replacement method first, select **Set Default** on the new one, and then delete the old card.
 
