@@ -1,0 +1,111 @@
+---
+title: Call customers from your cell line
+description: Use your phone's cellular voice network for outgoing CleanQuote calls while keeping your personal number private and showing your business number to customers.
+---
+
+## How cell-line calling works
+
+When you call customers from a phone, **Call from my cell line** places outgoing calls over your mobile carrier's voice network instead of browser internet calling. Carrier voice calls stay connected even if your screen locks, you switch apps, or your car's Bluetooth takes over.
+
+When **Call from my cell line** is turned on, tapping **Call** anywhere in CleanQuote works in three quick steps:
+
+1. CleanQuote rings your verified personal cell phone from the same business line shown under **Calling from**.
+2. You answer and hear **"Press 1 to call \<name\>."** (or the dialed number for a non-customer).
+3. After you press **1**, CleanQuote dials the customer from your business number.
+
+The customer only ever sees your business number. Your personal cell number never appears on the customer's caller ID, in call history, or in customer conversation timelines.
+
+## Who can use it and what it covers
+
+- **Phones only:** The **Call from my cell line** switch appears only on smartphones (iPhone, iPod, and Android phones). It is hidden on desktop computers, iPads, and Android tablets — even if you turned it on from your phone, calls placed from a computer or tablet continue to use browser internet calling.
+- **Communications Hub access required:** Available only to team members who can place calls in the Communications Hub (owners, office assistants with Communications Hub access, and cleaners granted access in **Settings → Team Members**) when your business has an active Communications Hub add-on and at least one active, voice-enabled business line.
+- **Saved per person:** Turning the switch on or off applies only to your own account.
+- **Outgoing calls only:** Cell-line calling handles outbound calls you start from CleanQuote. Incoming calls to your business numbers continue to follow your rules under **Settings → SMS & Communications → Call routing & phones → People & groups**.
+
+## Turn on Call from my cell line and verify your number
+
+1. On your phone, tap **Messages** in the bottom navigation bar and open the **Dialer** tab.
+2. Below **Calling from**, turn on **Call from my cell line**.
+   - While off, the subline reads *Uses your carrier instead of internet.*
+   - If your cell number is not verified yet, CleanQuote opens the three-step **Call from my cell line** setup sheet. Closing the sheet before finishing leaves the switch off.
+3. **Step 1 of 3 — Your cell number:** Check the pre-filled **Your cell number** field (CleanQuote pre-fills your forwarding phone from **People & groups**, preferring a number labeled Mobile or Cell, or falls back to your saved profile phone). Edit it if needed and tap **Text me a code**.
+   - CleanQuote texts the verification code from your business's registered texting line when approved, or from CleanQuote's shared number if carrier texting registration is not approved yet.
+4. **Step 2 of 3 — 6-digit code:** Enter the **6-digit code** texted to your phone (codes expire in 10 minutes). Entering the sixth digit submits automatically, or tap **Verify code**.
+   - Each code allows up to 5 attempts; wrong entries tell you how many attempts remain.
+   - Tap **Text a new code** if you need another text (rate-limited to 1 code per minute, up to 3 per hour and 5 per day), or tap **Change number** to enter a different mobile number.
+5. **Step 3 of 3 — Save CleanQuote calls contact:** Review your active business numbers listed under **CleanQuote calls** and tap **Save CleanQuote calls contact** to download a `.vcf` contact card (`CleanQuote-calls.vcf`), or tap **Skip**.
+   - **Recommended on iPhone:** Saving the **CleanQuote calls** contact prevents **Silence Unknown Callers** and **Focus** modes from sending CleanQuote's ring straight to voicemail.
+6. On **You're set**, tap **Done**. The switch is now on and displays *Rings \<your cell number\> first. Customers see the business number.*
+
+### Numbers that are accepted or refused
+
+Your verified cell must be a valid 10-digit **US or Canadian mobile number**. CleanQuote refuses:
+
+- **Toll-free, premium-rate, non-US/Canada, or special service numbers** (such as 800/833/844/855/866/877/888, 900, Caribbean/non-US-Canada area codes, non-geographic area codes, N11 numbers, and 976 exchanges), showing *Use a US or Canadian mobile number.*
+- **Any CleanQuote business line**, showing *Enter your personal cell number, not a CleanQuote business line.*
+- **Calling your own verified cell number** as the destination, showing *You can't call your own cell number through CleanQuote.*
+
+## Confirm your cell again every 6 months
+
+Cell verification stays valid for **6 months (183 days)** — or until you change your cell number.
+
+When 6 months pass, your **Call from my cell line** switch stays on. The next time you tap **Call**, CleanQuote opens a two-step **Confirm your cell again** sheet:
+
+1. **Step 1 of 2:** Confirm or update **Your cell number** and tap **Text me a code**.
+2. **Step 2 of 2:** Enter the **6-digit code** and confirm.
+3. On **You're set**, tap **Call \<name\> now** when you are ready to dial — CleanQuote never places the call automatically after confirmation.
+
+If you need to place that single call right away without confirming, tap **Call over internet this time** on any step of the confirmation sheet.
+
+## Place a call and read the call card
+
+With **Call from my cell line** turned on:
+
+1. Start a call from the **Dialer**, a customer's **Messages** thread, **Calls** (**Call back**), or a client profile. If your business has multiple voice-enabled lines and allows choosing one, check **Calling from** before dialing. Cell-line calling never asks for browser microphone access.
+2. Watch the call card at the top of the screen (it stays visible as you move between pages) as the call progresses:
+   - **Calling your cell…** — CleanQuote is ringing your verified cell phone from your business number (rings for up to 20 seconds).
+   - **Answer and press 1** — You answered; press **1** when you hear *"Press 1 to call \<name\>."* If no key is pressed, CleanQuote repeats the prompt once and then hangs up so your personal voicemail never dials a customer.
+   - **Calling \<name\>…** — You pressed **1** and CleanQuote is dialing or connected to the customer.
+   - **Ending call…** — Shown briefly while CleanQuote disconnects both legs after you tap **End**.
+   - **Call ended · m:ss** — Shown with the call duration after a connected call finishes, then closes automatically after 4 seconds.
+3. To hang up from CleanQuote at any stage — while ringing your cell, waiting for **1**, or talking to the customer — tap **End** on the call card. Ending from the app disconnects both legs.
+
+Customer-side outcomes stay on the call card until you tap **Dismiss** (`×`): **No answer**, **Line busy**, **Call didn't go through**, **Call cancelled**, or a block reason (for example, if the customer has **Do Not Disturb** turned on).
+
+## When CleanQuote can't reach your phone
+
+If you miss the ring on your cell, decline it, do not press **1**, or the carrier call fails, the call card stays on screen with **Couldn't reach your phone** and two buttons:
+
+- **Try again** — rings your cell again for this call.
+- **Call over internet** — places this call using browser internet calling instead.
+
+CleanQuote **never switches off your cell-line setting or falls back to internet calling on its own**. If you missed the ring, the card also reminds you: *Didn't ring? Save the CleanQuote calls contact or turn off Silence Unknown Callers.*
+
+## Call through your cell when internet calling is down
+
+If **Call from my cell line** is turned **off** on your phone and browser internet calling is not connected, CleanQuote offers **Call through your cell instead**:
+
+- In the **Dialer**, the status area above **Calling from** shows **Call through your cell instead** alongside **Reconnect calling**.
+- If you tap **Call** from another screen while internet calling is down, a card appears saying *Internet calling isn't connected right now.* with a **Call through your cell instead** button.
+
+If your cell is already verified, tapping **Call through your cell instead** places that one call over your cell line **without turning on** your **Call from my cell line** switch. If your cell is not verified yet (or needs its 6-month confirmation), CleanQuote opens the setup or confirmation sheet first and then offers **Call \<name\> now**.
+
+## How cell-line calls appear in call history
+
+- **Single customer call entry:** CleanQuote logs only the outbound call to the customer in **Calls** and in the customer's conversation timeline. Your personal cell leg is never logged as a separate call, and your personal cell number is never shown.
+- **Staff attribution:** Outbound cell-line calls show **Handled by \<your name\>** in call history, the same as calls placed from the browser.
+- **Recordings and transcripts:** If your business has call recording and transcription enabled, eligible outbound cell-line calls follow the same caller notice, recording, and transcript rules once you press **1**.
+
+## Troubleshoot cell-line calling
+
+- **Your phone did not ring or sent the call straight to voicemail:** Save the **CleanQuote calls** contact card (`CleanQuote-calls.vcf`) or add all active CleanQuote business numbers to your phone's contacts, and check iPhone **Silence Unknown Callers** or **Focus** / Do Not Disturb rules so calls from your business number can ring through.
+- **You did not receive the 6-digit verification text:** Confirm you entered a US or Canadian mobile number (not a landline, toll-free number, or CleanQuote business line). If you previously replied `STOP` to your business number or CleanQuote's shared number, reply `START` first and tap **Text a new code**. Remember the limit of 1 code per minute, 3 per hour, and 5 per day.
+- **You do not see the Call from my cell line switch:** Confirm you are using a smartphone (not a computer or tablet), that your role has Communications Hub access in **Settings → Team Members**, that your business's Communications Hub add-on is active, and that at least one voice-enabled business number is active.
+- **A call won't start or says it can't be placed:** Check that the customer does not have **Do Not Disturb** turned on, that you are not dialing your own verified cell number, and that you do not already have another call open.
+
+## Related guides
+
+- [Text, call, and check voicemail in the Communications Hub](/docs/communication-marketing/two-way-texting-calls-and-voicemail)
+- [The Communications Hub add-on: what you pay and what you get](/docs/communication-marketing/communications-hub-plan-and-features)
+- [Configure inbound call routing, call recording, and transcripts](/docs/communication-marketing/configure-call-routing-and-recordings)
+- [Manage per-client reminder switches and Do Not Disturb](/docs/clients/client-communication-preferences-and-dnd)
