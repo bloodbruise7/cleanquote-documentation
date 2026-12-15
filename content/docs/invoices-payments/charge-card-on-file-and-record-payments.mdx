@@ -56,7 +56,7 @@ If a Stripe refund on any invoice or quote deposit fails—or if a previously co
 - **Home dashboard:** A **Refund failed** or **Refund reversed** item appears under **Needs Attention** → **Money**, with a **View invoice** (or **View quote**) link and **Mark as resolved**. Business owners, admins, and office assistants (narrowed to their assigned locations) see this alert; cleaning staff don't have access to **Home**.
 - **Email notification:** CleanQuote emails your business's **Notifications** list under **Settings → Notifications** (falling back to your business email, then the owner's login email) when the **Payment failed** switch is on.
 
-For an ordinary payment refund that failed, open the invoice or client **Transaction History** to retry the refund or add account credit. For a reversed refund, review payment history and Stripe before reissuing. If the failed or reversed refund came from an overpayment credit (**Refund instead**), the dollars are already back in the client's **Prepaid balance**—do not add a new credit.
+For an ordinary payment refund that failed, open the invoice or client **Transaction History** to retry the refund or add account credit. For a reversed refund, review payment history and Stripe before reissuing. If a failed refund came from an overpayment credit (**Refund instead**), the dollars are already back in the client's **Prepaid balance** so you can try **Refund instead** again—do not add new credit. If a completed overpayment credit refund is reversed, the credit returns to **Prepaid balance** and stays there for future invoices, and **Refund instead** is no longer offered for that credit—check Stripe for why it was reversed, and do not add new credit.
 
 ## Related guides
 
