@@ -36,6 +36,26 @@ Clients can add, switch, or remove their own saved payment methods in the Custom
 
 If a bank verification or save request is still pending in the portal, customers can select **Check request status** or **Cancel save request**.
 
+### Automatic settlement for unfinished portal setups
+
+If a customer starts saving a card or bank account in the Customer Portal and closes the tab, navigates away, or leaves the form open, CleanQuote settles the unfinished setup automatically with Stripe:
+
+- Shortly after the customer leaves the page;
+- When the customer returns to the portal; and
+- On a background timer if the setup sits idle (about 30 minutes).
+
+If Stripe completed the save, the card or bank account appears in the customer's list automatically. If the customer abandoned the form, the pending setup clears so they can add a payment method again. Nothing is posted to **Home**.
+
+### Clear a stuck portal setup from the client page
+
+In the rare case that a portal setup does not settle automatically—or your Stripe account or the client's payment profile changed after setup started—business owners, admins, and office assistants see a **Stuck portal payment setup** notice labeled **Needs attention** inside the client profile's **Payments & balance** → **Saved payment methods** section:
+
+1. Open **Clients**, select the client's profile, and scroll to **Payments & balance** → **Saved payment methods**.
+2. On the **Stuck portal payment setup** notice, select **Clear stuck setup**.
+3. Review the **Clear stuck portal payment setup?** confirmation and select **Clear stuck setup** again.
+
+CleanQuote checks Stripe first to sync any completed payment method, or clears the pending lock so the customer can add a payment method again. No charge is taken.
+
 ## Catch expiring cards before billing fails
 
 Open **Reports → Expiring Cards** to find saved cards that need updating. Owners and admins always have access; office assistants can open it if granted report access in **Settings → Team Members**.

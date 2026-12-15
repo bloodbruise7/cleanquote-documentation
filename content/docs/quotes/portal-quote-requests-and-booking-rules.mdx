@@ -1,6 +1,6 @@
 ---
-title: Set portal coverage and manage customer portal quotes and requests
-description: Understand how Customer Portal instant quotes work, configure portal service coverage and booking settings, and review booked-change and payment requests.
+title: Manage Customer Portal quotes, coverage, and booking rules
+description: Understand how Customer Portal instant quotes and new addresses work, where portal follow-ups appear now, and how to configure portal coverage and booking settings.
 ---
 
 ## How Customer Portal instant quotes work
@@ -8,33 +8,28 @@ description: Understand how Customer Portal instant quotes work, configure porta
 When signed-in customers request a quote from the **Quotes** tab of your Customer Portal, CleanQuote creates a normal quote on their existing client record—with no duplicate lead and no staff-review lock—and opens the same **quote → approve → book** page used by your website quote widget.
 
 - **Instant pricing regardless of widget auto-send:** Because portal customers already verified their email to sign in, standard portal quotes open immediately even if your website widget is set to save drafts. Customers are not asked for an extra 6-digit email verification code.
-- **No property details in customer emails:** CleanQuote emails your team a new-lead alert labeled **Customer portal** and emails the customer their quote link without printing property details.
+- **Saved or new US addresses:** Customers can pick a saved property or select **Use a new address** to add a US street address during quoting. Google validates new addresses; PO boxes and non-US addresses are refused. If Google cannot verify an address, the customer can choose **Use my address as entered** to save it unconfirmed.
+- **No property details in customer emails:** CleanQuote emails your team a new-lead alert labeled **Customer portal** (including **Address note: New address added in Customer portal** when the customer added a new address) and emails the customer their quote link without printing property details.
 - **How online booking works by service and branch:**
-  - **Confirmed serving branch:** When the saved property matches a served branch (or the customer belongs to a single branch), the customer approves, signs, pays any required deposit (a card books right away; an ACH bank deposit books once it clears), and picks an available slot online. One-time cleans and pure recurring plans book immediately; for initial + recurring plans, the customer books the initial visit and **Home** tags **Recurring needs follow-up** until your office sets the ongoing day.
-  - **Unconfirmed serving branch:** If the saved address's branch cannot be confirmed (for example, an unmapped postal area or multiple branches), the customer still sees the price and can approve the quote, online slot picking is disabled, and **Home** shows a branch-check item (**Portal quote needs branch check and booking** / **Approved — needs branch check and a day**) so your office confirms the serving branch and sets the visit date.
+  - **Confirmed serving branch:** For an existing saved property, the branch is confirmed when an active **Portal service coverage** rule matches or when the customer belongs to a single active branch (unless a coverage rule overrides it). For a new address added in the portal, the branch is confirmed only when Google validates the address, it matches **exactly one** active branch's **Service area** under **Settings → Locations**, and no active **Portal service coverage** rule conflicts. The customer approves, signs, pays any required deposit (a card or saved card books right away; a bank/ACH deposit books once it clears), and picks an available slot online. One-time cleans and pure recurring plans book immediately; for initial + recurring plans, the customer books the initial visit and **Home** tags **Recurring needs follow-up** until your office sets the ongoing day.
+  - **Unconfirmed serving branch:** If the address's branch cannot be confirmed (for example, an address saved with **Use my address as entered**, an address outside your configured service areas, multiple matching branches, or an unmapped postal area), the customer still sees the price and can approve the quote. Online slot picking is turned off, and **Home** shows **Portal quote needs branch check and booking** (and **Approved — needs branch check and a day** once approved) so your office confirms the serving branch and sets the visit date.
   - **Custom schedules:** If the customer chooses a **Custom** schedule and selects **Request custom quote**, CleanQuote saves a normal, unlocked draft quote (never shown in their portal until you send it), emails your business, and surfaces **Portal quote to review** on **Home** so you can price and send it normally from the quote editor.
 - **Duplicate and daily limits:** Submitting identical quote details within 10 minutes reopens the existing quote without creating a duplicate, and each customer is capped at 10 portal quotes per day.
 
-Because portal quotes are now ordinary CleanQuote quotes, owners and office assistants manage them directly in **Quotes** (with full **Save**, **Send**, **Approve**, **Decline**, and **Convert to Job** controls) rather than through a separate quote-request queue.
+## Where portal items show up now
 
-## Configure Portal booking rules
+The old **Requests** button on the **Quotes** page has been removed. Each customer portal item now lives on the record it belongs to, and **Home** surfaces anything that needs a person:
 
-Only owners can change **Portal booking rules** and **Portal service coverage** under **Settings → Business Profile**; owners and office assistants can review booked-change and payment follow-up items under **Quotes → Requests**.
-
-Open **Settings → Business Profile** and scroll to **Portal booking rules**. Changes save automatically (note that new Customer Portal quotes now use the standard instant **quote → approve → book** flow described above rather than staff-review holds):
-
-1. Set timing windows in whole numbers:
-   - **Quote validity (days)** (1–365): How long a portal price stays valid.
-   - **Staff review hold (hours)** (1–168): Hold duration for legacy staff-review workflows.
-   - **Customer confirmation hold (hours)** (1–168): Hold duration for customer confirmation windows.
-2. Under **One-off services eligible for instant booking**, check any one-off services (**Initial house cleaning**, **Deep house cleaning**, **Move-in / move-out cleaning**, **Pressure washing**, **Carpet cleaning**, or **Window cleaning**).
-3. Under **Eligible customers**, choose **Only customers selected below** (search with **Find a customer by name** and **Find customer** to add up to 200 customers) or **All verified customers, including new leads**.
-
-For online self-booking lead time across approved quotes (1–30 days ahead; default 4), set **Online booking lead time (days)** higher up on **Settings → Business Profile**.
+- **Portal quotes:** Manage them directly on the **Quotes** page and individual quote record—with full **Save**, **Send**, **Approve**, **Decline**, and **Convert to Job** controls—just like website or staff quotes. **Home** flags follow-ups such as **Portal quote to review**, **No reply to quote**, **Quote approved — not booked**, **Portal quote needs branch check and booking**, **Approved — needs branch check and a day**, and **Recurring needs follow-up**.
+- **Customer change requests on booked visits:** When a customer selects **Request a change** on a portal visit, CleanQuote emails your team, adds an attention item on **Home**, and shows an amber **Customer requested a change** banner with **Mark handled** on the job page. See [Handle a customer's change request for booked work](/docs/scheduling/handle-customer-change-requests).
+- **Credits, overpayments, and refunds:** Overpayments from lowered invoices or provider payments become account credit (**Prepaid balance**) silently on the client page and invoice payment lines (with a quiet **Refund instead** action). Failed or reversed refunds raise a **Home** Money alert (financial staff only) and email your **Notifications** list. See [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history).
+- **Saved payment method setup:** Unfinished portal card or bank setups settle automatically when the customer leaves the page, returns to the portal, or on a timer. If a setup ever stays stuck, a **Stuck portal payment setup** notice with **Clear stuck setup** appears in the client page's **Saved payment methods** section (nothing goes on **Home**). See [Save and manage client cards and bank accounts on file](/docs/invoices-payments/save-and-manage-client-payment-methods).
 
 ## Manage Portal service coverage and property reviews
 
-On **Settings → Business Profile**, scroll to **Portal service coverage** to define which postal codes each branch serves. Confirming coverage for a customer's postal code allows them to self-book online after approving a portal quote; addresses without a confirmed branch still receive a price and lead, with your office confirming the branch and scheduling the visit.
+Only owners can change **Portal service coverage** and **Portal booking rules** under **Settings → Business Profile**.
+
+Scroll to **Portal service coverage** to define postal-code rules for each branch. For new addresses added inside the portal, CleanQuote first checks each active branch's **Service area** under **Settings → Locations** and then honors any active postal rules here; for existing saved properties, postal rules here confirm or override the branch. Addresses without a confirmed branch still receive a price and lead while your office confirms the location and books the visit.
 
 ### Add or toggle postal coverage rules
 
@@ -44,38 +39,35 @@ On **Settings → Business Profile**, scroll to **Portal service coverage** to d
 
 ### Resolve Customer review requests
 
-Under **Customer review requests**, pending property items appear with no appointment reserved yet:
+Portal-added addresses with an unconfirmed branch appear directly on the client's **Properties** card and surface on **Home** when quoted (**Portal quote needs branch check and booking** / **Approved — needs branch check and a day**) rather than waiting in a separate review queue.
 
-- **Coverage review**: Select **Review coverage**. Under **Coverage decision for this property**, choose **Service location**, set **Decision** to **In service area** or **Outside service area**, enter a **Reason**, and select **Record decision**.
-- **Apply an address change to existing work**: Select **Review appointment addresses** to review and apply a customer's address update to selected upcoming visits.
+If any pending items remain under **Customer review requests** (with no appointment reserved yet):
+
+- **Coverage review:** Select **Review coverage**. Under **Coverage decision for this property**, choose **Service location**, set **Decision** to **In service area** or **Outside service area**, enter a **Reason**, and select **Record decision**.
+- **Apply an address change to existing work:** Select **Review appointment addresses** to review and apply a customer's address update to selected upcoming visits.
 
 Expand **Recent profile and property changes** to inspect an audit log of customer contact, property, and coverage updates.
 
-## Review incoming Customer Portal quote requests
+## Configure Portal booking rules
 
-New Customer Portal quotes no longer wait in a locked queue under **Quotes → Requests**:
+Open **Settings → Business Profile** and scroll to **Portal booking rules**. Changes save automatically. Note that new Customer Portal quotes use the standard instant **quote → approve → book** flow described above rather than legacy staff-review holds, though these fields remain in **Settings → Business Profile**:
 
-- Standard portal quotes open directly for the customer as normal sent quotes and appear in **Quotes** and **Home** (for example, **No reply to quote**, **Quote approved — not booked**, or **Approved — needs branch check and a day**) just like website or staff quotes.
-- Custom-schedule portal requests save as normal unlocked drafts labeled **Portal quote to review** on **Home**—open the quote directly to add your pricing and send it.
+1. Set timing windows in whole numbers:
+   - **Quote validity (days)** (1–365): Validity window stored on the portal booking policy.
+   - **Staff review hold (hours)** (1–168): Hold duration for legacy staff-review workflows.
+   - **Customer confirmation hold (hours)** (1–168): Hold duration for legacy customer confirmation windows.
+2. Under **One-off services eligible for instant booking**, check or uncheck one-off services (**Initial house cleaning**, **Deep house cleaning**, **Move-in / move-out cleaning**, **Pressure washing**, **Carpet cleaning**, or **Window cleaning**).
+3. Under **Eligible customers**, choose **Only customers selected below** (search with **Find a customer by name** and **Find customer** to add up to 200 customers) or **All verified customers, including new leads**.
 
-Select **Quotes → Requests** (**Customer requests**) when you need to review payment recovery, saved-method setup recovery, or booked-change requests below.
-
-## Review customer-requested changes on booked work
-
-When a customer submits a change request for already-booked work from the Customer Portal, existing appointments remain booked until you prepare a revised offer and the customer accepts it.
-
-1. In **Quotes → Requests**, select **Review booked changes**.
-2. Review each item's change type (**Recurring frequency**, **Appointment schedule**, or **Service details**), effective date, customer message, and status (**Awaiting staff review** or **Awaiting customer acceptance**).
-3. Select **Price requested change** (or **Revise proposed service**), select the **Revised service** details (and custom recurring price/hours if applicable), and select **Calculate revised price**.
-4. Enter **Pricing reason (internal)** and select **Save price for reviewed offer**, then schedule and send the reviewed offer for customer acceptance.
-
-CleanQuote carries any existing deposit forward with no second deposit required—price differences settle on the invoice, and any overpayments are flagged for staff review.
+For online self-booking lead time across approved quotes (1–30 days ahead; default 4), set **Online booking lead time (days)** under **Online Booking** higher up on **Settings → Business Profile**.
 
 ## Related guides
 
-- [Quote decline reasons and how they appear in reports](/docs/quotes/quote-decline-reasons-and-reporting)
 - [Share and manage the self-service Customer Portal](/docs/clients/client-portal-setup-and-experience)
+- [Handle a customer's change request for booked work](/docs/scheduling/handle-customer-change-requests)
+- [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history)
+- [Save and manage client cards and bank accounts on file](/docs/invoices-payments/save-and-manage-client-payment-methods)
 - [Configure service areas and business hours](/docs/service-area-and-hours)
-- [Embedding the instant quote & self-booking widget on your website](/docs/website-quote-widget)
 - [Add and edit multiple service properties for a client](/docs/clients/manage-multiple-client-properties)
 - [Send quotes by email or text and track quote status](/docs/quotes/send-and-track-quotes)
+- [Embedding the Instant Quote & Self-Booking Widget on Your Website](/docs/website-quote-widget)

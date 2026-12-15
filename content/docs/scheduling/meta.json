@@ -13,6 +13,7 @@
     "lock-visits-and-crew-exceptions",
     "pause-resume-or-close-jobs",
     "send-booking-confirmations",
+    "handle-customer-change-requests",
     "create-and-schedule-tasks",
     "use-ai-booking-link"
   ]

@@ -1,6 +1,6 @@
 ---
 title: Record prepaid balances, credits, and review client transactions
-description: Record client prepayments and credit refunds, apply available credit to open invoices, and inspect payment, deposit, and refund history.
+description: Record client prepayments, understand automatic overpayment credits and Refund instead, apply credit to open invoices, and inspect transaction history.
 ---
 
 ## Record a client prepayment
@@ -38,7 +38,33 @@ If you return unused prepaid funds to a client outside CleanQuote (for example, 
 2. Enter **Amount ($)** (up to the current available balance), **Payment method**, **Date returned**, and an optional **Reference / note**.
 3. Select **Record credit refund**.
 
-Expand **Prepaid activity** inside the **Prepaid balance** section to inspect the most recent 100 credit additions, invoice applications, deposit credit allocations, and credit returns. If a previously allocated deposit credit is held or needs review, a status banner appears above the buttons—review the original payment before spending that credit.
+Expand **Prepaid activity** inside the **Prepaid balance** section to inspect the most recent 100 credit additions (including **Overpayment credit** entries), invoice applications, deposit credit allocations, and credit returns. If a previously allocated deposit credit is held or needs review, a status banner appears above the buttons—review the original payment before spending that credit.
+
+## Automatic overpayment credits
+
+When you lower an invoice's total after it has already been paid (for example, by editing a line item or adding a discount), or when a Stripe payment overpays an invoice, CleanQuote automatically turns the extra amount into account credit in the client's **Prepaid balance**.
+
+- **Silent by design:** CleanQuote sends no emails to your business or the customer, creates no notification, shows no **Home** dashboard alert, and displays no alert banner.
+- **Manual payments over the balance are still refused:** Recording a cash, check, or other offline payment larger than an invoice's remaining **Balance Due** is refused on the invoice. Record the exact balance on the invoice and add any extra amount under **Prepaid balance** instead.
+- **Where the credit appears:** The credit adds to the client's **Prepaid balance** and shows as **Overpayment credit** in **Prepaid activity**. A quiet summary line (for example, `$25.00 overpayment credit`) also appears on the client profile's **Payments & balance** card right above **Transaction History** (with a link to the invoice) and on the invoice itself below **Transaction History**.
+- **How it is used on later invoices:** The credit stays in the client's **Prepaid balance**, applies automatically the next time an invoice is issued, or can be applied manually to an open invoice from **Apply to an existing invoice**. Once the credit has been applied to another invoice, the line reads **Applied to another invoice or unavailable** and **Refund instead** is disabled.
+
+### Return an overpayment credit with Refund instead
+
+If the customer asks for their money back instead of keeping the credit on account, business owners, admins, and office assistants can refund it quietly from the client's **Payments & balance** card or from the invoice's payment lines:
+
+1. Select **Refund instead** next to the overpayment credit line to open **Refund overpayment credit instead?**.
+2. Review **Refund amount**, **Original payment**, and **Invoice**, and adjust **Reason** if needed (pre-filled with **Requested by customer**).
+3. If the original payment was a manual offline payment (such as cash or check), return the funds outside CleanQuote first and check **I have returned $X.XX to the customer outside CleanQuote.**.
+4. Select **Refund $X.XX** (or **Keep as credit** to leave the credit in **Prepaid balance**).
+
+CleanQuote removes the amount from **Prepaid balance** and refunds the original payment (through Stripe for card or bank payments, or as a recorded refund for manual payments). On the invoice, completed overpayment refunds remain listed as **overpayment refunded**.
+
+CleanQuote prevents double-paying an overpayment credit in three ways:
+
+- **One refund per credit:** Each overpayment credit can be refunded at most once through **Refund instead**.
+- **Protected against ordinary refunds:** While an overpayment credit is active in **Prepaid balance**, those dollars are held out of the original payment's ordinary **Issue Refund** maximum.
+- **Pending and failed refunds:** If Stripe is still processing the refund, the line shows **credit refund pending** with a **Check refund status** button so you can check the same attempt without starting a second one. If the Stripe refund fails or is canceled before settling, CleanQuote automatically returns the credit to **Prepaid balance** so you can try **Refund instead** again. When a Stripe refund fails, CleanQuote also notifies staff on **Home** under **Money** and by email, without adding a second credit. If a completed Stripe refund is later reversed by the bank or Stripe, the dollars return once to **Prepaid balance** labeled **overpayment credit restored**—review payment history and Stripe before returning funds another way, and do not add new credit.
 
 ## Review client Transaction History and inspect details
 
