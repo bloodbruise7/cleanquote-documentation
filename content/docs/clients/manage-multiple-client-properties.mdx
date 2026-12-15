@@ -30,11 +30,26 @@ When you select a client who has more than one saved address:
 - On quotes and jobs, CleanQuote lists each saved address under **Property** so you can pick the address where the cleaning will take place before continuing, or select **Add Property** to save a new one on the spot.
 - On tasks, CleanQuote preselects the client's first property under **Which property?** and lets you switch to any other saved property so directions on the task point to the right address.
 
-## Manage Customer Portal coverage and address reviews
+## Portal-added addresses and coverage rules
 
-In the **Customer Portal**, addresses under **Your properties** are managed by your cleaning business rather than edited directly by customers; the portal instructs customers to call your business to add or change an address.
+Customers cannot edit or delete existing addresses from the **Properties** tab of the Customer Portal (they are prompted to call your business for edits). However, signed-in customers can add a new US street address when requesting a quote on the **Quotes** tab by selecting **Use a new address**.
 
-To control which postal codes your locations serve in the portal—and review any pending property or appointment-address requests—open **Settings → Business Profile** and scroll to **Portal service coverage** (owners and admins only):
+### How portal-added addresses appear on the client record
+
+Each new address a customer adds in the portal is saved directly onto the client's **Properties** card just like a staff-entered property (if the entered address matches an active address already on file, CleanQuote reuses the existing property instead of creating a duplicate):
+
+- **Confirmed branch:** Google validates the US street address and it matches **exactly one** active branch's **Service area** (under **Settings → Locations**) with no conflicting **Portal service coverage** rule. The address works for online self-booking right away and needs no extra branch check from your office.
+- **Unconfirmed branch:** If Google could not verify the address and the customer chose **Use my address as entered**, or if the address is outside your configured service areas, overlaps multiple branches, or could not be checked, the address still saves to the client's **Properties** card without a separate badge on the card itself. The customer still gets a price and can approve the quote, but online slot picking is turned off. Your team's new-lead email includes **Address note: New address added in Customer portal**, and **Home** displays **Portal quote needs branch check and booking** (or **Approved — needs branch check and a day** once approved).
+
+When a portal-added address needs branch confirmation:
+
+1. Open the quote from **Home** or **Quotes** (or inspect the client's **Properties** card) and verify the street address with the customer. Edit the address on **Properties** if there is a typo or missing unit, or use **Merge duplicate properties** if it duplicates an existing property.
+2. Confirm which location will serve the address. If you serve that area regularly, update the location's **Service area** under **Settings → Locations** and make sure no conflicting ZIP rule under **Portal service coverage** blocks it—coverage ZIP rules alone confirm existing saved properties, not newly added portal addresses.
+3. Convert the approved quote to a job, schedule the visit for the customer, and send a booking confirmation.
+
+### Manage Portal service coverage rules
+
+To control postal-code rules for the portal—or resolve any pending legacy items under **Customer review requests**—open **Settings → Business Profile** and scroll to **Portal service coverage** (owners and admins only):
 
 1. To add a postal coverage rule, choose a **Service location**, **Country** (**United States** or **Canada**), **ZIP or postal code**, and **Coverage** (**Served** or **Not served**), then select **Add coverage rule**. You can **Disable** or **Enable** saved rules at any time.
 2. Under **Customer review requests**, handle any open items:
@@ -46,6 +61,7 @@ To control which postal codes your locations serve in the portal—and review an
 
 - [Add, search, and manage client profiles](/docs/clients/add-and-manage-clients)
 - [Share and manage the self-service Customer Portal](/docs/clients/client-portal-setup-and-experience)
-- [Set portal self-booking rules and review customer quote requests](/docs/quotes/portal-quote-requests-and-booking-rules)
-- [Create one-off and recurring jobs](/docs/scheduling/create-one-off-and-recurring-jobs)
+- [Manage Customer Portal quotes, coverage, and booking rules](/docs/quotes/portal-quote-requests-and-booking-rules)
+- [Configure service areas and business hours](/docs/service-area-and-hours)
+- [Create one-off and recurring cleaning jobs](/docs/scheduling/create-one-off-and-recurring-jobs)
 - [Create one-time and repeating tasks for office or field work](/docs/scheduling/create-and-schedule-tasks)

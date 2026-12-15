@@ -1,0 +1,62 @@
+---
+title: Handle a customer's change request for booked work
+description: Respond when a client uses Request a change in the Customer Portal, update the job and visit, send a booking confirmation, and see how deposits and overpayments carry forward.
+---
+
+## How customers request a change in the Customer Portal
+
+For a simple one-visit move or cancellation with at least 48 hours of notice before the arrival window begins (on an unlocked, uninvoiced visit), clients can still reschedule or cancel directly on their own in the **Customer Portal** without calling the office. See [How customers reschedule or cancel visits in the Customer Portal](/docs/clients/customer-portal-reschedule-cancel).
+
+For anything beyond moving or cancelling a single visit online—such as adding inside oven cleaning, changing a recurring frequency, adjusting a locked or invoiced visit, or asking for a change within 48 hours of arrival—every scheduled visit card on the portal's **Schedule** tab includes a **Request a change** button.
+
+1. The customer selects **Request a change** on the visit card to open the **Request a change** dialog. The dialog shows the visit date, arrival window in your business's time zone, and service type, and tells the customer that their visit stays scheduled as-is until your team confirms the change.
+2. Under **What would you like to change?**, the customer types a short message (3 to 2,000 characters) describing what they need and selects **Send change request**.
+3. CleanQuote confirms with **Request Sent**, reminding the customer that their current visit stays scheduled while your team follows up by phone, text, or email.
+
+To prevent accidental repeat submissions, the portal allows one change request per visit every 15 minutes and up to 5 requests per customer per day (in the serving location's time zone). If a customer hits a limit—or if the visit is no longer an active scheduled visit—CleanQuote asks them to wait a few minutes or call your business.
+
+## How your team hears about a change request
+
+When a customer submits a change request, CleanQuote notifies your team in three places. Nothing on your schedule changes until someone on your team edits the job.
+
+- **Email notification:** CleanQuote sends an email with the subject `[Customer] requested a change to their [date] visit`, including a **Review and follow up** notice, the customer's **Requested change** message, the visit date and time, service type, assigned cleaner, customer contact details, and **Open the job** and **Open the schedule** buttons.
+  - **Who receives the email:** It goes to every address listed under **Settings → Notifications** in **Send notifications to** (or your business email from **Settings → Business Profile** if that list is blank, or the owner's login email if neither is set).
+  - **Which switches control it:** The email sends whenever either **Customer rescheduled a visit** or **Customer asked for a call** is turned on under **Settings → Notifications → Customer portal**. Turning those email switches off does not hide the **Home** item or the job banner. See [Choose which business alerts send email notifications](/docs/getting-started/configure-email-notifications).
+- **Home → Needs Attention:** Under **Quotes & activity**, a medium-priority row shows the customer's name, **Change requested — [Service] · MM/DD/YY** (or **Change requested · MM/DD/YY**), and **Review on the job page and follow up with the customer**. Select **View job** to open the job, or **Mark as resolved** once you have handled it.
+- **Amber banner on the job page:** At the top of the job (above **Job Details**), an amber banner titled **Customer requested a change** displays **Visit:** with the visit date, **Request:** with the customer's exact message, the date and time it was submitted (in your business's time zone), guidance to confirm and update the job below, and a **Mark handled** button.
+
+## Confirm and update the job step by step
+
+There is no separate customer approval screen or click-to-approve offer step for changes to booked work. You confirm directly with the customer, update the job with your regular job tools, and send a fresh booking confirmation.
+
+1. **Confirm the change with the customer.** Call, text, or email the customer to confirm the updated date, time, scope, or price before making changes on the schedule.
+2. **Update the job or visit on the job page.** Use the standard controls on the job:
+   - **Edit scope or price:** Update **Line Items** under **Services & Pricing**, then select **Save Job**. Changing estimated time prompts a schedule review and updates eligible future visits; changing prices updates future billing while completed visits and existing invoices keep their saved details.
+   - **Adjust one visit:** Under **Scheduled Visits**, select **Edit Visit** on the visit to change its date, time, assigned crew, or special instructions, then select **Update Visit**. For an unscheduled (unlocked) visit, select **Find Best Slot** to place it. You can also select **Add Visit** for a bonus cleaning or delete a single unlocked scheduled visit using the trash button.
+   - **Change the recurring pattern:** Under **Scheduled Visits**, select **Edit Schedule** to adjust the frequency or ongoing schedule for future visits.
+   - **Pause or cancel the job:** Open **More Actions** to **Pause Job**, **Close Job**, or **Cancel Job** if needed.
+3. **Send a booking confirmation.** Open **More Actions → Send Booking Confirmation** to send the customer their updated next visit date and arrival window by email, text, or both. See [Send booking confirmations after scheduling a job](/docs/scheduling/send-booking-confirmations).
+4. **Clear the request.** Select **Mark handled** on the amber **Customer requested a change** banner on the job page (or **Mark as resolved** on the **Home** attention row). Marking the request handled clears both the job banner and the **Home** item.
+
+## What happens to deposits and paid invoices when the price changes
+
+- **Deposits carry forward:** If the customer already paid a deposit on the original quote, that deposit stays linked and applies automatically when the job is invoiced, reducing the remaining balance due. See [Collect a quote deposit online or over the phone](/docs/quotes/collect-quote-deposits).
+- **Lowering a paid invoice creates Prepaid balance silently:** If you lower an invoice total after it was already paid—or after an applied deposit exceeds the new lower total—CleanQuote silently moves the extra amount into the customer's **Prepaid balance** as account credit.
+  - CleanQuote does not send an email, create a **Home** alert, or show an alert banner for that credit.
+  - You can see the credit as a quiet line on the client's profile under **Payments & balance**, just above **Transaction History** (owners and admins also see it in **Prepaid balance** and **Prepaid activity**), and on the invoice below **Transaction History**.
+  - The credit applies automatically to future invoices. If the customer asks for a refund instead of account credit, owners, admins, and office assistants (for their assigned locations) can select **Refund instead** beside the credit line on the invoice or client profile, adjust the pre-filled **Reason** (**Requested by customer**) if needed, check the confirmation box if you returned a manual cash or check payment outside CleanQuote, and select **Refund $X.XX**. Each overpayment credit can be refunded at most once (and cannot be refunded if it has already been applied to another invoice).
+  - See [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history).
+
+## Who can see and handle change requests
+
+- **Business owners, admins, and office assistants** can view the **Home → Needs Attention** item, see the amber **Customer requested a change** banner on the job page, edit the job and visits, send booking confirmations, and select **Mark handled** (or **Mark as resolved** on **Home**). Office assistants see requests only for their assigned locations.
+- **Cleaning staff** cannot see **Home**, do not see the change-request banner on the job page, and cannot mark requests handled.
+
+## Related guides
+
+- [How customers reschedule or cancel visits in the Customer Portal](/docs/clients/customer-portal-reschedule-cancel)
+- [Reschedule, skip, or cancel a single visit](/docs/scheduling/reschedule-skip-or-cancel-visit)
+- [Send booking confirmations after scheduling a job](/docs/scheduling/send-booking-confirmations)
+- [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history)
+- [Choose which business alerts send email notifications](/docs/getting-started/configure-email-notifications)
+- [Understand team roles and feature permissions](/docs/team-and-payroll/team-roles-and-permissions)

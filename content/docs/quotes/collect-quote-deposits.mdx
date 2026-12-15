@@ -14,9 +14,9 @@ If Stripe is not active on a quote that already had a saved deposit from earlier
 
 ## Option 1: Let the customer pay online
 
-When a quote has **Require a Deposit** turned on, the customer pays the deposit directly on their hosted quote page before the quote is confirmed:
+When a quote has **Require a Deposit** turned on, the customer pays the deposit directly on their hosted quote page before the quote is confirmed. Quotes created in the Customer Portal use this same standard deposit path—unfinished portal and website deposits settle themselves automatically with Stripe, with no separate portal payment recovery queue to manage.
 
-1. Send the quote using **Save & Send**, or select **Collect deposit** on the saved quote and choose **Send by text** or **Send by email** under **Customer pays online**.
+1. Send the quote using **Save & Send**, or select **Collect deposit** on the saved quote and choose **Send by text** or **Send by email** under **Customer pays online** (Customer Portal clients reach the same page directly after selecting **Get my quote** or **Open quote**).
 2. When the client opens the quote link and completes any required service choices, terms acceptance, and signature, the payment form unlocks automatically.
 3. The client pays with a saved card or bank account on file (saved bank accounts appear with a bank icon, bank name, account type, and no card surcharge), a new card, or an ACH bank transfer (if enabled on your account) by selecting **Approve Quote & Pay**. If a customer's bank turned off a saved bank connection, CleanQuote explains that **Nothing was charged.** and prompts them to reconnect their bank or pay another way.
 
@@ -36,7 +36,7 @@ If the deposit amount is zero, set a positive deposit amount on the quote and sa
 
 ## How CleanQuote prevents duplicate charges
 
-Phone payments can occasionally lose connection or return an unclear status before the screen updates. You do not need to verify unfinished attempts manually in Stripe:
+Online, Customer Portal, and phone deposit attempts can occasionally lose connection or return an unclear status before the screen updates. Unfinished online and portal deposits settle themselves automatically with Stripe, and you do not need to verify unfinished attempts manually in Stripe:
 
 - Before opening a fresh phone payment form, CleanQuote automatically checks any earlier unfinished phone payment attempt for that quote with Stripe.
 - If the earlier form was never completed, CleanQuote cancels it before starting a new one.
