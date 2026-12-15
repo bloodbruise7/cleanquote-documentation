@@ -9,6 +9,18 @@ Open **Home** at the start of your day to check what your crews are cleaning tod
 
 At the top of **Home**, CleanQuote shows today's date, your business name, a one-line summary of the day (overdue invoices, open attention items, or a clear status, plus your **Quote conversion** rate when quotes were sent), and your active location or **All Locations**.
 
+### New-owner setup checklist
+
+During your first 90 days after signup, business owners see a **Get your first paying customer** checklist card on **Home** with five steps that check off automatically from real workspace activity (not manual clicks):
+
+1. **Set your hourly rate**
+2. **Add your first client**
+3. **Send your first real quote**
+4. **Book the job**
+5. **Get paid** (completed by activating Stripe or recording a payment)
+
+Only the current step displays an action button; upcoming steps remain quiet rows, and empty dashboard cards fold into a collapsed section (and **All Clear** stays hidden) while the checklist is active. The card stays open during your browser session and reopens whenever you finish a step; otherwise it starts collapsed as a single-line summary bar, and remembers your **Hide** or **Show** preference. Once all five steps are complete, CleanQuote shows a one-time completion line (**First paying customer: done. Nice work.**) and removes the checklist permanently. Staff members and businesses older than 90 days do not see this checklist.
+
 The **Today** strip lists every scheduled visit and task for the current business day in 12-hour time on your active location's clock (or your business clock for **All Locations**); each card shows its date with the standard zone code, such as **(EST)**, with open items on the left and completed items on the right. The summary line above the cards shows your visit count, combined job value, and completion progress (or your task count when no visits are scheduled).
 
 - Live crew timers: Any visit with an active timer displays a pulsing green dot and the combined crew time elapsed so far, ticking live and refreshing automatically while someone is on the clock.
@@ -21,7 +33,7 @@ The **Needs Attention** card gathers operational and billing follow-ups into one
 
 **Needs Attention** displays two columns on desktop (stacked on mobile):
 
-- **Quotes & activity:** New website sales leads, quotes awaiting a response, quotes with changes requested, approved quotes not yet booked, Customer Portal activity notices, jobs needing cleaners assigned, active jobs with no upcoming visit, unscheduled or unassigned visits, schedule conflicts, visits missing a start time, and completed visits missing tracked time. (Failed automation alerts are reviewed under **Settings → Automations** → **Delivery review and recovery** rather than in **Needs Attention**.)
+- **Quotes & activity:** New website sales leads, **Portal quote to review** (custom-schedule drafts from the Customer Portal), quotes awaiting a response, quotes with changes requested, approved quotes not yet booked (including quotes that need a branch check, a service address, estimate review, or office scheduling when a job needs a larger crew than available), Customer Portal activity notices (including **Portal quote needs branch check and booking** and **Recurring needs follow-up** on website-widget, portal, and AI bookings that start with an initial clean), jobs needing cleaners assigned, active jobs with no upcoming visit, unscheduled or unassigned visits, schedule conflicts, visits missing a start time, and completed visits missing tracked time. (Failed automation alerts are reviewed under **Settings → Automations** → **Delivery review and recovery** rather than in **Needs Attention**.)
 - **Money:** Completed visits needing invoices (with inline **Create Invoice** or **Create monthly invoice** buttons), monthly invoice drafts ready to send, finished jobs not invoiced, unpaid or overdue invoices, referral rewards awaiting delivery, and bookings with an unpaid or failed deposit.
 
 Each column sorts urgent items first and newest items next, showing up to five rows at a time. Select **Show all warnings** on a collapsed group—or the button below the column showing the total count—to expand the list in place, and **Show fewer** to collapse it. If many completed visits need invoicing, use **Load more completed visits** at the bottom of **Money**.
@@ -30,8 +42,12 @@ Each column sorts urgent items first and newest items next, showing up to five r
 
 Right below **Today** (above **Needs Attention**) sits **Business Health**, and below **Needs Attention** sit the sales, collections, and payments cards:
 
-- **Business Health:** Shows booked **Job value** and **Visits scheduled** for **This week** (excluding cancellations), with percentage change badges comparing this week to last week.
-- **Pipeline & Conversion:** Toggle between **7d** and **30d** (default **30d**) to measure actual quotes sent in that rolling window. The three stat tiles show **Quote conversion** (`x of y quotes`), **Decline** (`x of y quotes`), and **Recurring** (`x of y booked` — the share of booked quotes that are recurring), with a `+N booked without a quote` note below whenever direct bookings occurred without a quote. Below the tiles, **Quotes sent · last 30 days (% of sent)** (or **last 7 days**) tracks **Sent**, **Approved**, **Booked**, and **Recurring**. When quotes in the window were declined, expand **Decline reasons** to view each reason's count (`x of y declined`), ordered most common first.
+- **Business Health:** Shows booked **Job value** and **Visits scheduled** for **This week** (excluding cancellations), with percentage change badges comparing this week to last week. Both weeks follow your pay-period work week from **Settings → Timesheets** (the weekday of **First day of a pay period** for weekly or biweekly pay, **Work week starts on** for twice-a-month or monthly pay, or Sunday if none is saved; new accounts default to Sunday). Changing that setting refreshes **Home** right away.
+- **Pipeline & Conversion:** Toggle between **7d** and **30d** (default **30d**) to measure quotes in that rolling window. The three stat tiles show **Quote conversion**—shortened to **Approved** on phones and narrow columns—(`x of y quotes`), **Decline** (`x of y quotes`), and **Recurring** (`x of y booked` — the share of booked quotes that are recurring), with a `+N booked without a quote` note below whenever direct bookings occurred without a quote. Below the tiles, **Quotes · last 30 days (% of sent)** (or **last 7 days**) tracks:
+  - **Drafts**: active (non-archived) draft quotes created in the window (shown with a count and blank percentage only when greater than 0, and displayed on its own even if no quotes were sent in the window).
+  - **Sent**: quotes first sent in the window that are still awaiting a customer response (**Sent** or **Viewed**, non-archived), rather than every quote sent.
+  - **Approved**, **Booked**, and **Recurring**: share of sent quotes in the window that reached each stage.
+  When quotes in the window were declined, expand **Decline reasons** to view each reason's count (`x of y declined`), ordered most common first.
 - **Cash & Collections:** Shows **Collected · 7d**, **Collected · 30d**, and **Expected · 30d**, plus **Overdue Invoices** with overdue-day badges and **Total overdue**. Select a customer name or invoice number to open that record directly.
 - **Payments**, **Payouts**, and **Disputes**: Owners without Stripe active see a **Payments** card (**Accept Online Payments**) with a **Connect Stripe** button. Once Stripe is active, owners see **Payouts** with **Upcoming Payouts** (or **Stripe Balance** for manual payouts) showing amounts and expected or estimated arrival dates, **Available for instant payout**, and an instant payout button that previews the dollar fee before you confirm. Open payment disputes appear in a **Disputes** card marked **Action required**, with a **Review Disputes** button for owners.
 
