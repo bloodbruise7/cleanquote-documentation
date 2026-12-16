@@ -13,6 +13,14 @@ Use **Reports → Quotes** (titled **Quote Report**) to track how effectively se
    - **Customer conversion (incl. phone bookings)**: with **All Types** selected, counts distinct customers with a quote first sent (or a direct booking without a quote) in the period who approved or booked. Selecting **One-Off** or **Recurring** switches this card to **Quote conversion** using quote counts instead.
    - **One-Off Conversion** and **Recurring Conversion**: share of quotes first sent in the period (archived included) that are now approved or booked.
 4. Review the value cards underneath—**Won Value** (approved, booked, or verbally approved), **Open Value** (sent, viewed, or changes requested), and **Lost Value** (declined, expired, or archived without being won)—along with **Decline Reasons (Quotes Sent in Period)** showing each decline reason's count and percentage.
+
+   <Screenshot
+     src="/docs-images/reports/quotes-lead-sources-and-customer-ltv-reports/quotes-report-conversion-and-values.webp"
+     alt="Quote Report conversion summary cards above the Won Value, Open Value, and Lost Value cards"
+     width={1600}
+     height={397}
+     kind="crop"
+   />
 5. Inspect **Decline Reasons in Matching Quotes** and the table of quotes created in the period (**Quote #**, **Customer**, **Email**, **Phone**, **Created**, **Type**, **Status**, **Decline Reason**, **Sent By**, **Value**—including **Expired (auto-closed)** for auto-expired quotes and **Reason not recorded** for older declines), customize fields with **Columns**, and select **Export CSV**.
 
 Conversion and value cards use location, type, and salesperson filters, not status or customer search. Resending an older quote never moves it into a later conversion period—quotes stay in the cohort of the date they were first sent.
@@ -26,6 +34,14 @@ Use **Reports → Lead Source Performance** to see which marketing channels brin
 3. To track acquisition cost, expand **Advertising spend** above the table:
    - Enter the **Source** name (matching your lead source), **Month**, **Amount (USD)**, and **Location** (**Business-wide** or a specific branch), then select **Save spend**.
    - Select **New entry** to log another source or click an existing spend chip to edit it. Enter `0` explicitly for a source that had no spend in a month.
+
+   <Screenshot
+     src="/docs-images/reports/quotes-lead-sources-and-customer-ltv-reports/lead-source-performance-and-spend.webp"
+     alt="Lead Source Performance report with Advertising spend expanded and Save spend highlighted in orange above the summary tiles, filter bar, and channel table header"
+     width={1600}
+     height={992}
+     kind="crop"
+   />
 4. Select **View** on the **Referral** row and then select **Customer Referrals report** (see [Review the Customer Referrals report and manage referral rewards](/docs/reports/customer-referrals-report)), or select **Export CSV** to export the channel table.
 
 Keep two important rules in mind for **Lead Source Performance**:
@@ -44,6 +60,14 @@ Use **Reports → Customer LTV** to measure lifetime settled collections per cus
    - **Estimated recurring LTV in one year**: projected average lifetime payments per recurring customer one year from now based on the last six full months of retention and new recurring signups (when enough history exists; expand **How we estimated this** for the details).
 3. Filter the customer list by cohort (**All customers**, **Ever paid**, **Ever recurring**, or **One-off only**), location, **Search customers...**, **Customer since** date range (**All Time** through **Custom Range**), and status (**All Statuses**, **Active**, **Inactive**, **Lead**, **Archived**).
 4. Review the filtered summary tiles (**Average collected per customer**, **Median collected per customer**, **Share from top 10 customers**) and the customer table (**Customer**, **Email**, **Phone**, **Status**, **Customer Since**, **Completed Visits**, **Last Completed Visit**, **Invoices**, **Lifetime Collected**, **Processing**).
+
+   <Screenshot
+     src="/docs-images/reports/quotes-lead-sources-and-customer-ltv-reports/customer-ltv-comparison-and-table.webp"
+     alt="Customer LTV report showing the One-off only and Recurring comparison cards, cohort filter bar, and filtered summary tiles"
+     width={1600}
+     height={867}
+     kind="crop"
+   />
 5. Use **Columns** to customize columns, paginate with **Previous page** / **Next page**, and select **Export CSV** to download all matching rows.
 
 **Lifetime Collected** totals settled customer payments after refunds and chargebacks, while **Processing** shows bank payments not yet settled.
