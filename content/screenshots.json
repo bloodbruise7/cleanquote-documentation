@@ -922,7 +922,7 @@
       "kind": "crop",
       "width": 1520,
       "height": 780,
-      "bytes": 36468,
+      "bytes": 37472,
       "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
       "review": {
         "fake_data_ok": true,
@@ -1657,7 +1657,7 @@
       "kind": "crop",
       "width": 1480,
       "height": 694,
-      "bytes": 54186,
+      "bytes": 54780,
       "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
       "review": {
         "fake_data_ok": true,
@@ -1912,7 +1912,7 @@
       "kind": "crop",
       "width": 1600,
       "height": 1039,
-      "bytes": 79052,
+      "bytes": 79904,
       "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
       "review": {
         "fake_data_ok": true,
