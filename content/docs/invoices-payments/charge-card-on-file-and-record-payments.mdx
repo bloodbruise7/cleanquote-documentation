@@ -17,10 +17,12 @@ Charging a saved payment method requires an active Stripe connection ([Connect S
 
 1. In **Record Payment**, open **Payment Method** and select **Credit/Debit Card**.
 2. Review the **Balance Due**. If credit card surcharging is enabled in **Settings → Payments**, CleanQuote also shows the **Card Surcharge** and **Total Charge**.
-3. Find the client's saved payment method in the list—or select **Add Payment Method** to save a new card or bank account through Stripe first:
+3. Find the client's saved payment method in the list—or select **Add Payment Method** to save a new card or US bank account directly from the open invoice:
+   - Selecting **Add Payment Method** opens the **Add Payment Method** dialog powered by Stripe. Enter the client's card or US bank account details and select **Add Payment Method**.
+   - If the bank or card requires extra verification before saving, the dialog stays open and displays **Verify bank account with Stripe** (for bank micro-deposits) or **Complete verification** (for card authentication) along with **Check setup status** until Stripe confirms the method is saved. Once confirmed, the new method appears in the list ready to charge.
    - **Saved cards** show the card brand, last four digits, and expiration date, and the **Charge** button includes any applicable card surcharge.
    - **Saved bank accounts (ACH)** show a bank icon, **Bank account ending in …**, the bank name and account type (for example, Checking), and a note (**ACH bank payment · clears in a few business days**, with **no card surcharge** added when card surcharging is on). Card surcharges never apply to bank accounts, so the **Charge** button shows the exact **Balance Due**.
-4. Select **Charge** next to the saved method. If a card surcharge applies, review the **Confirm Card Charge** dialog and select **Charge Card**.
+4. Select **Charge** next to the saved method. When card surcharging is enabled and you charge a card, CleanQuote opens the **Confirm Card Charge** dialog displaying **Balance Due**, **Card Surcharge (%)**, and **Total Charge**—review the breakdown and select **Charge Card** (or **Cancel** to go back). (Bank accounts and cards without a surcharge charge directly without the surcharge confirmation dialog.)
 
 CleanQuote displays a processing overlay while Stripe confirms the charge—keep the tab open until it finishes. If the client's bank requires extra authentication, CleanQuote alerts you that the customer must finish authenticating online.
 
@@ -47,7 +49,7 @@ Select any transaction in **Transaction History** to open **Transaction Details*
 - **Issue Refund** (full or partial) with a **Refund Reason** (**Duplicate**, **Fraudulent**, **Requested by Customer**, or **Other**).
 - **Delete payment** (owners and admins only) for manually recorded offline payments entered by mistake. Stripe payments cannot be deleted—issue a refund instead.
 
-If a network timeout interrupts a manual payment recording, CleanQuote holds the attempt and shows **Retry Saved Payment** so you can verify it without creating a duplicate entry.
+If a network timeout interrupts a manual payment recording, CleanQuote holds the attempt and shows **Retry Saved Payment** so you can verify it without creating a duplicate entry. See [Troubleshoot pending payments, 3D Secure, and bank verification on quotes and invoices](/docs/invoices-payments/troubleshoot-pending-payments-and-verification) for full pending-payment and recovery steps.
 
 ### What happens if a Stripe refund fails or is reversed
 
@@ -60,6 +62,7 @@ For an ordinary payment refund that failed, open the invoice or client **Transac
 
 ## Related guides
 
+- [Troubleshoot pending payments, 3D Secure, and bank verification on quotes and invoices](/docs/invoices-payments/troubleshoot-pending-payments-and-verification)
 - [Save and manage client cards and bank accounts on file](/docs/invoices-payments/save-and-manage-client-payment-methods)
 - [Pass credit card fees to clients with card surcharging](/docs/invoices-payments/configure-credit-card-surcharging)
 - [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history)

@@ -1,0 +1,95 @@
+---
+title: Prepare and map CSV columns when importing customers from Jobber or another tool
+description: Check CSV file limits, choose the Jobber or Generic CSV preset, map every supported customer column, and review verification results before importing.
+---
+
+## Check file requirements and limits
+
+Use **Settings → Import Data** to bring your existing customer list into CleanQuote from a spreadsheet. Access to **Import Data** is limited to business owners and admins.
+
+Before uploading a file, make sure it meets every requirement:
+
+- **Format:** `.csv` files only. Spreadsheets in other formats (such as `.xlsx`) must be exported as CSV first.
+- **File size:** Maximum **5 MB** per file.
+- **Row count:** Maximum **2,500 data rows** per import (plus the header row). Split larger lists into separate CSV files.
+- **Header row:** Every column needs a unique, non-blank heading, and every row must have the same number of columns as the header row. Quoted fields (including line breaks inside quotes) are supported, and any double quote inside a quoted field must be doubled.
+- **What imports:** The **Import Center** imports customer profiles only (names, contact details, addresses, tags, lead source, status, notes, and external IDs). Historical jobs, schedules, and open quotes are not imported.
+
+## Choose a preset and upload your CSV
+
+1. Open **Settings → Import Data**.
+2. In **Import Center**, choose your source under **Importing from:**:
+   - **Generic CSV** — for spreadsheets from any software or custom export.
+   - **Jobber** — for a customer CSV exported from Jobber. CleanQuote displays **Supports: customers** and automatically pre-maps standard Jobber column headers when you upload the file.
+3. Under **Set up your import**, pick the destination branch in **Import customers to** (and, if applicable, review the optional verbal SMS consent checkbox). See [Attest SMS consent and recover an interrupted customer import](/docs/clients/customer-import-sms-consent-and-recovery) for branch and consent rules.
+4. In **Upload CSV File**, drag and drop your `.csv` file onto the drop area or select **Select File** to browse for it.
+
+If you return to the first step after uploading a file, CleanQuote shows **Selected file** with a **Continue with this file** button so you do not need to re-upload it.
+
+### Automatic Jobber column mappings
+
+When you choose the **Jobber** preset, CleanQuote automatically matches these Jobber CSV columns to CleanQuote fields:
+
+| Jobber CSV column | CleanQuote field | Notes |
+| --- | --- | --- |
+| **First Name** / **Last Name** | **First Name** / **Last Name** | Required customer name fields |
+| **E-mails** | **Primary Email** | Primary email address |
+| **Main Phone #s** | **Primary Phone** | Primary phone number |
+| **Mobile Phone #s**, **Home Phone #s**, **Work Phone #s**, **Other Phone #s**, **Text Message Enabled Phone #** | **Additional Phone 1** through **Additional Phone 5** | Saved as additional phone numbers |
+| **Service Street 1**, **Service Street 2**, **Service City**, **Service State**, **Service Zip code**, **Service Country** | **Address - Street**, **Address - Line 2**, **Address - City**, **Address - State**, **Address - Zip Code**, **Address - Country** | Imported as the client's first property |
+| **Billing Street 1**, **Billing Street 2**, **Billing City**, **Billing State**, **Billing Zip code**, **Billing Country** | **Address 2 - Street**, **Address 2 - Line 2**, **Address 2 - City**, **Address 2 - State**, **Address 2 - Zip Code**, **Address 2 - Country** | Imported as a second property when different from the service address |
+| **Addresses JSON** | **Addresses JSON** | Replaces separate address columns when present |
+| **PFT[Gate Code]** | **Address - Access Code** | Gate or entry code for the primary property |
+| **Tags** | **Tags (comma-separated)** | Split into individual client tags |
+| **Lead Source** | **Lead Source** | Saved on the client profile |
+| **Archived** | **Status (lead/active/inactive/archived)** | `true` imports as `archived`; all other values import as `active` |
+| **J-ID** | **External ID (for deduplication)** | Prevents re-importing the same Jobber client later |
+
+## Map columns to CleanQuote fields
+
+After uploading, CleanQuote opens **Map Columns to CleanQuote Fields**, showing each **CSV Column**, its mapped **CleanQuote Field**, and a **Sample Value** from your first data row.
+
+1. Select **Auto-detect** to match unmapped CSV headers to CleanQuote fields automatically without overwriting columns you already mapped.
+2. Review every row's **Sample Value** to confirm the data lines up with the right CleanQuote field.
+3. For columns you do not want to bring into CleanQuote, choose **— Skip this column —**.
+4. Make sure each CleanQuote field is mapped to at most one CSV column. Mapping the same CleanQuote field twice causes verification to fail.
+5. Make sure the required name fields are mapped: either **First Name** and **Last Name**, or **Full Name (split into first/last)**. Until required fields are mapped, CleanQuote displays a warning listing **Required fields not mapped** and keeps **Verify Data** disabled.
+6. Check the mapped column counter at the bottom left, then select **Verify Data**.
+
+### Supported CleanQuote customer fields
+
+| CleanQuote field | How it imports |
+| --- | --- |
+| **First Name** `*`, **Last Name** `*` | Required unless **Full Name (split into first/last)** is mapped. |
+| **Full Name (split into first/last)** | Splits a combined name (such as `Bubbles O'Squeegee`) into first and last name when separate name columns are blank. |
+| **Primary Email**, **Additional Email 1**, **Additional Email 2** | Stored as the client's primary and additional email addresses. |
+| **Primary Phone**, **Additional Phone 1** through **Additional Phone 5** | Stored as the client's primary and additional phone numbers. |
+| **Address - Street**, **Address - Line 2**, **Address - City**, **Address - State**, **Address - Zip Code**, **Address - Country**, **Address - Access Code** | Builds the client's primary service property. |
+| **Address 2 - Street**, **Address 2 - Line 2**, **Address 2 - City**, **Address 2 - State**, **Address 2 - Zip Code**, **Address 2 - Country** | Builds a second service property on the client's profile. |
+| **Address - Full (will attempt to parse)** | Parses a single-line address formatted as `Street, City, ST ZIP` (or multiple addresses separated by `\|`, each with street, city, state, and ZIP separated by commas). Do not map both multiple full addresses and separate primary address columns at the same time. |
+| **Addresses JSON (complete property list; replaces other address columns)** | Imports a structured list of properties. When a row includes a value here, CleanQuote uses it as the complete property list and ignores separate address columns for that row. |
+| **Tags (comma-separated)** | Splits comma-separated values into individual tags on the client profile. |
+| **Lead Source** | Records where the customer came from. |
+| **Status (lead/active/inactive/archived)** | Accepts `lead`, `active`, `inactive`, or `archived` (any other value defaults to `active`). |
+| **Notes (creates a Customer Note)** | Saves the text as an internal customer note on the client's profile. |
+| **External ID (for deduplication)** | Stores a source-prefixed external ID so duplicate rows in the same file or future re-uploads are skipped automatically. |
+
+## Review Data Verification Results
+
+Before saving any records, CleanQuote checks every row against your existing customer list and displays **Data Verification Results** with three summary counts:
+
+- **Ready to import** — valid new customers that will be created.
+- **Duplicates (skipped)** — rows that match an existing customer or an earlier row in the same file by **External ID** or by matching first and last name. Expand or scroll **Skipped Rows (Duplicates)** to inspect each skipped row number and reason.
+- **Errors (will not import)** — rows that failed validation (for example, a missing customer name or an unreadable combined address). Scroll **Failed Rows** to see each row number and error reason.
+
+If a connection issue interrupts verification, CleanQuote shows an alert confirming that no records have been imported and provides **Retry Verification**. You can also select **Back** at the top of **Import Center** to adjust your column mappings or upload a corrected CSV.
+
+When at least one row is ready, select **Import N Records** (showing the exact ready count) to continue to **Review your import**.
+
+## Related guides
+
+- [Import customers from Jobber or a CSV](/docs/import-customers)
+- [Attest SMS consent and recover an interrupted customer import](/docs/clients/customer-import-sms-consent-and-recovery)
+- [Add, search, and manage client profiles](/docs/clients/add-and-manage-clients)
+- [Find and merge duplicate client records](/docs/clients/merge-duplicate-clients)
+- [Organize clients with additional contacts, tags, and notes](/docs/clients/client-contacts-tags-and-notes)

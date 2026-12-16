@@ -33,8 +33,8 @@ Open **More Actions** at the top of any saved invoice to access extra tools:
 
 - **Preview as Client** opens the live customer invoice page in a new tab so you can check the layout before sending.
 - **Download PDF** downloads a printable PDF matching the customer receipt layout. If you have unsaved edits, select **Save invoice** first—the PDF always reflects the saved invoice and confirmed payments.
-- **Mark as Sent** marks an unsent invoice as **Sent** without emailing or texting the customer.
-- **Create Similar Invoice** creates a new unsent copy dated today and due tomorrow.
+- **Mark as Sent** (available on unsent draft invoices) changes the invoice status to **Sent** without emailing or texting the customer—useful when you printed or delivered the bill another way.
+- **Create Similar Invoice** creates a fresh unsent invoice copy dated today and due tomorrow with a new invoice number, without copying any past payments, and opens the new draft right away.
 
 ## Send an invoice by email or text
 
@@ -47,9 +47,13 @@ You can send from the invoice editor or from the **Invoices** list:
 
 ## Track statuses and manage the invoice list
 
+At the top of **Invoices**, four summary tiles (**Total**, **Paid**, **Outstanding**, and **Overdue**) show totals for the **Last 30 days**. Unlike **Jobs**, selecting an **Invoices** summary tile does not filter the list in place: for business owners and admins, the tiles and the **View report** link above them open **Reports → Invoices** (scoped to your selected location). Office assistants see the totals as read-only summary tiles—use the filter controls below to narrow the list.
+
 On **Invoices**, filter records with the quick chips (**All**, **Unsent**, **Awaiting Payment**, **Past Due**, and **Paid**), **Date Range**, **Filter by Status**, **Sort by**, or **Show Archived**. Status badges update as invoices move from **Unsent** to **Sent**, **Viewed**, **Partially Paid**, **Past Due**, or **Paid**. Open an invoice to check its delivery status lines right below the header.
 
-From the **Invoices** list actions menu, you can also select **Mark as Paid** on an unpaid invoice to record a full offline payment, or **Archive Invoice** to hide an old bill. To delete an invoice permanently, archive it first, switch to **Show Archived**, and choose **Delete Invoice**. Invoices with recorded payments or disputes cannot be deleted and must stay archived.
+From the **Invoices** list actions menu on an active invoice, you can also select **Mark as Paid** on an unpaid invoice to record a full offline payment, or **Archive Invoice** to hide an old bill (confirm with **Archive invoice**). Archived invoices remain viewable under **Show Archived**, but there is no **Un-archive Invoice** action in the **Invoices** list row menu (only **Delete Invoice** appears for archived invoices) or on the invoice page itself—so only archive invoices you are ready to retire from the active list.
+
+To delete an invoice permanently, archive it first, switch to **Show Archived**, choose **Delete Invoice**, and confirm **Delete invoice**. Invoices with recorded payments or disputes cannot be deleted and must stay archived. Deleting a monthly invoice unlinks its visits for that service period so they show as uninvoiced again, and the automatic month-end invoicing run will not automatically re-create a deleted monthly invoice—create it manually from the job if those visits still need to be billed.
 
 ## Related guides
 

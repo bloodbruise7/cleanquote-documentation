@@ -1,0 +1,70 @@
+---
+title: Troubleshoot pending payments, 3D Secure, and bank verification on quotes and invoices
+description: Understand why CleanQuote holds the payment form while confirming a charge, what each payment status notice means, how to finish 3D Secure or bank verification, and how staff recover unconfirmed manual payments.
+---
+
+## Why CleanQuote holds the payment form during confirmation
+
+When a customer submits a payment on a hosted quote deposit page or hosted invoice page—or when staff charge a saved card or bank account from an invoice—CleanQuote hides or holds the payment form and displays a payment status card until Stripe confirms the outcome.
+
+This prevents accidental double charges if you refresh the page, switch tabs, or return from a bank redirect while Stripe is still confirming or recording the transaction.
+
+### How automatic status checks work
+
+You do not need to look for a manual refresh button—the page checks Stripe automatically and updates itself:
+
+- While a payment has succeeded at Stripe and is awaiting recording in CleanQuote, the page runs **6 quick checks every 2.5 seconds**, then slows to **every 30 seconds**, doubling up to **every 10 minutes**.
+- While a payment is still processing at the bank, awaiting 3D Secure or bank verification, or temporarily unable to verify, automatic checks start at **30 seconds** and double up to **every 10 minutes**.
+- While an active check is running on a held payment, the status card shows **Checking payment…**.
+- Automatic checks stop as soon as the payment reaches a final outcome (confirmed, incomplete, or refunded/disputed).
+
+## What each payment status message means
+
+| Status message on screen | What is happening | What to do |
+| --- | --- | --- |
+| **Checking your payment. Please wait before trying to pay again.** | CleanQuote is verifying the payment result right now. | Wait a few seconds for the page to update on its own. Do not pay again. |
+| **Your payment is awaiting confirmation in our records. Please do not pay again. This page updates by itself.** | Stripe confirmed the charge and CleanQuote is recording it on the quote or invoice. | Keep the page open for a moment—the confirmation banner appears automatically. Do not pay again. |
+| **Your payment is still processing. Please do not pay again. Bank payments can take several business days; this page updates by itself.** | Your bank (ACH) or card payment is still clearing with Stripe. | Do not start another payment. Bank transfers typically take several business days to settle. |
+| **We could not verify this payment yet. This page keeps checking. Please do not pay again; contact the business if this does not clear.** | A temporary connection or lookup error prevented confirming the payment status. | Wait while the page keeps rechecking. Do not pay again—contact the cleaning business if the message stays on screen. |
+| **This payment has not completed. You can try the payment form again.** | The earlier attempt did not go through (for example, a declined card or cancelled verification). | It is safe to enter your payment details and submit again. |
+| **This payment needs additional verification. Complete verification for this payment; this page updates by itself. If you cannot continue, contact the business before trying another payment.** | Your card issuer requires 3D Secure authentication to approve the charge. | Select **Complete payment verification** to finish verifying the exact same payment. |
+| **Your bank account still needs verification. Use Stripe's verification link after the small deposit appears in your bank account; this page updates by itself. Continue this payment; do not start another one.** | Stripe sent a small micro-deposit to verify your bank account before completing the ACH payment. | Select **Verify bank account with Stripe** once the deposit appears in your bank statement. |
+| **This payment has been refunded or disputed. Contact the business to confirm your balance before making another payment.** | The payment was refunded, partially refunded, or disputed. | Contact the cleaning business to verify what is still owed before paying again. |
+
+## Finish a 3D Secure card verification challenge
+
+If your bank requires extra cardholder verification (3D Secure) to approve a quote deposit or invoice payment:
+
+1. Stay on the quote or invoice page—do **not** start a second payment.
+2. Inside the payment status card, select **Complete payment verification** (the button displays **Verifying payment…** while your bank's verification prompt opens).
+3. Follow your card issuer's security prompt (such as a one-time passcode or banking app approval).
+4. Once completed, CleanQuote automatically rechecks that exact payment and updates the page when confirmed.
+
+If the verification window fails to complete, CleanQuote displays an alert letting you know the page keeps checking the payment and reminding you not to pay again. Contact the cleaning business if you cannot finish the verification prompt.
+
+## Complete Stripe ACH bank micro-deposit verification
+
+Some bank accounts require Stripe micro-deposit verification before an ACH payment can finish:
+
+1. Watch your bank account for Stripe's small verification deposit (or descriptor code, depending on your bank).
+2. Return to the hosted quote or invoice link—do **not** submit a new payment.
+3. Inside the payment status card, select **Verify bank account with Stripe** (opens Stripe's hosted verification page in a new tab).
+4. Enter the verification details requested by Stripe and submit.
+5. Return to the quote or invoice page—CleanQuote continues checking automatically and updates the payment status once Stripe verifies the bank account.
+
+## For staff: recover an unconfirmed manual payment on an invoice
+
+Business owners, admins, and office assistants see two payment-safety notices above **Record Payment** on an invoice whenever a payment attempt could not be confirmed:
+
+- **Saved-card or bank charge awaiting confirmation:** The same payment status card appears above **Record Payment** and hides the payment form while CleanQuote confirms the Stripe charge so staff cannot accidentally charge the client twice.
+- **Unconfirmed offline payment (cash, check, CashApp, Venmo, Zelle, or Other):** If a connection timeout interrupts saving a manual payment, CleanQuote holds the **Record Payment** form and displays a notice showing the pending method and dollar amount (for example, **The saved cash payment of $150.00 still needs confirmation. Retry this same recording before entering another payment.**).
+  1. Select **Retry Saved Payment** (shows **Verifying...** while checking).
+  2. CleanQuote checks whether the original recording was already saved and completes it without creating a duplicate transaction.
+  3. Once confirmed, the payment appears in **Transaction History** and the **Record Payment** form unlocks if any balance remains.
+
+## Related guides
+
+- [How customers view and pay invoices online](/docs/invoices-payments/how-customers-pay-invoices-online)
+- [Charge a saved card on file or record cash and check payments](/docs/invoices-payments/charge-card-on-file-and-record-payments)
+- [Collect a quote deposit online or over the phone](/docs/quotes/collect-quote-deposits)
+- [Customer Portal guide: sign in, update your contact info, view properties, and manage saved cards](/docs/clients/customer-portal-account-profile-and-cards)

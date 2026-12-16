@@ -8,24 +8,32 @@ description: Check your available and pending Stripe balances, track processing 
 Once you connect Stripe and start taking online card and bank payments, CleanQuote shows your live Stripe balances, upcoming bank transfers, and instant payout options in one place. Viewing payout balances and requesting instant payouts is restricted to business owners and admins and requires an active Stripe account.
 
 1. Open **Settings → Payments** and select the **Payouts** section.
-2. Under **Balance Overview**, check your three Stripe balances (use the refresh button to pull the latest figures):
-   - **Available**: cleared funds ready to transfer to your bank account.
-   - **Pending**: funds from recent charges still settling in Stripe.
-   - **Instant Available**: funds eligible for an instant payout, shown net of Stripe's estimated instant payout fee. A **Destination linked** badge confirms an instant-eligible bank account or debit card is connected.
-3. Below the balance cards, check **Customer payments processing**. This box summarizes recorded customer bank (ACH) payments still awaiting bank confirmation. Because those payments are not yet collected and can overlap with Stripe's pending balances, do not add them to the Stripe balance figures above.
-4. Scroll to **Recent Payouts** to see transfers with their expected arrival dates, **Instant** badges (for instant payouts), actual fee (**Fee $X** or **Fee pending**), and status (**Pending**, **In Transit**, or **Paid**).
+2. Under **Balance Overview**, check your three Stripe balances (the panel refreshes every 60 seconds, or select the refresh button to pull the latest figures):
+   - **Available** (*Ready for payout*): cleared funds ready to transfer to your bank account.
+   - **Pending** (*Processing from recent charges*): funds from recent charges still settling in Stripe.
+   - **Instant Available** (*Net available for instant payout*): funds eligible for an instant payout, shown net of CleanQuote's application fees and Stripe's estimated instant payout fee. A **Destination linked** badge confirms an instant-eligible bank account or debit card is connected.
+   - If your Stripe account holds balances in multiple currencies, each currency displays on its own row—CleanQuote never adds different currencies together. If balances temporarily fail to load, the cards display **Could not be loaded** (select the refresh button or **Retry** to try again).
+3. Below the balance cards, check **Customer payments processing**. This box summarizes recorded customer bank (ACH) payments still awaiting bank confirmation (showing currency totals and payment counts, or **No customer payments currently recorded as processing.**). Because those payments may still fail, are not yet collected, and can overlap with Stripe's pending balances above, do **not** add them to the Stripe balance figures above.
+4. Scroll to **Recent Payouts** to see transfers with their expected arrival dates, **Instant** badges (for instant payouts), actual fee (**Fee $X** once settled by Stripe, or **Fee pending** while Stripe is finalizing the fee), and status (**Pending**, **In Transit**, or **Paid**).
 
 ## Link an instant-eligible bank account or debit card
 
 Scroll to **Instant Payout Debit Card** in **Settings → Payments** → **Payouts**:
 
-- If your connected bank account already supports instant payouts, CleanQuote displays **Your bank account already supports instant payouts**—no debit card is required.
-- If your bank account does not support instant payouts, select **Add Debit Card**, enter a debit card (credit cards cannot receive payouts), and choose **Add Debit Card**.
-- To update an existing payout card, select **Replace Card** or remove it with the trash icon and confirm **Remove card**. You can also select **Stripe Dashboard** to manage your external payout accounts directly in Stripe.
+- If your connected bank account already supports instant payouts, CleanQuote displays **Your bank account already supports instant payouts** (*No debit card is needed — instant payouts will go to your linked bank account*).
+- If your bank account does not support instant payouts, CleanQuote shows **No debit card on file**. Select **Add Debit Card**, enter a **debit card** (credit cards cannot receive payouts), and select **Add Debit Card**.
+- Once a card is saved, CleanQuote shows the card brand, last four digits, **Expires MM/YYYY**, and either an **Instant eligible** badge (green) or a **Not instant eligible** badge (amber). If a card shows **Not instant eligible**, replace it with an instant-payout-eligible debit card before requesting an instant payout.
+- To switch cards, select **Replace Card** and enter the new debit card details. To remove a saved card, select the trash icon and confirm **Remove card**—removing your payout debit card stops instant payouts until you add another debit card (unless your bank account itself supports instant payouts). You can also select **Stripe Dashboard** at the top right of the card to manage external payout accounts directly in Stripe.
 
 ## Request an instant payout
 
-When your account is eligible, a payout destination is linked, and your **Instant Available** balance is above zero:
+Under **Instant Payout**, CleanQuote shows one of three states when your Stripe account is instant-payout eligible:
+
+- **Request Instant Payout** appears when a payout destination is linked and your net **Instant Available** balance is above zero.
+- **Add a debit card via your Stripe Dashboard (below) to enable instant payouts.** appears when no instant-eligible bank account or debit card is linked yet.
+- **No instant-available balance at this time.** appears when a payout destination is linked, but your net **Instant Available** balance is `$0` (for example, recent payments are still settling, are ACH transfers still clearing, or are reserved for fees).
+
+When **Request Instant Payout** is available:
 
 1. Under **Instant Payout**, select **Request Instant Payout**.
 2. In the **Instant payout** dialog, enter **Amount you’ll receive** (between `$0.50` and your ready amount for that destination, up to `$9,999` per request).

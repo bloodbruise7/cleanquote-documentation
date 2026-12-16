@@ -1,0 +1,66 @@
+---
+title: Recover a held Stripe dispute upload or unconfirmed evidence submission
+description: Resolve held dispute evidence submissions and interrupted supporting-document uploads in Settings → Payments → Disputes without creating duplicate Stripe submissions.
+---
+
+## Why CleanQuote holds a dispute upload or submission
+
+When you upload a supporting document or submit dispute evidence under **Settings → Payments → Disputes**, a network drop or timeout can leave CleanQuote unsure whether Stripe accepted the request.
+
+To protect your case from duplicate submissions or missing attachments, CleanQuote places the interrupted attempt on hold and disables **Submit Evidence** (and editing on the evidence form) until you confirm the outcome. Managing disputes requires an active Stripe connection and owner/admin access; reviewing and recovering held file uploads is restricted to the **business owner** only.
+
+## Resolve "Evidence submission needs review"
+
+If an evidence submission could not be confirmed, CleanQuote opens a yellow **Evidence submission needs review** warning card at the top of **Dispute Details** showing the **Provider reference** for that attempt.
+
+1. Select **Check submission outcome** first.
+   - If Stripe already accepted your response, CleanQuote displays **Stripe acceptance verified. This attempt will not be submitted again.** and updates the dispute. You do not need to do anything else.
+   - If Stripe has not confirmed acceptance yet, CleanQuote displays **Acceptance is still unconfirmed. Keep this attempt on hold and review the provider record.**
+2. If acceptance is still unconfirmed, open your Stripe Dashboard (**Settings → Payments → Stripe Account → Open Stripe Dashboard**) and check the dispute and Stripe request record for that **Provider reference**.
+3. Wait **at least 5 minutes** after the original attempt before concluding Stripe did not accept it. If the outcome is still uncertain, leave the submission on hold.
+4. Only after confirming in Stripe that the attempt was **not** accepted:
+   - Expand **Provider confirmed no acceptance**.
+   - Enter a clear review note (at least **8 characters**, up to 1,000 characters) under **Provider reference or review note** describing what you checked in Stripe.
+   - Check **I checked the provider record and confirmed this attempt was not accepted.**
+   - Select **Allow a new submission**.
+5. CleanQuote closes the held attempt (**The held attempt is closed. Review your evidence before making a new submission.**) and unlocks the evidence form so you can review your details and submit again.
+
+## Resolve "File upload needs review" (business owner only)
+
+When an interrupted document upload may already have reached Stripe, the **business owner** sees a **File upload needs review** warning card on **Dispute Details** listing the filename plus two identifiers you need when checking Stripe:
+
+- **Attempt** (Attempt ID)
+- **Account** (your connected Stripe Account ID)
+
+Before unlocking the hold, check your Stripe request record for that connected account and attempt, then complete the top two fields on the card:
+
+1. Under **Provider reference or review note**, enter a note of at least **8 characters** (up to 1,000 characters) recording what you confirmed in Stripe.
+2. Check **I reviewed the Stripe request record and confirmed its outcome.**
+
+Then choose the matching path below.
+
+### Path A: Stripe accepted the file
+
+1. Expand **Stripe accepted the file**.
+2. Paste the Stripe file ID (starting with `file_`, up to 133 characters) into **Stripe file reference**.
+3. Choose one of the two recovery actions (both stay disabled until your note is 8+ characters, the confirmation box is checked, and a valid `file_...` ID is entered):
+   - **Verify and recover file** — CleanQuote checks the file bytes stored in Stripe against your original upload before attaching it to the dispute. When verified, CleanQuote confirms **The original file was verified and attached.** (If the case or connected payment account changed, CleanQuote records Stripe acceptance without attaching the file.)
+   - **Record accepted file as unused** — use this if the accepted file has expired or you no longer want to include it. This closes the upload review without adding evidence.
+
+### Path B: Stripe confirmed no acceptance
+
+1. Wait **at least 5 minutes** after the original upload attempt. An absent or delayed search result in Stripe does **not** establish non-acceptance—if you are unsure, leave the upload on hold.
+2. Expand **Stripe confirmed no acceptance**.
+3. Select **Allow a new upload**. CleanQuote confirms **Non-acceptance was recorded. You can choose the file again.** and re-enables **Upload File**.
+
+## Handle "Could not check saved uploads"
+
+When the business owner opens a dispute, CleanQuote automatically checks whether any prior document uploads are waiting for review. If that check fails due to a temporary connection issue, CleanQuote keeps **Submit Evidence** disabled and displays **Could not check saved uploads.** with a **Check saved uploads** button.
+
+Select **Check saved uploads** to re-run the check. Once CleanQuote confirms no held uploads remain, the evidence form and **Submit Evidence** button unlock automatically.
+
+## Related guides
+
+- [Respond to Stripe payment disputes and chargebacks](/docs/invoices-payments/handle-payment-disputes-and-chargebacks)
+- [Complete Stripe onboarding, check account status, and open your Stripe Dashboard](/docs/invoices-payments/complete-stripe-onboarding-and-dashboard)
+- [Monitor Stripe payouts and request instant payouts](/docs/invoices-payments/track-stripe-payouts-and-instant-payouts)
