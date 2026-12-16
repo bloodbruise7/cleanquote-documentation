@@ -11,12 +11,28 @@ Recording a prepayment logs money you have already received without charging a c
 
 1. Open **Clients** and select the client's profile.
 2. Scroll to the **Payments & balance** card and select **Record pre-payment**.
+
+   <Screenshot
+     src="/docs-images/invoices-payments/prepaid-balances-and-transaction-history/prepaid-balance-card.webp"
+     alt="Client Payments & balance card displaying the highlighted Record pre-payment button, saved Visa card ending in 4242, Prepaid balance total, Record credit refund button, and Apply to an existing invoice controls."
+     width={1400}
+     height={1146}
+     kind="crop"
+   />
 3. Fill in the **Record a prepayment** form:
    - **Amount ($)**: the dollar amount received.
    - **Payment method**: choose **Check**, **Cash**, **CashApp**, **Venmo**, **Zelle**, or **Other**.
    - **Date received**: the date you received the funds.
    - **Reference / note**: optional check number or payment reference.
 4. Select **Add prepaid credit**.
+
+   <Screenshot
+     src="/docs-images/invoices-payments/prepaid-balances-and-transaction-history/record-prepayment-dialog.webp"
+     alt="Record a prepayment dialog showing Amount, Payment method, Date received, Reference or note fields, and the highlighted Add prepaid credit button."
+     width={960}
+     height={1002}
+     kind="crop"
+   />
 
 The client's **Prepaid balance** updates right away. If a network interruption leaves a save unconfirmed, CleanQuote shows **Verify saved payment** so you can confirm the attempt before recording another entry.
 
@@ -78,6 +94,14 @@ From **Transaction Details**, you can also:
 - **Resend receipt** to any email saved on the client's profile.
 - **Issue Refund** (full or partial, up to the remaining non-refunded amount) by entering **Refund Amount** and selecting a **Refund Reason** (**Duplicate**, **Fraudulent**, **Requested by Customer**, or **Other**).
 - **Delete payment** (owners and admins only) for offline manual payments recorded in error. Stripe payments cannot be deleted—issue a refund instead.
+
+<Screenshot
+  src="/docs-images/invoices-payments/prepaid-balances-and-transaction-history/transaction-details-dialog.webp"
+  alt="Transaction Details dialog displaying payment amount, status, method, timestamp, Resend receipt controls, Refund Amount and Refund Reason fields, and the highlighted Issue Refund button."
+  width={960}
+  height={1516}
+  kind="crop"
+/>
 
 Prepaid balance transactions and referral service credits cannot be refunded or deleted from **Transaction Details**. Manage returned prepaid funds from **Prepaid balance**, and review referral credit rewards in **Customer referrals**.
 
