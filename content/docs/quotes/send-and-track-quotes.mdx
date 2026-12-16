@@ -9,6 +9,14 @@ Use **Quotes** to manage drafts, send quotes by email or text message, and monit
 
 Open **Quotes** from the navigation menu. The **Last 30 days** KPI summary strip at the top displays counts for **Total Quotes**, **Approved**, **Declined**, and **Pending**, scoped to the branch selected in the top-bar location switcher (or **All Locations**) and independent of your search text or list filters. Unlike **Jobs**—where clicking a KPI tile filters the list in place—clicking any tile (or **View report** above the strip) on **Quotes** opens the Quotes report for business owners (carrying your selected location). Office assistants see the counts as read-only summary tiles without report navigation.
 
+<Screenshot
+  src="/docs-images/quotes/send-and-track-quotes/quotes-kpi-strip-view-report.webp"
+  alt="Last 30 days Quotes KPI strip displaying Total Quotes, Approved, Declined, and Pending counts with the View report link highlighted in orange"
+  width={1600}
+  height={207}
+  kind="crop"
+/>
+
 To narrow the list:
 
 - Use the search bar to search by quote number, customer name, email, address, or phone number.
@@ -36,7 +44,24 @@ You can send a quote from the quote editor or directly from a row's actions menu
 ### Confirm recipients and message before sending
 
 - Email (**Confirm Email Message**): Check one or more addresses under **Send To (Select one or more)**. CleanQuote loads live addresses from the client record, including additional contacts. Edit the **Email Message** if needed, then select **Save & Send Email** (or **Send Email** when sending from the **Quotes** list).
+
+  <Screenshot
+    src="/docs-images/quotes/send-and-track-quotes/confirm-email-message-dialog.webp"
+    alt="Confirm Email Message dialog displaying Send To recipient checkboxes, editable Email Message text, and the Save & Send Email button highlighted in orange"
+    width={1408}
+    height={1562}
+    kind="crop"
+  />
+
 - SMS (**Confirm SMS Message**): Check one or more phone numbers under **Send To (Select one or more)**. Review the message and **Text Preview**—CleanQuote automatically appends the quote link and opt-out footer. Customizing SMS text requires an active Communications Hub with approved A2P registration; otherwise, the message body uses your locked default text. Select **Save & Send SMS** (or **Send SMS** when sending from the **Quotes** list) to send.
+
+  <Screenshot
+    src="/docs-images/quotes/send-and-track-quotes/confirm-sms-message-dialog.webp"
+    alt="Confirm SMS Message dialog showing Your Message, Text Preview with the quote link placeholder and reply footer, and the Save & Send SMS button highlighted in orange"
+    width={1336}
+    height={994}
+    kind="crop"
+  />
 
 If you delivered a quote in person or outside CleanQuote, open **More Actions** (or the row **Actions** menu) and choose **Mark as Sent** so your pipeline reflects it.
 
@@ -59,6 +84,14 @@ Inside an open quote, delivery status lines appear near the top with 12-hour tim
 Additional quote actions are available from **More Actions** inside a quote and the row **Actions** menu on **Quotes**:
 
 - **Create Similar Quote** (**More Actions** or row **Actions**): Copies the customer, property, line items (preserving optional flags while totaling mandatory items), and discount into a brand-new **Unsent** quote with its own quote number and public link. On the new copy, status resets to **Unsent**, all sent/delivery timestamps, approval and signature records, decline reasons, deposit payments, and job links are cleared, and deposit requirements reset to your business's current default deposit settings.
+
+  <Screenshot
+    src="/docs-images/quotes/send-and-track-quotes/quotes-row-actions-similar-and-delete.webp"
+    alt="Quotes table row Actions menu on an archived quote showing Create Similar Quote highlighted in orange above Un-archive Quote and Delete Quote"
+    width={600}
+    height={584}
+    kind="crop"
+  />
 - **Mark as Sent** (**More Actions** or row **Actions**): Marks an **Unsent** quote as **Sent** when you delivered it outside CleanQuote.
 - **Archive Quote / Un-archive Quote** (row **Actions** on **Quotes** only): Hides an older quote from your active list or restores it from **Show Archived**.
 - **Delete Quote** (row **Actions** on **Quotes** only): Permanent deletion is available only on archived quotes—switch to **Show Archived**, open the row **Actions** menu, choose **Delete Quote**, and confirm **Delete quote**.
