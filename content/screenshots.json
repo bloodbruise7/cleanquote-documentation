@@ -2975,14 +2975,14 @@
       "src": "/docs-images/field-work/cleaner-daily-schedule-mobile/cleaner-schedule-mobile-day-view.webp",
       "guide": "content/docs/field-work/cleaner-daily-schedule-mobile.mdx",
       "kind": "crop",
-      "width": 740,
+      "width": 768,
       "height": 896,
-      "bytes": 29188,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "bytes": 28466,
+      "app_sha": "e6daed077164618b8fe654223d61108c69186fb6",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -2992,12 +2992,72 @@
       "kind": "full",
       "width": 780,
       "height": 1688,
-      "bytes": 55690,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "bytes": 56796,
+      "app_sha": "e6daed077164618b8fe654223d61108c69186fb6",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/cleaner-daily-schedule-mobile/cleaner-schedule-mobile-month-expanded.webp",
+      "guide": "content/docs/field-work/cleaner-daily-schedule-mobile.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 402,
+      "bytes": 15520,
+      "app_sha": "e6daed077164618b8fe654223d61108c69186fb6",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/cleaner-daily-schedule-mobile/cleaner-schedule-mobile-month-grid.webp",
+      "guide": "content/docs/field-work/cleaner-daily-schedule-mobile.mdx",
+      "kind": "crop",
+      "width": 764,
+      "height": 1232,
+      "bytes": 32056,
+      "app_sha": "e6daed077164618b8fe654223d61108c69186fb6",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/cleaner-daily-schedule-mobile/cleaner-schedule-mobile-tap-visit.webp",
+      "guide": "content/docs/field-work/cleaner-daily-schedule-mobile.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 1120,
+      "bytes": 40396,
+      "app_sha": "e6daed077164618b8fe654223d61108c69186fb6",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/cleaner-daily-schedule-mobile/cleaner-schedule-mobile-week-view.webp",
+      "guide": "content/docs/field-work/cleaner-daily-schedule-mobile.mdx",
+      "kind": "crop",
+      "width": 764,
+      "height": 820,
+      "bytes": 27114,
+      "app_sha": "e6daed077164618b8fe654223d61108c69186fb6",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -3007,12 +3067,12 @@
       "kind": "crop",
       "width": 772,
       "height": 324,
-      "bytes": 10382,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "bytes": 11632,
+      "app_sha": "e6daed077164618b8fe654223d61108c69186fb6",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -6425,14 +6485,14 @@
       "src": "/docs-images/scheduling/horizontal-and-colored-day-views/schedule-mobile-sorted-list.webp",
       "guide": "content/docs/scheduling/horizontal-and-colored-day-views.mdx",
       "kind": "crop",
-      "width": 780,
-      "height": 794,
-      "bytes": 30524,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 768,
+      "height": 778,
+      "bytes": 30504,
+      "app_sha": "e6daed077164618b8fe654223d61108c69186fb6",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -6508,6 +6568,51 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/navigate-the-schedule-calendar/schedule-mobile-tabs-header.webp",
+      "guide": "content/docs/scheduling/navigate-the-schedule-calendar.mdx",
+      "kind": "crop",
+      "width": 772,
+      "height": 324,
+      "bytes": 11916,
+      "app_sha": "e6daed077164618b8fe654223d61108c69186fb6",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/navigate-the-schedule-calendar/schedule-month-all-weeks-more.webp",
+      "guide": "content/docs/scheduling/navigate-the-schedule-calendar.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 807,
+      "bytes": 60192,
+      "app_sha": "e6daed077164618b8fe654223d61108c69186fb6",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/navigate-the-schedule-calendar/schedule-month-day-expanded.webp",
+      "guide": "content/docs/scheduling/navigate-the-schedule-calendar.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 421,
+      "bytes": 41056,
+      "app_sha": "e6daed077164618b8fe654223d61108c69186fb6",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -7747,12 +7852,12 @@
       "kind": "crop",
       "width": 780,
       "height": 760,
-      "bytes": 29460,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "bytes": 30320,
+      "app_sha": "e6daed077164618b8fe654223d61108c69186fb6",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
