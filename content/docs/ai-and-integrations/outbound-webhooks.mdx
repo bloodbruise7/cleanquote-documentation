@@ -52,7 +52,24 @@ CleanQuote treats any `2xx` HTTP response within 10 seconds as a successful deli
 
 - Retry schedule: CleanQuote makes up to 5 total attempts with escalating waits between failures — 1 minute after attempt 1, 5 minutes after attempt 2, 30 minutes after attempt 3, and 2 hours after attempt 4. After the 5th failure, status becomes `exhausted` and retries stop.
 - Test an endpoint: under **Settings → API & Webhooks** → **Outbound Webhooks**, select the **Send test event** button on any endpoint row to send a signed `test.ping` event.
+
+<Screenshot
+  src="/docs-images/ai-and-integrations/outbound-webhooks/outbound-webhooks-endpoints.webp"
+  alt="Outbound Webhooks endpoints list showing subscribed events, Active toggles, and the Send test event button highlighted in orange"
+  width={1520}
+  height={690}
+  kind="crop"
+/>
+
 - Inspect the **Delivery Log**: open **Delivery Log** on **Settings → API & Webhooks** and select **Refresh**. The table lists up to 50 recent deliveries with **Event**, **Status** (`success`, `pending`, `failed`, or `exhausted`), **Code**, **Attempts**, and **When**. Select any row to expand its **Event ID**, **Endpoint**, **Next retry**, **Last error**, and full JSON payload.
+
+<Screenshot
+  src="/docs-images/ai-and-integrations/outbound-webhooks/webhook-delivery-log-expanded.webp"
+  alt="Webhook Delivery Log with Refresh highlighted in orange and a visit.completed row expanded to show its delivery details and JSON payload"
+  width={1560}
+  height={1382}
+  kind="crop"
+/>
 
 To pause deliveries without deleting an endpoint, turn its **Active** switch off. Check your receiving system before manually replaying any unconfirmed delivery.
 

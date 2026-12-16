@@ -11,6 +11,14 @@ Use **Reports → Accounts Receivable** to see every customer who owes money tod
 2. If you manage multiple locations, filter with **Location** or view **All Locations**.
 3. Check the summary tiles at the top: **Outstanding**, **Payment processing**, **Over 90 days**, **Missing due date**, and **Unapplied deposits**.
 4. Review the customer table, which sorts oldest overdue balances to the top. Each row shows **Customer**, **Phone**, **Email**, **Location**, **Invoices**, **Balance**, **Payment processing**, aging buckets (**Current**, **1–30 days**, **31–60 days**, **61–90 days**, **90+ days**, and **No due date**), **Last payment**, and **Unapplied deposits**.
+
+   <Screenshot
+     src="/docs-images/reports/receivables-unbilled-and-invoice-reports/accounts-receivable-aging.webp"
+     alt="Accounts Receivable report showing Outstanding balances as of today summary tiles above the customer aging bucket table"
+     width={1600}
+     height={940}
+     kind="crop"
+   />
 5. Select **View** on a customer row to open their profile or jump straight to each unpaid invoice listed with its balance and due date.
 6. Use **Search**, **Group summary**, or **Export CSV** when working through a collections list.
 
@@ -30,6 +38,14 @@ Use **Reports → Unbilled Visits** to make sure completed work does not slip th
    - **Review job invoice linkage**: a job-level invoice exists without a visit link, so check whether it already covers the visit.
 5. Select **View** on any row to open the **Customer** or **Job / visit** page and generate the invoice.
 
+   <Screenshot
+     src="/docs-images/reports/receivables-unbilled-and-invoice-reports/unbilled-visits-list.webp"
+     alt="Unbilled Visits report displaying Awaiting billing and Unbilled visits summary tiles above completed visits needing invoices"
+     width={1600}
+     height={837}
+     kind="crop"
+   />
+
 A saved unsent (draft) invoice counts as an existing invoice, while void or cancelled invoices do not. Imported past visits, recleans recorded on **Service Quality & Recleans**, and free ($0) visits are automatically hidden from the list and **Awaiting billing** total; expand **Report coverage and calculation notes** to see exact counts of hidden visits.
 
 ## Filter issued invoices in the Invoices report
@@ -40,6 +56,14 @@ Use **Reports → Invoices** (titled **Invoice Report**) to audit invoices issue
 2. Filter by location, search with **Search customers...**, and pick an issue-date range (**Last 30 Days**, **This Month**, **Last Month**, **Last 90 Days**, **This Year**, **Last Year**, or **Custom Range**).
 3. Select **Status** to filter by **Unsent**, **Sent**, **Viewed**, **Paid**, **Overdue**, **Partial**, or **Cancelled**. Sent invoices past their due date in your business calendar automatically show as **Overdue**.
 4. Review the status summary cards above the table, then inspect each row's **Invoice #** (clickable to open the invoice), **Customer**, **Issue Date**, **Due Date**, **Status**, **Total**, **Paid**, **Processing**, **Balance Due**, and **Paid Date**.
+
+   <Screenshot
+     src="/docs-images/reports/receivables-unbilled-and-invoice-reports/invoice-report-summary-and-table.webp"
+     alt="Invoice Report showing the filter bar, status summary cards, and invoice rows with totals and balances"
+     width={1600}
+     height={885}
+     kind="crop"
+   />
 5. Use **Columns** to choose which columns appear in the table and CSV, then select **Export CSV**.
 
 The **Totals** row at the bottom counts issued invoices only (**Sent**, **Viewed**, **Partial**, **Overdue**, and **Paid**) and excludes unsent and cancelled rows. **Paid** includes settled payments only, while **Processing** shows unsettled bank payments; **Balance Due** reflects amounts after processing payments on open invoices.

@@ -17,6 +17,14 @@ Use **Reports → Cleaner Performance** to see how your cleaners compare on cust
 4. Review the ranked cleaner table. Cleaners are ordered by **Satisfaction** (high to low), then by rating count; cleaners without ratings appear at the bottom with `—`. Columns include **Cleaner**, **Ratings**, **Points**, **Satisfaction**, **Visits**, **Est. Hours**, **Actual Hours**, **Variance**, **Revenue / Labor Hr**, **On-Time Starts**, and **Recleans / Complaints**.
 5. Select **Export CSV** to download the cleaner summary table.
 
+   <Screenshot
+     src="/docs-images/reports/cleaner-performance-and-service-quality-reports/cleaner-performance-summary-and-table.webp"
+     alt="Cleaner Performance report showing summary cards above the ranked cleaner satisfaction, hours variance, and on-time starts table"
+     width={1600}
+     height={615}
+     kind="crop"
+   />
+
 Expand **How the score is calculated** on the page whenever you need a quick reference to the rules behind each column:
 
 - CleanQuote credits whoever recorded time on a visit (visit timer or timesheet). If nobody logged time, credit goes to the assigned crew.
@@ -40,6 +48,14 @@ Use **Reports → Service Quality & Recleans** to audit customer feedback, log c
 2. Check the headline metrics above the cards: **Average customer rating** (on the 1–10 scale), **% of completed visits rated**, and **Recleans as % of completed visits**. Both percentages cover completed visits with a service date in the selected range and ignore table filters.
 3. Review the summary tiles for **Ratings / issues**, **Known correction cost**, and **Ratings of 6 or lower**.
 4. Filter or search the table using **Search**, the column filter dropdowns (**Type**: **Customer rating**, **Complaint**, or **Reclean**; **Status**: **Rated**, **Open**, **In progress**, or **Resolved**; and **Location**), or **Group summary** (**Customer**, **Cleaner**, **Type**, or **Location**) to see per-group row counts and totals above the table. Select **Clear filters** to reset, or **Export CSV** to download all matching rows.
+
+   <Screenshot
+     src="/docs-images/reports/cleaner-performance-and-service-quality-reports/service-quality-filters-and-columns.webp"
+     alt="Service Quality and Recleans report showing headline rating metrics, filter dropdowns, and recorded ratings, complaints, and recleans"
+     width={1600}
+     height={835}
+     kind="crop"
+   />
 
 ### Service Quality & Recleans table columns
 
@@ -67,6 +83,14 @@ You can log a quality issue directly inside **Reports → Service Quality & Recl
 4. Enter **Issue / reason** and, when marking an issue **Resolved**, fill in **Resolution**.
 5. Optionally enter a **Recorded correction cost (USD, optional)** and link a return **Reclean visit (optional)** for the same customer.
 6. Select **Save issue**.
+
+   <Screenshot
+     src="/docs-images/reports/cleaner-performance-and-service-quality-reports/service-quality-record-issue-form.webp"
+     alt="Expanded Record a complaint or reclean form showing Original visit, Issue type, Status, reason, correction cost, and Save issue highlighted in orange"
+     width={1600}
+     height={830}
+     kind="crop"
+   />
 
 To update an existing complaint or reclean later, select **View** on its row in **Service Quality & Recleans**, edit the status or resolution, and select **Save issue**. **Resolution hours** measure the elapsed time from when the issue was recorded to when it was first marked resolved (so an issue entered as already resolved shows `0`). Correction costs are tracked for quality reporting and are not automatically added to **Expenses**.
 

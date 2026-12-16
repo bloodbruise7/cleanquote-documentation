@@ -15,6 +15,14 @@ Use **Reports → Recurring Jobs** (titled **Recurring Jobs Report**) to see the
    - **Avg Monthly Value / Job**: average monthly value across active jobs that have both a readable schedule and a per-visit price.
 3. Review the frequency breakdown cards directly below the KPIs (**Multi-Day Weekly**, **Weekly**, **Bi-Weekly**, **Monthly**, and **Custom Interval**). Each card shows active job count, **Avg per visit**, and **Projected MRR**.
 
+   <Screenshot
+     src="/docs-images/reports/recurring-jobs-mrr-and-retention-reports/recurring-jobs-mrr-breakdown.webp"
+     alt="Recurring Jobs Report showing Recurring revenue KPIs (Projected MRR and ARR) above the frequency breakdown cards"
+     width={1600}
+     height={480}
+     kind="crop"
+   />
+
 **Projected MRR** is a forward-looking projection based on regular undiscounted per-visit pricing (first-visit quote discounts are not carried into recurring MRR), not completed revenue. If any active recurring jobs are missing a repeat schedule or per-visit price, CleanQuote shows a warning banner noting how many jobs were left out of the totals. If any job is still marked active even though its recurring end date has passed, CleanQuote lists it by name with a link to close or extend it.
 
 ## Inspect each recurring job's visits and value
@@ -42,6 +50,14 @@ Use **Reports → Recurring Customer Retention** to measure how many recurring c
    - **No next visit**: an active recurring job today with no upcoming scheduled visit, shown regardless of the selected date range.
 4. Narrow the table using **Search**, the **Type** (filters **Change / attention**) and **Location** column dropdowns, or **Group summary** (**Customer**, **Change / attention**, or **Location**) to see per-group row counts and totals above the table. Select the **No next visit** quick filter button above the table to isolate every recurring job that needs visits generated or rescheduled, **Clear filters** to reset, or **View** on a row to open the linked **Customer** or **Job**.
 
+   <Screenshot
+     src="/docs-images/reports/recurring-jobs-mrr-and-retention-reports/retention-no-next-visit-and-columns.webp"
+     alt="Recurring Customer Retention filter bar with the No next visit button highlighted in orange above the lifecycle changes table"
+     width={1600}
+     height={395}
+     kind="crop"
+   />
+
 ### Recurring Customer Retention table columns
 
 | Column | What it shows |
@@ -58,6 +74,14 @@ Use **Reports → Recurring Customer Retention** to measure how many recurring c
 **Retention %** equals recurring customers active at the start of the period who are still active at the end, divided by those active at the start. Table filters change the value totals (**Added monthly value**, **Lost monthly value**, and **Net change in monthly recurring value**) but do not change **Retention %**.
 
 **Dates before lifecycle history tracking began:** If your **Start date** is on or before the date lifecycle history tracking started for your account—or after today—**Starting recurring customers**, **Ending recurring customers**, **Retention %**, and the period value totals are withheld as unavailable, while the table still shows **Active recurring customers today**, **No next visit** rows, and changes from the recorded portion of the range. Expand **Report coverage and calculation notes** at the top of the report to see the exact date lifecycle history starts.
+
+<Screenshot
+  src="/docs-images/reports/recurring-jobs-mrr-and-retention-reports/retention-coverage-notes.webp"
+  alt="Expanded Report coverage and calculation notes panel in Recurring Customer Retention explaining lifecycle tracking dates and calculation rules"
+  width={1600}
+  height={373}
+  kind="crop"
+/>
 
 ## Compare recurring work against One-Off Jobs
 

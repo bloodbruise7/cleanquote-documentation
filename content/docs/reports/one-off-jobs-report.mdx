@@ -18,6 +18,14 @@ Business owners always have access. Office staff can view this report when **Rep
 3. Select **Columns** to toggle which fields appear in the table and in your CSV export.
 4. Select **Export CSV** to download all matching rows (`one-off-jobs-report-<YYYY-MM-DD>.csv`) using your currently visible columns.
 
+   <Screenshot
+     src="/docs-images/reports/one-off-jobs-report/one-off-jobs-filter-bar.webp"
+     alt="One-Off Jobs Report filter bar with customer search, location, date range, the Status menu highlighted in orange, Columns, and Export CSV"
+     width={1600}
+     height={140}
+     kind="crop"
+   />
+
 ### Important filter scope rule
 
 **Search customers...** and **Status** filter only the job table at the bottom of the page. They never change the six top summary cards, **By service type**, or **By month**—those summary figures always cover every one-off job and visit for the selected **Location** and **Date Range**. When a search or status filter is active, CleanQuote displays a note below the breakdown tables confirming that search and status filters apply to the list below only.
@@ -33,12 +41,28 @@ All dollar figures in the summary are before sales tax and exclude tips:
 - **Average price:** Average pre-tax price across priced, non-cancelled one-off jobs in the range. Jobs without a price are excluded from the average (and noted beneath the figure).
 - **Went on to recurring:** Tracks distinct customers with a non-cancelled one-off job in the range (anchored on their earliest non-cancelled one-off job's scheduled date) who had an unarchived recurring job created from that anchor date through **90 days** after it (inclusive) at any location, displayed as **X of Y** (or `—` when no eligible customers exist). Customers who already had a recurring job created before that date (such as an initial clean booked alongside a recurring plan) are excluded from the count and noted separately. Customers still inside the 90-day window who have not yet converted are also noted.
 
+<Screenshot
+  src="/docs-images/reports/one-off-jobs-report/one-off-jobs-six-kpi-cards.webp"
+  alt="Six One-Off Jobs summary KPI cards showing Revenue, Booked, Cancelled, One-off jobs, Average price, and Went on to recurring highlighted in orange"
+  width={1600}
+  height={439}
+  kind="crop"
+/>
+
 ## Read the By service type and By month breakdowns
 
 Below the six summary cards, two side-by-side tables break down the same date range and location:
 
 - **By service type:** Lists **Service** (blank service types display as **Unspecified**), **Jobs** (non-cancelled scheduled jobs), **Average price**, and **Revenue** (completed one-off visits by service date), ordered by job count and then revenue.
 - **By month:** Lists every calendar **Month** in your range with **Jobs**, **Revenue**, and **Booked** (displays `—` when the range ends before today).
+
+<Screenshot
+  src="/docs-images/reports/one-off-jobs-report/one-off-jobs-service-and-month-tables.webp"
+  alt="Side-by-side By service type and By month breakdown tables in the One-Off Jobs Report"
+  width={1600}
+  height={408}
+  kind="crop"
+/>
 
 ## One-Off Jobs table column reference
 
@@ -56,6 +80,14 @@ Each row in the jobs table represents an unarchived one-off job scheduled in you
 | **Price** | The job's pre-tax price (after any quote discount), or `—` when no price is set so unpriced jobs never display as `$0.00`. |
 
 When more than 500 matching jobs exist, CleanQuote shows the first 500 and displays **Show more** beneath the table to load additional rows. **Export CSV** downloads all matching rows across every page (up to 50,000 rows; CleanQuote asks you to narrow the date range or filters if more match).
+
+<Screenshot
+  src="/docs-images/reports/one-off-jobs-report/one-off-jobs-table-columns.webp"
+  alt="One-Off Jobs Report table showing Job #, Customer, Email, Phone, Scheduled, Service, Status, and Price columns"
+  width={1600}
+  height={359}
+  kind="crop"
+/>
 
 ## Related guides
 

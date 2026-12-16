@@ -2,6 +2,711 @@
   "version": 1,
   "images": [
     {
+      "src": "/docs-images/account-and-help/account-paused-past-due-and-checkout-recovery/billing-trial-status-card.webp",
+      "guide": "content/docs/account-and-help/account-paused-past-due-and-checkout-recovery.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 720,
+      "bytes": 28784,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/account-paused-past-due-and-checkout-recovery/pricing-trial-billing-notice.webp",
+      "guide": "content/docs/account-and-help/account-paused-past-due-and-checkout-recovery.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 269,
+      "bytes": 16972,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/account-paused-past-due-and-checkout-recovery/trial-countdown-band.webp",
+      "guide": "content/docs/account-and-help/account-paused-past-due-and-checkout-recovery.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 105,
+      "bytes": 6276,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/audit-changes-with-activity-log/activity-log-bell-button.webp",
+      "guide": "content/docs/account-and-help/audit-changes-with-activity-log.mdx",
+      "kind": "crop",
+      "width": 720,
+      "height": 164,
+      "bytes": 5700,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/audit-changes-with-activity-log/activity-log-dialog-filter.webp",
+      "guide": "content/docs/account-and-help/audit-changes-with-activity-log.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1098,
+      "bytes": 55108,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/cancel-subscription-or-delete-business/accounting-export-before-cancel.webp",
+      "guide": "content/docs/account-and-help/cancel-subscription-or-delete-business.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 852,
+      "bytes": 73596,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/cancel-subscription-or-delete-business/marketing-cancel-row.webp",
+      "guide": "content/docs/account-and-help/cancel-subscription-or-delete-business.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 496,
+      "bytes": 30518,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/cancel-subscription-or-delete-business/subscription-manage-stripe-button.webp",
+      "guide": "content/docs/account-and-help/cancel-subscription-or-delete-business.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1262,
+      "bytes": 60400,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/export-your-data-from-cleanquote/accounting-export-history.webp",
+      "guide": "content/docs/account-and-help/export-your-data-from-cleanquote.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 407,
+      "bytes": 21554,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/export-your-data-from-cleanquote/call-recording-and-transcript-export.webp",
+      "guide": "content/docs/account-and-help/export-your-data-from-cleanquote.mdx",
+      "kind": "crop",
+      "width": 946,
+      "height": 906,
+      "bytes": 37484,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/export-your-data-from-cleanquote/invoice-more-actions-download-pdf.webp",
+      "guide": "content/docs/account-and-help/export-your-data-from-cleanquote.mdx",
+      "kind": "crop",
+      "width": 600,
+      "height": 430,
+      "bytes": 13088,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/manage-cleanquote-subscription-and-seats/pricing-plan-cards.webp",
+      "guide": "content/docs/account-and-help/manage-cleanquote-subscription-and-seats.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 760,
+      "bytes": 84720,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/manage-cleanquote-subscription-and-seats/subscription-marketing-packs.webp",
+      "guide": "content/docs/account-and-help/manage-cleanquote-subscription-and-seats.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 496,
+      "bytes": 30286,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/manage-cleanquote-subscription-and-seats/subscription-status-card.webp",
+      "guide": "content/docs/account-and-help/manage-cleanquote-subscription-and-seats.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1262,
+      "bytes": 60120,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/manage-profile-password-and-google-signin/cleaner-weekly-availability-readonly.webp",
+      "guide": "content/docs/account-and-help/manage-profile-password-and-google-signin.mdx",
+      "kind": "crop",
+      "width": 772,
+      "height": 366,
+      "bytes": 14046,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/manage-profile-password-and-google-signin/my-weekly-availability-card.webp",
+      "guide": "content/docs/account-and-help/manage-profile-password-and-google-signin.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 965,
+      "bytes": 60010,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/manage-profile-password-and-google-signin/personal-info-and-timezone.webp",
+      "guide": "content/docs/account-and-help/manage-profile-password-and-google-signin.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 814,
+      "bytes": 31064,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/manage-profile-password-and-google-signin/signin-and-security-card.webp",
+      "guide": "content/docs/account-and-help/manage-profile-password-and-google-signin.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 449,
+      "bytes": 19692,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/refer-other-cleaning-businesses/referral-program-link-and-totals.webp",
+      "guide": "content/docs/account-and-help/refer-other-cleaning-businesses.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 545,
+      "bytes": 34202,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/refer-other-cleaning-businesses/your-referrals-list.webp",
+      "guide": "content/docs/account-and-help/refer-other-cleaning-businesses.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 379,
+      "bytes": 17040,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/sign-up-and-log-in-to-cleanquote/login-form-card.webp",
+      "guide": "content/docs/account-and-help/sign-up-and-log-in-to-cleanquote.mdx",
+      "kind": "crop",
+      "width": 976,
+      "height": 1302,
+      "bytes": 25942,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/sign-up-and-log-in-to-cleanquote/signup-trial-form.webp",
+      "guide": "content/docs/account-and-help/sign-up-and-log-in-to-cleanquote.mdx",
+      "kind": "crop",
+      "width": 976,
+      "height": 1764,
+      "bytes": 48820,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/troubleshoot-email-and-sms-delivery/a2p-registration-needs-attention.webp",
+      "guide": "content/docs/account-and-help/troubleshoot-email-and-sms-delivery.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 983,
+      "bytes": 80234,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/troubleshoot-email-and-sms-delivery/automations-delivery-review-cards.webp",
+      "guide": "content/docs/account-and-help/troubleshoot-email-and-sms-delivery.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 703,
+      "bytes": 52498,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/troubleshoot-email-and-sms-delivery/delivery-alert-switch-notifications.webp",
+      "guide": "content/docs/account-and-help/troubleshoot-email-and-sms-delivery.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 296,
+      "bytes": 24964,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/troubleshoot-email-and-sms-delivery/delivery-report-totals-and-flagged.webp",
+      "guide": "content/docs/account-and-help/troubleshoot-email-and-sms-delivery.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1054,
+      "bytes": 81392,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/troubleshoot-login-and-password-reset/forgot-password-form.webp",
+      "guide": "content/docs/account-and-help/troubleshoot-login-and-password-reset.mdx",
+      "kind": "crop",
+      "width": 976,
+      "height": 870,
+      "bytes": 19964,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/troubleshoot-login-and-password-reset/pending-invitations-send-new-link.webp",
+      "guide": "content/docs/account-and-help/troubleshoot-login-and-password-reset.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 579,
+      "bytes": 32864,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/troubleshoot-login-and-password-reset/reset-password-invalid-link.webp",
+      "guide": "content/docs/account-and-help/troubleshoot-login-and-password-reset.mdx",
+      "kind": "crop",
+      "width": 976,
+      "height": 712,
+      "bytes": 20468,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/troubleshoot-timers-and-data-quality/home-needs-attention-warnings.webp",
+      "guide": "content/docs/account-and-help/troubleshoot-timers-and-data-quality.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 886,
+      "bytes": 57524,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/troubleshoot-timers-and-data-quality/timesheets-timer-overview.webp",
+      "guide": "content/docs/account-and-help/troubleshoot-timers-and-data-quality.mdx",
+      "kind": "crop",
+      "width": 772,
+      "height": 1360,
+      "bytes": 79954,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/ai-tools-overview/ai-booking-link-card.webp",
+      "guide": "content/docs/ai-and-integrations/ai-tools-overview.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 805,
+      "bytes": 78628,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/ai-tools-overview/ai-connections-sections.webp",
+      "guide": "content/docs/ai-and-integrations/ai-tools-overview.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 638,
+      "bytes": 55512,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/ai-usage-and-limits/call-transcription-budget-settings.webp",
+      "guide": "content/docs/ai-and-integrations/ai-usage-and-limits.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 633,
+      "bytes": 35656,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks/outbound-webhook-referral-events.webp",
+      "guide": "content/docs/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 896,
+      "bytes": 33888,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks/referral-rewards-delivery-status.webp",
+      "guide": "content/docs/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 519,
+      "bytes": 27618,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/connect-call-transcript-integrations/transcript-connections-form.webp",
+      "guide": "content/docs/ai-and-integrations/connect-call-transcript-integrations.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 1036,
+      "bytes": 43168,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/inbound-leads-from-zapier-and-forms/api-keys-and-inbound-url.webp",
+      "guide": "content/docs/ai-and-integrations/inbound-leads-from-zapier-and-forms.mdx",
+      "kind": "crop",
+      "width": 1520,
+      "height": 830,
+      "bytes": 38212,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/inbound-leads-from-zapier-and-forms/custom-form-sms-consent-fields.webp",
+      "guide": "content/docs/ai-and-integrations/inbound-leads-from-zapier-and-forms.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 1360,
+      "bytes": 138588,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/inbound-leads-from-zapier-and-forms/zapier-step-by-step-guide.webp",
+      "guide": "content/docs/ai-and-integrations/inbound-leads-from-zapier-and-forms.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 1360,
+      "bytes": 138468,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/outbound-webhooks/outbound-webhooks-endpoints.webp",
+      "guide": "content/docs/ai-and-integrations/outbound-webhooks.mdx",
+      "kind": "crop",
+      "width": 1520,
+      "height": 690,
+      "bytes": 23204,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/outbound-webhooks/webhook-delivery-log-expanded.webp",
+      "guide": "content/docs/ai-and-integrations/outbound-webhooks.mdx",
+      "kind": "crop",
+      "width": 1560,
+      "height": 1382,
+      "bytes": 61688,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/set-up-phone-voice-agent/ai-phone-agent-booking-notification.webp",
+      "guide": "content/docs/ai-and-integrations/set-up-phone-voice-agent.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 258,
+      "bytes": 11656,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/set-up-phone-voice-agent/call-routing-ai-agent-person.webp",
+      "guide": "content/docs/ai-and-integrations/set-up-phone-voice-agent.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 1044,
+      "bytes": 41548,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/set-up-phone-voice-agent/phone-voice-agent-token-section.webp",
+      "guide": "content/docs/ai-and-integrations/set-up-phone-voice-agent.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 432,
+      "bytes": 46922,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/use-ai-assistants-for-daily-office-work/active-ai-connections-revoke.webp",
+      "guide": "content/docs/ai-and-integrations/use-ai-assistants-for-daily-office-work.mdx",
+      "kind": "crop",
+      "width": 1480,
+      "height": 774,
+      "bytes": 68508,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/use-ai-assistants-for-daily-office-work/mcp-optional-permissions.webp",
+      "guide": "content/docs/ai-and-integrations/use-ai-assistants-for-daily-office-work.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 934,
+      "bytes": 82278,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/communication-marketing/answer-calls-switch-audio-call-waiting-and-routing-logs/call-routing-log-expanded.webp",
       "guide": "content/docs/communication-marketing/answer-calls-switch-audio-call-waiting-and-routing-logs.mdx",
       "kind": "crop",
@@ -3673,6 +4378,561 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/all-transactions-and-stripe-payouts-reports/all-transactions-summary-tiles.webp",
+      "guide": "content/docs/reports/all-transactions-and-stripe-payouts-reports.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 767,
+      "bytes": 49324,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/all-transactions-and-stripe-payouts-reports/stripe-payouts-list.webp",
+      "guide": "content/docs/reports/all-transactions-and-stripe-payouts-reports.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 928,
+      "bytes": 58722,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/all-transactions-report-reference/all-transactions-filter-and-quick-buttons.webp",
+      "guide": "content/docs/reports/all-transactions-report-reference.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 238,
+      "bytes": 10442,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/all-transactions-report-reference/all-transactions-group-summary.webp",
+      "guide": "content/docs/reports/all-transactions-report-reference.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 778,
+      "bytes": 139498,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/all-transactions-report-reference/all-transactions-ten-columns-and-view.webp",
+      "guide": "content/docs/reports/all-transactions-report-reference.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 657,
+      "bytes": 65208,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/business-insights-and-reports-hub/reports-hub-location-filter.webp",
+      "guide": "content/docs/reports/business-insights-and-reports-hub.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 327,
+      "bytes": 14172,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/business-insights-and-reports-hub/reports-hub-overview.webp",
+      "guide": "content/docs/reports/business-insights-and-reports-hub.mdx",
+      "kind": "full",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 75486,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/business-insights-and-reports-hub/team-member-reports-access.webp",
+      "guide": "content/docs/reports/business-insights-and-reports-hub.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 511,
+      "bytes": 49410,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/business-insights-metrics-and-drilldown/business-insights-comparisons-drawer.webp",
+      "guide": "content/docs/reports/business-insights-metrics-and-drilldown.mdx",
+      "kind": "crop",
+      "width": 880,
+      "height": 1068,
+      "bytes": 64880,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/business-insights-metrics-and-drilldown/business-insights-filter-and-window-panel.webp",
+      "guide": "content/docs/reports/business-insights-metrics-and-drilldown.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 466,
+      "bytes": 42548,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/business-insights-metrics-and-drilldown/business-insights-needs-attention.webp",
+      "guide": "content/docs/reports/business-insights-metrics-and-drilldown.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 455,
+      "bytes": 24538,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/business-insights-metrics-and-drilldown/business-insights-view-records-table.webp",
+      "guide": "content/docs/reports/business-insights-metrics-and-drilldown.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 854,
+      "bytes": 77758,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/cleaner-performance-and-service-quality-reports/cleaner-performance-summary-and-table.webp",
+      "guide": "content/docs/reports/cleaner-performance-and-service-quality-reports.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 615,
+      "bytes": 36908,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/cleaner-performance-and-service-quality-reports/service-quality-filters-and-columns.webp",
+      "guide": "content/docs/reports/cleaner-performance-and-service-quality-reports.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 835,
+      "bytes": 58262,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/cleaner-performance-and-service-quality-reports/service-quality-record-issue-form.webp",
+      "guide": "content/docs/reports/cleaner-performance-and-service-quality-reports.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 830,
+      "bytes": 22248,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/customer-referrals-report/customer-referrals-filter-bar.webp",
+      "guide": "content/docs/reports/customer-referrals-report.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 225,
+      "bytes": 12120,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/customer-referrals-report/customer-referrals-view-switcher.webp",
+      "guide": "content/docs/reports/customer-referrals-report.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 433,
+      "bytes": 26300,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/customer-referrals-report/reports-hub-customer-referrals-card.webp",
+      "guide": "content/docs/reports/customer-referrals-report.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 318,
+      "bytes": 24666,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/job-profitability-and-expenses-reports/expense-report-breakdowns.webp",
+      "guide": "content/docs/reports/job-profitability-and-expenses-reports.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 588,
+      "bytes": 29256,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/job-profitability-and-expenses-reports/job-profitability-summary-and-cleaners.webp",
+      "guide": "content/docs/reports/job-profitability-and-expenses-reports.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 720,
+      "bytes": 42156,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/one-off-jobs-report/one-off-jobs-filter-bar.webp",
+      "guide": "content/docs/reports/one-off-jobs-report.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 140,
+      "bytes": 8944,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/one-off-jobs-report/one-off-jobs-service-and-month-tables.webp",
+      "guide": "content/docs/reports/one-off-jobs-report.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 408,
+      "bytes": 18748,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/one-off-jobs-report/one-off-jobs-six-kpi-cards.webp",
+      "guide": "content/docs/reports/one-off-jobs-report.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 439,
+      "bytes": 27506,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/one-off-jobs-report/one-off-jobs-table-columns.webp",
+      "guide": "content/docs/reports/one-off-jobs-report.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 359,
+      "bytes": 37510,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/quotes-lead-sources-and-customer-ltv-reports/customer-ltv-comparison-and-table.webp",
+      "guide": "content/docs/reports/quotes-lead-sources-and-customer-ltv-reports.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 867,
+      "bytes": 69540,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/quotes-lead-sources-and-customer-ltv-reports/lead-source-performance-and-spend.webp",
+      "guide": "content/docs/reports/quotes-lead-sources-and-customer-ltv-reports.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 992,
+      "bytes": 64542,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/quotes-lead-sources-and-customer-ltv-reports/quotes-report-conversion-and-values.webp",
+      "guide": "content/docs/reports/quotes-lead-sources-and-customer-ltv-reports.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 397,
+      "bytes": 45338,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/receivables-unbilled-and-invoice-reports/accounts-receivable-aging.webp",
+      "guide": "content/docs/reports/receivables-unbilled-and-invoice-reports.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 940,
+      "bytes": 52874,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/receivables-unbilled-and-invoice-reports/invoice-report-summary-and-table.webp",
+      "guide": "content/docs/reports/receivables-unbilled-and-invoice-reports.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 885,
+      "bytes": 54970,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/receivables-unbilled-and-invoice-reports/unbilled-visits-list.webp",
+      "guide": "content/docs/reports/receivables-unbilled-and-invoice-reports.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 837,
+      "bytes": 60106,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/recurring-jobs-mrr-and-retention-reports/recurring-jobs-mrr-breakdown.webp",
+      "guide": "content/docs/reports/recurring-jobs-mrr-and-retention-reports.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 480,
+      "bytes": 39988,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/recurring-jobs-mrr-and-retention-reports/retention-coverage-notes.webp",
+      "guide": "content/docs/reports/recurring-jobs-mrr-and-retention-reports.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 373,
+      "bytes": 64306,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/recurring-jobs-mrr-and-retention-reports/retention-no-next-visit-and-columns.webp",
+      "guide": "content/docs/reports/recurring-jobs-mrr-and-retention-reports.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 395,
+      "bytes": 25254,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/visit-data-capacity-cancellations-and-expiring-cards/cancellations-and-skipped-visits.webp",
+      "guide": "content/docs/reports/visit-data-capacity-cancellations-and-expiring-cards.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 612,
+      "bytes": 43466,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/visit-data-capacity-cancellations-and-expiring-cards/expiring-cards-table.webp",
+      "guide": "content/docs/reports/visit-data-capacity-cancellations-and-expiring-cards.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 385,
+      "bytes": 31210,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/visit-data-capacity-cancellations-and-expiring-cards/team-capacity-utilization.webp",
+      "guide": "content/docs/reports/visit-data-capacity-cancellations-and-expiring-cards.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 887,
+      "bytes": 46228,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/visit-data-capacity-cancellations-and-expiring-cards/visit-data-table-and-booked-by-week.webp",
+      "guide": "content/docs/reports/visit-data-capacity-cancellations-and-expiring-cards.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 301,
+      "bytes": 14168,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },

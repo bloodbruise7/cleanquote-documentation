@@ -10,6 +10,14 @@ If you capture leads through your own website form, Facebook lead ads, Zapier, o
 1. Open **Settings → API & Webhooks** and select **API Keys**.
 2. Copy your **Inbound endpoint URL** (used as the `POST` target in Zapier, GoHighLevel, or your form server).
 3. Under **Label**, enter a clear name (for example `Zapier` or `Website Quote Form`) and select **Create key**.
+
+   <Screenshot
+     src="/docs-images/ai-and-integrations/inbound-leads-from-zapier-and-forms/api-keys-and-inbound-url.webp"
+     alt="API Keys section in API and Webhooks showing the Inbound endpoint URL, active key list, and Create key button highlighted in orange"
+     width={1520}
+     height={830}
+     kind="crop"
+   />
 4. Copy **Your new API key** right away — CleanQuote stores only a hash and will not show the full key again.
 
 Send the key in the `Authorization: Bearer <your-api-key>` HTTP header (the endpoint also accepts `X-API-Key: <your-api-key>`). Keep the key private on your server or inside Zapier — never place an API key in public browser JavaScript. Pause a key anytime with its **Active** switch, or delete it to revoke access immediately.
@@ -28,6 +36,14 @@ Inside **Settings → API & Webhooks** → **API Keys**, expand **How to connect
 5. Under **Headers**, add `Authorization` with value `Bearer YOUR_API_KEY_HERE`.
 6. Select **Continue**, then **Test step** and confirm the new lead appears in your Pipeline and Activity Log.
 
+   <Screenshot
+     src="/docs-images/ai-and-integrations/inbound-leads-from-zapier-and-forms/zapier-step-by-step-guide.webp"
+     alt="Expanded How to connect with Zapier step-by-step checklist showing Webhooks by Zapier POST setup and JSON field mapping"
+     width={1440}
+     height={1360}
+     kind="crop"
+   />
+
 ## How matching, locations, alerts, and limits work
 
 - Automatic upsert matching: CleanQuote checks for an existing client in order — `external_id`, then `email`, then normalized 10-digit `phone`. When a match is found, CleanQuote updates only the fields you supplied (merging address fields onto the primary address) rather than creating a duplicate. If more than one existing customer shares the same email address or phone number, CleanQuote returns HTTP `409` so you can disambiguate with `external_id` (duplicate `external_id` matches also return HTTP `409`).
@@ -38,6 +54,14 @@ Inside **Settings → API & Webhooks** → **API Keys**, expand **How to connect
 ## Record valid SMS consent from a custom website form
 
 If your custom website form includes an optional unchecked SMS checkbox, send the visitor's answer alongside their contact details from your server or integration service. Under **Custom website form SMS approval**, expand **Show consent fields and example** to review the exact fields:
+
+<Screenshot
+  src="/docs-images/ai-and-integrations/inbound-leads-from-zapier-and-forms/custom-form-sms-consent-fields.webp"
+  alt="Expanded Custom website form SMS approval panel displaying required sms_consent fields and example JSON payload"
+  width={1440}
+  height={1360}
+  kind="crop"
+/>
 
 ```json
 {

@@ -24,6 +24,14 @@ First, register your HTTPS receiver and subscribe it to CleanQuote's referral ev
    - `customer_referral.qualified` (fires when a referred customer's first cleaning is completed and fully paid)
    - `customer_referral.corrected` (fires when referral attribution or review status is corrected)
 4. Select **Add endpoint**.
+
+   <Screenshot
+     src="/docs-images/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks/outbound-webhook-referral-events.webp"
+     alt="Outbound Webhooks endpoint form with the customer_referral.reward_ready event checkbox highlighted in orange"
+     width={1440}
+     height={896}
+     kind="crop"
+   />
 5. Copy the endpoint's **Signing secret** immediately—CleanQuote displays it once so your receiver can verify the `X-CleanQuote-Signature` HMAC-SHA256 header on incoming deliveries.
 6. Keep the endpoint's **Active** switch turned on. Optionally select the **Send test event** button on the endpoint row and check **Delivery Log** (**Refresh**) to confirm your receiver returns HTTP `2xx` within 10 seconds.
 
@@ -67,6 +75,14 @@ Receiving an HTTP `2xx` response on a webhook does **not** mean a gift card was 
   - **Delivery failed — review needed**: the provider reported a confirmed failure. After checking the original transaction in your provider:
     - Select **Retry confirmed failure**, enter **Confirmed failure evidence** (at least 3 characters), and select **Confirm retry** to trigger another attempt under the same purchase identity and earned amount; or
     - Deliver the gift card manually outside CleanQuote, then select **Record manual delivery**, enter **Delivery method**, **Receipt or transaction reference**, and **Delivery evidence**, and select **Confirm actual delivery**.
+
+<Screenshot
+  src="/docs-images/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks/referral-rewards-delivery-status.webp"
+  alt="Reward delivery records list in Customer Referrals showing Awaiting manual delivery with the Record manual delivery button highlighted in orange"
+  width={1600}
+  height={519}
+  kind="crop"
+/>
 
 ## Related guides
 
