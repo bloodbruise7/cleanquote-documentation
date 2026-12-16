@@ -1,0 +1,61 @@
+---
+title: What emails and texts customers receive, how they look, and where to edit them
+description: See which sender address and branding CleanQuote uses on every customer email, what footers and links get added to texts, and which messages you can customize.
+---
+
+## Which From address, display name, and Reply-To customers see
+
+CleanQuote sends transactional emails from its authenticated platform addresses so your messages reach customer inboxes reliably without requiring DNS setup, and routes marketing campaigns through your Marketing sender:
+
+| Message type | Sender address | Display name | Reply-To |
+| --- | --- | --- | --- |
+| Quotes, instant widget estimates, booking confirmations, payment receipts, scheduled automation emails, Customer Portal links, and team invitations | The **`estimates`** address on `app.thecleanquote.com` (unprepared legacy automation fallbacks may use the **`automations`** address on `app.thecleanquote.com`) | Your **Business name** from **Settings → Business Profile** (falls back to **CleanQuote** if blank) | Your **Business Profile** email when configured |
+| Invoices and emailed visit checklists | The **`invoices`** address on `app.thecleanquote.com` | Your **Business name** from **Settings → Business Profile** | Your **Business Profile** email when configured |
+| Marketing email campaigns | Your business's quick-start address on `sending.thecleanquote.com`, or your verified custom domain configured in **Marketing → Marketing settings** | Your Marketing sender name | Your configured Marketing reply-to address |
+
+When a customer replies to a CleanQuote email, their reply goes to your business's Reply-To address (and, for businesses with the Communications Hub and email reply capture active, also appears inside their **Messages** conversation timeline).
+
+## How transactional HTML emails are styled
+
+Every transactional email CleanQuote sends (quotes, invoices, booking confirmations, payment receipts, checklists, automations, and system notices) uses one consistent layout designed to survive Gmail and Outlook forwarding:
+
+- **Neutral white card on a light gray ground**: CleanQuote builds every email with inline styling only (no external stylesheets or `<style>` blocks), so formatting stays intact even when an email client strips header styles or a customer forwards the message.
+- **Your business logo and name**: if you uploaded a logo in **Settings → Business Profile**, it renders in the card header (sized cleanly to fit desktop and mobile inboxes, including Outlook). If you have not uploaded a logo, CleanQuote prints your business name as bold header text.
+- **Primary brand color in three places only**: your primary color from **Settings → Business Profile** accents only three elements—the **4px** top bar across the card header, the **primary action button**, and **link text**. It never fills the page background or body text. If your chosen color is too light for comfortable reading on white or muted surfaces, CleanQuote automatically darkens the text shade to meet WCAG AA contrast.
+- **Your exact wording preserved**: plain-text templates you write in **Settings → Message Templates** or **Settings → Automations** are HTML-escaped and keep your paragraph spacing and line breaks intact; CleanQuote also sends a matching plain-text copy alongside the HTML version.
+- **Footer**: displays your business name and any saved business contact details, followed by a non-removable **Powered by CleanQuote** line at the bottom of every email.
+
+## Automatic SMS footers and links added to texts
+
+CleanQuote appends a short footer to customer texts based on which phone number actually sends the message, and removes duplicate footers automatically if you already typed one:
+
+- **Shared platform number (without the Communications Hub, or before A2P approval)**:
+  - Quotes, invoices, booking confirmations, **On My Way** texts, and team invitations end with: `This number is not monitored, please DO NOT reply.`
+  - Built-in appointment reminder texts and onboarding quote texts end with: `Reply STOP to opt out. This number is not monitored.`
+- **Your dedicated Communications Hub number (after A2P approval)**:
+  - Quotes, invoices, booking confirmations, and **On My Way** texts end with: `Reply to this number to reach us directly.`
+  - Scheduled reminder and stage automation texts omit the reply-direct footer so your messages stay concise.
+- **Marketing campaigns and review request texts**:
+  - Sent only from your dedicated Communications Hub number and always end with a single `Reply STOP to opt out.` line (if you already typed `Reply STOP to opt out.`, CleanQuote deduplicates it so it appears only once).
+- **Automatic document links**:
+  - When you text a quote, CleanQuote automatically appends `View your estimate here: [link]` before the footer.
+  - When you text an invoice, CleanQuote automatically appends `View your invoice here: [link]` before the footer.
+
+## Where to edit each customer message (and which ones are system-only)
+
+Business owners edit customer templates in three places depending on the message type. Other security and account messages are managed by CleanQuote and cannot be edited:
+
+| Message | Where to edit | Notes |
+| --- | --- | --- |
+| Quote email & SMS, Booking Confirmation email & SMS, Invoice email & SMS, Payment Receipt email & SMS, **On My Way** SMS, **Customer Rating** SMS, and **`{{Current User}}`** name format | **Settings → Message Templates** | Owner-only. Email templates and **Your Name in Messages** are always editable; **SMS Template** fields unlock once Communications Hub A2P registration is approved. |
+| **Visit Reminder - Email**, **Visit Reminder - Text**, **Google Review Request**, **Customer Rating Request**, **Late Payment Reminder** (3, 7, and 14 days), plus custom stage follow-ups and voicemail drops | **Settings → Automations** | Owner-only. SMS channels (other than the standard-worded **Visit Reminder - Text**) require an active Communications Hub with approved A2P registration. |
+| Marketing email campaigns, Marketing SMS campaigns, quote/invoice presentation blocks, and referral messaging | **Marketing → Templates** and **Marketing → Campaigns** | Requires the Marketing add-on (owners and staff granted **Marketing** access). |
+| Customer Portal sign-in magic links, 6-digit quote verification codes, password reset emails, and team member invitations | System-managed (not editable) | CleanQuote formats these security and access messages automatically so verification codes and links always work reliably. |
+
+## Related guides
+
+- [Customize quote, invoice, and booking confirmation templates](/docs/communication-marketing/customize-message-templates)
+- [Use merge tags, platform defaults, and sender name formats in customer messages](/docs/communication-marketing/message-template-merge-tags-reference)
+- [Every automation in Settings → Automations, explained](/docs/communication-marketing/automations-settings-guide)
+- [Configure Marketing sender, quiet hours, and email results](/docs/communication-marketing/configure-marketing-sender-and-results)
+- [Customize your business branding, logo, and terms](/docs/getting-started/business-branding-and-terms)

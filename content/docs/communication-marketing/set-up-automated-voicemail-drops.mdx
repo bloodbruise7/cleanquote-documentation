@@ -1,0 +1,71 @@
+---
+title: Set up automated voicemail drops and check voicemail drop history
+description: Create custom pipeline-stage rules that deliver prerecorded voicemail drops, meet audio file requirements, audit Voicemail history states, and play sent drops in Messages.
+---
+
+## Who can use automated voicemail drops (and which triggers qualify)
+
+Automated voicemail drops let you follow up with leads using a prerecorded voice message—for example, a friendly check-in after sending a quote—without tying up office staff on the phone. Only **business owners** can create or audit automation rules in **Settings → Automations**.
+
+Before setting up a voicemail drop rule, check two eligibility rules:
+
+- **Completed Communications Hub setup required**: if your Communications Hub setup is not complete, the **Voicemail** radio option stays disabled and CleanQuote displays a link to complete **Settings → SMS & Communications**.
+- **Custom pipeline-stage rules only**: **Voicemail** is available only on custom rules under **Your Automations** triggered by a **Pipeline Stages** status (**New Lead**, **Quote Sent**, **Quote Approved**, **Job Booked**, **Recurring**, **Cancelled**, or **Declined**). It is not offered on **Built-In Templates**, and cannot be paired with event triggers (**Visit Completed**, **Upcoming Visit (reminder)**, or **Invoice Overdue**).
+
+## Create an automated voicemail drop rule
+
+1. Open **Settings → Automations** and make sure **Message automations** is switched on at the top of the page.
+2. Select **New Automation**.
+3. Enter a descriptive **Rule Name** (for example, `Quote Sent Voicemail Drop Day 2`).
+4. Under **Trigger → When customer is in stage:**, pick a pipeline stage (such as **Quote Sent**) and set **Delay:** in **Minutes**, **Hours**, or **Days** (whole numbers up to 365 days, 8,760 hours, or 525,600 minutes).
+5. Under **Action → Send:**, select **Voicemail**.
+6. Under **Audio file**, choose an **MP3** or **WAV** recording from your computer or phone:
+   - **Allowed formats**: `.mp3` or `.wav`.
+   - **Duration**: **5 to 90 seconds**.
+   - **Maximum file size**: **5 MB**.
+   - After choosing a file, CleanQuote displays the file name and an inline audio player so you can preview your recording before saving.
+7. Set your sending schedule:
+   - Choose the start and end times (half-hour increments from 6:00 AM to 10:30 PM; start time must be before end time).
+   - Optionally select a **Desired send time (optional):** inside that window (if left as **No preference**, drops run at the start of the window).
+   - Check at least one day under **On days:** (**Mon** through **Sun**).
+8. Select **Create rule**. CleanQuote uploads your audio file and saves the rule. When editing an existing rule later, changes save automatically and you can select **Done** when finished.
+
+Two automatic safeguards apply to every voicemail drop rule:
+
+- **Future events only**: new rules apply only to customers who enter that pipeline stage after you create the rule—existing leads already in that stage do not receive it retroactively.
+- **Automatic stop on stage change**: if the customer moves to a different pipeline stage before the scheduled drop runs (for example, approving a quote), CleanQuote cancels the pending drop automatically.
+
+## Audit attempts in Voicemail history
+
+Business owners can review automated voicemail attempts under **Settings → Automations → Delivery review and recovery → Voicemail history**:
+
+- **Page summary**: shows up to **25** attempts per page, with a summary count of attempts and total seconds recorded on that page.
+- **Navigation**: select **Refresh** to reload current results, or **Previous** / **Next** to page through history.
+- **Attempt details**: each entry shows its status label, destination phone number, date and time, and any error reason when the status is not **Playback completed**.
+
+CleanQuote maps every attempt to one of six status labels in **Voicemail history**:
+
+| Status shown | What it means |
+| --- | --- |
+| **Pending** | The drop is reserved and waiting to be submitted. |
+| **Sending** | CleanQuote has submitted the attempt or is currently playing the recording into the mailbox. |
+| **Playback completed** | Audio playback finished. (CleanQuote confirms playback completed, not mailbox storage or whether the customer listened.) |
+| **Failed** | The attempt did not complete; read the error note below the timestamp for details. |
+| **Skipped** | The drop was not sent (for example, due to a stage change, opt-out, or Do Not Disturb); read the note below the timestamp. |
+| **Needs review** | The outcome could not be confirmed automatically. Check details before trying again manually. |
+
+## Play sent voicemail drops in a customer's Messages timeline
+
+Every automated voicemail drop also appears inside that customer's conversation in **Messages**:
+
+1. Open **Messages** and select the customer's conversation thread.
+2. Scroll to the automated voicemail card (labeled **Automated voicemail · Playback completed**, **Automated voicemail pending**, **Sending automated voicemail**, **Automated voicemail failed**, **Automated voicemail · Not sent**, or **Automated voicemail · Needs review**).
+3. On completed drops, select **Play voicemail** to load and listen to the exact recording played for that customer (if loading fails, select **Retry audio**). CleanQuote notes beneath the player that audio playback completed, while mailbox storage and customer listening are not confirmed.
+
+## Related guides
+
+- [Build automated follow-ups, visit reminders, and stage rules](/docs/communication-marketing/set-up-automated-followups-and-reminders)
+- [Every automation in Settings → Automations, explained](/docs/communication-marketing/automations-settings-guide)
+- [Review and recover held document emails, scheduled automations, and delivery alerts](/docs/communication-marketing/review-held-document-emails-scheduled-automations-and-delivery-alerts)
+- [Read unified conversation timelines, photo galleries, and text allowance in Messages](/docs/communication-marketing/use-conversation-timelines-photo-galleries-and-text-allowance)
+- [Configure voicemail greetings, location mailboxes, and staff access](/docs/communication-marketing/configure-voicemail-greetings-and-access)

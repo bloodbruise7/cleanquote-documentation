@@ -1,0 +1,94 @@
+---
+title: Answer browser calls, switch audio devices, use call waiting, and read call routing logs
+description: Answer incoming calls from the top Call bar, mute or send touch tones, switch speakers or headsets mid-call, handle call waiting, recover calling connections, and read call routing logs.
+---
+
+## Answer or decline incoming calls from the top Call bar
+
+When your business has an active Communications Hub and your user account receives inbound calls (business owners and office assistants with Communications Hub access; cleaners can place outbound calls when enabled, but never receive inbound business calls), incoming and active calls appear in the persistent **Call bar** at the top of CleanQuote so you can keep navigating pages without losing the call.
+
+While a call is ringing:
+
+1. Check the caller details shown on the bar:
+   - Customer name (or phone number when the caller is not matched to a saved client).
+   - **Caller ID: [name]** when the phone network supplies a caller name.
+   - Select the left area of the bar to expand the **Call controls** panel if you also want to see the route label and which business number was called.
+2. Select **Accept** (green button) to answer in your browser, or select the red **Decline** button to decline the ring on your browser.
+
+## Use in-call controls: mute, keypad, and hang up
+
+Once a call connects, the top **Call bar** displays **Call in progress** along with the elapsed duration and one-tap controls:
+
+- **Mute / Unmute**: tap the microphone icon on the top bar (or **Mute** / **Unmute** in standalone call controls) to mute or unmute your microphone.
+- **Keypad**: tap **Keypad** to open the touch-tone dial pad and send tones for automated phone menus (such as pressing `1` for billing). If you already have the **Messages → Dialer** tab open on screen during an active call, the main dial pad sends touch tones automatically and the bar hides its duplicate **Keypad** button.
+- **Expand or minimize**: select the caller info area on the bar to expand **Call controls**, or select the up arrow (**Minimize call**) to collapse it back to the top strip.
+- **Cancel call / Hang up**: select the red phone button on the bar to cancel an outgoing ring or end the active call.
+
+## Switch audio devices mid-call and confirm iPhone earpiece audio
+
+During an active call, select the **Audio** button on the top **Call bar** (labeled with your current output, such as **Speaker**, **Phone**, **Bluetooth**, or **Same as computer**) to open the **Audio** menu without hanging up.
+
+Available choices depend on your device:
+
+- **On a computer**: devices are grouped under **Microphone** and **Speaker**, starting with **Same as computer** followed by each detected microphone, headset, or speaker. In browsers that support a separate speaker picker, select **Choose another speaker…** to open your browser's device list.
+- **On Android (Chrome)**: choose **Bluetooth** (the most recently connected headset or car), **Phone** (earpiece; keep your cheek off the screen because the screen stays on), **Speaker** (loudspeaker), **Wired headset**, or **USB audio**. Calls without a headset start on **Phone** when available.
+- **On iPhone (Safari or Home Screen app)**: choose a connected headset or car by name, **Phone** (earpiece), **Speaker** (loudspeaker), or any Bluetooth/AirPlay sound-only output (your voice continues using the iPhone's microphone). When output splitting is unavailable, CleanQuote lists **iPhone** (or **iPad**) for the built-in mic and speaker.
+  - The first time you tap **Phone** on an iPhone, CleanQuote asks **Did the sound move to your ear?**
+  - Select **Yes** if you hear the caller at your ear—CleanQuote remembers that choice on that iPhone and starts future calls without a headset on **Phone**.
+  - Select **No, use Speaker** if the sound stayed on the loudspeaker.
+
+If a headset connects mid-call on a phone, CleanQuote switches to it automatically unless you made a manual audio choice within the last 10 seconds. If a headset disconnects mid-call, CleanQuote falls back automatically and announces the new output.
+
+If you cannot hear the caller or they cannot hear you (or if CleanQuote warns that your microphone stopped):
+
+1. Open **Audio** on the top **Call bar**.
+2. Select **Restart audio** at the bottom of the menu. This re-opens your microphone without hanging up.
+3. If audio is still missing after restarting, turn Bluetooth off and on, or hang up and call back.
+
+## Handle incoming call waiting
+
+If a second incoming call arrives while you are already on a call:
+
+1. The top **Call bar** adds **· 1 waiting** to the status line.
+2. Expand **Call controls** to see the **Incoming call waiting** card with the waiting caller's name or number and any **Caller ID** label.
+3. Choose an action:
+   - Select **Answer** to pick up the waiting call.
+   - Select **Ignore** to dismiss the waiting call and stay on your current conversation.
+4. When more than one call is active, **Call controls** displays a status line showing how many other connected calls remain (for example, `1 other connected call · 1 muted`).
+
+## Recover a dropped browser calling connection
+
+Browser calling reconnects automatically in the background after brief network drops or when your phone or laptop wakes from sleep. If calling is not ready, **Messages → Dialer** (and **Call controls** when an error is active) shows the status and recovery buttons:
+
+- **Reconnect calling**: manually triggers a fresh connection attempt (becomes available again after a brief cooldown once an attempt starts).
+- **Reload app**: appears after repeated registration timeouts so you can refresh CleanQuote cleanly.
+- **Call through your cell instead**: on smartphones where cell-line calling is available, lets you place an outgoing call over your cellular voice network while still displaying your business number to the customer. See [Call customers from your cell line](/docs/communication-marketing/call-from-your-cell-line).
+
+## Read call routing logs on past calls
+
+Whenever an inbound call passes through your business's call routing setup, CleanQuote attaches an expandable routing summary to the call in three places:
+
+- **Messages → Calls** (expand any call row)
+- **Messages → Dialer** (under **Recent calls**)
+- **Messages → [Customer conversation]** (on the call event card in the timeline)
+
+Select the summary line (for example, **Call connected**, **Sent to shared voicemail**, **Call flow ended**, **Caller left before connecting**, or **Call routing details**) to expand the numbered step-by-step log:
+
+- **Business number**: the CleanQuote line the caller dialed (shown in **Calls** and **Dialer**).
+- **Entered business menu** and **Pressed [key]: [choice label]** (or **No valid menu choice; used fallback**): keypad menu steps when an IVR is active.
+- **Route: [route name]**: which call route handled the call.
+- **Rang [targets]** and **No accepted answer; continued routing**: who rang at each step and whether the call moved on.
+- **Connected target: [target]** (or **Call connected**): who accepted the call.
+- **Tried answering service**, **Answering service connected**, or **Answering service unavailable; used backup**: external answering-service fallback attempts.
+- **Continued through another company number**: transfers to another CleanQuote line.
+- **Sent to shared voicemail** or **Call flow ended**: final fallback outcome.
+
+Above the routing details, CleanQuote also displays who handled the call—such as **Answered by [Staff name]**, **Handled by [Staff name]**, **Staff participants: [names]**, **AI answering agent**, **Answering service**, or **Sent to voicemail**.
+
+## Related guides
+
+- [Text, call, and check voicemail in the Communications Hub](/docs/communication-marketing/two-way-texting-calls-and-voicemail)
+- [Call customers from your cell line](/docs/communication-marketing/call-from-your-cell-line)
+- [Record calls, set retention, and play or export recordings and transcripts](/docs/communication-marketing/record-calls-set-retention-and-use-transcripts)
+- [Configure inbound call routing, call recording, and transcripts](/docs/communication-marketing/configure-call-routing-and-recordings)
+- [Build multi-step call routes, external forwarding, and fallbacks](/docs/communication-marketing/build-multi-step-call-routes-and-fallbacks)

@@ -1,0 +1,140 @@
+---
+title: Use merge tags, platform defaults, and sender name formats in customer messages
+description: Reference every merge tag by group across Message Templates, Automations, and Marketing, configure Your Name in Messages, preview sample output, and understand platform defaults and legacy late-payment reminders.
+---
+
+## How merge tags work in Message Templates, Automations, and Marketing
+
+Merge tags let CleanQuote insert real customer, visit, invoice, or business details automatically when a message goes out. Only **business owners** can edit **Settings → Message Templates** and **Settings → Automations** (owners and Marketing-permitted staff can edit **Marketing → Templates**).
+
+Each screen scopes its picker to the tags that its sending engine can actually resolve, so unsupported placeholders are not sent verbatim to customers:
+
+- **Settings → Message Templates**: every long-text editor has an **Insert variable** dropdown at the cursor, and the bottom of the page lists the complete **Variable Reference**. Standard quote, invoice, payment receipt, **On My Way**, and **Customer Rating** sections pull from the Customer, Property, Quote & job, Invoice, Payment, Your business, and You groups.
+- **Settings → Automations**: email and SMS fields in a rule editor provide an **Insert Tag** dropdown scoped to the Customer, Your business, Quote & job, Visit, Invoice, and Links & pipeline groups. Notice that `{{Current User}}` is intentionally omitted in Automations because scheduled automations run in the background without a signed-in sender.
+- **Marketing → Templates**: text and email blocks provide an **Insert field** dropdown using CleanQuote's Marketing merge fields—**Business name** (`{{business.name}}`), **Business phone** (`{{business.phone}}`), **Location name** (`{{location.name}}`), **Customer first name** (`{{customer.first_name}}`), **Customer referral link** (`{{customer.referral_url}}`), plus **Quote number** (`{{quote.number}}`) and **Invoice number** (`{{invoice.number}}`) on quote and invoice presentation blocks.
+
+## Complete merge-tag reference by group
+
+The table below lists every merge tag in CleanQuote's **Variable Reference** (under **Settings → Message Templates**), grouped the same way CleanQuote organizes its pickers:
+
+### Customer
+
+| Merge tag | Replaced with |
+| --- | --- |
+| `{{Customer First Name}}` | Customer first name |
+| `{{Customer Last Name}}` | Customer last name |
+| `{{Customer Full Name}}` | Customer full name |
+| `{{Customer Email}}` | Customer email address |
+| `{{Customer Phone}}` | Customer phone number |
+| `{{Customer Address}}` | Customer address |
+
+### Property
+
+| Merge tag | Replaced with |
+| --- | --- |
+| `{{Square Footage}}` | Property square footage |
+
+### Quote & job
+
+| Merge tag | Replaced with |
+| --- | --- |
+| `{{Quote Total}}` | Quote total amount |
+| `{{Service Type}}` | The service being quoted |
+| `{{Quote Link}}` | Link for the customer to view their quote |
+
+### Visit
+
+| Merge tag | Replaced with |
+| --- | --- |
+| `{{Visit Date}}` | Date of the scheduled visit |
+| `{{Arrival Window}}` | Two-hour arrival window (for example, `8:00–10:00 AM`)—use this rather than an exact start minute |
+| `{{Visit Time}}` | Exact start time (intended for internal use; show customers `{{Arrival Window}}` instead) |
+| `{{Visit Service Type}}` | Service booked for the visit |
+| `{{Assigned Cleaner}}` | Who is assigned to the visit |
+| `{{On My Way Time}}` | Minutes away, for **On My Way** messages |
+
+### Invoice
+
+| Merge tag | Replaced with |
+| --- | --- |
+| `{{Invoice Number}}` | Invoice number |
+| `{{Invoice Total}}` | Invoice total amount |
+| `{{Amount Due}}` | Balance still outstanding |
+| `{{Invoice Link}}` | Link for the customer to view and pay |
+| `{{Due Date}}` | Invoice due date |
+| `{{Days Overdue}}` | Number of days overdue |
+
+### Payment
+
+| Merge tag | Replaced with |
+| --- | --- |
+| `{{Payment Amount}}` | Amount of payment |
+| `{{Payment Date}}` | Date the payment was made |
+| `{{Payment Method}}` | Payment method used (card, ACH, etc.) |
+
+### Your business
+
+| Merge tag | Replaced with |
+| --- | --- |
+| `{{Business Name}}` | Your business name |
+| `{{Business Address}}` | Your business address |
+| `{{Business Phone}}` | Your business phone |
+| `{{Business Email}}` | Your business email |
+
+### You
+
+| Merge tag | Replaced with |
+| --- | --- |
+| `{{Current User}}` | The sender's name in the display format chosen under **Your Name in Messages** (not available in scheduled automations) |
+
+### Links & pipeline
+
+| Merge tag | Replaced with |
+| --- | --- |
+| `{{Rating Link}}` | Unique link for the customer to rate their visit |
+| `{{Google Review Link}}` | The Google review link for the customer's location (or your business profile link) |
+| `{{Days In Stage}}` | How long the opportunity has sat in its pipeline stage |
+
+## Special tag rules for Booking Confirmation, Customer Rating, and On My Way
+
+- **Booking Confirmation** (**Settings → Message Templates → Booking Confirmation**): its **Insert variable** menu offers only the 12 tags that Booking Confirmation fills—`{{Customer First Name}}`, `{{Customer Last Name}}`, `{{Customer Full Name}}`, `{{Customer Address}}`, `{{Visit Date}}`, `{{Arrival Window}}`, `{{Visit Service Type}}`, `{{Business Name}}`, `{{Business Address}}`, `{{Business Phone}}`, `{{Business Email}}`, and `{{Current User}}`. `{{Visit Time}}` is intentionally omitted so customers see their arrival window, and CleanQuote strips any unsupported merge tags before a customer sees the message.
+- **Customer Rating SMS** (**Settings → Message Templates → Customer Rating**): supports `{{Customer First Name}}`, `{{Business Name}}`, and `{{Rating Link}}` for the one-tap rating page.
+- **On My Way SMS** (**Settings → Message Templates → On My Way**): sent when staff tap **On My Way** from a scheduled visit; use tags such as `{{Customer First Name}}`, `{{On My Way Time}}`, `{{Current User}}`, and `{{Business Name}}` (keep SMS templates under 160 characters when possible for single-segment delivery).
+
+## Configure Your Name in Messages and preview templates
+
+**Your Name in Messages** controls how `{{Current User}}` renders across quote, booking confirmation, and invoice emails and texts, as well as **On My Way** texts. It stays editable on every plan—even while **SMS Template** fields are locked pending Communications Hub A2P approval.
+
+1. Open **Settings → Message Templates** and scroll to **Your Name in Messages**.
+2. Open **Display format for `{{Current User}}`** and pick one of three formats:
+   - **First name + last initial** (default)
+   - **Full name**
+   - **First name only**
+3. Check the live example right beneath the dropdown, which renders using your own profile name. Changes save automatically, and you can select **Reset to platform defaults** at any time.
+
+To check how an email template reads before sending to real customers:
+
+1. Select **Preview** at the top of any email-enabled section in **Settings → Message Templates**.
+2. Inspect the rendered **Subject** and **Body** in **Template Preview**. CleanQuote fills every tag with sample values—including your real business details and your real profile name in the **Display format for `{{Current User}}`** you currently selected (even before saving)—and select **Close** when done.
+
+## Live-inherited Message Templates vs. seeded-copy Built-In Automations
+
+CleanQuote handles platform defaults differently in **Settings → Message Templates** and **Settings → Automations**:
+
+- **Live-inherited (Settings → Message Templates)**: every field starts with a **Platform default** badge. As long as you leave a field on **Platform default**, it automatically follows future improvements to CleanQuote's default wording. Editing a field switches its badge to **Customized** and adds a **Revert to platform default** button beside that field; selecting **Reset to platform defaults** at the top of a section restores the whole section (disabled on SMS-only sections while SMS templates are locked).
+- **Seeded copies (Settings → Automations → Built-In Templates)**: the seven built-in automation rules are copied into your business when your account is set up, so platform template updates never overwrite your active rules unexpectedly. Each built-in rule still shows whether it matches the platform template or has been customized, and selecting **Reset to platform template** copies CleanQuote's latest wording, delay, channel, and send window back into the rule **without changing whether the rule is switched on or off**.
+
+## Why Late Payment Reminders points to Settings → Automations
+
+In **Settings → Message Templates**, the **Late Payment Reminders** section does **not** have an **SMS Template** field—all automated SMS late-payment reminders live exclusively in **Settings → Automations**.
+
+- **Standard accounts**: see an amber notice explaining that automatic late payment reminders—email subject, email body, SMS wording, and timing—are controlled in **Settings → Automations**, with a direct link to turn on or edit the built-in overdue rules there.
+- **Legacy accounts**: older accounts that previously used legacy automatic late-payment emails see **Legacy Email Subject**, **Legacy Email Body**, and **Legacy Reminder Schedule (days overdue)** (comma-separated milestones such as `3, 7, 14`) along with **Preview** and **Reset to platform defaults**. Those legacy fields send **email only** (while Stripe Connect is active, master **Message automations** is on, and no **Invoice Overdue** rule is enabled). As soon as you enable any **Invoice Overdue** rule in **Settings → Automations**, CleanQuote switches reminders to Automations and stops sending legacy emails.
+
+## Related guides
+
+- [Customize quote, invoice, and booking confirmation templates](/docs/communication-marketing/customize-message-templates)
+- [What emails and texts customers receive, how they look, and where to edit them](/docs/communication-marketing/customer-emails-and-texts-overview)
+- [Every automation in Settings → Automations, explained](/docs/communication-marketing/automations-settings-guide)
+- [Set up automatic overdue invoice reminders](/docs/invoices-payments/automate-late-payment-reminders)
+- [Design Marketing templates and manage your photo library](/docs/communication-marketing/marketing-templates-and-photo-library)
