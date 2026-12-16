@@ -13,7 +13,7 @@ Each section explains when its message is sent:
 - **Booking Confirmation**: **Email Subject**, **Email Body**, and **SMS Template** sent manually from a scheduled job's **More Actions** menu (never sent automatically; staff can also tweak the message before sending).
 - **Invoices**: **Email Template** and **SMS Template** sent when you email or text an invoice.
 - **Payment Receipts**: **Email Subject**, **Email Body**, and **SMS Template** sent automatically when a customer's payment is received.
-- **Late Payment Reminders**: standard accounts see a notice directing you to **Settings → Automations**, where overdue email wording, SMS wording, and reminder timing are managed (no **SMS Template** field exists in **Message Templates**). Only older legacy accounts with legacy email reminders enabled see **Legacy Email Subject**, **Legacy Email Body**, and **Legacy Reminder Schedule (days overdue)** (comma-separated milestones such as `3, 7, 14`), which send email only while no **Invoice Overdue** automation rule is enabled.
+- **Late Payment Reminders**: standard accounts see a notice directing you to **Settings → Automations**, where overdue email wording, SMS wording, and reminder timing are managed (no **SMS Template** field exists in **Message Templates**). Only older legacy accounts with legacy email reminders enabled see **Legacy Email Subject**, **Legacy Email Body**, and **Legacy Reminder Schedule (days overdue)** (comma-separated milestones such as `3, 7, 14`), which send email only while Stripe Connect is active, master automations are on, and no **Invoice Overdue** automation rule is enabled.
 - **On My Way**: **SMS Template** sent when cleaners or staff tap **On My Way** from the schedule.
 - **Your Name in Messages**: controls how `{{Current User}}` appears across quotes, booking confirmations, invoices, and On My Way texts.
 - **Customer Rating**: **SMS Template** sent after a completed visit to invite a customer rating using `{{Rating Link}}`.
@@ -28,7 +28,7 @@ Each section explains when its message is sent:
 
 ## Edit templates, insert merge tags, and preview output
 
-1. Open **Settings → Message Templates** and scroll to the section you want to update.
+1. Open **Settings → Message Templates** and select the section you want to update from the section list.
 2. Edit the **Email Subject**, **Email Body**, **Email Template**, or **SMS Template** field. Changes save automatically a moment after you stop typing.
 3. Insert merge tags in double curly braces (such as `{{Customer First Name}}`, `{{Business Name}}`, `{{Arrival Window}}`, `{{Invoice Link}}`, or `{{Current User}}`) from a long-text editor's **Insert variable** menu or by selecting **Variable Reference** in the section list. See [Use merge tags, platform defaults, and sender name formats in customer messages](/docs/communication-marketing/message-template-merge-tags-reference) for the complete tag reference.
    - For **Booking Confirmation**, use only the variables offered in that section's picker (such as `{{Visit Date}}`, `{{Arrival Window}}`, and `{{Visit Service Type}}`); CleanQuote strips unsupported tags before customers see the message.
@@ -45,7 +45,7 @@ Each section explains when its message is sent:
 
 To change how your team's names appear whenever `{{Current User}}` is used:
 
-1. Scroll to **Your Name in Messages**.
+1. Select **Your Name in Messages** from the section list.
 2. Under **Display format for `{{Current User}}`**, choose **First name + last initial**, **Full name**, or **First name only**. CleanQuote shows a live example using your own profile name.
 
 ## Why SMS templates may be locked
