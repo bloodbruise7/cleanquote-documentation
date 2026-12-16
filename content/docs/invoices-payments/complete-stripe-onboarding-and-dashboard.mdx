@@ -56,15 +56,15 @@ At the top of **Settings → Payments**, CleanQuote displays its fee disclosure:
 
 - **CleanQuote platform fee (1%):** Deducted automatically on card and bank payments processed through CleanQuote.
 - **Stripe processing fees:** Charged separately by Stripe according to your Stripe account rates.
-- **Card Processing Surcharge (optional):** Under **Payment Methods**, you can optionally switch **Card Processing Surcharge** on to pass a credit card surcharge (up to **4%**, after reading and accepting **Card Surcharge Disclosure & Acceptance**) to customers who pay by credit card. Connecting Stripe does not require turning on a surcharge, and surcharges never apply to ACH bank transfers. See [Pass credit card fees to clients with card surcharging](/docs/invoices-payments/configure-credit-card-surcharging).
+- **Card Processing Surcharge (optional):** Under **Payment Methods**, you can optionally switch **Card Processing Surcharge** on to pass a credit card surcharge (from **0%** to **4%** in `0.1`% steps, after reading and accepting **Card Surcharge Disclosure & Acceptance**) to customers who pay by credit card. Connecting Stripe does not require turning on a surcharge; debit and prepaid cards are excluded under federal law and card network rules, and surcharges never apply to ACH bank transfers. See [Pass credit card fees to clients with card surcharging](/docs/invoices-payments/configure-credit-card-surcharging).
 
 ## What to do if your Stripe account is restricted
 
 Stripe can temporarily pause charges or payouts if it needs updated identity documents, business verification, or compliance details.
 
 - **Email alert:** CleanQuote emails your business email when the **Stripe account restricted** switch is enabled under **Settings → Notifications → Payments**.
-- **How to clear it:** Open **Settings → Payments → Stripe Account** and select **Open Stripe Dashboard** (or sign in directly to Stripe). Follow Stripe's required-actions banner to submit any requested documents or account details.
-- **Confirm clearance:** After Stripe lifts the restriction, return to **Settings → Payments → Stripe Account** to verify your account shows **Active** and your **Payouts** section loads normally.
+- **How to clear it:** Open **Settings → Payments → Stripe Account**. Select **Open Stripe Dashboard** if the card still shows **Stripe Account Connected**, or select **Resume Setup** if your account switched to **Stripe Setup In Progress** with a **Pending** badge (you can also sign in directly to Stripe). Follow Stripe's required-actions banner to submit any requested documents or account details.
+- **Confirm clearance:** After Stripe lifts the restriction, return to **Settings → Payments → Stripe Account** and select **Check Status** (if shown) to verify your account shows **Active** and your **Payouts** section loads normally.
 
 ## Related guides
 

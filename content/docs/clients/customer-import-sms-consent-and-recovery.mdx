@@ -37,7 +37,7 @@ After uploading, mapping columns, and verifying rows, CleanQuote opens **Review 
 - **Location** — the branch where every new customer will be placed.
 - **SMS consent** — either **Record prior consent for new customers with a usable primary phone number** or **Do not record consent for imported customers**.
 
-If anything looks wrong, select **Change import settings** to return to **Set up your import** (your uploaded file remains selected so you can pick **Continue with this file** after adjusting settings). When everything looks right, select **Start Import** once.
+If anything looks wrong, select **Change import settings** to return to **Set up your import** (your uploaded file and column mappings remain selected so you can pick **Continue with this file** and re-verify after adjusting settings). When everything looks right, select **Start Import** once.
 
 ## Keep the page open and recover an interrupted import
 
@@ -47,9 +47,9 @@ CleanQuote displays a yellow reminder: **Keep this page open while importing. If
 
 If your internet connection drops, your browser tab closes, or some rows fail to confirm:
 
-1. **Wait for automatic retries first:** If the page is still open, CleanQuote automatically retries temporary connection errors up to 3 times per row before marking a row failed.
-2. **Check what already saved:** Once the import finishes—or if you closed the tab mid-run—check **Import History** at the bottom of **Settings → Import Data** and your **Clients** list. Any row that already committed stays saved.
-3. **Re-upload the same CSV file:** Return to **Settings → Import Data**, select the same **Import customers to** location and SMS consent setting, upload the same CSV file, map the same columns, and run verification. Customers already imported (matched by **External ID** or name) are skipped automatically as duplicates, and only the remaining rows import.
+1. **Wait for automatic retries first:** If the page is still open, CleanQuote automatically tries each row up to **3 times** (up to **2 retries** on temporary connection errors) before marking a row failed.
+2. **Check what already saved:** Once the import finishes, check **Import History** at the bottom of **Settings → Import Data**. If you closed the tab before the run finished, check your **Clients** list directly—an interrupted run that never completes does not write an **Import History** entry, though every row that already finished saving stays saved.
+3. **Re-upload the same CSV file:** Return to **Settings → Import Data**, select the same **Importing from:** preset, **Import customers to** location, and SMS consent setting, upload the same CSV file, map the same columns, and run verification. Customers already imported (matched by **External ID** or name) are skipped automatically as duplicates, and only the remaining rows import.
 4. **Check Error Details if rows failed:** On the results screen, review **Error Details** for each failed row number and reason. If an import stopped because account or location access became unavailable, confirm your location access before retrying.
 
 ## Read Import Results and Import History
@@ -61,7 +61,7 @@ When the run finishes, **Import Complete** (or **Import Completed with Errors** 
 - **Imported**, **Skipped**, and **Failed** totals, plus an **Error Details** list for any failed rows.
 - **Import More Data** to reset the wizard for another batch.
 
-Below the wizard, **Import History** lists your **20 most recent imports** with **Date**, **File**, **Type**, **Source**, **Result** (showing counts for `ok`, `skipped`, `failed`, and `consented` when SMS consent was attested), **Status** badge (**Done**, **Partial**, or **Failed**), and **By** (who ran the import).
+Below the wizard, **Import History** lists your **20 most recent imports** with **Date**, **File**, **Type**, **Source**, **Result** (showing the **ok** count, plus **skipped** and **failed** counts when above zero, and **consented** when SMS consent was attested), **Status** badge (**Done**, **Partial**, or **Failed**), and **By** (who ran the import).
 
 ## Related guides
 

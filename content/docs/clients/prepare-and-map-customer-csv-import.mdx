@@ -42,7 +42,7 @@ When you choose the **Jobber** preset, CleanQuote automatically matches these Jo
 | **PFT[Gate Code]** | **Address - Access Code** | Gate or entry code for the primary property |
 | **Tags** | **Tags (comma-separated)** | Split into individual client tags |
 | **Lead Source** | **Lead Source** | Saved on the client profile |
-| **Archived** | **Status (lead/active/inactive/archived)** | `true` imports as `archived`; all other values import as `active` |
+| **Archived** | **Status (lead/active/inactive/archived)** | Lowercase `true` imports as `archived`; all other values import as `active` |
 | **J-ID** | **External ID (for deduplication)** | Prevents re-importing the same Jobber client later |
 
 ## Map columns to CleanQuote fields
@@ -53,7 +53,7 @@ After uploading, CleanQuote opens **Map Columns to CleanQuote Fields**, showing 
 2. Review every row's **Sample Value** to confirm the data lines up with the right CleanQuote field.
 3. For columns you do not want to bring into CleanQuote, choose **— Skip this column —**.
 4. Make sure each CleanQuote field is mapped to at most one CSV column. Mapping the same CleanQuote field twice causes verification to fail.
-5. Make sure the required name fields are mapped: either **First Name** and **Last Name**, or **Full Name (split into first/last)**. Until required fields are mapped, CleanQuote displays a warning listing **Required fields not mapped** and keeps **Verify Data** disabled.
+5. Make sure the required name fields are mapped: either **First Name** and **Last Name**, or **Full Name (split into first/last)** alone (leave both **First Name** and **Last Name** unmapped when using **Full Name**, because mapping only one of them still prompts for the other). Until required fields are mapped, CleanQuote displays a warning listing **Required fields not mapped** and keeps **Verify Data** disabled.
 6. Check the mapped column counter at the bottom left, then select **Verify Data**.
 
 ### Supported CleanQuote customer fields
@@ -67,19 +67,19 @@ After uploading, CleanQuote opens **Map Columns to CleanQuote Fields**, showing 
 | **Address - Street**, **Address - Line 2**, **Address - City**, **Address - State**, **Address - Zip Code**, **Address - Country**, **Address - Access Code** | Builds the client's primary service property. |
 | **Address 2 - Street**, **Address 2 - Line 2**, **Address 2 - City**, **Address 2 - State**, **Address 2 - Zip Code**, **Address 2 - Country** | Builds a second service property on the client's profile. |
 | **Address - Full (will attempt to parse)** | Parses a single-line address formatted as `Street, City, ST ZIP` (or multiple addresses separated by `\|`, each with street, city, state, and ZIP separated by commas). Do not map both multiple full addresses and separate primary address columns at the same time. |
-| **Addresses JSON (complete property list; replaces other address columns)** | Imports a structured list of properties. When a row includes a value here, CleanQuote uses it as the complete property list and ignores separate address columns for that row. |
+| **Addresses JSON (complete property list; replaces other address columns)** | Imports a structured list of up to **50** properties per customer. When a row includes a value here, CleanQuote uses it as the complete property list and ignores separate address columns for that row. (Each address must include a street and text fields of up to 2,000 characters.) |
 | **Tags (comma-separated)** | Splits comma-separated values into individual tags on the client profile. |
 | **Lead Source** | Records where the customer came from. |
 | **Status (lead/active/inactive/archived)** | Accepts `lead`, `active`, `inactive`, or `archived` (any other value defaults to `active`). |
 | **Notes (creates a Customer Note)** | Saves the text as an internal customer note on the client's profile. |
-| **External ID (for deduplication)** | Stores a source-prefixed external ID so duplicate rows in the same file or future re-uploads are skipped automatically. |
+| **External ID (for deduplication)** | Stores an external ID tied to your chosen **Importing from:** preset (**Generic CSV** or **Jobber**), so duplicate rows in the same file or future re-uploads with the same preset are skipped automatically. |
 
 ## Review Data Verification Results
 
 Before saving any records, CleanQuote checks every row against your existing customer list and displays **Data Verification Results** with three summary counts:
 
 - **Ready to import** — valid new customers that will be created.
-- **Duplicates (skipped)** — rows that match an existing customer or an earlier row in the same file by **External ID** or by matching first and last name. Expand or scroll **Skipped Rows (Duplicates)** to inspect each skipped row number and reason.
+- **Duplicates (skipped)** — rows that match an existing customer or an earlier row in the same file by **External ID** or by matching first and last name. Scroll **Skipped Rows (Duplicates)** to inspect each skipped row number and reason.
 - **Errors (will not import)** — rows that failed validation (for example, a missing customer name or an unreadable combined address). Scroll **Failed Rows** to see each row number and error reason.
 
 If a connection issue interrupts verification, CleanQuote shows an alert confirming that no records have been imported and provides **Retry Verification**. You can also select **Back** at the top of **Import Center** to adjust your column mappings or upload a corrected CSV.

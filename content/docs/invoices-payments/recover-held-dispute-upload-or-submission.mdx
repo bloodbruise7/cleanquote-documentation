@@ -7,7 +7,7 @@ description: Resolve held dispute evidence submissions and interrupted supportin
 
 When you upload a supporting document or submit dispute evidence under **Settings → Payments → Disputes**, a network drop or timeout can leave CleanQuote unsure whether Stripe accepted the request.
 
-To protect your case from duplicate submissions or missing attachments, CleanQuote places the interrupted attempt on hold and disables **Submit Evidence** (and editing on the evidence form) until you confirm the outcome. Managing disputes requires an active Stripe connection and owner/admin access; reviewing and recovering held file uploads is restricted to the **business owner** only.
+To protect your case from duplicate submissions or missing attachments, CleanQuote places the interrupted attempt on hold, locks editing on the evidence form, and hides **Upload File** and **Submit Evidence** until you confirm the outcome. Managing disputes requires an active Stripe connection and owner/admin access; reviewing and recovering held file uploads is restricted to the **business owner** only.
 
 ## Resolve "Evidence submission needs review"
 
@@ -42,20 +42,20 @@ Then choose the matching path below.
 ### Path A: Stripe accepted the file
 
 1. Expand **Stripe accepted the file**.
-2. Paste the Stripe file ID (starting with `file_`, up to 133 characters) into **Stripe file reference**.
-3. Choose one of the two recovery actions (both stay disabled until your note is 8+ characters, the confirmation box is checked, and a valid `file_...` ID is entered):
-   - **Verify and recover file** — CleanQuote checks the file bytes stored in Stripe against your original upload before attaching it to the dispute. When verified, CleanQuote confirms **The original file was verified and attached.** (If the case or connected payment account changed, CleanQuote records Stripe acceptance without attaching the file.)
+2. Paste the file reference from your connected Stripe account into **Stripe file reference** (matching the **file_…** placeholder shown in the field, up to 133 characters).
+3. Choose one of the two recovery actions (both stay disabled until your note is 8+ characters, the confirmation box is checked, and a valid **Stripe file reference** is entered):
+   - **Verify and recover file** — CleanQuote verifies the file contents stored in Stripe against your original upload before attaching it to the dispute. When verified, CleanQuote confirms **The original file was verified and attached.** (If the case or connected payment account changed, CleanQuote records Stripe acceptance without attaching the file.)
    - **Record accepted file as unused** — use this if the accepted file has expired or you no longer want to include it. This closes the upload review without adding evidence.
 
 ### Path B: Stripe confirmed no acceptance
 
 1. Wait **at least 5 minutes** after the original upload attempt. An absent or delayed search result in Stripe does **not** establish non-acceptance—if you are unsure, leave the upload on hold.
 2. Expand **Stripe confirmed no acceptance**.
-3. Select **Allow a new upload**. CleanQuote confirms **Non-acceptance was recorded. You can choose the file again.** and re-enables **Upload File**.
+3. Select **Allow a new upload**. CleanQuote confirms **Non-acceptance was recorded. You can choose the file again.** and restores **Upload File**.
 
 ## Handle "Could not check saved uploads"
 
-When the business owner opens a dispute, CleanQuote automatically checks whether any prior document uploads are waiting for review. If that check fails due to a temporary connection issue, CleanQuote keeps **Submit Evidence** disabled and displays **Could not check saved uploads.** with a **Check saved uploads** button.
+When the business owner opens a dispute, CleanQuote automatically checks whether any prior document uploads are waiting for review. If that check fails due to a temporary connection issue, CleanQuote locks the evidence form, hides **Upload File** and **Submit Evidence**, and displays **Could not check saved uploads.** with a **Check saved uploads** button.
 
 Select **Check saved uploads** to re-run the check. Once CleanQuote confirms no held uploads remain, the evidence form and **Submit Evidence** button unlock automatically.
 

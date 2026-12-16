@@ -13,7 +13,7 @@ This prevents accidental double charges if you refresh the page, switch tabs, or
 
 You do not need to look for a manual refresh button—the page checks Stripe automatically and updates itself:
 
-- While a payment has succeeded at Stripe and is awaiting recording in CleanQuote, the page runs **6 quick checks every 2.5 seconds**, then slows to **every 30 seconds**, doubling up to **every 10 minutes**.
+- While a payment has succeeded at Stripe and is awaiting recording in CleanQuote, the page runs up to **6 quick checks** (spaced **2.5 seconds** apart), then slows to **every 30 seconds**, doubling up to **every 10 minutes**.
 - While a payment is still processing at the bank, awaiting 3D Secure or bank verification, or temporarily unable to verify, automatic checks start at **30 seconds** and double up to **every 10 minutes**.
 - While an active check is running on a held payment, the status card shows **Checking payment…**.
 - Automatic checks stop as soon as the payment reaches a final outcome (confirmed, incomplete, or refunded/disputed).
@@ -56,7 +56,7 @@ Some bank accounts require Stripe micro-deposit verification before an ACH payme
 
 Business owners, admins, and office assistants see two payment-safety notices above **Record Payment** on an invoice whenever a payment attempt could not be confirmed:
 
-- **Saved-card or bank charge awaiting confirmation:** The same payment status card appears above **Record Payment** and hides the payment form while CleanQuote confirms the Stripe charge so staff cannot accidentally charge the client twice.
+- **Saved-card or bank charge awaiting confirmation:** The same payment status card appears above **Record Payment** and hides the payment form while CleanQuote confirms the Stripe charge so staff cannot accidentally charge the client twice. If a card charge needs 3D Secure verification, the customer must complete that verification from their hosted invoice link rather than from the staff invoice page.
 - **Unconfirmed offline payment (cash, check, CashApp, Venmo, Zelle, or Other):** If a connection timeout interrupts saving a manual payment, CleanQuote holds the **Record Payment** form and displays a notice showing the pending method and dollar amount (for example, **The saved cash payment of $150.00 still needs confirmation. Retry this same recording before entering another payment.**).
   1. Select **Retry Saved Payment** (shows **Verifying...** while checking).
   2. CleanQuote checks whether the original recording was already saved and completes it without creating a duplicate transaction.
