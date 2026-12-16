@@ -16,7 +16,7 @@ CleanQuote's customer referral program lets you reward existing clients with acc
 3. Set **Qualification window** (**30 days**, **60 days**, or **90 days** from when the referred customer's profile was first created, including as a lead) and **Reward currency**. Ongoing rewards, account credit, and friend discounts require **USD**; non-USD currencies currently support initial gift-card-only offers.
 4. If you offer gift cards, choose how to deliver them under **Gift cards**:
    - **I deliver gift cards myself**: earned gift cards queue in the **Rewards** work list so your team can record each manual delivery.
-   - **Send them to my gift card connection**: pick a **Reward connection** webhook endpoint subscribed to referral reward readiness (configured in **Settings → API & Webhooks**), select which **Referrer contact details** and **Referred customer contact details** to share, and select **Create callback credentials** to copy the one-time **Callback key** and **Signing secret**.
+   - **Send them to my gift card connection**: pick a **Reward connection** webhook endpoint subscribed to referral reward readiness (configured in **Settings → API & Webhooks**), select which **Referrer contact details** and **Referred customer contact details** to share, and select **Create callback credentials** to copy the one-time **Callback key** and **Signing secret**. See [Automate referral gift card fulfillment with outbound webhooks and callback credentials](/docs/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks).
 5. Review **Offer preview** and check **Turn on the referral program**. Changes save automatically. Each referral locks in the offer terms active when it was attached, so updating settings later never alters existing referrals.
 
 ## Automate referral asks and send to a customer list
@@ -41,8 +41,12 @@ On **Marketing → Referrals**, use the **Referrals** and **Rewards** tabs to ru
 - **Review and actions**: expand **Review and actions** on any flagged referral to resolve household-identity checks, verify earlier service history, or attach a referrer to an existing lead before qualifying service within its original window.
 - **Rewards**: view **Earnings and credit balances** for each referrer (**Total earned**, **Ongoing earnings awaiting threshold**, **Awaiting reward delivery**, **Rewards issued**, **Service credit issued**, **Service credit used**, **Service credit available**, and **Unused service credit expired**) alongside **Reward delivery records**. Record manual gift card deliveries for rows marked **Awaiting manual delivery**, or reconcile provider outcomes for rows marked **Provider outcome pending** or **Delivery failed — review needed**.
 
+For step-by-step instructions on replacing sharing links, attaching referrers on client profiles, resolving flagged referrals, recording manual deliveries, and what customers see in the Customer Portal, see [Manage customer referral links, flagged reviews, manual gift card payouts, and the portal experience](/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts).
+
 ## Related guides
 
+- [Manage customer referral links, flagged reviews, manual gift card payouts, and the portal experience](/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts)
+- [Automate referral gift card fulfillment with outbound webhooks and callback credentials](/docs/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks)
 - [Segment customer lists and send email or SMS marketing campaigns](/docs/communication-marketing/build-audience-lists-and-campaigns)
 - [Request post-visit ratings and Google reviews automatically](/docs/communication-marketing/collect-visit-ratings-and-google-reviews)
 - [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history)

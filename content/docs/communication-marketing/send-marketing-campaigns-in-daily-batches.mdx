@@ -1,0 +1,64 @@
+---
+title: Send large marketing campaigns in daily batches and exclude overlapping lists
+description: Spread one-time email or text broadcasts across multiple days with Send in batches, exclude overlapping lists with Don't send to, and track live enrollment progress.
+---
+
+## When to send a campaign in daily batches
+
+When Sudsy Pretend Cleaning Co. sends a seasonal promotion to several thousand past clients, sending every message at once can flood the office phone line with quote calls and strain email deliverability. Checking **Send in batches** on a **One-time** campaign lets you pace delivery at a steady daily volume on the exact days and hours your office is ready to answer replies.
+
+- **Who can use it**: business owners and office staff with the **Marketing** permission in **Settings → Team Members** (staff without all-locations access choose one of their assigned locations in the top bar first).
+- **One-time campaigns only**: **Send in batches** appears under **When to send** only when **Type** is set to **One-time**. Switching a draft to **Automated** removes batch settings.
+
+For general campaign setup, see [Segment customer lists and send email or SMS marketing campaigns](/docs/communication-marketing/build-audience-lists-and-campaigns).
+
+## Exclude overlapping lists with Don't send to
+
+If a customer belongs to more than one target list—or belongs to an active group you want to hold back—use **Don’t send to (optional)** so they are left out automatically:
+
+1. Open **Marketing → Campaigns** and select **New campaign** (or open a draft campaign).
+2. Under **Who gets it**, check 1 to **20** target lists. A customer who appears on multiple selected lists receives the campaign only once.
+3. Expand **Don’t send to (optional)** directly below **Who gets it** and check up to **20** lists to exclude.
+   - Any list already checked under **Who gets it** is disabled under **Don’t send to**—a list cannot be both included and excluded at the same time.
+   - Exclusions always win: customers on any **Don’t send to** list are left out even when they also match a list under **Who gets it**.
+
+## Configure Send in batches on a one-time campaign
+
+1. With **Type** set to **One-time**, choose **Right away** or **Schedule for later** under **When to send**, and add your email or text message step.
+2. Check **Send in batches**. CleanQuote fills in starting defaults: **500** per day, **Mon** through **Fri**, **9am** to **5pm**, starting today (or on your scheduled date if you picked **Schedule for later**).
+3. Adjust your daily pace and schedule:
+   - **Emails a day** (shown when your campaign includes an email): enter a whole number from **1** to **10,000**.
+   - **Texts a day** (shown when your campaign includes a text): enter a whole number from **1** to **10,000**.
+   - **Days it sends**: check at least one day from **Mon** through **Sun**.
+   - **From** and **Until**: choose sending hours (**From** runs **8am** to **8pm**; **Until** runs **9am** to **9pm**), with **Until** later than **From**.
+   - **Start on**: choose the first calendar date sending can begin.
+4. Review the plain-English summary line below **Start on** (for example, *Sends up to 500 emails a day, Monday to Friday, 9am to 5pm*). If a campaign includes both an email and a text, CleanQuote paces by the smaller daily limit so each customer receives both messages.
+5. Optionally expand **More options** to set **Offer ends (optional, [time zone])**—any batched messages that have not gone out by that deadline are not sent.
+
+## How batch pacing interacts with sending hours and quiet hours
+
+- CleanQuote spreads each day's batch evenly across your chosen **From** to **Until** window in your business's time zone.
+- Any customers not reached on a sending day automatically roll over to the next selected sending day.
+- Your business **Marketing sending hours** and 7-day contact limits in **Marketing → Marketing settings**, along with each customer's local quiet hours, unsubscribes, SMS opt-outs, and Do Not Disturb settings, still apply to every message right before it sends.
+
+## Review estimated days, text allowance, and live progress
+
+1. Select **Save draft**, then select **Send** (or **Schedule**).
+2. CleanQuote counts eligible recipients (showing a progress bar with **Stop counting** while counting, or **Stop before sending** during the final check right before sending) and opens the confirmation dialog (**Send this campaign?** or **Schedule this campaign?**):
+   - The summary line shows the total recipients and estimated sending days—for example, *This will send to up to 5,734 customers over 12 days (up to 500 emails a day, Monday to Friday, 9am to 5pm). Are you sure you want to send now?*
+   - If your campaign includes texts and your **Texts a day** limit exceeds your daily marketing text allowance, CleanQuote warns how many marketing texts a day your allowance leaves room for and notes that overflow texts will wait for the next sending day.
+   - A skip summary lists how many customers were skipped and why (including customers **on a “Don’t send to” list**).
+   - Expand **Sending rules** to review your sending window, 7-day per-customer limits, estimated SMS parts per message (including link and `"Reply STOP to opt out."`), today's remaining text allowance, and your email footer.
+   - Campaigns with texts require checking the one-time SMS consent confirmation box before confirming.
+3. Select **Send now** (or **Schedule**).
+
+Once sending starts, open the campaign to watch its live progress bar (**Adding customers: X of Y · Z skipped**), which refreshes automatically every 5 seconds while CleanQuote enrolls recipients in the background. When enrollment finishes, the banner reports how many customers will get the campaign and how many were skipped, with a breakdown by reason. Messages then go out over your scheduled batch days, and you can track delivered messages and outcomes under **Marketing → Results**.
+
+While a batched campaign is running or paused, you can select **Pause** (unsent messages wait until you **Resume**) or **Stop** (cancels all unsent messages while keeping already-sent messages in history).
+
+## Related guides
+
+- [Segment customer lists and send email or SMS marketing campaigns](/docs/communication-marketing/build-audience-lists-and-campaigns)
+- [Build smart marketing audiences with presets, tags, and nested condition groups](/docs/communication-marketing/build-smart-audiences-with-presets-tags-and-rules)
+- [Handle marketing email sending pauses, customer unsubscribes, and monthly email packs](/docs/communication-marketing/manage-marketing-sending-pauses-unsubscribes-and-email-packs)
+- [Understand marketing campaign attribution, booking credit, and revenue outcomes](/docs/communication-marketing/understand-marketing-campaign-attribution-and-outcomes)
