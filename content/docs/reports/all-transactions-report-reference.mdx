@@ -1,0 +1,75 @@
+---
+title: All Transactions report column reference, filters, and reconciliation guide
+description: Reference every column, ledger transaction type, filter dropdown, Group summary view, row link, and location-scope rule in Reports → All Transactions.
+---
+
+## Open All Transactions and choose a date range
+
+Open **Reports → Financial → All Transactions** to audit every customer payment, refund, chargeback, processing fee, recorded expense, paid payroll period, Stripe payout, and CleanQuote subscription charge in a single dated ledger.
+
+Business owners always have access. Office staff can view this report when **Reports access** is enabled under **Settings → Team Members**; cleaning staff do not have access.
+
+1. Open **Reports → All Transactions**.
+2. Choose a **Date preset** (**Last 30 days**, **Last 90 days**, **This month**, **Last month**, or **Next 30 days**) or set a custom **Start date** and **End date**.
+3. If you have multiple branches, select **All Locations** or a single location from **Location**.
+4. Select **Refresh** to reload current figures or **Export CSV** to download every filtered row across all pages.
+
+For an overview of the top summary tiles and Stripe bank-deposit reconciliation, see [Reconcile payments, refunds, and payouts in financial reports](/docs/reports/all-transactions-and-stripe-payouts-reports).
+
+## All 10 ledger table columns
+
+Each row in **All Transactions** includes 10 columns plus a **Details** column with a **View** button. Click any column header to sort ascending or descending:
+
+| Column | What it shows |
+| --- | --- |
+| **Date** | Date and 12-hour timestamp in your business timezone (or calendar date for date-only rows such as recorded expenses). Stripe payments are dated when Stripe recorded them, so a bank (ACH) payment is dated the day it started rather than the day it settled. |
+| **Customer / payee** | The customer's name for customer payments, **Stripe** for Stripe-owned balance movements (payouts, transfers, Stripe fees), the expense category or **Business expense** for recorded expenses, **Payroll** for paid payroll periods, or **CleanQuote** for subscription billing. |
+| **Type** | The transaction category (see the complete list below). |
+| **Description** | Human-readable note describing the payment, fee subject, credit application, expense name, payroll period dates, or subscription event. |
+| **Reference** | The linked invoice number (for example, `Invoice 1042`) or `Quote deposit` for customer payments, Stripe's reference code for unlinked Stripe movements, or `—` when no document reference applies. |
+| **Method** | Payment method label (such as card, bank/ACH, cash, check, or **Manual**). |
+| **Status** | Current outcome—for example, `succeeded`, `processing`, `failed`, `disputed`, `dispute won`, `refund failed`, `recorded`, `paid`, or `refunded`. |
+| **Location** | The assigned business location, or `—` / unallocated for business-wide rows. |
+| **Currency** | Three-letter uppercase currency code (such as `USD`). |
+| **Amount** | Positive for money in or reversals returned to you, negative for refunds, chargebacks, fees, expenses, payroll, payouts, and subscription charges, and `$0.00` for non-cash credit applications. |
+
+## Every transaction type in the unified ledger
+
+**All Transactions** brings together customer activity, Stripe movements, and business-outflow records:
+
+- **Customer payments and inflows:** **Payment**, **Deposit**, and **Prepayment** (both Stripe and manually recorded payments, including **processing** bank payments and **failed** attempts).
+- **Refunds and disputes:** **Refund**, **Refund reversed** (a failed refund returned to your balance), **Failed bank payment** (Stripe's reversal of a failed bank payment, listed without altering **Collected**), **Chargeback** (dispute withdrawal), and **Chargeback reversed** (dispute won).
+- **Non-cash credit applications ($0):** **Prepaid credit applied** and **Referral service credit applied**. These appear at `$0.00` with the applied amount noted in **Description** so you can audit credit usage without double-counting cash collected.
+- **Processing fees:** **Stripe fee** and **CleanQuote payment fee** when Stripe itemizes them (or a combined **Processing fee** row if Stripe did not itemize a movement), plus standalone Stripe fee movements (**Stripe currency conversion fee**, **Stripe tax fee**, **Application fee**, **Application fee refund**).
+- **Recorded expenses:** **Recorded expense** rows from **Expenses** within the date range.
+- **Paid payroll periods:** **Payroll marked paid** rows (dated by when the payroll period was marked paid).
+- **Stripe payouts and balance transfers:** **Payout to bank**, **Payout canceled**, **Payout failed**, **Transfer** / **Transfer canceled** / **Transfer failed** / **Transfer reversed**, **Top-up** / **Top-up reversed**, **Stripe adjustment**, **Payment reversed**, and **Stripe reserve**.
+- **CleanQuote billing:** **CleanQuote subscription** and **CleanQuote subscription refund**.
+
+## Filter, group, and drill into linked records
+
+Use the filter bar directly above the ledger table (all summary tiles and **Export CSV** update to reflect your filtered rows across all pages, shown 50 rows per page with **Previous** and **Next**):
+
+1. Enter text in **Search** (`Search report`) to match across any visible column.
+2. Narrow by column dropdowns: **Type**, **Status**, **Method**, and **Location** (each lists every value present in the loaded report).
+3. Select **Failed payments** to filter immediately to rows with **Status** set to `failed`.
+4. Choose a **Group summary** field (**Customer / payee**, **Type**, or **Location**) to display an aggregated summary table above the ledger showing **Group**, **Rows**, and per-group **Totals** split by currency.
+5. Select **Clear filters** to reset **Search**, all dropdown filters, and **Group summary**.
+6. Select **View** in the **Details** column on any row to expand clickable links straight to the underlying **Customer**, **Invoice**, **Quote**, **Job**, **Expenses**, or **Payroll** page (rows with no linked CleanQuote record display **No linked customer, invoice, quote or job.**).
+
+## Location scope and Report coverage and calculation notes
+
+Expand **Report coverage and calculation notes** near the top of **All Transactions** whenever a total shows as unavailable or differs from your bank statement:
+
+- **Single-location views withhold business-wide totals:** Payroll periods, CleanQuote subscription charges, Stripe payouts, and unallocated expenses or payments belong to the whole business rather than one branch. When you filter to a single location, **Payroll marked paid**, **Payouts to bank**, and **CleanQuote subscription** are withheld as unavailable instead of displaying `$0.00`. Switch **Location** to **All Locations** to inspect every recorded transaction.
+- **Missing Stripe connection:** If Stripe is not connected while the date range contains Stripe payments, **Stripe fees**, **CleanQuote payment fee**, and **Payouts to bank** are shown as unavailable. If payments have cumulative refunds without dated refund records or incomplete dispute records without Stripe's ledger, **Refunds & chargebacks** and **Collected** are withheld as unavailable until Stripe is reconnected.
+- **Unitemized Stripe fees:** If Stripe did not itemize a fee movement, **Stripe fees** and **CleanQuote payment fee** summary totals are withheld as unavailable while each fee row still shows its total.
+- **Unrated payroll members:** If a paid payroll period included team members with paid hours and no hourly rate set, their pay was frozen at `$0`, and CleanQuote warns that **Payroll marked paid** is understated.
+- **Category totals vs. bank balance:** Recorded expenses and payroll are tracked separately from Stripe processor movements and may overlap with the same underlying cost. The tiles are category totals, not a bank balance or consolidated cash-flow statement.
+
+## Related guides
+
+- [Reconcile payments, refunds, and payouts in financial reports](/docs/reports/all-transactions-and-stripe-payouts-reports)
+- [Monitor Stripe payouts and request instant payouts](/docs/invoices-payments/track-stripe-payouts-and-instant-payouts)
+- [Export invoices, customers, payments, and expenses for QuickBooks](/docs/invoices-payments/export-data-for-quickbooks)
+- [Export your data from CleanQuote: every CSV, PDF, and download option](/docs/account-and-help/export-your-data-from-cleanquote)

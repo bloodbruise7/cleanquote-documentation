@@ -1,0 +1,100 @@
+---
+title: Business Insights metric definitions, comparisons, and View Records drill-down
+description: Understand Business insights date logic, every Money and Customers and work metric formula, Comparisons and definition, View records drill-down, Needs attention rules, and location comparisons.
+---
+
+## Set Reporting date, Period, and Comparison
+
+Open **Reports → Growth → Business insights** for a single-page review of revenue, collections, upcoming booked work, customer growth, and items that need follow-up.
+
+Business owners always have access. Staff members need **Financial reports** turned on under **Settings → Team Members → Marketing & growth access** to open **Business insights**, and also need **Marketing** turned on to use **Export CSV** inside **View records**. Owner-only cards (**Profit**, **Team booked hours**), cancelled/skipped alerts in **Needs attention**, and **Open report** / **Review** links appear only for business owners.
+
+1. Choose **Location** (**All locations** or a single branch).
+2. Choose **Reporting date**, **Period** (**Month** or **Year**), and **Comparison**:
+   - **Matching elapsed days:** Compares the elapsed days of your selected period through yesterday against the same number of elapsed days in the previous period and the same period last year.
+   - **Full calendar period:** Compares against the full previous calendar month or year and the full calendar period last year.
+3. On mobile, select **Filters and comparisons** at the top to expand or collapse these controls.
+4. Check the navy date-range summary panel below the filters to confirm the exact dates used for the selected period, **Previous**, **Same period last year**, and your business timezone.
+
+**Why dates run through yesterday:** Business insights counts only complete days through yesterday in your business calendar so partial-day numbers never distort comparisons. On the 1st day of a month (for **Month**) or January 1 (for **Year**), CleanQuote automatically opens on the period that just ended.
+
+Select **Refresh report** in the top right at any time to re-fetch live figures.
+
+## Money metric formulas and scope
+
+Each card under **Money** shows the current figure, a **Previous period** percentage comparison (except snapshot cards), and a **View records** button (or **Open report** link for business owners):
+
+- **Revenue:** Price of completed visits whose service (scheduled) date falls in the period, before sales tax and excluding tips. Cancelled, skipped, and archived visits are excluded; a completed visit with no scheduled date uses its completion day. Visits without a price are excluded and flagged as missing. Below the headline figure, **Invoiced total (incl. tax)** shows the total of invoices issued in the period (sent, viewed, partly paid, overdue, or paid, including tax; excluding drafts, void, cancelled, and archived invoices).
+- **Collected:** Customer payments that settled in the period, net of refunds and failed bank payments. Disputed payments stay in the month they settled; chargebacks subtract when Stripe takes the money and add back if a dispute is won. Bank (ACH) payments count when they settle—not while pending—and account or referral credits are excluded. Below the headline figure, **Processing (not yet collected)** shows bank payments still in flight.
+- **Booked:** Current snapshot of scheduled or in-progress visits dated today through the next 29 days (30 days total), excluding completed, cancelled, or archived visits, visits on paused, closed, or archived jobs, and recurring visits not yet generated. Visits without a start time count at full price; unpriced visits are flagged as missing. Because **Booked** is a forward-looking snapshot, it does not show historical period comparisons.
+- **Profit** *(owners only)*: Contribution on visits with complete costs for the selected period, pulled directly from **Job Profitability**.
+- **Expenses:** Business expenses recorded with an expense date in the selected period.
+- **Money owed:** Current snapshot across all dates showing total unpaid balance on open invoices, alongside **Open invoices with a balance** and **Overdue** totals.
+
+## Customers and work metric formulas and scope
+
+- **Completed visits:** Completed visits with a service (scheduled) date in the period—the exact same visits counted by **Revenue** (excluding reopened, cancelled, skipped, and archived visits).
+- **Average visit value:** **Revenue** divided by completed visits that have a price (before sales tax and tips; unpriced visits are excluded from both numerator and denominator and noted as missing).
+- **Customer conversion (incl. phone bookings):** Distinct customers with a quote first sent in the period (archived quotes included) or a direct phone booking without a quote who approved, booked, or verbally approved, divided by all distinct customers with a quote first sent or direct booking in the period. Resending an older quote never moves it into a later period; outcomes reflect status as of today.
+- **New customers:** Customers whose first completed (unarchived) visit at the selected location fell in the period by service date.
+- **New leads:** Customer profiles created in the period that have never booked a job as of today. Once a profile books and completes its first visit, it moves to **New customers**.
+- **Recurring-customer retention:** Customers with an active recurring job at the start of the period who still have one at the end, divided by those active at the start. Jobs past their recurring end date, paused, or cancelled no longer count unless restarted by the end of the period.
+- **Active recurring customers:** Current count of customers who have at least one active recurring job today.
+- **Monthly recurring value:** Projected monthly value across active recurring jobs today (based on regular per-visit pricing and schedule frequency). Jobs missing a readable schedule or per-visit price are noted beneath the figure.
+- **Team booked hours** *(owners only)*: Booked labor hours across today through the next 13 days (14 days total), pulled from **Team Capacity & Utilization**.
+
+When a metric is missing data on some rows, CleanQuote marks it **Partial** and states how many records are missing a value or date. For periods before tracking began, metrics show **Not tracked**.
+
+## Inspect Comparisons and definition on any card
+
+Select **Comparisons and definition** on any metric card to expand:
+
+- **Same period last year:** Percentage change compared with the matching period a year earlier (for non-snapshot metrics).
+- **Year to date:** Cumulative figure from January 1 through the selected cutoff date.
+- **Calculation definition:** Plain-language rules for exactly what the card includes and excludes.
+
+## Drill into rows with View records
+
+Select **View records** on any period metric card to open the **Contributing records** table directly on the page:
+
+1. Use **Record period** to switch between **Selected period**, **Previous period**, **Same period last year**, and **Year to date** (**Booked** offers **Selected period** only).
+2. Read the table columns:
+   - **Date:** The record's date in your business calendar (or **No date**).
+   - **Record:** Plain-language record reference (such as an invoice label, visit, or **Direct booking**).
+   - **Customer:** The customer's name.
+   - **Location:** Shown when **All locations** is selected (hidden when already filtered to one location).
+   - **Value** (or **Converted** for **Customer conversion (incl. phone bookings)**, or **Kept** for **Recurring-customer retention**, displaying **Yes** or **No**).
+   - **Note:** Extra context such as bank settlement timing, chargeback outcomes, or direct bookings.
+3. Move through results at 50 records per page with **Previous page** and **Next page**, or select **Refresh records** to reload.
+4. Select **Export CSV** to download all matching rows for that metric and **Record period** (`business-insights-<metric>-<YYYY-MM-DD>.csv`, up to 50,000 records). Staff members require both **Financial reports** and **Marketing** permissions to export; without export permission, **Export CSV** is disabled with an explanation.
+5. Select **Back to summary** when finished.
+
+## Needs attention, 12-month trend, and Compare locations
+
+### Needs attention
+
+The **Needs attention** card appears only when at least one item has a count above zero (business owners see a **Review** link beside each item to jump to the underlying report):
+
+- Overdue invoices (count and dollar total).
+- Completed visits that have not been invoiced (count and dollar total).
+- Payments that failed in the selected period (count and dollar total).
+- Bank (ACH) payments still processing and not yet collected (count and dollar total).
+- Customers with an active job whose default card is expired or expiring within **60 days** (noting how many are already expired).
+- Visits cancelled or skipped in the selected period, along with lost dollar value *(owners only)*.
+- Quotes that have had no reply for **7 days or more** (count and dollar total).
+
+### 12-month trend
+
+Displays a monthly bar chart of USD **Revenue** (complete days only) followed by a 12-month table comparing **Month**, **Revenue**, and **Collected**.
+
+### Compare locations
+
+When your business has more than one location (or unallocated records alongside a location), **Compare locations** compares every branch side by side for the exact same selected period across **Location**, **Revenue**, **Revenue per customer**, **Collected**, **Booked (next 30 days)**, **Completed visits**, and **New leads**. Because a single customer can have properties or visits at more than one location, individual location customer counts can add up to more than the business-wide total.
+
+## Related guides
+
+- [Use Business Insights and filter reports by location](/docs/reports/business-insights-and-reports-hub)
+- [All Transactions report column reference, filters, and reconciliation guide](/docs/reports/all-transactions-report-reference)
+- [Track one-time cleaning volume and repeat conversion in the One-Off Jobs report](/docs/reports/one-off-jobs-report)
+- [Track recurring revenue (MRR/ARR) and customer retention](/docs/reports/recurring-jobs-mrr-and-retention-reports)
+- [Understand team roles and feature permissions](/docs/team-and-payroll/team-roles-and-permissions)

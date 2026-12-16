@@ -1,0 +1,54 @@
+---
+title: Understand CleanQuote app updates, planned maintenance, and workspace errors
+description: Know what to expect during CleanQuote planned maintenance countdowns, app update refresh banners (including active-call deferral), and page error recovery screens.
+---
+
+## Planned maintenance countdowns and pause screens
+
+Occasionally CleanQuote pauses briefly for platform updates so your data stays consistent while changes are applied.
+
+### Before maintenance starts (warning countdown)
+
+When planned maintenance is scheduled to begin, an amber warning bar appears across the top of the page and your browser tab title updates to **(Pausing in MM:SS)** so you can spot it even from another tab:
+
+- **Staff inside CleanQuote:** Sees **CleanQuote will pause for updates in MM:SS. Please save your work.**
+- **Customers on hosted links** (quotes, invoices, Customer Portal, rating, or review pages): Sees **Heads-up: this page will be unavailable for a few minutes starting at [time] while we make an update.**
+- **Embedded website quote widget visitors:** Sees **Online quotes will pause for a quick update at [time].** once they interact with the widget.
+
+Finish and save any open quote, invoice, or form edits before the countdown reaches zero.
+
+### During active maintenance
+
+Once maintenance begins, the browser tab title switches to **(Paused)** and each audience sees a pause screen while updates run:
+
+- **Staff:** Sees **We're in maintenance mode** confirming that **Anything you saved before the pause is safe.**, with **Check again** and **Sign out** buttons. CleanQuote also rechecks status automatically every 15 seconds and reopens the workspace as soon as maintenance finishes.
+- **Customers on hosted links:** Sees **We'll be right back** confirming that **If you just made a payment or a booking, it's safe.**, with a **Try again** button.
+- **Embedded website quote widget:** Shows **Online quotes are paused for a quick update. Please check back in a few minutes.** CleanQuote checks maintenance status on the embedded widget only once a visitor clicks or types inside it, so normal website browsing is unaffected.
+
+### Pages that remain accessible during maintenance
+
+Sign-in and password recovery pages (**Log in**, **Forgot password**, **Set a new password**, and sign-in confirmation links) stay usable during maintenance, and tracked marketing campaign links (`/c/...`) continue to redirect normally.
+
+## App update notices and active browser calls
+
+When a new version of CleanQuote is released while you already have the app open, CleanQuote shows a notification reading **CleanQuote has been updated** (**Save your work, then Refresh now.**) with **Refresh now** and **Later** buttons.
+
+- **Save first:** Finish any unsaved edits, then select **Refresh now** to load the latest version. Select **Later** to dismiss the notice for the current release.
+- **Hidden while a dialog is open:** The update notice automatically stays out of the way whenever a dialog or pop-up window is open on screen, and reappears once you close it.
+- **Deferred during live browser calls:** If you are on an active call (or connecting a call) in the Communications Hub, CleanQuote will not drop your call to reload. The notice reads **Update ready. Finish your call, then refresh.**—and if you select **Refresh now** during a call, the heading changes to **Update deferred until your call ends** until the call finishes.
+- **Website quote widget:** The update banner never appears inside your embedded website quote widget.
+
+## Recover from workspace and page errors
+
+If a screen runs into an unexpected error or temporary connection problem, CleanQuote isolates the issue so you can recover cleanly without losing your place:
+
+- **Single-page error ("This page hit an error"):** If one page fails to render, CleanQuote keeps the sidebar and navigation working. Select **Try Again** to retry the page, select **Refresh Page** to reload CleanQuote, or pick another page from the navigation menu.
+- **Full-app error ("Something went wrong"):** If the overall app shell cannot load (for example, after an interrupted network connection or a fresh release), select **Try Again** or **Refresh Page** to reload.
+- **Temporary workspace or rate-limit screen ("Your workspace is temporarily unavailable"):** If CleanQuote cannot reach your workspace briefly—or received too many rapid requests from your browser—your sign-in stays active. Wait for the automatic retry countdown if one is shown (**Retrying automatically in …**), or select **Try Again** once available.
+
+## Related guides
+
+- [Sign up for a 14-day free trial and log in to CleanQuote](/docs/account-and-help/sign-up-and-log-in-to-cleanquote)
+- [Troubleshoot a paused account, past-due billing, or unfinished checkout](/docs/account-and-help/account-paused-past-due-and-checkout-recovery)
+- [Fix blocked timers, missing data, and workspace loading issues](/docs/account-and-help/troubleshoot-timers-and-data-quality)
+- [Fix sign-in issues, password resets, and team invite links](/docs/account-and-help/troubleshoot-login-and-password-reset)

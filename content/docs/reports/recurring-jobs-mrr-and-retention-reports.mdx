@@ -40,15 +40,32 @@ Use **Reports → Recurring Customer Retention** to measure how many recurring c
    - **Lost**: no active or paused recurring job remains (ended, cancelled, archived, deleted, changed to one-off, or past its recurring end date).
    - **Value changed**: an active recurring customer's monthly recurring value changed while they remained active (for example, adding or ending an additional recurring job).
    - **No next visit**: an active recurring job today with no upcoming scheduled visit, shown regardless of the selected date range.
-4. Select the **No next visit** quick filter button above the table to isolate every recurring job that needs visits generated or rescheduled, then select **View** on a row to open the **Customer** or **Job**.
+4. Narrow the table using **Search**, the **Type** (filters **Change / attention**) and **Location** column dropdowns, or **Group summary** (**Customer**, **Change / attention**, or **Location**) to see per-group row counts and totals above the table. Select the **No next visit** quick filter button above the table to isolate every recurring job that needs visits generated or rescheduled, **Clear filters** to reset, or **View** on a row to open the linked **Customer** or **Job**.
 
-**Retention %** equals recurring customers active at the start of the period who are still active at the end, divided by those active at the start. Table filters change the value totals but do not change **Retention %**. If your date range starts before lifecycle history tracking began (or after today), starting/ending counts, **Retention %**, and the period value totals are shown as unavailable; expand **Report coverage and calculation notes** for the exact history start date.
+### Recurring Customer Retention table columns
+
+| Column | What it shows |
+| --- | --- |
+| **Changed at** | Timestamp when the lifecycle change was recorded in your business timezone (blank on **No next visit** attention rows). |
+| **Customer** | The customer's name (if customers were merged, jobs count under the surviving customer). |
+| **Change / attention** | **Added**, **Reactivated**, **Paused**, **Lost**, **Value changed**, or **No next visit**. |
+| **Location** | The job's business location. In a single-location view, moving a job to another location appears as **Lost** in the original location. |
+| **Monthly value change** | Positive or negative change in monthly recurring value caused by that event (a paused customer whose job is later closed is listed as **Lost** with no further change in value or counts because the value left when they paused). |
+| **Current monthly value** | The customer's monthly recurring value after the change (or the active job's monthly value on **No next visit** rows), calculated from per-visit price times average visits per month. |
+| **Last completed visit** | The date of the customer's latest completed visit (by service date). |
+| **Days paused** | Elapsed days from when the customer paused until they reactivated, were lost, or today. |
+
+**Retention %** equals recurring customers active at the start of the period who are still active at the end, divided by those active at the start. Table filters change the value totals (**Added monthly value**, **Lost monthly value**, and **Net change in monthly recurring value**) but do not change **Retention %**.
+
+**Dates before lifecycle history tracking began:** If your **Start date** is on or before the date lifecycle history tracking started for your account—or after today—**Starting recurring customers**, **Ending recurring customers**, **Retention %**, and the period value totals are withheld as unavailable, while the table still shows **Active recurring customers today**, **No next visit** rows, and changes from the recorded portion of the range. Expand **Report coverage and calculation notes** at the top of the report to see the exact date lifecycle history starts.
 
 ## Compare recurring work against One-Off Jobs
 
-Open **Reports → One-Off Jobs** (titled **One-Off Jobs Report**) to evaluate one-time cleaning volume alongside your recurring book. Pick a date range to see summary tiles for **Revenue**, **Booked**, **Cancelled**, **One-off jobs**, **Average price**, and **Went on to recurring** (how many one-off customers later started recurring cleaning), plus **By service type** and **By month** breakdowns and an exportable job table.
+Open **Reports → One-Off Jobs** (titled **One-Off Jobs Report**) to evaluate one-time cleaning volume alongside your recurring book. Pick a **Location** and **Date Range** to see summary KPI cards for **Revenue**, **Booked**, **Cancelled**, **One-off jobs**, **Average price**, and **Went on to recurring** (customers who started recurring cleaning within 90 days), plus **By service type** and **By month** breakdowns and an exportable job table. Keep in mind that **Search customers...** and **Status** filters narrow only the job table below and never change the summary KPI figures or breakdown tables. See [Track one-time cleaning volume and repeat conversion in the One-Off Jobs report](/docs/reports/one-off-jobs-report) for full metric formulas, filter options, and table column definitions.
 
 ## Related guides
+
+- [Track one-time cleaning volume and repeat conversion in the One-Off Jobs report](/docs/reports/one-off-jobs-report)
 
 - [Create one-off and recurring cleaning jobs](/docs/scheduling/create-one-off-and-recurring-jobs)
 - [Pause, resume, or complete an active job](/docs/scheduling/pause-resume-or-close-jobs)

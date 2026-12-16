@@ -1,12 +1,16 @@
 {
   "title": "Account, security and troubleshooting",
   "pages": [
+    "sign-up-and-log-in-to-cleanquote",
     "manage-profile-password-and-google-signin",
     "troubleshoot-login-and-password-reset",
     "manage-cleanquote-subscription-and-seats",
+    "account-paused-past-due-and-checkout-recovery",
     "troubleshoot-email-and-sms-delivery",
     "audit-changes-with-activity-log",
     "troubleshoot-timers-and-data-quality",
+    "export-your-data-from-cleanquote",
+    "understand-app-updates-maintenance-and-errors",
     "refer-other-cleaning-businesses",
     "cancel-subscription-or-delete-business"
   ]

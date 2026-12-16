@@ -1,0 +1,82 @@
+---
+title: Troubleshoot a paused account, past-due billing, or unfinished checkout
+description: Understand past-due limits vs. a paused trial account, trial countdown alerts, the 2-day upgrade rule, unfinished checkout recovery, and what staff and customers see.
+---
+
+## Past-due payment vs. a paused account
+
+CleanQuote treats a failed subscription payment differently from an unpaid free trial that has ended. Knowing which state your account is in tells you what is affected and which button to use.
+
+### When a subscription payment is past due
+
+When a renewal charge fails, your status changes to **PAST_DUE**:
+
+- **Your team can keep working.** Owners, office staff, and cleaners keep access to CleanQuote to view schedules, run jobs, and manage records.
+- **Customer-facing automation pauses.** Automated customer messages and reminders, your website quote widget, your AI booking link, and voicemail pause until the payment goes through.
+- **What owners see:** An amber status band at the top of CleanQuote reads **Your CleanQuote payment didn't go through.** (with **Some features are paused until it's paid.**) and a **Fix payment** button. Office staff and cleaners do not see billing banners or billing pages.
+
+### When an unpaid free trial ends (account paused)
+
+If a 14-day free trial reaches its end date without a paid plan:
+
+- **Business owners** are routed automatically to **Choose Your Plan** with an amber notice (**Your free trial has ended.**) explaining that staff access, customer links, and automated customer messages are paused until a plan is chosen.
+- **Office staff and cleaners** see **This CleanQuote account is paused** stating that access is temporarily paused and **All schedules, clients, quotes, and records are safely kept.** They can select **Check again** to refresh immediately or **Sign out**. The screen also rechecks automatically every minute and whenever they return to the browser tab, reopening the workspace on its own as soon as the owner subscribes.
+- **Customers** opening hosted quote links, invoice links, the Customer Portal, rating links, or your embedded website quote widget see a neutral card with your business logo (or name) reading **This business isn't taking online requests right now.** along with clickable buttons for your business phone number and email address. It never mentions trials, billing, or CleanQuote plans.
+
+If an active paid subscription is cancelled (**CANCELLED** or **CANCEL_END_OF_TERM**), owners are also routed to **Choose Your Plan** with **Your subscription has ended.** All schedules, quotes, customers, and invoices remain saved and reopen as soon as you choose a plan.
+
+## Understand the trial countdown banner
+
+Only business owners see the trial countdown band at the top of CleanQuote during an active free trial:
+
+- **More than 3 days left:** An amber band shows **Trial ends [date]. Staff access and customer links pause then.** with a **See plans** button.
+- **Final 3 days:** The band turns red and the button changes to **Choose a plan**.
+- **Final 24 hours:** The band switches from a date to hours remaining (for example, **5 hours left.** or **Under 1 hour left.**) and shows the exact pause time in your business's time zone (11:59 PM on your final trial day).
+
+Once the trial end time passes without a paid subscription, CleanQuote redirects owners automatically to **Choose Your Plan**.
+
+## How billing timing works when you upgrade during a trial
+
+When you open **Choose Your Plan** during an active free trial, CleanQuote checks the exact time remaining on your trial and displays a notice above the plan cards explaining when billing starts:
+
+- **2 or more days left (more than 49 hours remaining), plan only:** You keep your remaining free days, and billing does not start until your trial end date and time.
+- **Less than 2 days left (final 49 hours):** Choosing a plan starts billing today so there is no service interruption when your trial ends.
+- **Adding Communications Hub during your trial:** Selecting **Communications Hub** (+$49/mo) starts billing for both your CleanQuote plan and Communications Hub today instead of waiting until your trial ends. Uncheck **Communications Hub** if you want a plan-only checkout that keeps your remaining free days.
+- **Communications Hub already set up:** If your business already set up the Communications Hub, CleanQuote displays a **Communications Hub already set up** card instead of the add-on checkbox. Completing checkout adds your CleanQuote plan without creating a second Communications Hub subscription, and your existing Communications billing stays unchanged.
+
+## Fix a past-due payment without creating a duplicate subscription
+
+If your account is **PAST_DUE**, do not start a brand-new plan checkout. Update your existing billing in Stripe instead:
+
+1. Select **Fix payment** in the top amber banner—or open **Settings → Subscription & Billing** and select **Update billing on Stripe** in the **Subscription Status** card.
+2. If you landed on **Choose Your Plan**, look for the amber notice reading **Your CleanQuote payment is past due. Your plan is still on your account—use Manage billing below to update your payment method instead of starting a new subscription.** and select **Manage billing** below the plan cards.
+3. Update your payment method and settle the open invoice in the Stripe Billing Portal.
+
+As soon as your payment clears, CleanQuote restores paused automated messages, your website quote widget, your AI booking link, and voicemail automatically.
+
+## Clear an unfinished or expired Stripe checkout
+
+If you started Stripe Checkout and closed the tab or ran into a conflict before completing payment:
+
+- **Cancel unfinished checkout:** When an open checkout attempt is still pending, a **Cancel unfinished checkout** button appears below the plan cards on **Choose Your Plan**. Select **Cancel unfinished checkout** and wait for **No unfinished checkout remains. You can choose a plan.**, then select **Start Quoting With Authority** on the plan you want.
+- **Previous checkout expired:** If you click a plan and see **The previous checkout expired. Choose your plan again to start a new checkout.**, CleanQuote has already cleared the expired session—select your plan again to open a fresh Stripe Checkout page.
+
+## Why Back to dashboard may be hidden and how Home reopens
+
+On **Choose Your Plan**, the **Back to dashboard** button in the top header appears only while your free trial is still active. Once a free trial ends or a subscription is cancelled, **Back to dashboard** is hidden and CleanQuote keeps owners on **Choose Your Plan** until an active plan is in place.
+
+If you complete payment in the Stripe Billing Portal or another browser tab while **Choose Your Plan** is still open, returning to that tab automatically rechecks your subscription status and opens **Home** as soon as your account becomes **ACTIVE** (or **FREE**).
+
+## Complimentary (FREE) plans and paid add-ons
+
+Businesses on a complimentary CleanQuote plan show a **FREE** badge in **Settings → Subscription & Billing**:
+
+- **No paid add-ons:** **Subscription Status** reads **Your CleanQuote plan is complimentary. No billing setup is required.** with no Stripe portal button.
+- **With paid add-ons on Stripe:** If your business has a Stripe billing profile for paid add-ons (such as Communications Hub or Marketing), **Subscription Status** shows a **Manage billing on Stripe** button so you can update your payment method and manage add-on billing.
+
+## Related guides
+
+- [Manage your CleanQuote plan, extra seats, and add-on billing](/docs/account-and-help/manage-cleanquote-subscription-and-seats)
+- [Cancel your CleanQuote subscription or delete a business](/docs/account-and-help/cancel-subscription-or-delete-business)
+- [Sign up for a 14-day free trial and log in to CleanQuote](/docs/account-and-help/sign-up-and-log-in-to-cleanquote)
+- [Understand CleanQuote app updates, planned maintenance, and workspace errors](/docs/account-and-help/understand-app-updates-maintenance-and-errors)
