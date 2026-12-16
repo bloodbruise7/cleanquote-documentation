@@ -2,6 +2,561 @@
   "version": 1,
   "images": [
     {
+      "src": "/docs-images/clients/add-and-manage-clients/client-archive-and-danger-zone.webp",
+      "guide": "content/docs/clients/add-and-manage-clients.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 268,
+      "bytes": 24902,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/add-and-manage-clients/client-profile-summary-tiles.webp",
+      "guide": "content/docs/clients/add-and-manage-clients.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 164,
+      "bytes": 12744,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/add-and-manage-clients/clients-list-search-filter.webp",
+      "guide": "content/docs/clients/add-and-manage-clients.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 741,
+      "bytes": 45834,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/add-and-manage-clients/create-new-client-dialog.webp",
+      "guide": "content/docs/clients/add-and-manage-clients.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 1612,
+      "bytes": 30972,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/client-communication-preferences-and-dnd/communication-preferences-card.webp",
+      "guide": "content/docs/clients/client-communication-preferences-and-dnd.mdx",
+      "kind": "crop",
+      "width": 752,
+      "height": 858,
+      "bytes": 42508,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/client-communication-preferences-and-dnd/latest-communication-card.webp",
+      "guide": "content/docs/clients/client-communication-preferences-and-dnd.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 910,
+      "bytes": 56480,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/client-communication-preferences-and-dnd/messages-dnd-confirm-dialog.webp",
+      "guide": "content/docs/clients/client-communication-preferences-and-dnd.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 454,
+      "bytes": 32844,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/client-contacts-tags-and-notes/client-notes-panel.webp",
+      "guide": "content/docs/clients/client-contacts-tags-and-notes.mdx",
+      "kind": "crop",
+      "width": 1416,
+      "height": 612,
+      "bytes": 21732,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/client-contacts-tags-and-notes/contact-and-additional-contacts.webp",
+      "guide": "content/docs/clients/client-contacts-tags-and-notes.mdx",
+      "kind": "crop",
+      "width": 800,
+      "height": 944,
+      "bytes": 31726,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/client-contacts-tags-and-notes/customer-tags-card.webp",
+      "guide": "content/docs/clients/client-contacts-tags-and-notes.mdx",
+      "kind": "crop",
+      "width": 800,
+      "height": 360,
+      "bytes": 9420,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/client-contacts-tags-and-notes/send-to-multiple-recipients.webp",
+      "guide": "content/docs/clients/client-contacts-tags-and-notes.mdx",
+      "kind": "crop",
+      "width": 1408,
+      "height": 1562,
+      "bytes": 67964,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/client-overview-lifecycle-and-phone-shortcuts/client-overview-inline-actions.webp",
+      "guide": "content/docs/clients/client-overview-lifecycle-and-phone-shortcuts.mdx",
+      "kind": "crop",
+      "width": 1520,
+      "height": 768,
+      "bytes": 37028,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/client-overview-lifecycle-and-phone-shortcuts/client-tasks-card.webp",
+      "guide": "content/docs/clients/client-overview-lifecycle-and-phone-shortcuts.mdx",
+      "kind": "crop",
+      "width": 1390,
+      "height": 306,
+      "bytes": 12142,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/client-overview-lifecycle-and-phone-shortcuts/record-lifecycle-strip.webp",
+      "guide": "content/docs/clients/client-overview-lifecycle-and-phone-shortcuts.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 103,
+      "bytes": 4516,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/client-portal-setup-and-experience/business-profile-portal-link.webp",
+      "guide": "content/docs/clients/client-portal-setup-and-experience.mdx",
+      "kind": "crop",
+      "width": 702,
+      "height": 316,
+      "bytes": 16220,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/client-portal-setup-and-experience/portal-quotes-tab-mobile.webp",
+      "guide": "content/docs/clients/client-portal-setup-and-experience.mdx",
+      "kind": "crop",
+      "width": 732,
+      "height": 524,
+      "bytes": 20910,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/client-portal-setup-and-experience/portal-tabs-overview-mobile.webp",
+      "guide": "content/docs/clients/client-portal-setup-and-experience.mdx",
+      "kind": "crop",
+      "width": 756,
+      "height": 920,
+      "bytes": 35542,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/customer-import-sms-consent-and-recovery/import-history-table.webp",
+      "guide": "content/docs/clients/customer-import-sms-consent-and-recovery.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 342,
+      "bytes": 19598,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/customer-import-sms-consent-and-recovery/review-your-import-summary.webp",
+      "guide": "content/docs/clients/customer-import-sms-consent-and-recovery.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 715,
+      "bytes": 43042,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/customer-import-sms-consent-and-recovery/setup-location-and-sms-consent.webp",
+      "guide": "content/docs/clients/customer-import-sms-consent-and-recovery.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 531,
+      "bytes": 43578,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/customer-portal-account-profile-and-cards/portal-invoices-and-saved-methods.webp",
+      "guide": "content/docs/clients/customer-portal-account-profile-and-cards.mdx",
+      "kind": "crop",
+      "width": 1312,
+      "height": 890,
+      "bytes": 42714,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/customer-portal-account-profile-and-cards/portal-magic-link-login.webp",
+      "guide": "content/docs/clients/customer-portal-account-profile-and-cards.mdx",
+      "kind": "crop",
+      "width": 920,
+      "height": 948,
+      "bytes": 38200,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/customer-portal-account-profile-and-cards/portal-properties-and-profile-edit.webp",
+      "guide": "content/docs/clients/customer-portal-account-profile-and-cards.mdx",
+      "kind": "crop",
+      "width": 1260,
+      "height": 1800,
+      "bytes": 78576,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/customer-portal-reschedule-cancel/portal-cancel-visit-dialog.webp",
+      "guide": "content/docs/clients/customer-portal-reschedule-cancel.mdx",
+      "kind": "crop",
+      "width": 720,
+      "height": 668,
+      "bytes": 28812,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/customer-portal-reschedule-cancel/portal-request-change-dialog.webp",
+      "guide": "content/docs/clients/customer-portal-reschedule-cancel.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 906,
+      "bytes": 33432,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/customer-portal-reschedule-cancel/portal-reschedule-pick-days.webp",
+      "guide": "content/docs/clients/customer-portal-reschedule-cancel.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 1688,
+      "bytes": 49330,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/customer-portal-reschedule-cancel/portal-schedule-visit-actions.webp",
+      "guide": "content/docs/clients/customer-portal-reschedule-cancel.mdx",
+      "kind": "crop",
+      "width": 764,
+      "height": 650,
+      "bytes": 23832,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/manage-multiple-client-properties/client-properties-card.webp",
+      "guide": "content/docs/clients/manage-multiple-client-properties.mdx",
+      "kind": "crop",
+      "width": 800,
+      "height": 568,
+      "bytes": 23516,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/merge-duplicate-clients/find-duplicates-scan-results.webp",
+      "guide": "content/docs/clients/merge-duplicate-clients.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 766,
+      "bytes": 47164,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/merge-duplicate-clients/review-client-merge-dialog.webp",
+      "guide": "content/docs/clients/merge-duplicate-clients.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1612,
+      "bytes": 111028,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/prepare-and-map-customer-csv-import/data-verification-results.webp",
+      "guide": "content/docs/clients/prepare-and-map-customer-csv-import.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 763,
+      "bytes": 36116,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/prepare-and-map-customer-csv-import/import-preset-and-upload.webp",
+      "guide": "content/docs/clients/prepare-and-map-customer-csv-import.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1128,
+      "bytes": 73168,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/prepare-and-map-customer-csv-import/map-columns-table.webp",
+      "guide": "content/docs/clients/prepare-and-map-customer-csv-import.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1080,
+      "bytes": 48026,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/set-client-scheduling-preferences/scheduling-preferences-cleaners-days.webp",
+      "guide": "content/docs/clients/set-client-scheduling-preferences.mdx",
+      "kind": "crop",
+      "width": 840,
+      "height": 522,
+      "bytes": 28198,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/set-client-scheduling-preferences/scheduling-preferences-windows-priorities.webp",
+      "guide": "content/docs/clients/set-client-scheduling-preferences.mdx",
+      "kind": "crop",
+      "width": 840,
+      "height": 734,
+      "bytes": 24550,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/track-leads-in-sales-pipeline/pipeline-opportunity-detail-modal.webp",
+      "guide": "content/docs/clients/track-leads-in-sales-pipeline.mdx",
+      "kind": "crop",
+      "width": 1088,
+      "height": 1550,
+      "bytes": 53172,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/track-leads-in-sales-pipeline/sales-pipeline-board.webp",
+      "guide": "content/docs/clients/track-leads-in-sales-pipeline.mdx",
+      "kind": "full",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 58492,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/communication-marketing/answer-calls-switch-audio-call-waiting-and-routing-logs/call-routing-log-expanded.webp",
       "guide": "content/docs/communication-marketing/answer-calls-switch-audio-call-waiting-and-routing-logs.mdx",
       "kind": "crop",
@@ -2773,6 +3328,471 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/automate-late-payment-reminders/late-payment-templates-redirect-notice.webp",
+      "guide": "content/docs/invoices-payments/automate-late-payment-reminders.mdx",
+      "kind": "crop",
+      "width": 1360,
+      "height": 702,
+      "bytes": 60312,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/automate-late-payment-reminders/overdue-reminder-built-in-rules.webp",
+      "guide": "content/docs/invoices-payments/automate-late-payment-reminders.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 731,
+      "bytes": 48258,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/automate-late-payment-reminders/payment-reminders-needing-review.webp",
+      "guide": "content/docs/invoices-payments/automate-late-payment-reminders.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 558,
+      "bytes": 41410,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/charge-card-on-file-and-record-payments/confirm-card-charge-dialog.webp",
+      "guide": "content/docs/invoices-payments/charge-card-on-file-and-record-payments.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 646,
+      "bytes": 22744,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/charge-card-on-file-and-record-payments/record-payment-offline-cash-check.webp",
+      "guide": "content/docs/invoices-payments/charge-card-on-file-and-record-payments.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 705,
+      "bytes": 17614,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/charge-card-on-file-and-record-payments/record-payment-saved-card.webp",
+      "guide": "content/docs/invoices-payments/charge-card-on-file-and-record-payments.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 793,
+      "bytes": 24226,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/complete-stripe-onboarding-and-dashboard/connect-stripe-checklist.webp",
+      "guide": "content/docs/invoices-payments/complete-stripe-onboarding-and-dashboard.mdx",
+      "kind": "crop",
+      "width": 1360,
+      "height": 726,
+      "bytes": 42960,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/complete-stripe-onboarding-and-dashboard/stripe-connected-and-dashboard.webp",
+      "guide": "content/docs/invoices-payments/complete-stripe-onboarding-and-dashboard.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 452,
+      "bytes": 19368,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/complete-stripe-onboarding-and-dashboard/stripe-payment-methods-ach.webp",
+      "guide": "content/docs/invoices-payments/complete-stripe-onboarding-and-dashboard.mdx",
+      "kind": "crop",
+      "width": 1376,
+      "height": 604,
+      "bytes": 28712,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/configure-credit-card-surcharging/surcharge-disclosure-dialog.webp",
+      "guide": "content/docs/invoices-payments/configure-credit-card-surcharging.mdx",
+      "kind": "crop",
+      "width": 1088,
+      "height": 1612,
+      "bytes": 168280,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/configure-credit-card-surcharging/surcharge-percentage-setting.webp",
+      "guide": "content/docs/invoices-payments/configure-credit-card-surcharging.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 472,
+      "bytes": 27010,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/create-and-send-invoices/invoice-editor-line-items.webp",
+      "guide": "content/docs/invoices-payments/create-and-send-invoices.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1640,
+      "bytes": 69124,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/create-and-send-invoices/invoice-more-actions-menu.webp",
+      "guide": "content/docs/invoices-payments/create-and-send-invoices.mdx",
+      "kind": "crop",
+      "width": 528,
+      "height": 470,
+      "bytes": 12052,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/create-and-send-invoices/invoices-kpi-strip.webp",
+      "guide": "content/docs/invoices-payments/create-and-send-invoices.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 399,
+      "bytes": 22932,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/export-data-for-quickbooks/accounting-export-cards.webp",
+      "guide": "content/docs/invoices-payments/export-data-for-quickbooks.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1059,
+      "bytes": 95966,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/export-data-for-quickbooks/accounting-export-history-table.webp",
+      "guide": "content/docs/invoices-payments/export-data-for-quickbooks.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 430,
+      "bytes": 21866,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/export-data-for-quickbooks/accounting-export-since-last-switch.webp",
+      "guide": "content/docs/invoices-payments/export-data-for-quickbooks.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 576,
+      "bytes": 31356,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/handle-payment-disputes-and-chargebacks/payments-disputes-section.webp",
+      "guide": "content/docs/invoices-payments/handle-payment-disputes-and-chargebacks.mdx",
+      "kind": "crop",
+      "width": 1360,
+      "height": 498,
+      "bytes": 11004,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/how-customers-pay-invoices-online/hosted-invoice-paid-receipt.webp",
+      "guide": "content/docs/invoices-payments/how-customers-pay-invoices-online.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1073,
+      "bytes": 66626,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/how-customers-pay-invoices-online/hosted-invoice-summary-and-lines.webp",
+      "guide": "content/docs/invoices-payments/how-customers-pay-invoices-online.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1052,
+      "bytes": 63294,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/monthly-invoicing-for-recurring-jobs/job-edit-invoice-settings-dialog.webp",
+      "guide": "content/docs/invoices-payments/monthly-invoicing-for-recurring-jobs.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 986,
+      "bytes": 48410,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/monthly-invoicing-for-recurring-jobs/monthly-invoice-grouped-visits.webp",
+      "guide": "content/docs/invoices-payments/monthly-invoicing-for-recurring-jobs.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1156,
+      "bytes": 29300,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/monthly-invoicing-for-recurring-jobs/new-job-invoicing-frequency.webp",
+      "guide": "content/docs/invoices-payments/monthly-invoicing-for-recurring-jobs.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 206,
+      "bytes": 9622,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/prepaid-balances-and-transaction-history/prepaid-balance-card.webp",
+      "guide": "content/docs/invoices-payments/prepaid-balances-and-transaction-history.mdx",
+      "kind": "crop",
+      "width": 1400,
+      "height": 1146,
+      "bytes": 40798,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/prepaid-balances-and-transaction-history/record-prepayment-dialog.webp",
+      "guide": "content/docs/invoices-payments/prepaid-balances-and-transaction-history.mdx",
+      "kind": "crop",
+      "width": 960,
+      "height": 1002,
+      "bytes": 38520,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/prepaid-balances-and-transaction-history/transaction-details-dialog.webp",
+      "guide": "content/docs/invoices-payments/prepaid-balances-and-transaction-history.mdx",
+      "kind": "crop",
+      "width": 960,
+      "height": 1516,
+      "bytes": 50058,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/recover-held-dispute-upload-or-submission/open-stripe-dashboard-for-dispute-check.webp",
+      "guide": "content/docs/invoices-payments/recover-held-dispute-upload-or-submission.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 452,
+      "bytes": 19368,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/save-and-manage-client-payment-methods/client-saved-payment-methods.webp",
+      "guide": "content/docs/invoices-payments/save-and-manage-client-payment-methods.mdx",
+      "kind": "crop",
+      "width": 1400,
+      "height": 356,
+      "bytes": 15882,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/save-and-manage-client-payment-methods/portal-saved-payment-methods-mobile.webp",
+      "guide": "content/docs/invoices-payments/save-and-manage-client-payment-methods.mdx",
+      "kind": "crop",
+      "width": 764,
+      "height": 922,
+      "bytes": 41292,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/save-and-manage-client-payment-methods/report-expiring-cards.webp",
+      "guide": "content/docs/invoices-payments/save-and-manage-client-payment-methods.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 401,
+      "bytes": 30940,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/track-stripe-payouts-and-instant-payouts/stripe-payouts-report-list.webp",
+      "guide": "content/docs/invoices-payments/track-stripe-payouts-and-instant-payouts.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 777,
+      "bytes": 51722,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },

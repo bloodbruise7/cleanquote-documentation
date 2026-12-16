@@ -16,6 +16,14 @@ CleanQuote includes three ready-made overdue invoice automations that start turn
    - **Late Payment Reminder - 7 Days** (defaults to 7 days after the due date, SMS + Email, weekdays)
    - **Late Payment Reminder - 14 Days** (defaults to 14 days after the due date, SMS + Email, weekdays)
 4. Toggle on each reminder rule you want to use, or open a rule to edit its timing, channel (**Email**, **SMS**, or **Both**), send window, allowed days of the week, and message wording.
+
+   <Screenshot
+     src="/docs-images/invoices-payments/automate-late-payment-reminders/overdue-reminder-built-in-rules.webp"
+     alt="Settings Automations Built-In Templates showing the three Late Payment Reminder rules at 3, 7, and 14 days overdue with toggle switches and Edit buttons."
+     width={1600}
+     height={731}
+     kind="crop"
+   />
 5. To add another follow-up milestone, select **New Automation**, choose **Event-Based** → **Invoice Overdue** under **When customer is in stage:**, enter the number of days after the due date, and save. Voicemail drops are not available for **Invoice Overdue** triggers.
 
 Automated SMS reminders require the Communications Hub add-on with approved A2P registration and your own business phone number. Until that setup is complete, automated texting stays locked—set your overdue reminder rules to **Email** so customers still receive notices.
@@ -23,6 +31,14 @@ Automated SMS reminders require the Communications Hub add-on with approved A2P 
 ## Customize default late payment templates and schedules
 
 For standard CleanQuote accounts, all automatic late payment reminder wording—email subject, email body, SMS template, and schedule—is managed exclusively in **Settings → Automations** on each **Invoice Overdue** rule. **Settings → Message Templates → Late Payment Reminders** no longer has an **SMS Template** field and points standard accounts straight to **Settings → Automations**.
+
+<Screenshot
+  src="/docs-images/invoices-payments/automate-late-payment-reminders/late-payment-templates-redirect-notice.webp"
+  alt="Settings Message Templates Late Payment Reminders section explaining that overdue invoice reminders are managed in Settings Automations with a button to open Automations."
+  width={1360}
+  height={702}
+  kind="crop"
+/>
 
 Only older accounts with CleanQuote's legacy late-payment reminder setting enabled still see editable email-only fields under **Settings → Message Templates → Late Payment Reminders**:
 
@@ -40,6 +56,14 @@ When a built-in rule in **Settings → Automations** has been customized, you ca
 If an overdue reminder email cannot be confirmed as accepted by the email provider, CleanQuote places that recipient on hold rather than risking a duplicate send.
 
 1. Open **Settings → Automations** and scroll to **Delivery review and recovery** → **Payment reminders needing review** (owner/admin access only).
+
+   <Screenshot
+     src="/docs-images/invoices-payments/automate-late-payment-reminders/payment-reminders-needing-review.webp"
+     alt="Delivery review and recovery section in Settings Automations showing the Payment reminders needing review panel."
+     width={1600}
+     height={558}
+     kind="crop"
+   />
 2. Select **Review outcome** on any held attempt.
 3. Check the provider reference in your email provider record, enter what you found in **Provider record or review note** (at least 8 characters), and check **I checked the provider record and confirmed the outcome.**
 4. Choose **Record accepted** (to close the attempt without resending), **Confirmed not accepted — allow new attempt** (to queue one fresh attempt for that recipient after re-checking the invoice), or **Keep on hold** if the outcome is still uncertain.

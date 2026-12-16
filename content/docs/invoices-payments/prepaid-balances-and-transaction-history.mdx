@@ -18,6 +18,14 @@ Recording a prepayment logs money you have already received without charging a c
    - **Reference / note**: optional check number or payment reference.
 4. Select **Add prepaid credit**.
 
+   <Screenshot
+     src="/docs-images/invoices-payments/prepaid-balances-and-transaction-history/record-prepayment-dialog.webp"
+     alt="Record a prepayment dialog showing Amount, Payment method, Date received, Reference or note fields, and the Add prepaid credit button."
+     width={960}
+     height={1002}
+     kind="crop"
+   />
+
 The client's **Prepaid balance** updates right away. If a network interruption leaves a save unconfirmed, CleanQuote shows **Verify saved payment** so you can confirm the attempt before recording another entry.
 
 ## Apply prepaid balance to an invoice
@@ -27,6 +35,14 @@ Available prepaid credit applies automatically when an invoice is issued. You ca
 1. On the client's **Payments & balance** card under **Prepaid balance**, open **Apply to an existing invoice**.
 2. Pick an open bill from **Choose an issued invoice** (up to the 100 most recent open invoices appear).
 3. Select **Apply available credit**.
+
+   <Screenshot
+     src="/docs-images/invoices-payments/prepaid-balances-and-transaction-history/prepaid-balance-card.webp"
+     alt="Client Payments and balance card displaying the Prepaid balance total, Record pre-payment and Record credit refund buttons, Apply to an existing invoice controls, and Prepaid activity."
+     width={1400}
+     height={1146}
+     kind="crop"
+   />
 
 CleanQuote deducts the credit from the client's prepaid balance and reduces the invoice's balance due. If an invoice with applied credit is later reduced or cancelled, the unused credit returns to the client's prepaid balance.
 
@@ -78,6 +94,14 @@ From **Transaction Details**, you can also:
 - **Resend receipt** to any email saved on the client's profile.
 - **Issue Refund** (full or partial, up to the remaining non-refunded amount) by entering **Refund Amount** and selecting a **Refund Reason** (**Duplicate**, **Fraudulent**, **Requested by Customer**, or **Other**).
 - **Delete payment** (owners and admins only) for offline manual payments recorded in error. Stripe payments cannot be deleted—issue a refund instead.
+
+<Screenshot
+  src="/docs-images/invoices-payments/prepaid-balances-and-transaction-history/transaction-details-dialog.webp"
+  alt="Transaction Details dialog displaying payment amount, status, method, timestamp, Resend receipt controls, and Issue Refund options."
+  width={960}
+  height={1516}
+  kind="crop"
+/>
 
 Prepaid balance transactions and referral service credits cannot be refunded or deleted from **Transaction Details**. Manage returned prepaid funds from **Prepaid balance**, and review referral credit rewards in **Customer referrals**.
 
