@@ -4742,21 +4742,6 @@
       }
     },
     {
-      "src": "/docs-images/team-and-payroll/accept-team-invitation-and-sign-in/invitation-not-found-alert.webp",
-      "guide": "content/docs/team-and-payroll/accept-team-invitation-and-sign-in.mdx",
-      "kind": "crop",
-      "width": 920,
-      "height": 488,
-      "bytes": 17684,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "capture-self-check",
-        "date": "2026-12-16"
-      }
-    },
-    {
       "src": "/docs-images/team-and-payroll/configure-breaks-lunches-and-pay-periods/break-and-lunch-rules.webp",
       "guide": "content/docs/team-and-payroll/configure-breaks-lunches-and-pay-periods.mdx",
       "kind": "crop",
@@ -4767,7 +4752,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -4782,7 +4767,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -4797,7 +4782,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -4812,7 +4797,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -4827,7 +4812,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -4842,7 +4827,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -4857,7 +4842,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -4872,7 +4857,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -4887,7 +4872,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -4902,7 +4887,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -4917,7 +4902,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -4932,7 +4917,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -4947,7 +4932,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -4962,7 +4947,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -4977,7 +4962,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -4992,7 +4977,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5007,7 +4992,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5022,7 +5007,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5037,7 +5022,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5052,7 +5037,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5067,7 +5052,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5082,7 +5067,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5097,7 +5082,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5112,7 +5097,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5127,7 +5112,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5142,7 +5127,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5157,7 +5142,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5172,7 +5157,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5187,7 +5172,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5202,7 +5187,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5217,7 +5202,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5232,7 +5217,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5247,7 +5232,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5262,7 +5247,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5277,7 +5262,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5292,7 +5277,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5307,7 +5292,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5322,7 +5307,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5337,7 +5322,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5352,7 +5337,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5367,7 +5352,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5382,7 +5367,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5397,7 +5382,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5412,7 +5397,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5427,7 +5412,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5442,7 +5427,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5457,7 +5442,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5472,7 +5457,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5487,7 +5472,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5502,7 +5487,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5517,7 +5502,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5532,7 +5517,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5547,7 +5532,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5562,7 +5547,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5577,7 +5562,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5592,7 +5577,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5607,7 +5592,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5622,7 +5607,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5637,7 +5622,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5652,7 +5637,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5667,7 +5652,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5682,7 +5667,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5697,7 +5682,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5712,7 +5697,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5727,7 +5712,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5742,7 +5727,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5757,7 +5742,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5772,7 +5757,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5787,7 +5772,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5802,7 +5787,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5817,7 +5802,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5832,7 +5817,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5847,7 +5832,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5862,7 +5847,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5877,7 +5862,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5892,7 +5877,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5907,7 +5892,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5922,7 +5907,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -5937,7 +5922,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     }
