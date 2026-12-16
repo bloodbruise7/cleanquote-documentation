@@ -302,21 +302,6 @@
       }
     },
     {
-      "src": "/docs-images/communication-marketing/connect-sip-desk-phone-or-softphone/sip-your-connected-phones-list.webp",
-      "guide": "content/docs/communication-marketing/connect-sip-desk-phone-or-softphone.mdx",
-      "kind": "crop",
-      "width": 1332,
-      "height": 484,
-      "bytes": 23982,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
-      }
-    },
-    {
       "src": "/docs-images/communication-marketing/create-ring-groups-and-round-robin/ring-group-members-reorder.webp",
       "guide": "content/docs/communication-marketing/create-ring-groups-and-round-robin.mdx",
       "kind": "crop",
