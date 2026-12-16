@@ -10,6 +10,14 @@ Saving a client's card or bank account makes recurring billing faster and cuts d
 1. Open **Clients** and select the client's profile.
 2. Scroll to the **Payments & balance** card and find **Saved payment methods**.
 3. Select **Add payment method**. (You can also select **Add Payment Method** inside an invoice's **Record Payment** card when **Credit/Debit Card** is chosen.)
+
+   <Screenshot
+     src="/docs-images/invoices-payments/save-and-manage-client-payment-methods/client-saved-payment-methods.webp"
+     alt="Saved payment methods section on a client profile showing the highlighted Add payment method button and a stored Visa card ending in 4242 with its Default badge."
+     width={1400}
+     height={356}
+     kind="crop"
+   />
 4. Enter the card or bank details in the Stripe form and select **Add Payment Method**.
 
 If the client adds a bank account that requires micro-deposit verification, the form displays a **Verify bank account with Stripe** link and a **Check setup status** button. The bank account is not saved until Stripe confirms verification.
@@ -20,14 +28,6 @@ On the client's **Payments & balance** card, each saved card shows its card bran
 
 - To change the default, select **Set Default** on any non-default card or bank account.
 - To remove a method, select **Delete** on a non-default method, then confirm **Remove payment method**.
-
-<Screenshot
-  src="/docs-images/invoices-payments/save-and-manage-client-payment-methods/client-saved-payment-methods.webp"
-  alt="Saved payment methods section on a client profile showing a stored card with Default badge and the Add payment method button."
-  width={1400}
-  height={356}
-  kind="crop"
-/>
 - If a customer's bank later turns off a saved ACH bank connection (for example, the customer revoked it in their bank's security settings or their bank's consent period lapsed), charging it shows **Nothing was charged.** Ask the customer to reconnect the same bank from an invoice link or the Customer Portal—relinking through Stripe's bank connection unblocks the saved account.
 
 On the staff client profile, **Delete** is hidden on the current **Default** payment method so you do not accidentally leave a client without a fallback. To remove the default card, save the replacement method first, select **Set Default** on the new one, and then delete the old card.
@@ -39,16 +39,16 @@ Clients can add, switch, or remove their own saved payment methods in the Custom
 1. Open the Customer Portal and go to the **Invoices** tab.
 2. Scroll to **Saved payment methods**.
 3. To add a new method, check **I agree to save my payment method with this business for future payments I choose to make.**, select **Add payment method**, enter the card or bank details, and choose **Save payment method**. Saving a method does not charge the customer immediately or enable automatic billing.
-4. To switch the primary method, select **Make default**.
-5. To delete a method, select **Remove** and then **Confirm removal**. Removing a payment method does not change past payments or open invoices.
 
    <Screenshot
      src="/docs-images/invoices-payments/save-and-manage-client-payment-methods/portal-saved-payment-methods-mobile.webp"
-     alt="Mobile Customer Portal Saved payment methods section showing saved card details, agreement checkbox, Add payment method, and Remove actions."
+     alt="Mobile Customer Portal Saved payment methods section showing a saved card, Remove button, agreement checkbox, and the highlighted Add payment method button."
      width={764}
      height={922}
      kind="crop"
    />
+4. To switch the primary method, select **Make default**.
+5. To delete a method, select **Remove** and then **Confirm removal**. Removing a payment method does not change past payments or open invoices.
 
 If a bank verification or save request is still pending in the portal, customers can select **Check request status** or **Cancel save request**.
 
@@ -80,7 +80,7 @@ The report lists every saved card expiring within the next 60 days, plus already
 
 <Screenshot
   src="/docs-images/invoices-payments/save-and-manage-client-payment-methods/report-expiring-cards.webp"
-  alt="Reports Expiring Cards table listing saved customer cards nearing expiration with card details, expiration dates, and status badges."
+  alt="Reports Expiring Cards table listing expired and expiring saved customer cards with card details, expiration dates, days left, and active job counts."
   width={1600}
   height={401}
   kind="crop"

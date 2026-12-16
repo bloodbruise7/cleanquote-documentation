@@ -21,16 +21,16 @@ Before uploading a file, make sure it meets every requirement:
 2. In **Import Center**, choose your source under **Importing from:**:
    - **Generic CSV** — for spreadsheets from any software or custom export.
    - **Jobber** — for a customer CSV exported from Jobber. CleanQuote displays **Supports: customers** and automatically pre-maps standard Jobber column headers when you upload the file.
-3. Under **Set up your import**, pick the destination branch in **Import customers to** (and, if applicable, review the optional verbal SMS consent checkbox). See [Attest SMS consent and recover an interrupted customer import](/docs/clients/customer-import-sms-consent-and-recovery) for branch and consent rules.
-4. In **Upload CSV File**, drag and drop your `.csv` file onto the drop area or select **Select File** to browse for it.
 
    <Screenshot
      src="/docs-images/clients/prepare-and-map-customer-csv-import/import-preset-and-upload.webp"
-     alt="Import Center setup step showing the Generic CSV and Jobber preset cards, location picker, and Upload CSV File drop zone."
+     alt="Import Center setup step showing the highlighted Importing from dropdown set to Generic CSV, the Import customers to location picker, and the optional verbal SMS consent checkbox."
      width={1600}
      height={1128}
      kind="crop"
    />
+3. Under **Set up your import**, pick the destination branch in **Import customers to** (and, if applicable, review the optional verbal SMS consent checkbox). See [Attest SMS consent and recover an interrupted customer import](/docs/clients/customer-import-sms-consent-and-recovery) for branch and consent rules.
+4. In **Upload CSV File**, drag and drop your `.csv` file onto the drop area or select **Select File** to browse for it.
 
 If you return to the first step after uploading a file, CleanQuote shows **Selected file** with a **Continue with this file** button so you do not need to re-upload it.
 
@@ -58,19 +58,19 @@ When you choose the **Jobber** preset, CleanQuote automatically matches these Jo
 After uploading, CleanQuote opens **Map Columns to CleanQuote Fields**, showing each **CSV Column**, its mapped **CleanQuote Field**, and a **Sample Value** from your first data row.
 
 1. Select **Auto-detect** to match unmapped CSV headers to CleanQuote fields automatically without overwriting columns you already mapped.
+
+   <Screenshot
+     src="/docs-images/clients/prepare-and-map-customer-csv-import/map-columns-table.webp"
+     alt="Map Columns to CleanQuote Fields table matching CSV columns to CleanQuote fields with sample values and the highlighted Auto-detect button."
+     width={1600}
+     height={1080}
+     kind="crop"
+   />
 2. Review every row's **Sample Value** to confirm the data lines up with the right CleanQuote field.
 3. For columns you do not want to bring into CleanQuote, choose **— Skip this column —**.
 4. Make sure each CleanQuote field is mapped to at most one CSV column. Mapping the same CleanQuote field twice causes verification to fail.
 5. Make sure the required name fields are mapped: either **First Name** and **Last Name**, or **Full Name (split into first/last)** alone (leave both **First Name** and **Last Name** unmapped when using **Full Name**, because mapping only one of them still prompts for the other). Until required fields are mapped, CleanQuote displays a warning listing **Required fields not mapped** and keeps **Verify Data** disabled.
 6. Check the mapped column counter at the bottom left, then select **Verify Data**.
-
-   <Screenshot
-     src="/docs-images/clients/prepare-and-map-customer-csv-import/map-columns-table.webp"
-     alt="Map Columns to CleanQuote Fields table matching each CSV column to a CleanQuote field with sample values, Auto-detect, and Verify Data."
-     width={1600}
-     height={1080}
-     kind="crop"
-   />
 
 ### Supported CleanQuote customer fields
 
@@ -104,7 +104,7 @@ When at least one row is ready, select **Import N Records** (showing the exact r
 
 <Screenshot
   src="/docs-images/clients/prepare-and-map-customer-csv-import/data-verification-results.webp"
-  alt="Data Verification Results summary showing Ready to import, Duplicates, and Errors counts with the button to continue to Review your import."
+  alt="Data Verification Results summary showing Ready to import, Duplicates (skipped), and Errors (will not import) counts, row details, and the highlighted Import 2 Records button."
   width={1600}
   height={763}
   kind="crop"

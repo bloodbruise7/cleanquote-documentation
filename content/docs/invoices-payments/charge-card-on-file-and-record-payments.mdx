@@ -17,24 +17,24 @@ Charging a saved payment method requires an active Stripe connection ([Connect S
 
 1. In **Record Payment**, open **Payment Method** and select **Credit/Debit Card**.
 2. Review the **Balance Due**. If credit card surcharging is enabled in **Settings → Payments**, CleanQuote also shows the **Card Surcharge** and **Total Charge**.
-
-   <Screenshot
-     src="/docs-images/invoices-payments/charge-card-on-file-and-record-payments/record-payment-saved-card.webp"
-     alt="Invoice Record Payment card set to Credit/Debit Card showing the Balance Due, Card Surcharge, Total Charge, and saved card with a Charge button."
-     width={1600}
-     height={793}
-     kind="crop"
-   />
 3. Find the client's saved payment method in the list—or select **Add Payment Method** to save a new card or US bank account directly from the open invoice:
    - Selecting **Add Payment Method** opens the **Add Payment Method** dialog powered by Stripe. Enter the client's card or US bank account details and select **Add Payment Method**.
    - If the bank or card requires extra verification before saving, the dialog stays open and displays **Verify bank account with Stripe** (for bank micro-deposits) or **Complete verification** (for card authentication) along with **Check setup status** until Stripe confirms the method is saved. Once confirmed, the new method appears in the list ready to charge.
    - **Saved cards** show the card brand, last four digits, and expiration date, and the **Charge** button includes any applicable card surcharge.
    - **Saved bank accounts (ACH)** show a bank icon, **Bank account ending in …**, the bank name and account type (for example, Checking), and a note (**ACH bank payment · clears in a few business days**, with **no card surcharge** added when card surcharging is on). Card surcharges never apply to bank accounts, so the **Charge** button shows the exact **Balance Due**.
+
+   <Screenshot
+     src="/docs-images/invoices-payments/charge-card-on-file-and-record-payments/record-payment-saved-card.webp"
+     alt="Invoice Record Payment card set to Credit/Debit Card showing the Balance Due, a saved Visa card ending in 4242 with its Default badge, the highlighted Charge $175.00 button, and the Add Payment Method button."
+     width={1600}
+     height={793}
+     kind="crop"
+   />
 4. Select **Charge** next to the saved method. When a card surcharge applies (card surcharging is enabled with a surcharge amount above `$0`) and you charge a card, CleanQuote opens the **Confirm Card Charge** dialog displaying **Balance Due**, **Card Surcharge** (with your configured percentage), and **Total Charge**—review the breakdown and select **Charge Card** (or **Cancel** to go back). (Bank accounts and cards without a surcharge above `$0` charge directly without the surcharge confirmation dialog.)
 
    <Screenshot
      src="/docs-images/invoices-payments/charge-card-on-file-and-record-payments/confirm-card-charge-dialog.webp"
-     alt="Confirm Card Charge dialog showing the Balance Due, Card Surcharge percentage, Total Charge, and Cancel or Charge Card buttons."
+     alt="Confirm Card Charge dialog showing the Balance Due, Card Surcharge percentage, Total Charge, Cancel, and the highlighted Charge Card button."
      width={984}
      height={646}
      kind="crop"
@@ -55,7 +55,7 @@ You can record offline payments in full or as partial payments:
 
    <Screenshot
      src="/docs-images/invoices-payments/charge-card-on-file-and-record-payments/record-payment-offline-cash-check.webp"
-     alt="Invoice Record Payment card configured for a Check payment showing the Amount, Check Number field, and Save Payment button."
+     alt="Invoice Record Payment card configured for a Check payment showing the Amount, Check Number field, and the highlighted Save Payment button."
      width={1600}
      height={705}
      kind="crop"

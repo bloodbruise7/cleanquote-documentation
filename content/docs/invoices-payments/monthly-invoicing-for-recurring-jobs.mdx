@@ -16,7 +16,7 @@ When creating a recurring job from **Jobs** or **New → New Job**:
 
    <Screenshot
      src="/docs-images/invoices-payments/monthly-invoicing-for-recurring-jobs/new-job-invoicing-frequency.webp"
-     alt="Invoicing frequency selector on a new recurring job showing After each visit and Monthly — one invoice for the month's visits options."
+     alt="Invoicing frequency selector on a new recurring job showing After each visit and the highlighted Monthly — one invoice for the month's visits option."
      width={1600}
      height={206}
      kind="crop"
@@ -33,7 +33,7 @@ When creating a recurring job from **Jobs** or **New → New Job**:
 
    <Screenshot
      src="/docs-images/invoices-payments/monthly-invoicing-for-recurring-jobs/job-edit-invoice-settings-dialog.webp"
-     alt="Edit invoice settings dialog on an existing recurring job showing Invoice frequency options, preview notes for uninvoiced visits, and the Save button."
+     alt="Edit invoice settings dialog on an existing recurring job showing Billing type (Visit based), Invoice frequency options, Cancel, and the highlighted Save button."
      width={984}
      height={986}
      kind="crop"
@@ -52,13 +52,13 @@ On any job set to monthly invoicing, CleanQuote adds an **Invoicing** card with 
 
 - Automatic month-end drafts: While **Message automations** are on in **Settings → Automations** and your subscription is active, CleanQuote automatically creates one draft invoice after the last day of each month listing every completed, uninvoiced visit from that month grouped by service date. Nothing is sent or charged automatically.
 
-<Screenshot
-  src="/docs-images/invoices-payments/monthly-invoicing-for-recurring-jobs/monthly-invoice-grouped-visits.webp"
-  alt="Consolidated monthly invoice showing the service period and completed cleaning visits grouped by service date with subtotal and balance due."
-  width={1600}
-  height={1156}
-  kind="crop"
-/>
+  <Screenshot
+    src="/docs-images/invoices-payments/monthly-invoicing-for-recurring-jobs/monthly-invoice-grouped-visits.webp"
+    alt="Monthly draft invoice editor showing completed cleaning visits grouped under separate service-date headings with their line items and amounts."
+    width={1600}
+    height={1156}
+    kind="crop"
+  />
 - Unsent drafts: Ready drafts appear in **Monthly invoices** with a **Review and send** button that opens the invoice editor.
 - Manual draft creation: For an earlier uninvoiced month, select the month's create button (such as **Create October invoice**). To bill the current month early before month-end, select **Create invoice now**. You can also select **Create Invoice** on any completed visit of a monthly job to create the grouped monthly draft for that month's eligible completed visits.
 - Due dates: Monthly invoices default to due after the number of days set in **Settings → Business Profile** under **Quotes & Invoices** → **Invoices due (days after issue)** (unlike single-visit invoices, which default to due the next day).
