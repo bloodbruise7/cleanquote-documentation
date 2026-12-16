@@ -9,20 +9,20 @@ Open **Reports → Growth → Business insights** for a single-page review of re
 
 Business owners always have access. Staff members need **Financial reports** turned on under **Settings → Team Members → Marketing & growth access** to open **Business insights**, and also need **Marketing** turned on to use **Export CSV** inside **View records**. Owner-only cards (**Profit**, **Team booked hours**), cancelled/skipped alerts in **Needs attention**, and **Open report** / **Review** links appear only for business owners.
 
-1. Choose **Location** (**All locations** or a single branch).
-2. Choose **Reporting date**, **Period** (**Month** or **Year**), and **Comparison**:
-   - **Matching elapsed days:** Compares the elapsed days of your selected period through yesterday against the same number of elapsed days in the previous period and the same period last year.
-   - **Full calendar period:** Compares against the full previous calendar month or year and the full calendar period last year.
+1. Choose **Location** (**All locations** by default, or a single branch).
+2. Choose **Reporting date** (from January 1, 2000 through today), **Period** (**Month** by default, or **Year**), and **Comparison** (**Matching elapsed days** by default, or **Full calendar period**):
+   - **Matching elapsed days:** Counts through yesterday when **Reporting date** is today (or through your chosen **Reporting date** when picking an earlier date), and compares against the same elapsed span in the previous period and the same period last year.
+   - **Full calendar period:** Covers the full selected calendar month or year (so the current month or year is incomplete) and compares against the full previous calendar month or year and the full calendar period last year.
 3. On mobile, select **Filters and comparisons** at the top to expand or collapse these controls.
 4. Check the navy date-range summary panel below the filters to confirm the exact dates used for the selected period, **Previous**, **Same period last year**, and your business timezone.
 
-**Why dates run through yesterday:** Business insights counts only complete days through yesterday in your business calendar so partial-day numbers never distort comparisons. On the 1st day of a month (for **Month**) or January 1 (for **Year**), CleanQuote automatically opens on the period that just ended.
+**Why dates run through yesterday:** In **Matching elapsed days** mode with **Reporting date** set to today, Business insights counts only complete days through yesterday in your business calendar so partial-day numbers never distort comparisons (the **12-month trend** also shows complete days only). On the 1st day of a month (for **Month**) or January 1 (for **Year**), CleanQuote automatically opens on the period that just ended.
 
 Select **Refresh report** in the top right at any time to re-fetch live figures.
 
 ## Money metric formulas and scope
 
-Each card under **Money** shows the current figure, a **Previous period** percentage comparison (except snapshot cards), and a **View records** button (or **Open report** link for business owners):
+Each card under **Money** shows the current figure, and non-snapshot period cards (**Revenue**, **Collected**, **Expenses**) also show a **Previous period** percentage comparison. Period metric cards (**Revenue**, **Collected**, **Expenses**, plus **Booked**) include a **View records** button, **Comparisons and definition**, and (for business owners) an **Open report** link; snapshot cards (**Profit**, **Money owed**, plus **Active recurring customers**, **Monthly recurring value**, and **Team booked hours** below) show no **View records** button or **Comparisons and definition**, giving business owners an **Open report** link instead.
 
 - **Revenue:** Price of completed visits whose service (scheduled) date falls in the period, before sales tax and excluding tips. Cancelled, skipped, and archived visits are excluded; a completed visit with no scheduled date uses its completion day. Visits without a price are excluded and flagged as missing. Below the headline figure, **Invoiced total (incl. tax)** shows the total of invoices issued in the period (sent, viewed, partly paid, overdue, or paid, including tax; excluding drafts, void, cancelled, and archived invoices).
 - **Collected:** Customer payments that settled in the period, net of refunds and failed bank payments. Disputed payments stay in the month they settled; chargebacks subtract when Stripe takes the money and add back if a dispute is won. Bank (ACH) payments count when they settle—not while pending—and account or referral credits are excluded. Below the headline figure, **Processing (not yet collected)** shows bank payments still in flight.
@@ -55,7 +55,7 @@ Select **Comparisons and definition** on any metric card to expand:
 
 ## Drill into rows with View records
 
-Select **View records** on any period metric card to open the **Contributing records** table directly on the page:
+Select **View records** on any period metric card to open the **[Metric]: records** panel directly on the page (for example, **Revenue: records**):
 
 1. Use **Record period** to switch between **Selected period**, **Previous period**, **Same period last year**, and **Year to date** (**Booked** offers **Selected period** only).
 2. Read the table columns:
@@ -66,7 +66,7 @@ Select **View records** on any period metric card to open the **Contributing rec
    - **Value** (or **Converted** for **Customer conversion (incl. phone bookings)**, or **Kept** for **Recurring-customer retention**, displaying **Yes** or **No**).
    - **Note:** Extra context such as bank settlement timing, chargeback outcomes, or direct bookings.
 3. Move through results at 50 records per page with **Previous page** and **Next page**, or select **Refresh records** to reload.
-4. Select **Export CSV** to download all matching rows for that metric and **Record period** (`business-insights-<metric>-<YYYY-MM-DD>.csv`, up to 50,000 records). Staff members require both **Financial reports** and **Marketing** permissions to export; without export permission, **Export CSV** is disabled with an explanation.
+4. Select **Export CSV** to download all matching rows for that metric and **Record period** (`business-insights-<metric>-<YYYY-MM-DD>.csv`, dated by your reporting date, up to 50,000 records). Staff members require both **Financial reports** and **Marketing** permissions to export; without export permission, **Export CSV** is disabled with an explanation.
 5. Select **Back to summary** when finished.
 
 ## Needs attention, 12-month trend, and Compare locations

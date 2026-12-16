@@ -27,17 +27,17 @@ Business owners always have access. Office staff can view this report when **Rep
 All dollar figures in the summary are before sales tax and exclude tips:
 
 - **Revenue:** Total of completed one-off visits (not archived) whose service (scheduled) date falls in the selected date range (completed visits with no scheduled date use their completion date). Each visit uses what its own sent invoice billed (before tax and card surcharge, after invoice discount), or the visit price if no sent invoice exists. Cancelled and skipped visits are excluded; visits without a price are noted and add nothing.
-- **Booked:** Total price of one-off visits still scheduled (**scheduled** or **in progress**, not archived, and not on a paused, cancelled, or completed job) from today through the end of the selected date range. If your date range ends before today, **Booked** displays `—`.
+- **Booked:** Total price of one-off visits still scheduled (**scheduled** or **in progress**, not archived, and not on a paused, cancelled, or completed job) from today (or the start of the range, if later) through the end of the selected date range. If your date range ends before today, **Booked** displays `—`.
 - **Cancelled:** Count and summed job prices of cancelled one-off jobs scheduled in the selected date range. Cancelled job prices are excluded from every other figure on the page.
 - **One-off jobs:** Number of non-cancelled one-off jobs scheduled in the selected date range.
 - **Average price:** Average pre-tax price across priced, non-cancelled one-off jobs in the range. Jobs without a price are excluded from the average (and noted beneath the figure).
-- **Went on to recurring:** Tracks distinct customers with a non-cancelled one-off job in the range (anchored on their earliest non-cancelled one-off job's scheduled date) who had a recurring job created within **90 days** of that date at any location. Customers who already had a recurring job created before that date (such as an initial clean booked alongside a recurring plan) are excluded from the count and noted separately. Customers still inside the 90-day window who have not yet converted are also noted.
+- **Went on to recurring:** Tracks distinct customers with a non-cancelled one-off job in the range (anchored on their earliest non-cancelled one-off job's scheduled date) who had an unarchived recurring job created from that anchor date through **90 days** after it (inclusive) at any location, displayed as **X of Y** (or `—` when no eligible customers exist). Customers who already had a recurring job created before that date (such as an initial clean booked alongside a recurring plan) are excluded from the count and noted separately. Customers still inside the 90-day window who have not yet converted are also noted.
 
 ## Read the By service type and By month breakdowns
 
 Below the six summary cards, two side-by-side tables break down the same date range and location:
 
-- **By service type:** Lists **Service**, **Jobs** (non-cancelled scheduled jobs), **Average price**, and **Revenue** (completed one-off visits by service date), ordered by job count and then revenue.
+- **By service type:** Lists **Service** (blank service types display as **Unspecified**), **Jobs** (non-cancelled scheduled jobs), **Average price**, and **Revenue** (completed one-off visits by service date), ordered by job count and then revenue.
 - **By month:** Lists every calendar **Month** in your range with **Jobs**, **Revenue**, and **Booked** (displays `—` when the range ends before today).
 
 ## One-Off Jobs table column reference
@@ -55,7 +55,7 @@ Each row in the jobs table represents an unarchived one-off job scheduled in you
 | **Status** | Current status badge. Both **scheduled** and **in progress** jobs group under **Active** alongside **Paused**, **Completed**, and **Cancelled**. |
 | **Price** | The job's pre-tax price (after any quote discount), or `—` when no price is set so unpriced jobs never display as `$0.00`. |
 
-When more than 500 matching jobs exist, CleanQuote shows the first 500 and displays **Show more** beneath the table to load additional rows. **Export CSV** downloads all matching rows across every page.
+When more than 500 matching jobs exist, CleanQuote shows the first 500 and displays **Show more** beneath the table to load additional rows. **Export CSV** downloads all matching rows across every page (up to 50,000 rows; CleanQuote asks you to narrow the date range or filters if more match).
 
 ## Related guides
 

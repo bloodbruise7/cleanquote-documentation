@@ -5,12 +5,12 @@ description: Open Reports → Customer Referrals, filter by dates, status, and l
 
 ## Open Customer Referrals and switch between Referrals and Rewards
 
-Use **Reports → Customers → Customer Referrals** to audit who referred whom, track whether each referred friend completed and paid for their first cleaning, and monitor reward delivery status. You can also jump straight to this report by selecting **View** on the **Referral** row in **Reports → Lead Source Performance**.
+Use **Reports → Customers → Customer Referrals** (also available under **Marketing → Referrals**) to audit who referred whom, track whether each referred friend completed and paid for their first cleaning, and monitor reward delivery status. You can also jump to this report by selecting **View** on the **Referral** row in **Reports → Lead Source Performance** and then selecting **Customer Referrals report**.
 
 When your account has both reporting and reward-management access, a view switcher appears near the top of the page:
 
 - **Referrals:** Shows the period summary cards and the filterable list of referrals attached or qualified in your chosen date range.
-- **Rewards:** Opens the **Reward delivery** work list showing **Earnings and credit balances** per referrer and currency alongside individual **Reward delivery records** (**Awaiting manual delivery**, **Provider outcome pending**, **Issued**, or **Delivery failed — review needed**).
+- **Rewards:** Opens the **Reward delivery** work list showing **Earnings and credit balances** per referrer and currency (covering the complete history visible to you across all locations, even when filtered to one location) alongside individual **Reward delivery records** (**Awaiting manual delivery**, **Provider outcome pending**, **Issued**, or **Delivery failed — review needed**).
 
 Select **Refresh** in the top right (or **Refresh rewards** inside **Rewards**) whenever you want to re-verify live records and access.
 
@@ -22,7 +22,7 @@ On the **Referrals** view, use the filter bar to narrow the list (on mobile, sel
 
 1. Set **From** and **To** dates. By default, CleanQuote loads the last **30 days** (today and the 29 days before it) in your business timezone. You can query up to **367 days** at a time; if you enter an invalid or oversized range, CleanQuote displays a warning and keeps the last valid range on screen.
 2. Choose **Dates by**:
-   - **Referral attached:** Filters by the date the referral was saved to the customer.
+   - **Referral attached** *(default)*: Filters by the date the referral was saved to the customer.
    - **Referral qualified:** Filters by the date the referred friend's first cleaning was completed and paid.
 3. Choose **Status** (**All statuses** or a specific status: **Awaiting completed and paid cleaning**, **Qualified**, **Needs review**, **Cleaning completion changed**, **Not eligible**, **Reward failed**, or **Connection needs review**).
 4. Choose **Location** (**All Locations** or a single branch).
@@ -39,17 +39,18 @@ Each referral card in the **Referrals** list displays:
 
 Results load **25 rows per page**—use **Previous** and **Next** at the bottom of the list to page through records (inside **Rewards**, use **Previous balances** / **Next balances** for balances and **Previous rewards** / **Next rewards** for delivery records, also 25 per page).
 
-Select **Export CSV** in the top header to download `customer-referrals.csv` matching your currently active **From** / **To**, **Dates by**, **Status**, and **Location** filters. **Export CSV** is available on the **Referrals** view when your account has export access and a valid date range is selected.
+Select **Export CSV** in the top header to download `customer-referrals.csv` matching your currently active **From** / **To**, **Dates by**, **Status**, and **Location** filters (up to **10,000 referrals** per export; if more match, CleanQuote asks you to choose a smaller date range). **Export CSV** is available on the **Referrals** view when your account has export access, a valid date range is selected, and you are not filtered to a single customer. Reward value columns (**Value in minor units** and **Currency**) are included only when your access includes reward financial data.
 
 ## Understand permission gates for Customer Referrals
 
-Access to **Customer Referrals** is controlled separately for viewing reports, viewing money totals, editing settings, and sending referral asks under **Settings → Team Members**:
+Access to **Customer Referrals** is controlled separately for viewing reports, viewing revenue totals, managing rewards, editing settings, and sending referral asks under **Settings → Team Members**:
 
-- **Viewing the Customer Referrals report:** Business owners always have access. Staff need **Reports access** (to open **Reports**) and **Marketing** turned on under **Marketing & growth access**.
-- **Viewing financial totals and the Rewards view:** **Revenue from referred customers**, **Rewards earned**, and **Rewards awaiting delivery** (and the **Rewards** work list) require either reward-management access (included in **Marketing**) or **Financial reports** access. Without financial access, those summary cards display **Not available with your access**.
-- **Exporting CSV:** Requires **Marketing** export access (included in **Marketing** under **Marketing & growth access**).
-- **Editing Program settings:** Restricted to business owners and admins with referral program management access.
-- **Sending referral asks:** Requires both referral management access and an active **Marketing** add-on subscription.
+- **Viewing the Customer Referrals report:** Business owners always have access. To see the **Customer Referrals** card inside **Reports**, office staff need **Reports access** turned on along with **Marketing** under **Marketing & growth access**. Staff with **Marketing** turned on (without **Reports access**) can still open it from **Marketing → Referrals**.
+- **Viewing financial totals:** **Revenue from referred customers** requires **Financial reports** under **Marketing & growth access** (**Marketing** alone is not enough—without **Financial reports**, it displays **Not available with your access**). **Rewards earned** and **Rewards awaiting delivery** require either **Financial reports** or **Marketing** (which includes reward management); without either, they display **Not available with your access**.
+- **Viewing the Rewards switcher and work list:** The **Rewards** switcher button appears when you have both referral reporting and reward-management access (both included in **Marketing**). The **Reward delivery** work list and balances require either **Marketing** (reward management) or both referral reporting and **Financial reports**.
+- **Exporting CSV:** Requires **Marketing** under **Marketing & growth access** (which includes referral reporting and export).
+- **Editing Program settings:** Restricted to business owners (the referral offer editor inside **Program settings** is not shown to staff).
+- **Sending referral asks:** Requires **Marketing** permission and an active **Marketing** add-on subscription. When both are enabled, staff also see the **Program settings** button to manage referral asks without the owner-only offer settings editor.
 
 ## Related guides
 
