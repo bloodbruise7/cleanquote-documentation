@@ -20,6 +20,8 @@ From top to bottom, the page has four sections:
    - **Export CSV** sits in this action bar and activates whenever the period has entries to export (logged hours or a manual adjustment).
 4. Warning banners and member table: If anyone with logged hours lacks an hourly rate, a warning banner states how many members are affected (linking the owner to **Settings → Team Members**). If rapid switching between periods prevents a period from refreshing, a warning banner notes that totals may be out of date and will refresh shortly.
 
+<Screenshot src="/docs-images/team-and-payroll/run-confirm-and-export-payroll/payroll-overview-strip-and-table.webp" alt="Full Payroll page showing the Pay schedule button, Open Confirmed and Paid period cards, period action bar, and team member hours table" width={1600} height={1000} kind="full" />
+
 ## Read the payroll table and calculation rules
 
 The table lists every team member (sorted alphabetically) who logged completed time or has a manual adjustment during the period, including inactive or removed staff who worked those dates. On narrow screens, the **Member** column stays pinned on the left while the hour columns scroll sideways.
@@ -48,6 +50,8 @@ While a period is **Open**, you can add or deduct minutes for a team member (suc
 3. Enter a **Note** explaining the adjustment (shown under the member's name on the table and in the CSV export).
 4. Select **Save adjustment**.
 
+   <Screenshot src="/docs-images/team-and-payroll/run-confirm-and-export-payroll/payroll-adjust-paid-time-dialog.webp" alt="Adjust paid time dialog showing the Minutes input, Note field, and Save adjustment button highlighted" width={960} height={964} kind="crop" />
+
 ## End-to-end routine for a pay period
 
 Follow this routine after each pay period closes (**Office Staff** with **Manage team timesheets** enabled can prepare steps 1 through 5, while only the **Business Owner** can add missing pay rates, reopen a confirmed period, or mark a period paid):
@@ -58,6 +62,8 @@ Follow this routine after each pay period closes (**Office Staff** with **Manage
 4. Confirm the period: On or after the period's end date, select **Confirm period** and confirm in the dialog. CleanQuote warns you before confirming. While mileage is still updating, the focused button is **Wait**. With only unfound addresses it is **Cancel**, with **Fix** buttons beside them. **Confirm anyway** locks the current miles. Once confirmed, totals freeze and every timesheet inside the period locks. If you catch a missed clock-out or rate mistake before paying out, the **Business Owner** can select **Reopen** → **Reopen period** to unlock timesheets, fix the error, and confirm again.
 5. Export CSV and pay your team: Select **Export CSV** to download a file named for the period's dates with columns for **Member**, **General time hours**, **Visit hours**, **Paid break hours**, **Paid lunch hours**, **Unpaid hours**, **Adjustment hours**, **Paid hours**, **Hourly rate**, **Gross pay**, and **Adjustment note**—plus **Regular hours**, **Overtime hours**, **Double time hours**, **Regular pay**, **Overtime pay**, and **Double time pay** when overtime is on or present, and **Miles** and **Mileage reimbursement** when mileage is on or present—then run payroll in your payroll provider. Every payroll CSV download is logged under **Settings → Accounting export**.
 6. Mark paid and settle reimbursements: Once wages are paid out, the **Business Owner** selects **Mark paid** → **Mark paid**. Paid periods cannot be reopened or changed. Settle any out-of-pocket supply reimbursements separately under **Expenses**.
+
+   <Screenshot src="/docs-images/team-and-payroll/run-confirm-and-export-payroll/payroll-confirmed-actions-bar.webp" alt="Confirmed pay period header showing the lock timestamp and highlighting the Export CSV and Mark paid action buttons beside Reopen" width={1600} height={153} kind="crop" />
 
 ## Related guides
 

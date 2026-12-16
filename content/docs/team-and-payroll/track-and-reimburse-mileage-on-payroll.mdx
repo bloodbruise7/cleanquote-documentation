@@ -11,6 +11,8 @@ Automatic mileage reimbursement starts **off** for every business. Only the **Bu
 2. Scroll to the **Mileage** section and turn on **Auto-calculate mileage**.
 3. Enter **Price per mile** (required when auto-calculate mileage is on; accepts values above `$0` up to `$25` with up to 4 decimal places, such as `0.725` for 72.5¢ per mile). Check the rate your local reimbursement law requires.
 4. Optionally turn on **Include trips to and from home base** to count the drive from each team member's saved **Home base** address (under **Settings → Team Members**) to their first visit of the day and from their last visit back home.
+
+   <Screenshot src="/docs-images/team-and-payroll/track-and-reimburse-mileage-on-payroll/settings-mileage-configuration.webp" alt="Mileage section in Settings → Timesheets highlighting Auto-calculate mileage and Price per mile alongside Include trips to and from home base" width={1600} height={791} kind="crop" />
 5. Wait for the automatic save confirmation at the top right before leaving.
 
 Changes to mileage settings or **Price per mile** update **Open** (unpaid) pay periods only. **Confirmed** and **Paid** periods never change.
@@ -28,7 +30,11 @@ CleanQuote computes driving distance per person, per working day using the visit
 
 When mileage is on (or a period already has stored miles), **Payroll** displays two extra columns next to **Gross**—**Mileage** and **Reimbursement**—kept separate from gross wages. Both **Miles** and **Mileage reimbursement** also appear at the end of **Export CSV** and in the **Total** row.
 
+<Screenshot src="/docs-images/team-and-payroll/track-and-reimburse-mileage-on-payroll/payroll-mileage-columns.webp" alt="Payroll table highlighting the Mileage and Reimbursement columns next to Gross, with clickable mile totals for each member" width={1600} height={531} kind="crop" />
+
 - **Inspect daily legs (Business Owner only)**: The owner can select a member's miles (or **Details**) to open **Mileage breakdown**, showing every driving leg and address for each day in the period. Office staff can't open **Mileage breakdown**, so team members' home base addresses stay private.
+
+  <Screenshot src="/docs-images/team-and-payroll/track-and-reimburse-mileage-on-payroll/payroll-mileage-breakdown-dialog.webp" alt="Mileage breakdown dialog for Sir Scrubs-a-Lot listing daily total miles and individual stop-to-stop leg distances" width={1216} height={618} kind="crop" />
 - **When routes are still calculating**: Any member whose routes are still being computed displays an **Updating…** badge in the **Mileage** column, and a banner at the top notes **Mileage is updating in the background…** with a **Refresh** button. Open periods refresh automatically while routes finish calculating.
 - **Confirming while mileage is updating**: If you select **Confirm period** while any day is still updating (or has an address issue), CleanQuote warns **Mileage is still updating for N people** and lists any unfound addresses under **Address not found for N people**, with **Fix** buttons. While mileage is still updating, the focused button is **Wait** so you can let routes finish; with only unfound addresses it is **Cancel**. Select **Confirm anyway** to lock the period with the miles currently stored.
 

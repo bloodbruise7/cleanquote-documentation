@@ -4740,6 +4740,1206 @@
         "reviewer": "capture-review",
         "date": "2026-12-16"
       }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/accept-team-invitation-and-sign-in/invitation-not-found-alert.webp",
+      "guide": "content/docs/team-and-payroll/accept-team-invitation-and-sign-in.mdx",
+      "kind": "crop",
+      "width": 920,
+      "height": 488,
+      "bytes": 17684,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/configure-breaks-lunches-and-pay-periods/break-and-lunch-rules.webp",
+      "guide": "content/docs/team-and-payroll/configure-breaks-lunches-and-pay-periods.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 540,
+      "bytes": 30884,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/configure-breaks-lunches-and-pay-periods/pay-schedule-card.webp",
+      "guide": "content/docs/team-and-payroll/configure-breaks-lunches-and-pay-periods.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 439,
+      "bytes": 25130,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/configure-overtime-and-double-time-pay/mileage-price-per-mile-settings.webp",
+      "guide": "content/docs/team-and-payroll/configure-overtime-and-double-time-pay.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 791,
+      "bytes": 51808,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/configure-overtime-and-double-time-pay/overtime-rules-and-live-example.webp",
+      "guide": "content/docs/team-and-payroll/configure-overtime-and-double-time-pay.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1263,
+      "bytes": 56868,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/configure-overtime-and-double-time-pay/payroll-overtime-columns.webp",
+      "guide": "content/docs/team-and-payroll/configure-overtime-and-double-time-pay.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 531,
+      "bytes": 40474,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/create-and-assign-cleaning-teams/assignment-picker-teams-vs-individuals.webp",
+      "guide": "content/docs/team-and-payroll/create-and-assign-cleaning-teams.mdx",
+      "kind": "crop",
+      "width": 1040,
+      "height": 938,
+      "bytes": 37508,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/create-and-assign-cleaning-teams/cleaning-teams-section.webp",
+      "guide": "content/docs/team-and-payroll/create-and-assign-cleaning-teams.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 432,
+      "bytes": 28340,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/create-and-assign-cleaning-teams/create-team-dialog.webp",
+      "guide": "content/docs/team-and-payroll/create-and-assign-cleaning-teams.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 1400,
+      "bytes": 52958,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/fix-timesheet-validation-errors-and-overlaps/amber-confirm-these-times-are-right.webp",
+      "guide": "content/docs/team-and-payroll/fix-timesheet-validation-errors-and-overlaps.mdx",
+      "kind": "crop",
+      "width": 960,
+      "height": 1590,
+      "bytes": 52502,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/fix-timesheet-validation-errors-and-overlaps/blocking-error-fix-before-saving.webp",
+      "guide": "content/docs/team-and-payroll/fix-timesheet-validation-errors-and-overlaps.mdx",
+      "kind": "crop",
+      "width": 960,
+      "height": 1468,
+      "bytes": 45048,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/fix-timesheet-validation-errors-and-overlaps/carve-out-break-and-lunch-fields.webp",
+      "guide": "content/docs/team-and-payroll/fix-timesheet-validation-errors-and-overlaps.mdx",
+      "kind": "crop",
+      "width": 1088,
+      "height": 1574,
+      "bytes": 50724,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/manage-business-expenses-and-reimbursements/add-expense-modal.webp",
+      "guide": "content/docs/team-and-payroll/manage-business-expenses-and-reimbursements.mdx",
+      "kind": "crop",
+      "width": 1088,
+      "height": 1612,
+      "bytes": 47936,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/manage-business-expenses-and-reimbursements/expenses-reimbursement-mark-paid-back.webp",
+      "guide": "content/docs/team-and-payroll/manage-business-expenses-and-reimbursements.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 511,
+      "bytes": 33504,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/manage-pending-team-invitations/cancel-invitation-confirm-dialog.webp",
+      "guide": "content/docs/team-and-payroll/manage-pending-team-invitations.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 602,
+      "bytes": 34460,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/manage-pending-team-invitations/pending-invitation-card-actions.webp",
+      "guide": "content/docs/team-and-payroll/manage-pending-team-invitations.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 644,
+      "bytes": 50244,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/manage-pending-team-invitations/send-new-link-confirm-dialog.webp",
+      "guide": "content/docs/team-and-payroll/manage-pending-team-invitations.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 642,
+      "bytes": 37428,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/manage-pending-team-invitations/text-the-invite-modal.webp",
+      "guide": "content/docs/team-and-payroll/manage-pending-team-invitations.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 642,
+      "bytes": 34028,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/office-staff-workspace-guide/office-staff-home-without-payouts.webp",
+      "guide": "content/docs/team-and-payroll/office-staff-workspace-guide.mdx",
+      "kind": "full",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 75704,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/office-staff-workspace-guide/office-staff-payroll-action-bar.webp",
+      "guide": "content/docs/team-and-payroll/office-staff-workspace-guide.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 153,
+      "bytes": 12844,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/office-staff-workspace-guide/office-staff-sidebar-and-account.webp",
+      "guide": "content/docs/team-and-payroll/office-staff-workspace-guide.mdx",
+      "kind": "crop",
+      "width": 444,
+      "height": 1800,
+      "bytes": 22840,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/pay-period-anchor-and-work-week-alignment/overtime-validation-inline-error.webp",
+      "guide": "content/docs/team-and-payroll/pay-period-anchor-and-work-week-alignment.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 857,
+      "bytes": 39490,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/pay-period-anchor-and-work-week-alignment/overtime-work-week-derived-banner.webp",
+      "guide": "content/docs/team-and-payroll/pay-period-anchor-and-work-week-alignment.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 437,
+      "bytes": 23314,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/pay-period-anchor-and-work-week-alignment/pay-schedule-anchor-and-current-period.webp",
+      "guide": "content/docs/team-and-payroll/pay-period-anchor-and-work-week-alignment.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 439,
+      "bytes": 25174,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/preconfigure-pending-team-invitation-settings/invite-form-member-settings-toggle.webp",
+      "guide": "content/docs/team-and-payroll/preconfigure-pending-team-invitation-settings.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1097,
+      "bytes": 56026,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/preconfigure-pending-team-invitation-settings/location-access-default-and-work-locations.webp",
+      "guide": "content/docs/team-and-payroll/preconfigure-pending-team-invitation-settings.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 720,
+      "bytes": 33748,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/preconfigure-pending-team-invitation-settings/pay-rate-and-home-base-fields.webp",
+      "guide": "content/docs/team-and-payroll/preconfigure-pending-team-invitation-settings.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 584,
+      "bytes": 22002,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/review-and-edit-team-timesheets/team-member-expanded-and-add-time.webp",
+      "guide": "content/docs/team-and-payroll/review-and-edit-team-timesheets.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 743,
+      "bytes": 28084,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/review-and-edit-team-timesheets/team-timesheets-day-list.webp",
+      "guide": "content/docs/team-and-payroll/review-and-edit-team-timesheets.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 939,
+      "bytes": 37678,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/run-confirm-and-export-payroll/payroll-adjust-paid-time-dialog.webp",
+      "guide": "content/docs/team-and-payroll/run-confirm-and-export-payroll.mdx",
+      "kind": "crop",
+      "width": 960,
+      "height": 964,
+      "bytes": 50850,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/run-confirm-and-export-payroll/payroll-confirmed-actions-bar.webp",
+      "guide": "content/docs/team-and-payroll/run-confirm-and-export-payroll.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 153,
+      "bytes": 13314,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/run-confirm-and-export-payroll/payroll-overview-strip-and-table.webp",
+      "guide": "content/docs/team-and-payroll/run-confirm-and-export-payroll.mdx",
+      "kind": "full",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 71214,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/set-cleaner-availability-and-home-base/cleaner-available-to-clean-and-weekly-hours.webp",
+      "guide": "content/docs/team-and-payroll/set-cleaner-availability-and-home-base.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1625,
+      "bytes": 103114,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/set-cleaner-availability-and-home-base/cleaner-home-base-field.webp",
+      "guide": "content/docs/team-and-payroll/set-cleaner-availability-and-home-base.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 364,
+      "bytes": 14556,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/set-cleaner-availability-and-home-base/cleaner-location-access-and-work-locations.webp",
+      "guide": "content/docs/team-and-payroll/set-cleaner-availability-and-home-base.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 622,
+      "bytes": 29386,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/set-team-pay-rates/active-member-pay-rate-section.webp",
+      "guide": "content/docs/team-and-payroll/set-team-pay-rates.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 149,
+      "bytes": 4764,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/set-team-pay-rates/pay-rate-edit-form.webp",
+      "guide": "content/docs/team-and-payroll/set-team-pay-rates.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 280,
+      "bytes": 11456,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/team-roles-and-permissions/active-member-feature-permissions.webp",
+      "guide": "content/docs/team-and-payroll/team-roles-and-permissions.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 498,
+      "bytes": 50414,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/team-roles-and-permissions/active-member-role-color-and-remove.webp",
+      "guide": "content/docs/team-and-payroll/team-roles-and-permissions.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 417,
+      "bytes": 14284,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/track-and-reimburse-mileage-on-payroll/payroll-mileage-breakdown-dialog.webp",
+      "guide": "content/docs/team-and-payroll/track-and-reimburse-mileage-on-payroll.mdx",
+      "kind": "crop",
+      "width": 1216,
+      "height": 618,
+      "bytes": 32504,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/track-and-reimburse-mileage-on-payroll/payroll-mileage-columns.webp",
+      "guide": "content/docs/team-and-payroll/track-and-reimburse-mileage-on-payroll.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 531,
+      "bytes": 42124,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/track-and-reimburse-mileage-on-payroll/settings-mileage-configuration.webp",
+      "guide": "content/docs/team-and-payroll/track-and-reimburse-mileage-on-payroll.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 791,
+      "bytes": 52362,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/track-general-time-breaks-and-lunches/timesheets-add-general-time-dialog.webp",
+      "guide": "content/docs/team-and-payroll/track-general-time-breaks-and-lunches.mdx",
+      "kind": "crop",
+      "width": 960,
+      "height": 1272,
+      "bytes": 38960,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/track-general-time-breaks-and-lunches/timesheets-daily-summary-card.webp",
+      "guide": "content/docs/team-and-payroll/track-general-time-breaks-and-lunches.mdx",
+      "kind": "crop",
+      "width": 744,
+      "height": 1688,
+      "bytes": 53292,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/track-general-time-breaks-and-lunches/timesheets-start-timer-and-work-location.webp",
+      "guide": "content/docs/team-and-payroll/track-general-time-breaks-and-lunches.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 658,
+      "bytes": 46318,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/troubleshoot-team-access-and-visibility/active-member-feature-toggles.webp",
+      "guide": "content/docs/team-and-payroll/troubleshoot-team-access-and-visibility.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 498,
+      "bytes": 50330,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/troubleshoot-team-access-and-visibility/cleaner-readonly-weekly-availability.webp",
+      "guide": "content/docs/team-and-payroll/troubleshoot-team-access-and-visibility.mdx",
+      "kind": "crop",
+      "width": 764,
+      "height": 358,
+      "bytes": 14174,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/troubleshoot-team-access-and-visibility/location-access-vs-available-to-work-at.webp",
+      "guide": "content/docs/team-and-payroll/troubleshoot-team-access-and-visibility.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 622,
+      "bytes": 29386,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/why-accurate-time-tracking-matters/home-time-accuracy-and-scope-drift.webp",
+      "guide": "content/docs/team-and-payroll/why-accurate-time-tracking-matters.mdx",
+      "kind": "crop",
+      "width": 1082,
+      "height": 540,
+      "bytes": 24636,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/why-accurate-time-tracking-matters/report-cleaner-performance-hours.webp",
+      "guide": "content/docs/team-and-payroll/why-accurate-time-tracking-matters.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 676,
+      "bytes": 42316,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/why-accurate-time-tracking-matters/report-job-profitability-margins.webp",
+      "guide": "content/docs/team-and-payroll/why-accurate-time-tracking-matters.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 727,
+      "bytes": 45916,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/build-and-send-the-quote/quote-editor-line-items-and-deposit.webp",
+      "guide": "content/docs/workflow/build-and-send-the-quote.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 900,
+      "bytes": 28674,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/build-and-send-the-quote/quote-save-and-send-dialog.webp",
+      "guide": "content/docs/workflow/build-and-send-the-quote.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 482,
+      "bytes": 17866,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/build-and-send-the-quote/quotes-list-status-chips.webp",
+      "guide": "content/docs/workflow/build-and-send-the-quote.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 833,
+      "bytes": 60500,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/capture-a-lead-and-create-the-client/client-profile-scheduling-prefs.webp",
+      "guide": "content/docs/workflow/capture-a-lead-and-create-the-client.mdx",
+      "kind": "crop",
+      "width": 752,
+      "height": 454,
+      "bytes": 19188,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/capture-a-lead-and-create-the-client/create-new-client-form.webp",
+      "guide": "content/docs/workflow/capture-a-lead-and-create-the-client.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 1612,
+      "bytes": 31622,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/capture-a-lead-and-create-the-client/header-quick-create-new-client.webp",
+      "guide": "content/docs/workflow/capture-a-lead-and-create-the-client.mdx",
+      "kind": "crop",
+      "width": 680,
+      "height": 562,
+      "bytes": 15194,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/crew-works-the-visit/cleaner-mobile-schedule-today.webp",
+      "guide": "content/docs/workflow/crew-works-the-visit.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 760,
+      "bytes": 29460,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/crew-works-the-visit/cleaner-visit-on-my-way-dialog.webp",
+      "guide": "content/docs/workflow/crew-works-the-visit.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 1688,
+      "bytes": 57248,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/crew-works-the-visit/cleaner-visit-timer-and-checklists.webp",
+      "guide": "content/docs/workflow/crew-works-the-visit.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 1688,
+      "bytes": 73136,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/get-paid-and-close-the-loop/invoice-record-payment-card.webp",
+      "guide": "content/docs/workflow/get-paid-and-close-the-loop.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 793,
+      "bytes": 24746,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/get-paid-and-close-the-loop/public-invoice-pay-now.webp",
+      "guide": "content/docs/workflow/get-paid-and-close-the-loop.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 784,
+      "bytes": 51564,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/get-paid-and-close-the-loop/public-post-visit-rating-form.webp",
+      "guide": "content/docs/workflow/get-paid-and-close-the-loop.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 900,
+      "bytes": 29898,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/invoice-completed-work/automations-auto-invoice-toggle.webp",
+      "guide": "content/docs/workflow/invoice-completed-work.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 229,
+      "bytes": 18042,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/invoice-completed-work/home-needs-attention-create-invoice.webp",
+      "guide": "content/docs/workflow/invoice-completed-work.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 461,
+      "bytes": 41752,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/invoice-completed-work/invoice-editor-review-and-send.webp",
+      "guide": "content/docs/workflow/invoice-completed-work.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 825,
+      "bytes": 39672,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/lead-to-paid-overview/home-dashboard-overview.webp",
+      "guide": "content/docs/workflow/lead-to-paid-overview.mdx",
+      "kind": "full",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 71346,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/lead-to-paid-overview/sidebar-lead-to-paid-flow.webp",
+      "guide": "content/docs/workflow/lead-to-paid-overview.mdx",
+      "kind": "crop",
+      "width": 444,
+      "height": 1800,
+      "bytes": 27144,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/price-the-clean-with-the-calculator/calculator-home-details-and-services.webp",
+      "guide": "content/docs/workflow/price-the-clean-with-the-calculator.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 718,
+      "bytes": 45270,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/price-the-clean-with-the-calculator/calculator-save-quote-client-modal.webp",
+      "guide": "content/docs/workflow/price-the-clean-with-the-calculator.mdx",
+      "kind": "crop",
+      "width": 960,
+      "height": 586,
+      "bytes": 19934,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/price-the-clean-with-the-calculator/calculator-soil-level-and-estimate.webp",
+      "guide": "content/docs/workflow/price-the-clean-with-the-calculator.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 772,
+      "bytes": 24510,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/running-a-recurring-client/job-recurring-invoicing-settings.webp",
+      "guide": "content/docs/workflow/running-a-recurring-client.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 498,
+      "bytes": 36678,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/running-a-recurring-client/reports-recurring-jobs-overview.webp",
+      "guide": "content/docs/workflow/running-a-recurring-client.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 644,
+      "bytes": 58822,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/running-a-recurring-client/schedule-organize-and-week-view.webp",
+      "guide": "content/docs/workflow/running-a-recurring-client.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 678,
+      "bytes": 44050,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/take-floating-notes-on-calls/floating-notes-button-and-composer.webp",
+      "guide": "content/docs/workflow/take-floating-notes-on-calls.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 1042,
+      "bytes": 30038,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/take-floating-notes-on-calls/floating-notes-cleaner-mobile.webp",
+      "guide": "content/docs/workflow/take-floating-notes-on-calls.mdx",
+      "kind": "crop",
+      "width": 748,
+      "height": 718,
+      "bytes": 18742,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/take-floating-notes-on-calls/floating-notes-save-to-destinations.webp",
+      "guide": "content/docs/workflow/take-floating-notes-on-calls.mdx",
+      "kind": "crop",
+      "width": 772,
+      "height": 696,
+      "bytes": 21574,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/turn-an-approved-quote-into-a-job/job-send-booking-confirmation.webp",
+      "guide": "content/docs/workflow/turn-an-approved-quote-into-a-job.mdx",
+      "kind": "crop",
+      "width": 1408,
+      "height": 1612,
+      "bytes": 78758,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/turn-an-approved-quote-into-a-job/new-job-schedule-and-find-best-slot.webp",
+      "guide": "content/docs/workflow/turn-an-approved-quote-into-a-job.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 573,
+      "bytes": 29302,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/workflow/turn-an-approved-quote-into-a-job/quote-approved-convert-to-job.webp",
+      "guide": "content/docs/workflow/turn-an-approved-quote-into-a-job.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 167,
+      "bytes": 10856,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
     }
   ]
 }

@@ -11,7 +11,11 @@ When **Pay period** is set to **Weekly** or **Every two weeks**, the **First day
 
 1. Pick the start date of any real pay period (for example, a Monday or Sunday when a pay period begins).
 2. CleanQuote aligns every past and future pay period to that exact start date and weekday. Check the **Current period** line beneath the fields to verify the active date range.
+
+   <Screenshot src="/docs-images/team-and-payroll/pay-period-anchor-and-work-week-alignment/pay-schedule-anchor-and-current-period.webp" alt="Pay schedule section in Settings → Timesheets highlighting the First day of a pay period date picker above the Current period preview" width={1600} height={439} kind="crop" />
 3. Under **Overtime**, CleanQuote automatically derives your work-week start day from that anchor date and displays a banner reading **Work weeks start on [Weekday] (from your pay period)**.
+
+   <Screenshot src="/docs-images/team-and-payroll/pay-period-anchor-and-work-week-alignment/overtime-work-week-derived-banner.webp" alt="Overtime section highlighting the derived Work weeks start on Monday banner above Daily overtime and Weekly overtime switches" width={1600} height={437} kind="crop" />
 4. For **Every two weeks** pay periods, CleanQuote checks each 7-day work week separately for weekly overtime rather than combining both weeks into an 80-hour limit.
 
 ## When "Work week starts on" appears under Overtime
@@ -41,6 +45,8 @@ As soon as your change autosaves under **Settings → Timesheets**, **Home → B
 - **Mileage** (**Price per mile**): Required whenever **Auto-calculate mileage** is turned on (**Enter a price per mile to turn on auto-calculate mileage.**). Must be **above $0 and up to $25**, with **at most 4 decimal places** (for example, `0.725`).
 
 Wait for the save indicator at the top right to confirm your settings are saved before navigating away.
+
+<Screenshot src="/docs-images/team-and-payroll/pay-period-anchor-and-work-week-alignment/overtime-validation-inline-error.webp" alt="Weekly overtime field showing an out-of-range value with the red inline validation alert highlighted above the live example box" width={1600} height={857} kind="crop" />
 
 ## Turning off Double time and locked pay periods
 

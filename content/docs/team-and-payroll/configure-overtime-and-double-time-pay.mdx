@@ -30,12 +30,16 @@ You can enable any combination of the rules below:
 
 As you toggle rules or adjust numbers, check the live example box at the bottom of **Overtime** to verify how a sample workday or work week breaks down.
 
+<Screenshot src="/docs-images/team-and-payroll/configure-overtime-and-double-time-pay/overtime-rules-and-live-example.webp" alt="Overtime section in Settings → Timesheets highlighting the weekly overtime hours limit and Overtime pay multiplier above the Double time switch and live example box" width={1600} height={1263} kind="crop" />
+
 ## How Payroll displays and calculates overtime
 
 When any overtime or double-time rule is turned on (or when an older period already holds overtime or double-time hours), **Payroll** adds breakdown columns to the period table:
 
 - **General time**, **Visits**, **Break**, **Lunch**, **Unpaid**, **Adjustment**, and **Paid hours** continue to show where each person's hours came from.
 - **Regular hours**, **Overtime hours**, and (when double time is enabled or present) **Double time hours** appear right after **Paid hours**.
+
+  <Screenshot src="/docs-images/team-and-payroll/configure-overtime-and-double-time-pay/payroll-overtime-columns.webp" alt="Payroll member table highlighting the Regular hours and Overtime hours breakdown columns beside Paid hours, Rate, and Gross" width={1600} height={531} kind="crop" />
 - **Rate** shows the member's hourly pay rate effective on or before the pay period's end date. Every regular, overtime, and double-time hour in that period uses that same period rate multiplied by the applicable multiplier.
 - **Gross** sums regular pay, overtime pay, and double-time pay, rounded to the nearest cent.
 - **Export CSV** keeps the base columns in their original positions (with **General time hours** in the second column) and appends **Regular hours**, **Overtime hours**, **Double time hours**, **Regular pay**, **Overtime pay**, and **Double time pay** at the end when overtime is on or present.
@@ -49,6 +53,8 @@ Manual paid-time adjustments work predictably with overtime:
 ## Locked periods and job profit margins
 
 - **Confirmed and Paid periods never change**: Turning overtime on, turning it off, or changing thresholds or multipliers affects only **Open** pay periods. The same open-only rule applies to **Mileage** below on **Settings → Timesheets**, which requires a **Price per mile** above $0 and up to $25 (at most 4 decimal places) whenever **Auto-calculate mileage** is turned on.
+
+  <Screenshot src="/docs-images/team-and-payroll/configure-overtime-and-double-time-pay/mileage-price-per-mile-settings.webp" alt="Mileage section in Settings → Timesheets showing Auto-calculate mileage and Include trips to and from home base toggles with the Price per mile input highlighted" width={1600} height={791} kind="crop" />
 - **Job profit margins stay at base pay**: Both the **Lifetime profit margin** section on a job page and **Reports → Job Profitability** calculate labor cost using each cleaner's base hourly pay rate—never overtime or double-time premiums.
 
 ## Related guides

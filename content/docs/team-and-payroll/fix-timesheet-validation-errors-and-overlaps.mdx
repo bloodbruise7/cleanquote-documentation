@@ -17,6 +17,8 @@ CleanQuote blocks any entry whose end time is more than **1 minute in the future
 
 > It ends at [time], which hasn't happened yet. Check AM/PM.
 
+<Screenshot src="/docs-images/team-and-payroll/fix-timesheet-validation-errors-and-overlaps/blocking-error-fix-before-saving.webp" alt="Add General Time dialog highlighting the red Fix this before saving alert for an end time in the future" width={960} height={1468} kind="crop" />
+
 This usually happens when an entry starts in the morning and **PM** is selected instead of **AM** (or vice versa), or when you edit an entry on today's date past the current clock time.
 
 1. Check both **Start Time** and **End Time**â€”especially the **AM/PM** selector on each field.
@@ -43,6 +45,8 @@ When you see an overlap alert (for example, *It overlaps general time (9:00 AMâ€
 
 To record a missed break or lunch after the fact, select **More options** on the **General Time** entry to open **Edit Time Entry**, then select **Add Break** or **Add Lunch**. CleanQuote splits the break or lunch out of the parent shift automatically as long as it passes these rules:
 
+<Screenshot src="/docs-images/team-and-payroll/fix-timesheet-validation-errors-and-overlaps/carve-out-break-and-lunch-fields.webp" alt="Edit Time Entry dialog showing Break Started highlighted beside Duration in minutes and the Add Lunch button" width={1088} height={1574} kind="crop" />
+
 - **Complete start time**: Enter both hours and minutes for **Break Started** or **Lunch Started** (or remove the break/lunch if you do not need it).
 - **Duration limits**: Enter a whole number from **1 to 120 minutes** for a break, or **1 to 180 minutes** for a lunch.
 - **Must stay inside the parent shift**: The break or lunch must start on or after the general shift's start time and end on or before the general shift's end time. If you see a message that the break or lunch isn't inside this entry, check **AM/PM** and the duration.
@@ -57,6 +61,8 @@ CleanQuote allows legitimate long shifts and overnight work, but asks you to con
 
 1. Double-check **AM/PM** on both **Start Time** and **End Time** (for example, confirm `9:00 AM` to `10:00 PM` was not meant to be `9:00 AM` to `10:00 AM`).
 2. If the times are accurate, check **These times are right** inside the **Double-check before saving** panel.
+
+   <Screenshot src="/docs-images/team-and-payroll/fix-timesheet-validation-errors-and-overlaps/amber-confirm-these-times-are-right.webp" alt="Add General Time dialog showing the amber Double-check before saving panel for a 14-hour shift with the These times are right checkbox highlighted" width={960} height={1590} kind="crop" />
 3. Enter your reason note and save.
 
 ## Understand "Earlier history: location not recorded"
