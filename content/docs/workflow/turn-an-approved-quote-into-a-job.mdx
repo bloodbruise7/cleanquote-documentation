@@ -17,11 +17,15 @@ Once a quote is approved, its line items lock so the agreed scope stays intact. 
 Only owners and office assistants can create and schedule jobs.
 
 1. Open the approved quote and select **Convert to Job** (if a job was already booked from this quote, the button reads **Book Another Job**).
+
+   <Screenshot src="/docs-images/workflow/turn-an-approved-quote-into-a-job/quote-approved-convert-to-job.webp" alt="Approved quote header showing the Approved badge and highlighting the Convert to Job button beside Edit and More Actions" width={1600} height={167} kind="crop" />
 2. Confirm the client and service property. CleanQuote carries over the approved line items and their **Estimated Time for Service**.
 3. Configure the schedule:
    - Single service type: Choose **One-Off Job** or **Recurring Job**. For a recurring job, pick a **Recurrence Pattern** (**Daily**, **Weekly**, **Bi-Weekly**, **Monthly**, **Custom**, or **As needed - we won't prompt you**) and choose **Invoicing** as **After each visit** (default) or **Monthly — one invoice for the month's visits**.
    - Initial clean plus recurring service: When an approved quote includes both an initial or deep clean and an ongoing recurring plan, CleanQuote shows **One-Off Job Scheduling** and **Recurring Job Scheduling** together so you can book the initial reset visit and start the recurring series in one flow. Use **Skip Scheduling One-Off** or **Skip Scheduling Recurring** if you only want to schedule one of them now.
 4. Pick the start date and arrival time, or select **Find Best Slot** to open Smart Schedule and compare open slots from tomorrow onward that fit the client's arrival window and minimize drive time (same-day bookings must be entered manually).
+
+   <Screenshot src="/docs-images/workflow/turn-an-approved-quote-into-a-job/new-job-schedule-and-find-best-slot.webp" alt="New Job scheduling section highlighting the Find Best Slot button above One-Off and Recurring Job selectors, crew assignment, and start and end times" width={1600} height={573} kind="crop" />
 5. Assign individual cleaners or a cleaning team. CleanQuote automatically calculates **End Time** by dividing total estimated service hours across the assigned crew size, adding travel time (using a 30-minute allowance if driving data is unavailable), rounding cleaning plus travel time up to the next 15-minute mark, and adding a 15-minute buffer. You can also type a custom end time and use **Reset to auto-calculated** anytime.
 6. Review any scheduling conflict warnings, then select **Create Job** (or **Create Jobs** when scheduling both an initial clean and a recurring series).
 
@@ -30,6 +34,8 @@ Only owners and office assistants can create and schedule jobs.
 After the job is created, CleanQuote displays a confirmation banner with **Review & send** (you can also send or re-send a confirmation anytime from an active job under **More Actions → Send Booking Confirmation**). CleanQuote never sends booking confirmations automatically:
 
 1. Review the email or SMS confirmation preview (confirmations cover the job's next upcoming visit only) and pick which saved client contacts should receive it.
+
+   <Screenshot src="/docs-images/workflow/turn-an-approved-quote-into-a-job/job-send-booking-confirmation.webp" alt="Send Booking Confirmation dialog displaying the next visit summary, recipient contact checkboxes, subject, and message preview" width={1408} height={1612} kind="crop" />
 2. Select **Send Confirmation**. CleanQuote logs when the confirmation was sent and who sent it.
 
 Booking confirmations require an active, non-archived job with at least one upcoming scheduled visit. Customize the default wording under **Settings → Message Templates**.
