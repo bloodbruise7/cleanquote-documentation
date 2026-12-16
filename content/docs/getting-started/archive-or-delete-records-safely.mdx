@@ -21,6 +21,8 @@ On **Quotes**, **Jobs**, and **Invoices**, CleanQuote requires archiving a recor
 3. To review archived records or delete one permanently, select **Show Archived** in the filter bar (select **Show Active** to return to your active list).
 4. Open the three-dot actions menu on the archived row and select **Delete Quote**, **Delete Job**, or **Delete Invoice**, then complete the confirmation dialog.
 
+   <Screenshot src="/docs-images/getting-started/archive-or-delete-records-safely/show-archived-toggle-and-menu.webp" alt="Archived Quotes list displaying the Show Active toggle and an open row actions menu with Un-archive Quote and highlighted Delete Quote" width={1440} height={1180} kind="crop" />
+
 ## Quote archive, reopen, and delete rules
 
 - **Archiving a quote:** Moves the quote off the active list without deleting it. Archiving an unsent draft or an already-booked quote leaves the customer's Sales Pipeline card unchanged. Archiving an active sent or viewed quote stops follow-ups for that quote; if the customer has another open quote or job, their pipeline card stays open, otherwise it closes without sending any messages.
@@ -31,12 +33,16 @@ On **Quotes**, **Jobs**, and **Invoices**, CleanQuote requires archiving a recor
 
 - **Archiving and un-archiving a job:** Archive a job from its row menu under **Jobs**; switch to **Show Archived** and select **Un-archive Job** anytime to restore it to the active list.
 - **Deleting a job:** Switch to **Show Archived**, open the row menu, and select **Delete Job**. CleanQuote permanently removes the job and all of its visits, so the confirmation dialog requires checking a box displaying the exact visit counts (**I understand this deletes X completed visit(s) and Y incomplete visit(s)**) before **Delete job** becomes enabled.
+
+  <Screenshot src="/docs-images/getting-started/archive-or-delete-records-safely/delete-job-visit-count-dialog.webp" alt="Delete job confirmation dialog with the required completed and incomplete visit count confirmation checkbox highlighted" width={1000} height={676} kind="crop" />
 - **Sales Pipeline card:** Deleting a job never deletes the customer's Sales Pipeline card—CleanQuote keeps the card and updates it automatically.
 
 ## Invoice archive and delete rules
 
 - **No Un-archive option for invoices:** Once an invoice is archived from **Invoices**, clicking the row still opens the invoice, but the row menu under **Show Archived** offers **only** **Delete Invoice**—it does **not** include an **Un-archive** action. Double-check before archiving an invoice.
 - **Payment history and disputes block deletion:** Invoices that have recorded payment history or payment disputes can **never** be deleted, even after archiving.
+
+  <Screenshot src="/docs-images/getting-started/archive-or-delete-records-safely/delete-invoice-dialog.webp" alt="Delete invoice confirmation dialog warning that invoices with payment history or disputes cannot be deleted, with Delete invoice highlighted" width={1000} height={536} kind="crop" />
 - **Deleting a monthly invoice:** Deleting a monthly invoice permanently removes the invoice and unlinks its visits from that billing period so those visits show as **not invoiced** again. CleanQuote's automatic month-end monthly invoicing will **not** recreate a deleted monthly invoice—if those visits still need billing, create the monthly invoice manually from the job.
 
 ## Archive, find, or delete a client (owners and admins only)
@@ -47,6 +53,8 @@ Only **business owners** and **admins** can archive, unarchive, or permanently d
 
 1. Open the client's profile from **Clients** and scroll to the bottom of the page.
 2. Under **Archive Client**, select **Archive Client**.
+
+   <Screenshot src="/docs-images/getting-started/archive-or-delete-records-safely/client-archive-and-danger-zone.webp" alt="Bottom of a client profile showing the highlighted Archive Client button above the Danger Zone Delete Customer section" width={1600} height={277} kind="crop" />
 
 Archiving hides the client from the **Clients** list, closes their active Sales Pipeline card, and stops scheduled follow-ups while keeping all quotes, jobs, invoices, and notes intact.
 

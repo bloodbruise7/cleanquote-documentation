@@ -12,6 +12,9 @@ API keys authenticate inbound contact writes into CleanQuote. CleanQuote stores 
 1. Open **Settings → API & Webhooks** and select **API Keys**.
 2. Copy the **Inbound endpoint URL** shown at the top of the section—this is where Zapier, GoHighLevel, or your server sends `POST` requests.
 3. Enter a **Label** (defaults to `Zapier` if left blank) and select **Create key**.
+
+   <Screenshot src="/docs-images/getting-started/api-keys-webhooks-zapier/api-keys-endpoint-and-create.webp" alt="Settings API Keys panel showing the Inbound endpoint URL, Label field, highlighted Create key button, and existing API keys table" width={1520} height={780} kind="crop" />
+
 4. In the **Your new API key** dialog, copy the key right away and store it somewhere secure, then select **Done**. You cannot view the full key again after closing the dialog.
 
 In the API keys list, each key shows its **Label**, short prefix under **Key**, **Last used** timestamp, an **Active** switch to pause or re-enable it, and a trash button to delete it (confirmed with **Delete key**). Deleting a key cannot be undone and revokes it immediately.
@@ -27,6 +30,8 @@ CleanQuote matches existing clients automatically (`external_id`, then `email`, 
 Under **Settings → API & Webhooks** → **Outbound Webhooks**, you can subscribe a public `https://` endpoint (such as a Zapier Catch Hook, GoHighLevel workflow, or custom receiver) to up to nine real-time events—including `customer.created`, `customer.updated`, `opportunity.stage_changed`, `visit.completed`, `sms.received`, referral lifecycle events, and `test.ping`.
 
 Every delivery is signed with HMAC-SHA256 in the `X-CleanQuote-Signature` header using the one-time **Signing secret** shown when you create the endpoint. You can pause endpoints with **Active**, send a manual test event, and inspect up to 50 recent deliveries (including retry state up to 5 attempts) under **Delivery Log**. For transport rules, payload details, signature verification, and retry schedules, see [Build and verify outbound webhook integrations](/docs/ai-and-integrations/outbound-webhooks).
+
+<Screenshot src="/docs-images/getting-started/api-keys-webhooks-zapier/outbound-webhooks-and-delivery-log.webp" alt="Outbound Webhooks panel showing the highlighted Add endpoint button and registered webhook endpoints with Active toggles and test actions" width={1520} height={690} kind="crop" />
 
 ## Related guides
 
