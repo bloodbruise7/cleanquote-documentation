@@ -26,6 +26,14 @@ Send the key in the `Authorization: Bearer <your-api-key>` HTTP header (the endp
 
 Inside **Settings → API & Webhooks** → **API Keys**, expand **How to connect with Zapier — step by step** anytime for the in-app checklist:
 
+<Screenshot
+  src="/docs-images/ai-and-integrations/inbound-leads-from-zapier-and-forms/zapier-step-by-step-guide.webp"
+  alt="Expanded How to connect with Zapier step-by-step checklist showing steps 1 to 4 for creating an API key, adding a Webhooks by Zapier POST action, pasting the inbound URL, and setting Payload Type to Json"
+  width={1440}
+  height={1360}
+  kind="crop"
+/>
+
 1. In Zapier, add a **Webhooks by Zapier** action as the final step and choose the **POST** event.
 2. Paste your **Inbound endpoint URL** into **URL** and set **Payload Type** to **Json**.
 3. Under **Data**, map your trigger values to CleanQuote's accepted JSON keys:
@@ -35,14 +43,6 @@ Inside **Settings → API & Webhooks** → **API Keys**, expand **How to connect
 4. Leave **Wrap Request In Array** set to **No** and **Unflatten** set to **Yes**.
 5. Under **Headers**, add `Authorization` with value `Bearer YOUR_API_KEY_HERE`.
 6. Select **Continue**, then **Test step** and confirm the new lead appears in your Pipeline and Activity Log.
-
-   <Screenshot
-     src="/docs-images/ai-and-integrations/inbound-leads-from-zapier-and-forms/zapier-step-by-step-guide.webp"
-     alt="Expanded How to connect with Zapier step-by-step checklist showing Webhooks by Zapier POST setup and JSON field mapping"
-     width={1440}
-     height={1360}
-     kind="crop"
-   />
 
 ## How matching, locations, alerts, and limits work
 

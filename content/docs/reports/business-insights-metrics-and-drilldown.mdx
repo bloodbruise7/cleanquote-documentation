@@ -13,8 +13,6 @@ Business owners always have access. Staff members need **Financial reports** tur
 2. Choose **Reporting date** (from January 1, 2000 through today), **Period** (**Month** by default, or **Year**), and **Comparison** (**Matching elapsed days** by default, or **Full calendar period**):
    - **Matching elapsed days:** Counts through yesterday when **Reporting date** is today (or through your chosen **Reporting date** when picking an earlier date), and compares against the same elapsed span in the previous period and the same period last year.
    - **Full calendar period:** Covers the full selected calendar month or year (so the current month or year is incomplete) and compares against the full previous calendar month or year and the full calendar period last year.
-3. On mobile, select **Filters and comparisons** at the top to expand or collapse these controls.
-4. Check the navy date-range summary panel below the filters to confirm the exact dates used for the selected period, **Previous**, **Same period last year**, and your business timezone.
 
    <Screenshot
      src="/docs-images/reports/business-insights-metrics-and-drilldown/business-insights-filter-and-window-panel.webp"
@@ -23,6 +21,8 @@ Business owners always have access. Staff members need **Financial reports** tur
      height={466}
      kind="crop"
    />
+3. On mobile, select **Filters and comparisons** at the top to expand or collapse these controls.
+4. Check the date-range summary panel below the filters to confirm the exact dates used for the selected period, **Previous**, **Same period last year**, and your business timezone.
 
 **Why dates run through yesterday:** In **Matching elapsed days** mode with **Reporting date** set to today, Business insights counts only complete days through yesterday in your business calendar so partial-day numbers never distort comparisons (the **12-month trend** also shows complete days only). On the 1st day of a month (for **Month**) or January 1 (for **Year**), CleanQuote automatically opens on the period that just ended.
 
@@ -63,7 +63,7 @@ Select **Comparisons and definition** on any metric card to expand:
 
 <Screenshot
   src="/docs-images/reports/business-insights-metrics-and-drilldown/business-insights-comparisons-drawer.webp"
-  alt="Expanded Comparisons and definition section on a Business insights Revenue card showing Same period last year, Year to date, and calculation rules"
+  alt="Expanded Comparisons and definition section on a Business insights Revenue card with the Comparisons and definition link highlighted in orange above Same period last year, Year to date, and calculation rules"
   width={880}
   height={1068}
   kind="crop"
@@ -74,6 +74,14 @@ Select **Comparisons and definition** on any metric card to expand:
 Select **View records** on any period metric card to open the **[Metric]: records** panel directly on the page (for example, **Revenue: records**):
 
 1. Use **Record period** to switch between **Selected period**, **Previous period**, **Same period last year**, and **Year to date** (**Booked** offers **Selected period** only).
+
+   <Screenshot
+     src="/docs-images/reports/business-insights-metrics-and-drilldown/business-insights-view-records-table.webp"
+     alt="Business insights View records panel showing the Record period selector highlighted in orange, Export CSV button, and underlying rows table"
+     width={1600}
+     height={854}
+     kind="crop"
+   />
 2. Read the table columns:
    - **Date:** The record's date in your business calendar (or **No date**).
    - **Record:** Plain-language record reference (such as an invoice label, visit, or **Direct booking**).
@@ -84,14 +92,6 @@ Select **View records** on any period metric card to open the **[Metric]: record
 3. Move through results at 50 records per page with **Previous page** and **Next page**, or select **Refresh records** to reload.
 4. Select **Export CSV** to download all matching rows for that metric and **Record period** (`business-insights-<metric>-<YYYY-MM-DD>.csv`, dated by your reporting date, up to 50,000 records). Staff members require both **Financial reports** and **Marketing** permissions to export; without export permission, **Export CSV** is disabled with an explanation.
 5. Select **Back to summary** when finished.
-
-   <Screenshot
-     src="/docs-images/reports/business-insights-metrics-and-drilldown/business-insights-view-records-table.webp"
-     alt="Business insights View records panel showing the Record period selector highlighted in orange, Export CSV button, and underlying rows table"
-     width={1600}
-     height={854}
-     kind="crop"
-   />
 
 ## Needs attention, 12-month trend, and Compare locations
 

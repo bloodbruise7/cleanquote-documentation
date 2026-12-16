@@ -23,7 +23,6 @@ First, register your HTTPS receiver and subscribe it to CleanQuote's referral ev
    - `customer_referral.reward_ready` (**required** for the endpoint to appear as a selectable gift card connection)
    - `customer_referral.qualified` (fires when a referred customer's first cleaning is completed and fully paid)
    - `customer_referral.corrected` (fires when referral attribution or review status is corrected)
-4. Select **Add endpoint**.
 
    <Screenshot
      src="/docs-images/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks/outbound-webhook-referral-events.webp"
@@ -32,6 +31,7 @@ First, register your HTTPS receiver and subscribe it to CleanQuote's referral ev
      height={896}
      kind="crop"
    />
+4. Select **Add endpoint**.
 5. Copy the endpoint's **Signing secret** immediately—CleanQuote displays it once so your receiver can verify the `X-CleanQuote-Signature` HMAC-SHA256 header on incoming deliveries.
 6. Keep the endpoint's **Active** switch turned on. Optionally select the **Send test event** button on the endpoint row and check **Delivery Log** (**Refresh**) to confirm your receiver returns HTTP `2xx` within 10 seconds.
 
