@@ -14,7 +14,10 @@ The Communications Hub gives your cleaning business a dedicated local phone numb
    - If your subscription payment is past due, pending, or set to cancel, select **Update billing** (or **Manage billing**) to resolve it in **Settings → Subscription & Billing** first.
    - If you already picked a plan and still have free trial days remaining, review the notice that your remaining free days end today, check the box agreeing to CleanQuote's **Terms of Service**, **SMS Consent**, and **Messaging Policy**, and select **Confirm & pay $\<total\> today** (or **Confirm & start today**).
    - Otherwise, read and check the box agreeing to CleanQuote's **Terms of Service**, **SMS Consent**, and **Messaging Policy**, then select **Activate — $49/month**.
-4. Complete checkout if prompted. Once activated, CleanQuote guides you to choose your included local phone number.
+4. Complete checkout if prompted. When Stripe redirects you back to CleanQuote, you may briefly see **Checking your Communications checkout…** while CleanQuote verifies your saved checkout receipt:
+   - Once confirmed, CleanQuote clears the checkout return screen automatically and guides you to choose your included local phone number.
+   - If payment has not completed yet, CleanQuote shows **Continue checkout** (to resume your existing Stripe checkout) and **Check again** (to re-verify activation before starting a new purchase).
+   - If you cancel in Stripe and return via a cancelled checkout URL, CleanQuote closes the incomplete checkout attempt cleanly without charging you or starting a duplicate checkout and returns you to **Settings → SMS & Communications**.
 
 ## Choose your included phone number
 
@@ -57,20 +60,27 @@ If a stage shows **Failed**:
 - If **Texting approval** needs edits, open **Campaign submission details** → **View or correct submission**, update the flagged fields, check the accuracy confirmation box, and select **Submit corrected campaign**.
 - If **Brand** fails or a stage is locked for review, save any draft corrections and contact CleanQuote support so existing carrier records stay intact.
 
+**Campaign submission details** remains visible in **Settings → SMS & Communications** even after your account is active so you can review or update permitted fields later. For a full breakdown of status badges, **Continue saved registration**, and editing all campaign fields, see [Fix a rejected or pending A2P 10DLC SMS registration](/docs/communication-marketing/fix-rejected-or-pending-a2p-registration).
+
 Until A2P registration is approved, custom SMS templates in **Settings → Message Templates** stay locked, and quotes or invoices text customers using CleanQuote's default message.
 
 ## Add numbers, assign locations, or bring your own number
 
 Once your registration is active, manage all lines under **Phone Numbers** in **Settings → SMS & Communications**:
 
-- **Add a number**: select **Add a number** ($5/month per additional number, no limit once SMS registration is approved), enter a 3-digit **Area code**, add an optional **Label (optional)** and **Location (optional)**, and select **Add number**.
-- **Assign to locations and pick primary lines**: assign each number to a branch using **Location**. The first number assigned to a location becomes its main number; on additional numbers at the same location, select the option to make it the main number for that location to switch outbound caller ID and texts for that branch. Select **Make business primary** on any active number to set the fallback default for unassigned locations.
-- **Bring your own number**: select **Bring your own number** to import up to 25 existing 10-digit U.S. numbers per batch from **GoHighLevel / LC Phone**, **In my own Twilio account**, or **With another phone company**. Enter one number per line, pick the source, choose whether CleanQuote should automatically attach them on arrival, and select **Save and continue**. Track steps and provider instructions under **Number imports** → **Continue import**. Imported numbers are billed like additional numbers.
-- **Release a number or cancel the hub**: select **Release** on any additional non-primary number (held for 30 days before permanent release; port out imported numbers first if you want to keep them). To cancel the entire add-on, use **Danger Zone** → **Cancel Communications Hub**; your business phone numbers are placed on a 90-day hold before permanent release and your SMS history is preserved.
+- **Add a number**: select **Add a number** ($5/month per additional number, no limit once SMS registration is approved), enter a 3-digit **Area code**, add an optional **Label (optional)** and **Location (optional)**, and select **Add number**. If a purchase is interrupted before confirming, use **Resume saved purchase** to complete it. See [Manage multiple business phone numbers, primary lines, and caller ID](/docs/communication-marketing/manage-multiple-phone-numbers-and-caller-id).
+- **Assign to locations and pick primary lines**: assign each number to a branch using **Location**. The first number assigned to a location becomes its main number; on additional numbers at the same location, select **Make this the main number for \<Location\>** to switch outbound caller ID and texts for that branch. Select **Make business primary** on any active number to set the fallback default for unassigned locations. See [Manage multiple business phone numbers, primary lines, and caller ID](/docs/communication-marketing/manage-multiple-phone-numbers-and-caller-id).
+- **Bring your own number**: select **Bring your own number** to import up to 25 existing 10-digit U.S. numbers per batch from **GoHighLevel / LC Phone**, **In my own Twilio account**, or **With another phone company**. Enter one number per line, pick the source, choose whether CleanQuote should automatically attach them on arrival, and select **Save and continue**. Track steps and provider instructions under **Number imports** → **Continue import**. Imported numbers are billed like additional numbers. See [Import existing business phone numbers (GoHighLevel, Twilio, or another carrier)](/docs/communication-marketing/import-existing-phone-numbers).
+- **Release a number or cancel the hub**: select **Release** on any additional non-primary number (held for 30 days before permanent release; port out imported numbers first if you want to keep them). To cancel the entire add-on, use **Danger Zone** → **Cancel Communications Hub**; your SMS history is preserved.
+
+> **Note on cancellation hold wording:** The **Cancel the Communications Hub?** confirmation dialog currently displays wording saying your number stays active for 30 days and is permanently released after 30 days. CleanQuote's cancellation process actually places cancelled Communications Hub numbers on a **90-day hold** before permanent release.
 
 ## Related guides
 
 - [The Communications Hub add-on: what you pay and what you get](/docs/communication-marketing/communications-hub-plan-and-features)
+- [Fix a rejected or pending A2P 10DLC SMS registration](/docs/communication-marketing/fix-rejected-or-pending-a2p-registration)
+- [Import existing business phone numbers (GoHighLevel, Twilio, or another carrier)](/docs/communication-marketing/import-existing-phone-numbers)
+- [Manage multiple business phone numbers, primary lines, and caller ID](/docs/communication-marketing/manage-multiple-phone-numbers-and-caller-id)
 - [Text, call, and check voicemail in the Communications Hub](/docs/communication-marketing/two-way-texting-calls-and-voicemail)
 - [Configure inbound call routing, call recording, and transcripts](/docs/communication-marketing/configure-call-routing-and-recordings)
 - [Customize quote, invoice, and booking confirmation templates](/docs/communication-marketing/customize-message-templates)

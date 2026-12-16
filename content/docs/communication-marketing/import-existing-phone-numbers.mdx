@@ -1,0 +1,79 @@
+---
+title: Import existing business phone numbers (GoHighLevel, Twilio, or another carrier)
+description: Bring up to 25 existing U.S. business phone numbers into CleanQuote from GoHighLevel, your own Twilio account, or another carrier, and track transfer instructions and completion.
+---
+
+## Start a number import batch
+
+If you already advertise a business phone number through GoHighLevel (LC Phone), your own Twilio account, or another phone company, you can bring it into CleanQuote instead of replacing it. Only the business owner can request or manage number imports, and you must have started the Communications Hub first.
+
+Imported numbers are billed like additional numbers ($5/month each, unless phone numbers are complimentary for your business).
+
+1. Open **Settings → SMS & Communications** and scroll to **Phone Numbers**.
+2. Select **Bring your own number**.
+3. Review the automatic setup checkbox at the top of the dialog:
+   - Keep **Automatically connect these numbers to my business when they arrive** checked if you want CleanQuote to attach each number automatically once the provider completes the move (this confirms standard additional-number billing and confirms the numbers have no active WhatsApp registration, or that your provider has already moved WhatsApp separately).
+   - Uncheck it if you prefer support-assisted setup.
+4. Under **Phone numbers**, enter up to **25** 10-digit U.S. phone numbers per batch, one per line (commas and semicolons also separate entries, and duplicates are collapsed). Every number in the batch gets its own import request sharing the same source, location, and label. If numbers belong to different locations, submit separate batches.
+5. Under **Where are they today?**, choose the current provider:
+   - **GoHighLevel / LC Phone**
+   - **In my own Twilio account** — optionally enter **That account's Account SID (optional)** (34 characters starting with `AC`, shown on your Twilio Console home page; leave blank for GoHighLevel numbers).
+   - **With another phone company** — optionally enter **Current phone company (optional)** (for example, Verizon or RingCentral).
+6. Optionally pick a **Location (optional)** (the first number attached at a location becomes its main number for outgoing texts and calls) and enter a **Label (optional)**.
+7. Select **Save and continue**.
+
+Saving creates the import request(s) in CleanQuote—it does **not** submit a transfer request to your current provider. From the confirmation list, select **Continue import** next to a number to generate provider instructions right away, or select **Done** and open it later under **Number imports**.
+
+## Generate provider transfer instructions
+
+Complete these steps for each number listed under **Number imports** in **Settings → SMS & Communications → Phone Numbers**:
+
+1. Select **Continue import** next to the number.
+2. Under **Where is this number held?**, confirm the provider and fill in the required details:
+   - **GoHighLevel / LC Phone**: enter your **HighLevel Location ID** (in GoHighLevel, open the source sub-account → **Settings → Business Profile**).
+   - **My own Twilio account**: enter the 34-character **Losing Twilio Account SID** starting with `AC`.
+   - **Another phone company**: enter or confirm **Current phone company**.
+3. Enter your **Preferred cutover window, including time zone** (for example, asking your provider to coordinate the date before moving the number).
+4. Select **Generate transfer instructions**.
+5. Follow the numbered checklist shown in **Continue number import**:
+   - Select **Open provider guidance** if a provider guide link is shown.
+   - Select **Copy request text** to copy the prefilled **Request text to send to your provider**, then open a transfer or port request with your current provider using that text.
+
+## Report provider submission and completion
+
+Only update these milestones after taking the corresponding action with your current provider:
+
+1. Once you have actually submitted the transfer or port request to your provider, enter the ticket or port number in **Provider ticket or port reference** (up to 120 characters).
+2. Select **I submitted the provider request**.
+3. Wait until your provider confirms that the move is complete, then reopen **Continue import** and select **Provider confirmed the move**.
+
+Once completion is reported, CleanQuote verifies the transfer and attaches the number to your business.
+
+## Track progress, cancel a request, or review setup
+
+Open **Continue import** (or check the **Number imports** list) anytime and select **Refresh progress** to see the latest state. CleanQuote also displays email delivery status in the dialog (such as whether your latest update email is queued, accepted, unconfirmed, or failed) so you always have the instructions directly in CleanQuote even if an email is delayed.
+
+What the status messages mean:
+
+- **Preparing your business destination**: CleanQuote is preparing your account to receive the line.
+- **Waiting for your provider to transfer the number**: waiting for your current provider to release or move the number.
+- **Connecting the number to your business**: the number has arrived and CleanQuote is attaching it.
+- **Finish Communications Hub setup to complete attachment**: finish activating or setting up the Communications Hub so attachment can complete.
+- **Attached — verify calling and texting**: the number is attached; test inbound and outbound calling and texting.
+- **Automatic setup needs CleanQuote support** (or **Import needs attention**): automatic attachment could not complete; contact CleanQuote support with your provider reference.
+
+Other actions on **Number imports**:
+
+- **Cancel a request**: while a request is still in its initial requested state (**Action needed: contact provider**), select **Cancel** next to the number in **Number imports** to close it in CleanQuote.
+- **Verify an attached number**: once the status shows **Attached**, select **Review setup** or manage the number directly under **Phone Numbers** to check its label, location, primary status, and call routing.
+
+## Keep this in mind before releasing an imported number
+
+If you ever release an imported number later from **Phone Numbers**, CleanQuote holds it for 30 days and then returns it to Twilio's pool where it cannot be recovered. Port the number out to another provider **before** releasing it if you want to keep it.
+
+## Related guides
+
+- [Manage multiple business phone numbers, primary lines, and caller ID](/docs/communication-marketing/manage-multiple-phone-numbers-and-caller-id)
+- [Set up the Communications Hub, phone numbers, and A2P SMS registration](/docs/communication-marketing/set-up-communications-hub-and-a2p)
+- [Build multi-step call routes, external forwarding, and fallbacks](/docs/communication-marketing/build-multi-step-call-routes-and-fallbacks)
+- [Fix a rejected or pending A2P 10DLC SMS registration](/docs/communication-marketing/fix-rejected-or-pending-a2p-registration)

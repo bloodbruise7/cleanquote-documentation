@@ -1,0 +1,77 @@
+---
+title: Connect a SIP desk phone or softphone to CleanQuote
+description: Set up a hardware SIP desk phone or softphone app with CleanQuote credentials, required TLS/SRTP settings, call routing assignment, and device management.
+---
+
+## Check phone requirements and 911 limitation
+
+You can connect hardware SIP desk phones or desktop/mobile softphone apps to CleanQuote so office staff can place and receive business calls without keeping a browser tab open. Only the business owner can create or manage SIP phone connections, and your business must have an active Communications Hub.
+
+Before you begin, confirm that your phone or softphone app supports:
+
+- Custom SIP account settings
+- **TLS** transport
+- **SRTP** encrypted audio
+
+**Important:** Emergency calling (911) is **not** configured for these SIP connections. Keep a separate landline or mobile phone available for emergency calls.
+
+## Create a SIP phone connection
+
+1. Open **Settings → SMS & Communications** and scroll to **Call routing & phones**.
+2. Select the **SIP phones** tab.
+3. Under **Connect a desk phone or softphone**, enter a **Phone name** (up to 80 characters, such as `Front desk` or `Office desk`).
+4. Under **Assigned user**, pick the team member who will use the phone. Only owners and office staff who are eligible to receive incoming calls appear in this list.
+5. Select **Create phone connection**.
+
+CleanQuote opens the **\<Phone name\> connection details** dialog immediately. Device setup takes effect right away for outbound calls.
+
+## Enter the credentials and required settings on your phone
+
+Copy each field from the **\<Phone name\> connection details** dialog using the copy buttons:
+
+- **Server / registration domain**
+- **Username / authentication ID**
+- **Password** (shown **once** — save it in your phone settings before closing; if you lose it, you can generate a new one later)
+- **Outbound proxy**
+- **Transport / port**
+
+Configure your desk phone or softphone app with these exact settings:
+
+- Enter the **Username / authentication ID** as **both** the SIP user ID and the authentication ID.
+- Set transport to **TLS** with **SRTP** encrypted audio.
+- Use the **G.711 (PCMU or PCMA)** audio codec.
+- Set keypad tones (DTMF) to **RFC 2833**.
+- Set **registration expiry** to **600 seconds** and **refresh** to **300 seconds**.
+
+When you have entered the credentials, select **I’ve saved these details** to close the dialog and make a test call from the handset to verify registration and audio.
+
+For outgoing caller ID on SIP phones, CleanQuote uses the customer's latest assigned location main number (or your **Business Profile** main phone for non-customers or unassigned locations). Make sure your main phone in **Settings → Business Profile** matches a connected, voice-enabled CleanQuote number.
+
+## Add the SIP phone to incoming call routing and publish
+
+Creating and registering a SIP device does not automatically make it ring on incoming calls. You must assign it in your call routing draft and publish:
+
+- **Ring with a team member**: open **People & groups**, expand the assigned team member under **People and their phones** (select **Configure ringing** first if needed), and turn on **\<Phone name\> · SIP phone** (up to 10 SIP phones per user). Choose how the phone rings alongside their browser under **Ringing order**.
+- **Ring directly in a route step**: open **Call routes**, add or edit a step under **Who should ring?**, set **Destination** to **Connected SIP phone**, and select the device under **Connected phone**.
+
+When ready, select **Preview & publish** at the top of **Call routing & phones**, check **Review your call flow**, and select **Publish call routing**.
+
+## Manage, reset, or disable connected phones
+
+All created devices appear under **Your connected phones** on the **SIP phones** tab along with their assigned user, SIP address, and current status:
+
+- **Configured**: the connection is active and ready.
+- **Disabled**: the phone has been turned off and cannot place or receive calls.
+- **Setup needs attention**: the device setup is incomplete or needs to be set up again.
+
+Available actions per device:
+
+- **Reset password** (or **Set up again** if not configured): opens **Generate a new phone password?**. Select **Generate password** to view a fresh set of credentials. The old password stops working immediately, so update your handset or softphone with the new password.
+- **Disable**: opens **Disable this phone?**. Select **Disable phone** to stop both incoming and outgoing calls on that device. You can set it up again later using **Set up again**. If the disabled phone was still referenced in your call routing draft, use **Remove unavailable targets from draft** at the top of **Call routing & phones** before publishing.
+
+## Related guides
+
+- [Change who rings for incoming calls and set ringing order](/docs/communication-marketing/change-who-rings-and-ring-order)
+- [Build multi-step call routes, external forwarding, and fallbacks](/docs/communication-marketing/build-multi-step-call-routes-and-fallbacks)
+- [Manage multiple business phone numbers, primary lines, and caller ID](/docs/communication-marketing/manage-multiple-phone-numbers-and-caller-id)
+- [Configure inbound call routing, call recording, and transcripts](/docs/communication-marketing/configure-call-routing-and-recordings)

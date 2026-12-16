@@ -1,0 +1,59 @@
+---
+title: Set phone hours and after-hours call routing per location
+description: Configure General or per-location phone schedules, overnight hours, and after-hours routes, and understand what happens if you remove a location from a phone number.
+---
+
+## Configure General or location-specific phone hours
+
+Phone hours let CleanQuote send calls to a different route (such as an after-hours voicemail or AI answering route) outside your open schedule. Only the business owner can configure phone hours, and your business must have an active Communications Hub.
+
+General and each active location have independent phone hours, keypad menu, and voicemail settings:
+
+1. Open **Settings → SMS & Communications** and scroll to **Call routing & phones**.
+2. Select the **Hours** tab.
+3. Under **Edit profile**, choose **General** or a specific business location.
+4. If you selected a location, turn off **Use General hours** to give that branch its own weekly schedule and time zone. Turning it off keeps the location's keypad menu and voicemail settings independent.
+5. Check **Use a business-hours schedule**.
+6. Set **Business time zone** using an IANA time zone (for example, `America/New_York`, `America/Chicago`, `America/Denver`, `America/Los_Angeles`, `America/Phoenix`, `Pacific/Honolulu`, `America/Anchorage`, or `UTC`). When you turn off **Use General hours** for a location, CleanQuote starts from that location's valid time zone if one is set, or falls back to the General time zone.
+7. Add or adjust your weekly open windows (up to **14 weekly windows** per profile):
+   - Select **Add opening hours** to add a row (defaults to Monday, 09:00 to 17:00).
+   - Choose **Day**, **Opens**, and **Closes**.
+   - Select **Remove hours** on any row you do not need.
+
+For overnight coverage, enter a **Closes** time earlier than the **Opens** time—CleanQuote automatically treats that window as continuing overnight into the next day.
+
+Below **Use General hours**, CleanQuote lists **Numbers following this profile** so you can verify which phone lines actually use the schedule you are editing.
+
+## Connect phone hours and a closed route to each phone number
+
+Assigning a location to a phone number in **Phone Numbers** does **not** automatically turn phone hours on for that line. You must choose a schedule and closed route per number on the **Numbers** tab:
+
+1. Switch to the **Numbers** tab in **Call routing & phones**.
+2. For each phone number you want on a schedule, open **Phone hours** and choose:
+   - **No set hours**: the line follows its normal call route or keypad menu 24/7.
+   - **General business hours**: uses the **General** profile schedule.
+   - **\<Location\> hours**: uses that location's schedule (only available once the number is assigned to a location; if the location still has **Use General hours** turned on, the option notes that it inherits General).
+3. Once you choose **General business hours** or **\<Location\> hours**, a **When closed** dropdown appears. Choose the route CleanQuote should use outside open hours (for example, an after-hours route with zero ringing steps that goes straight to voicemail or an AI answering service).
+
+## Unassigning a location from a line that uses location hours
+
+If a phone number is set to follow **\<Location\> hours** and you later change its **Location** to **Unassigned** in **Phone Numbers** above **Call routing & phones**, CleanQuote opens **Choose hours before removing the location**:
+
+1. Choose whether the number should switch to **General business hours** or **No set hours**.
+2. Select **Remove location** (or **Cancel** to keep the location assigned).
+
+Confirming this dialog updates that number's **published** phone-hours policy immediately so calls are never left without a valid schedule, while leaving any other unpublished call-routing draft edits untouched until you publish.
+
+## Verify open/closed status and publish
+
+1. Select **Preview & publish** at the top of **Call routing & phones**.
+2. In **Review your call flow**, check each number's hours summary: it shows the active hours profile, time zone, whether the line is **Open**, **Closed**, or **Schedule disabled (always open)** at preview time, and which **When closed** route will run after hours.
+3. Select **Publish call routing** to activate your schedule and after-hours routing.
+
+## Related guides
+
+- [Build multi-step call routes, external forwarding, and fallbacks](/docs/communication-marketing/build-multi-step-call-routes-and-fallbacks)
+- [Manage multiple business phone numbers, primary lines, and caller ID](/docs/communication-marketing/manage-multiple-phone-numbers-and-caller-id)
+- [Configure voicemail greetings, location mailboxes, and staff access](/docs/communication-marketing/configure-voicemail-greetings-and-access)
+- [Configure inbound call routing, call recording, and transcripts](/docs/communication-marketing/configure-call-routing-and-recordings)
+- [Set up and switch between multiple business locations](/docs/getting-started/manage-multiple-locations)

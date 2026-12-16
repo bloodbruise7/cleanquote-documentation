@@ -1,0 +1,75 @@
+---
+title: Change who rings for incoming calls and set ringing order
+description: Configure which team members, browsers, cell phones, SIP phones, and non-login contacts ring when customers call, and control the order their devices ring.
+---
+
+## Configure a team member so they can receive calls
+
+Only the business owner can change call routing settings, and your business must have an active Communications Hub. Eligible team members are business owners and office assistants with Communications Hub access turned on in **Settings → Team Members**. Cleaners never receive incoming business calls.
+
+Before a team member can be selected in **Call routes** or **Ring groups**, you must enable their ringing settings under **People & groups**:
+
+1. Open **Settings → SMS & Communications** and scroll to **Call routing & phones**.
+2. Select the **People & groups** tab.
+3. Under **People and their phones**, expand a team member who shows **Not configured**.
+4. Select **Configure ringing**. CleanQuote enables their browser by default and sets their ringing order to ring everything together.
+
+Once configured, that person appears as an option whenever you pick people in a call route step or ring group.
+
+## Choose browser calling, ringing order, SIP phones, and cell forwarding
+
+Expand any configured team member under **People and their phones** to control which devices ring and in what order:
+
+1. Toggle **Ring this person’s browser** on or off to decide whether their open CleanQuote browser rings for incoming calls.
+2. Under **Ringing order**, choose how CleanQuote rings that person's devices:
+   - **Browser and assigned phones together**: rings their browser, enabled SIP phones, and forwarding phones at the same time.
+   - **Browser first, then assigned phones**: tries their browser first, then rings their assigned SIP and forwarding phones if they do not answer.
+   - **Assigned phones first, then browser**: tries their assigned SIP and forwarding phones first, then falls back to their browser.
+3. If the team member has any enabled SIP desk phones or softphones assigned to them, toggle each **\<Phone name\> · SIP phone** switch on or off. (A SIP phone can only be toggled under its assigned team member; see [Connect a SIP desk phone or softphone to CleanQuote](/docs/communication-marketing/connect-sip-desk-phone-or-softphone).)
+4. To forward calls to a cell phone or landline, select **Add forwarding phone** (up to 5 forwarding phones per person):
+   - Enter a **Phone label** (such as `Mobile` or `Home office`, up to 80 characters).
+   - Enter the **External phone number** (enter an outside number rather than one of your CleanQuote business numbers; to hand off to another CleanQuote line, use a call route step instead).
+   - Keep **Press 1 to accept** turned on for personal cell phones so the person's personal voicemail never grabs a customer call.
+5. To remove a forwarding number, select the trash icon next to that phone.
+
+## Add someone without a CleanQuote login (or an AI phone agent)
+
+You can include outside receptionists, family members, answering agents, or AI phone agents in call routes and ring groups without giving them a CleanQuote login. Your call routing configuration supports up to **50 total people** (configured team members and added people combined).
+
+1. Under **People and their phones**, select **Add a person**.
+2. Enter a **Name** (up to 80 characters, such as `AI receptionist` or `After-hours dispatcher`).
+3. Under **Who is this?**, choose one of the two options:
+   - **AI agent**: turns **Press 1 to accept** off by default on their phones, turns **Show the caller's number** on by default, and labels calls they answer as **AI answering agent** in call history.
+   - **Person without a CleanQuote login**: turns **Press 1 to accept** on by default and leaves **Show the caller's number** off by default.
+4. Enter their **Phone number** (a valid outside number) and select **Add person**.
+5. The new person expands automatically so you can adjust additional settings:
+   - Toggle **Show the caller's number** on if you want this person (or AI agent) to see the caller's real phone number instead of your business number when they ring on their own. When an added person rings at the same time as team phones in a route step or ring group, everyone sees your business number.
+   - Select **Add phone** to add up to 5 phone numbers for the same contact. Each phone for an added person must have a unique **Phone label** (up to 80 characters), its own **Phone number**, and its own **Press 1 to accept** toggle. Added people must keep at least 1 phone number.
+
+Added people can only ring phone numbers (not browsers or SIP phones) and cannot be given voicemail access.
+
+## Remove added people or clean up unavailable targets
+
+- **Remove an added person**: expand the contact under **People and their phones** and select **Remove person**. CleanQuote removes them from the list and automatically clears them from any ring groups and call route steps where they were selected.
+- **Clean up removed staff or devices**: if a team member loses incoming-call eligibility or a location, phone number, or SIP device is disabled or removed, a notice appears at the top of **Call routing & phones**. Select **Remove unavailable targets from draft**, then review any ring groups or route steps that may now be empty before publishing.
+
+## Preview and publish your changes
+
+Every edit in **People & groups** autosaves to a draft without affecting live calls. Look at the status bar at the top of **Call routing & phones**:
+
+- **Routing is live** (or **Current call settings are live** before your first publish) shows what callers currently experience.
+- **Unsaved changes** appears briefly while edits are saving; **Draft not published** means your draft is saved but not yet live.
+
+To make your changes live:
+
+1. Select **Preview & publish** at the top of **Call routing & phones**.
+2. In **Review your call flow**, check each number's route summary and step list. Fix any warnings listed at the top of the dialog if shown.
+3. Select **Publish call routing**. Active calls finish on the previous flow, and new incoming calls use your updated settings immediately.
+
+## Related guides
+
+- [Configure inbound call routing, call recording, and transcripts](/docs/communication-marketing/configure-call-routing-and-recordings)
+- [Create ring groups and round-robin call rotation](/docs/communication-marketing/create-ring-groups-and-round-robin)
+- [Build multi-step call routes, external forwarding, and fallbacks](/docs/communication-marketing/build-multi-step-call-routes-and-fallbacks)
+- [Connect a SIP desk phone or softphone to CleanQuote](/docs/communication-marketing/connect-sip-desk-phone-or-softphone)
+- [Understand team roles and feature permissions](/docs/team-and-payroll/team-roles-and-permissions)

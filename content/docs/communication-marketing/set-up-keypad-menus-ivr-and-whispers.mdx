@@ -1,0 +1,61 @@
+---
+title: Set up keypad menus (IVR), welcome greetings, and staff whispers
+description: Build a General or per-location phone menu with a spoken or uploaded greeting, up to 12 keypad options, optional staff whispers, and no-input fallback handling.
+---
+
+## Choose a profile and enable the keypad menu
+
+A keypad menu (IVR) greets callers and lets them press a key to reach the right team or call route—for example, pressing 1 for a new estimate, 2 for existing customers, or 3 for field staff. Only the business owner can configure keypad menus, and your business must have an active Communications Hub.
+
+1. Open **Settings → SMS & Communications** and scroll to **Call routing & phones**.
+2. Select the **Keypad menus** tab.
+3. Under **Edit profile**, choose **General** or a specific active location.
+4. Turn on **Enable \<Profile\> keypad menu** (for example, **Enable General keypad menu**).
+
+Numbers set to use keypad routing always fall back to the **General** keypad menu until their assigned location has its own keypad menu enabled. Below the toggle, CleanQuote shows which numbers currently use the selected menu (and, for a location profile, which numbers are assigned to that location).
+
+## Record or type the welcome greeting
+
+Under **Welcome greeting**, choose how callers hear your menu prompt:
+
+1. Open **Greeting format** and select either **Type a greeting** or **Upload a recording**:
+   - **Type a greeting**: enter your spoken menu script (up to **3,000 characters**). Select **Preview wording** to hear it read aloud. Preview uses your browser’s voice, while live calls use the phone service’s voice.
+   - **Upload a recording**: upload an **MP3 or WAV** file up to **5 MB**. Once uploaded, use the inline audio player to verify the recording.
+2. Make sure every key you announce in your greeting matches the keypad choices configured below.
+
+## Add keypad choices and optional staff whispers
+
+Under **Keypad menu**, add up to **12 choices**:
+
+1. Select **Add choice** to create a new menu option.
+2. For each choice, fill in:
+   - **Press**: choose a key (`1`–`9`, `0`, `*`, or `#`).
+   - **Choice label**: a short name for your reference (up to **80 characters**, such as `New estimate` or `Existing customer`).
+   - **Send to route**: pick the call route that handles callers who press this key (create routes first on the **Call routes** tab if needed).
+   - **Staff whisper (optional)**: enter up to **200 characters** of plain text that CleanQuote reads aloud only to the staff member who answers, right before connecting the caller (for example, `New estimate caller` or `Commercial inquiry`). Leave blank for no whisper.
+3. Use the arrow buttons (**Move menu choice up** / **Move menu choice down**) and trash icon (**Remove menu choice**) to reorder or delete choices.
+
+Keep the spoken choices in your **Welcome greeting** in sync whenever you add, change, or remove a key.
+
+## Set what happens if a caller does not press a valid key
+
+Under **If the caller makes no valid selection**, configure:
+
+1. **Wait for a key**: how long to wait for a key press (3 to 15 seconds; defaults to **5**).
+2. **Times to repeat the menu**: how many times to replay the greeting if the caller presses nothing or an invalid key (0 to 3).
+3. **Then send to**: the call route that receives the call after retries run out.
+
+## Turn the keypad menu on for your phone numbers and publish
+
+Enabling a keypad menu makes it available, but each phone number decides whether to use it:
+
+1. Switch to the **Numbers** tab in **Call routing & phones**.
+2. On each phone number that should play the menu, change **When someone calls** from **Go directly to a call route** to **Use keypad menu (\<Profile\>)**. (This option stays disabled until that profile's keypad menu is enabled.)
+3. Select **Preview & publish** at the top of **Call routing & phones**, verify that each number points to the expected keypad menu in **Review your call flow**, and select **Publish call routing**.
+
+## Related guides
+
+- [Build multi-step call routes, external forwarding, and fallbacks](/docs/communication-marketing/build-multi-step-call-routes-and-fallbacks)
+- [Set phone hours and after-hours call routing per location](/docs/communication-marketing/set-phone-hours-and-after-hours-routing)
+- [Configure voicemail greetings, location mailboxes, and staff access](/docs/communication-marketing/configure-voicemail-greetings-and-access)
+- [Configure inbound call routing, call recording, and transcripts](/docs/communication-marketing/configure-call-routing-and-recordings)
