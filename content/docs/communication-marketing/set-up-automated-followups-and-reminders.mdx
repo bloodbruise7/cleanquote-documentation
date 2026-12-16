@@ -24,14 +24,6 @@ To edit an existing rule, select its edit icon; to add a new one, select **New A
    - **Pipeline Stages**: **New Lead**, **Quote Sent**, **Quote Approved**, **Job Booked**, **Recurring**, **Cancelled**, or **Declined**.
    - **Event-Based**: **Visit Completed**, **Upcoming Visit (reminder)**, or **Invoice Overdue**.
 3. Set **Delay:** in **Minutes**, **Hours**, or **Days** (up to 365 days, 8,760 hours, or 525,600 minutes).
-
-   <Screenshot
-     src="/docs-images/communication-marketing/set-up-automated-followups-and-reminders/new-automation-trigger-delay.webp"
-     alt="New Automation editor highlighting the Rule Name, Trigger stage or event selector, and Delay input controls"
-     width={1600}
-     height={605}
-     kind="crop"
-   />
 4. Under **Action**, select **Send:**
    - **Email**: available on every plan. Enter **Email Subject:** and **Email Body:** and use the merge-tag picker to insert variables.
    - **SMS** or **Both**: requires an active Communications Hub add-on with approved A2P registration. Without it, automated texting is disabled—except for the built-in SMS appointment reminder, which can still send on CleanQuote's shared number using CleanQuote's standard wording. **Upcoming Visit (reminder)** rules are single-channel (**SMS** or **Email**, not **Both**).
@@ -40,15 +32,15 @@ To edit an existing rule, select its edit icon; to add a new one, select **New A
    - Choose start and end times (half-hour increments from 6:00 AM to 10:30 PM; start must be before end).
    - Optionally set **Desired send time (optional):** within that window (otherwise messages send at window start).
    - Check at least one day under **On days:** (**Mon** through **Sun**).
+6. For a new rule, select **Create rule**. Existing rules autosave as you edit, and you can select **Done** when finished.
 
    <Screenshot
      src="/docs-images/communication-marketing/set-up-automated-followups-and-reminders/new-automation-action-schedule.webp"
-     alt="New Automation action and sending schedule controls showing Email, SMS, Both, and Voicemail channel options alongside send window times and weekday checkboxes"
+     alt="Bottom of the New Automation editor showing the On days weekday checkboxes, notices that the rule stops on stage change and applies to future events only, Cancel, and the Create rule button highlighted in orange"
      width={1600}
      height={595}
      kind="crop"
    />
-6. For a new rule, select **Create rule**. Existing rules autosave as you edit, and you can select **Done** when finished.
 
 New rules apply to future events only—customers already in that stage do not retroactively receive them.
 
@@ -64,7 +56,7 @@ On any **Built-In Templates** rule you have modified, select **Reset to platform
 
 <Screenshot
   src="/docs-images/communication-marketing/set-up-automated-followups-and-reminders/built-in-rule-reset-default.webp"
-  alt="Built-in automation rule editor header highlighting the Reset to platform template button beside Done"
+  alt="Google Review Request card under Built-In Templates showing BUILT-IN, ENABLED, and Customized badges, with the Reset to platform template button highlighted in orange"
   width={1600}
   height={312}
   kind="crop"
