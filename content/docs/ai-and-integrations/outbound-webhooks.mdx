@@ -51,7 +51,7 @@ If you wire `sms.received` to wake an AI agent, verify the signature, save the e
 CleanQuote treats any `2xx` HTTP response within 10 seconds as a successful delivery (`success`). Non-2xx status codes, timeouts, or unreachable HTTPS destinations mark the delivery `failed` and queue automatic retries.
 
 - Retry schedule: CleanQuote makes up to 5 total attempts with escalating waits between failures — 1 minute after attempt 1, 5 minutes after attempt 2, 30 minutes after attempt 3, and 2 hours after attempt 4. After the 5th failure, status becomes `exhausted` and retries stop.
-- Test an endpoint: under **Settings → API & Webhooks** → **Outbound Webhooks**, select the **Send test event** button on any endpoint row to send a signed `test.ping` event.
+- Test an endpoint: under **Settings → API & Webhooks → Outbound Webhooks**, select the **Send test event** button on any endpoint row to send a signed `test.ping` event.
 
   <Screenshot
     src="/docs-images/ai-and-integrations/outbound-webhooks/outbound-webhooks-endpoints.webp"
