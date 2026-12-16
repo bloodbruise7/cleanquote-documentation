@@ -121,7 +121,7 @@ test('worker.mjs scheduled() adds the retention sweep only on the daily slot', a
           url: 'data:text/javascript,export default { fetch: async () => new Response("ok") }',
           shortCircuit: true,
         };
-      if (specifier === './.open-next/docs-index.json')
+      if (specifier === './.open-next/docs-index-meta.json')
         return {
           url:
             'data:text/javascript;base64,' +

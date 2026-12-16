@@ -6,10 +6,10 @@ const libUrl = new URL('../../lib/', import.meta.url);
 const ticketsUrl = new URL('../../lib/tickets.ts', import.meta.url);
 const authStubUrl = new URL('./auth-stub.mjs', import.meta.url);
 const emptyModule = 'data:text/javascript,export default {}';
-const sourceStubModule =
+const docPagesStubModule =
   'data:text/javascript,' +
   encodeURIComponent(
-    "export const source = { getPage(slugs) { const path = '/docs/' + slugs.join('/'); return globalThis.__ticketTestDocPages?.has(path) ? { url: path } : undefined; } };",
+    "export async function hasPublishedDocPage(article) { if (globalThis.__ticketTestDocPagesError) throw globalThis.__ticketTestDocPagesError; return globalThis.__ticketTestDocPages?.has(article) ?? false; }",
   );
 
 export const TEST_DOCS_ORIGIN = 'https://docs.example';
@@ -25,8 +25,8 @@ export function registerTicketHooks() {
       if (specifier === '@/lib/auth') {
         return { url: authStubUrl.href, shortCircuit: true };
       }
-      if (specifier === '@/lib/source') {
-        return { url: sourceStubModule, shortCircuit: true };
+      if (specifier === '@/lib/doc-pages') {
+        return { url: docPagesStubModule, shortCircuit: true };
       }
       if (specifier.startsWith('@/lib/')) {
         return {

@@ -5,7 +5,9 @@ import test from 'node:test';
 import { manifestFor } from './brain-sync.mjs';
 import { EMBEDDING_INPUT_FORMAT, GeminiError } from '../lib/brain-gemini.ts';
 import {
+  DOCS_INDEX_ASSET_URL,
   drainIndex,
+  loadManifestFromAssets,
   runScheduledIndex,
 } from '../lib/brain-index-worker.mjs';
 
@@ -317,7 +319,7 @@ test('worker.mjs scheduled() logs structured docs-index JSON inside waitUntil wi
           url: 'data:text/javascript,export default { fetch: async () => new Response("ok") }',
           shortCircuit: true,
         };
-      if (specifier === './.open-next/docs-index.json')
+      if (specifier === './.open-next/docs-index-meta.json')
         return {
           url:
             'data:text/javascript;base64,' +
@@ -360,4 +362,88 @@ test('worker.mjs scheduled() logs structured docs-index JSON inside waitUntil wi
     embedded: 0,
     missing: ['GEMINI_API_KEY', 'GEMINI_EMBEDDING_MODEL'],
   });
+});
+
+test('drainIndex loads chunks lazily from ASSETS only when needed and skips ASSETS on current ticks', async () => {
+  const meta = { hash: manifest.hash, format: manifest.format, build: { commit: 'a'.repeat(40) } };
+  let assetCalls = 0;
+  const seenUrls = [];
+  const envWithAssets = {
+    ...env,
+    ASSETS: {
+      async fetch(url, init) {
+        assetCalls++;
+        seenUrls.push({ url, init });
+        return Response.json(manifest);
+      },
+    },
+  };
+
+  // Current tick never touches ASSETS.
+  const current = await drainIndex(envWithAssets, meta, 123, {
+    rpc: async () => ({ status: 'current' }),
+    embed: () => assert.fail('unexpected embed'),
+  });
+  assert.equal(current.status, 'current');
+  assert.equal(assetCalls, 0);
+
+  // Full publish loads ASSETS exactly once across need_manifest and work.
+  const store = makeFakeStore();
+  const published = await drainIndex(envWithAssets, meta, 124, {
+    rpc: store.rpc,
+    embed: async () => [0.25],
+  });
+  assert.equal(published.status, 'published');
+  assert.equal(published.embedded, manifest.chunks.length);
+  assert.equal(assetCalls, 1);
+  assert.equal(seenUrls[0].url, DOCS_INDEX_ASSET_URL);
+  assert.equal(seenUrls[0].init?.redirect, 'error');
+});
+
+test('loadManifestFromAssets fails closed with temporarily unavailable on missing, bad, or tampered assets', async () => {
+  const tampered = {
+    ...manifest,
+    chunks: [{ ...manifest.chunks[0], body: 'Tampered body text.' }, manifest.chunks[1]],
+  };
+  const cases = [
+    ['missing ASSETS binding', {}],
+    ['non-OK response', { ASSETS: { fetch: async () => new Response('missing', { status: 404 }) } }],
+    ['network error', { ASSETS: { fetch: async () => { throw new Error('boom'); } } }],
+    ['invalid JSON', { ASSETS: { fetch: async () => new Response('{bad', { status: 200 }) } }],
+    ['wrong shape', { ASSETS: { fetch: async () => Response.json({ hash: manifest.hash }) } }],
+    ['mismatched hash', { ASSETS: { fetch: async () => Response.json({ ...manifest, hash: '0'.repeat(64) }) } }],
+    ['tampered chunk payload', { ASSETS: { fetch: async () => Response.json(tampered) } }],
+  ];
+  for (const [label, badEnv] of cases) {
+    await assert.rejects(
+      () => loadManifestFromAssets(badEnv, manifest.hash),
+      /temporarily unavailable/i,
+      label,
+    );
+  }
+
+  // Invalid expected hash also fails closed without fetching.
+  await assert.rejects(
+    () =>
+      loadManifestFromAssets(
+        { ASSETS: { fetch: () => assert.fail('must not fetch') } },
+        'not-a-sha256',
+      ),
+    /temporarily unavailable/i,
+  );
+
+  // Through runScheduledIndex, a missing asset logs a structured error with temporarily unavailable.
+  const meta = { hash: manifest.hash, format: manifest.format };
+  const lines = [];
+  const entry = await runScheduledIndex(
+    { ...env, ASSETS: { fetch: async () => new Response('', { status: 404 }) } },
+    meta,
+    125,
+    { rpc: async () => ({ status: 'need_manifest' }), embed: () => assert.fail('no embed') },
+    (e) => lines.push(e),
+  );
+  assert.equal(entry.status, 'error');
+  assert.equal(entry.httpStatus, 404);
+  assert.match(entry.error, /temporarily unavailable/i);
+  assert.equal(lines.length, 1);
 });

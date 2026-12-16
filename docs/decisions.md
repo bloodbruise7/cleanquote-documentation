@@ -37,6 +37,20 @@ All entries below date from the launch build on 2026-12-07, when an orchestrator
   - Deploys come from Workers Builds on `main`.
 - **How to reverse.** A different host means rewriting the gate, cron and bindings. Not planned.
 
+### 2026-12-16: Guide content and index chunks live in Workers static assets, not the Worker bundle
+
+- **Context.** With the default `"dummy"` incremental cache and a static `import` of `.open-next/docs-index.json`, the Worker bundle scaled by roughly 10–11 KiB gzip per guide (compiled MDX bundled twice into `handler.mjs` across SSR and route graphs, duplicated frontmatter/source chunks, and the full chunk manifest). At ~141 guides the bundle reached 2.85 MiB gzip against the settled 2.9 MiB budget.
+- **Decision.** Keep the 2.9 MiB gzip budget unchanged and keep `run_worker_first: true` so the launch gate still runs before every request and asset:
+  - Configure [open-next.config.ts](../open-next.config.ts) with `@opennextjs/cloudflare`'s `staticAssetsIncrementalCache` and `enableCacheInterception: true`, and mark `app/docs/[[...slug]]/page.tsx` `dynamic = 'force-static'` with `dynamicParams = false`.
+  - In [scripts/build-worker.mjs](../scripts/build-worker.mjs), run `next build`, verify `/`, `/docs/[[...slug]]`, `/api/search` and `/sitemap.xml` are prerendered, temporarily stub those four routes' server trace/entry files while `opennextjs-cloudflare build --skipNextBuild` runs (restoring `.next/` afterward), populate `.open-next/assets/cdn-cgi/_next_cache` via `opennextjs-cloudflare populateCache local`, and assert zero `_mdx_` chunks enter the server bundle.
+  - Split `scripts/brain-sync.mjs --manifest` output into chunkless `.open-next/docs-index-meta.json` (imported by [worker.mjs](../worker.mjs) for `X-Docs-Manifest` and `X-Docs-Build`) plus Worker-only `.open-next/assets/cdn-cgi/docs-index.json` (loaded lazily from `env.ASSETS` by [lib/brain-index-worker.mjs](../lib/brain-index-worker.mjs) only when `need_manifest` or `work`, verified by SHA-256) and `.open-next/assets/cdn-cgi/docs-pages.json` (read by [lib/doc-pages.ts](../lib/doc-pages.ts) for `/api/tickets/gaps` article-existence validation instead of importing `@/lib/source`).
+  - In [worker.mjs](../worker.mjs) and [lib/worker-static.mjs](../lib/worker-static.mjs), reject direct external requests to those internal `cdn-cgi` artifacts with 404 (after the launch gate), restrict the four static-only routes to `GET`/`HEAD` (405 otherwise), strip unused Next.js cache-bypass headers/cookies (`next-action`, `x-prerender-revalidate`, `__prerender_bypass`, `__next_preview_data`), and return 503 ("temporarily unavailable", `Cache-Control: no-store`) if a prerendered asset is missing.
+- **Consequences.**
+  - Guide prose, compiled MDX, and index chunk bodies add zero bytes to the Worker script; only tiny route-list metadata in Next.js's `prerender-manifest.json` grows with guide count.
+  - Prerendered guide pages and `/api/search` are served from `ASSETS` via OpenNext's cache interceptor instead of re-rendering per isolate. Workers Builds still runs `npm run build:worker` and `npx wrangler deploy` with no dashboard changes.
+  - Because `staticAssetsIncrementalCache` is read-only and the four routes are stripped from the Worker bundle, they cannot use runtime ISR revalidation or Server Actions; if a new route imports `@/lib/source`, it must be either prerendered and added to `STATIC_ONLY_ROUTES` or switched to read from `ASSETS`.
+- **How to reverse.** Restore the default `defineCloudflareConfig()`, remove `scripts/build-worker.mjs` and the `ASSETS` manifest split, and import the full manifest and `@/lib/source` directly (subject to the Worker bundle budget).
+
 ### 2026-12-07: `fetch_redirect_error` is a required compatibility flag
 
 - **Context.** All outbound calls use `fetch(..., { redirect: 'error' })`, so an unexpected redirect fails closed. Without the flag, workerd throws on that option, and every database, auth and email call returned 503. That bug is why the index never published before it was found.
