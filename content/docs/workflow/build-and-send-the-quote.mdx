@@ -21,6 +21,8 @@ If Stripe is connected and active under **Settings → Payments**, you can requi
 2. Choose **Deposit type**: **Fixed ($)** or **Percentage (%)**.
 3. Enter **Deposit amount ($)** or **Deposit percentage (%)** and check the calculated **Deposit due at approval**.
 
+   <Screenshot src="/docs-images/workflow/build-and-send-the-quote/quote-editor-line-items-and-deposit.webp" alt="Quote editor showing Discount, Subtotal, Total Estimate, and highlighting the Require a Deposit label beside its toggle switch above Deposit type, percentage, and Deposit due at approval" width={1600} height={900} kind="crop" />
+
 Any deposit collected online or over the phone applies automatically as a credit on the customer's invoice later. You can also set a business-wide default for new quotes under **Settings → Business Profile**.
 
 ## Preview and send the quote
@@ -28,6 +30,8 @@ Any deposit collected online or over the phone applies automatically as a credit
 Before sending, select **More Actions → Preview as Client** (available once the quote is saved) to see the exact branded page your customer will open.
 
 1. Select **Save** to keep the quote as a draft, or select **Save & Send** to open **Save & Send Quote**.
+
+   <Screenshot src="/docs-images/workflow/build-and-send-the-quote/quote-save-and-send-dialog.webp" alt="Save and Send Quote dialog showing Save and Send SMS above the highlighted Save and Send Email button" width={984} height={482} kind="crop" />
 2. Choose **Save & Send Email** or **Save & Send SMS**:
    - **Confirm Email Message**: Under **Send To (Select one or more)**, choose which saved client email addresses should receive the quote, review or edit **Email Message**, and select **Save & Send Email**.
    - **Confirm SMS Message**: Under **Send To (Select one or more)**, choose the phone recipients, check **Text Preview** (CleanQuote appends the quote link and compliance footer automatically), and select **Save & Send SMS**. Customizing SMS body text requires an active Communications Hub with approved A2P 10DLC registration.
@@ -41,6 +45,8 @@ Sending a quote moves the client's **Pipeline** opportunity to **Quote Sent**. B
 
 - **Home → Needs Attention**: Surfaces quotes awaiting response, quotes with changes requested, and approved quotes not yet booked each day.
 - **Quotes** (sidebar): Filter quotes with quick chips (**All**, **Unsent**, **Awaiting Response**, **Changes Requested**, **Approved — not booked**, **Booked**, **Declined**) or **Filter by Status**, and open any quote to re-send or follow up.
+
+  <Screenshot src="/docs-images/workflow/build-and-send-the-quote/quotes-list-status-chips.webp" alt="Quotes page highlighting the Awaiting Response quick filter chip above the Filter by Status dropdown and quote rows" width={1600} height={833} kind="crop" />
 - **Settings → Automations**: Turn on **Quote follow-up reminder** to create a follow-up task after a set number of days with no response (default 5 days, configurable from 1 to 60 days), and add automated stage-based email or SMS follow-ups for leads sitting in **Quote Sent**. To check any failed automation alerts, review **Delivery review and recovery** at the bottom of **Settings → Automations** (failed automations do not appear in **Needs Attention** on **Home**).
 
 ## Related guides
