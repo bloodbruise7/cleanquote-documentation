@@ -1,0 +1,46 @@
+---
+title: Set online booking lead time for self-booked quotes
+description: Control how many days ahead customers can self-book approved quotes and website widget bookings, and understand how the setting interacts with the AI booking link and portal reschedules.
+---
+
+## Change your online booking lead time
+
+Your online booking lead time sets the earliest day a customer can pick when booking themselves online, giving your office enough buffer to assign a crew and confirm routing. Only business owners and admins can edit this setting.
+
+1. Open **Settings → Business Profile**.
+2. Scroll to the **Online Booking** section.
+3. Under **Online booking lead time (days)**, enter a whole number from **1** to **30** (new accounts default to **4** days ahead).
+4. Wait for the autosave indicator in the top-right corner to confirm your change is saved.
+
+## Which booking flows follow this setting
+
+**Online booking lead time (days)** controls earliest available dates across these self-booking flows:
+
+- **Self-booking from an approved quote link:** Customers who approve a quote and pick a visit date online can only select dates starting at least this many days ahead.
+- **Website quote widget bookings:** Customers who request and self-book a cleaning through your embedded website quote widget follow the same lead time.
+- **AI booking link:** Uses your **Online booking lead time (days)** or **two open business days**, whichever is later. For example, if your lead time is set to 1 day and your business is closed on weekends, the AI booking link still enforces at least two open business days ahead.
+
+## Which scheduling flows are not affected
+
+Changing **Online booking lead time (days)** does **not** change:
+
+- **Customer Portal reschedules:** Existing clients moving an already-booked visit inside the Customer Portal follow portal reschedule rules rather than this lead time.
+- **Phone Voice Agent scheduling:** Calls handled by the Phone Voice Agent follow the phone agent's own scheduling rules.
+- **Office scheduling:** Owners and office staff creating or rescheduling jobs inside CleanQuote can still pick any date on the calendar.
+
+## Fix validation errors when saving
+
+**Online booking lead time (days)** accepts whole numbers from **1** through **30** only. If you leave the box blank, type a decimal (such as `2.5`), or enter a number below `1` or above `30`:
+
+- CleanQuote displays **Enter a number of days from 1 to 30** directly below the field.
+- Autosave pauses for **Business Profile** until you enter a valid whole number between 1 and 30.
+- Switching to another Settings page is blocked with **Review the unsaved settings before changing pages.** until the value is valid.
+
+## Related guides
+
+- [Customize your logo, brand colors, and terms and conditions](/docs/getting-started/business-branding-and-terms)
+- [How customers review, sign, and book from a quote](/docs/quotes/customer-quote-approval-and-booking)
+- [Embedding the Instant Quote & Self-Booking Widget on Your Website](/docs/website-quote-widget)
+- [Set up and share your AI Booking Link](/docs/scheduling/use-ai-booking-link)
+- [Manage Customer Portal quotes, coverage, and booking rules](/docs/quotes/portal-quote-requests-and-booking-rules)
+- [How customers reschedule or cancel visits in the Customer Portal](/docs/clients/customer-portal-reschedule-cancel)

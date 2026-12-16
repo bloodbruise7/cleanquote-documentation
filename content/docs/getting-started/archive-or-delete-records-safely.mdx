@@ -1,0 +1,77 @@
+---
+title: Archive, un-archive, or permanently delete quotes, jobs, invoices, and clients
+description: Compare archiving versus deleting, follow the two-step Archive and Show Archived workflow on Quotes, Jobs, and Invoices, and find or unarchive archived clients.
+---
+
+## Archive versus permanently delete
+
+CleanQuote separates **archiving** from **deleting** so you can clean up active lists without losing financial records or customer history:
+
+- **Archive:** Hides a record from your active list while keeping its data intact. Quotes, jobs, and clients can be restored later (invoices cannot be un-archived from the list—see below).
+- **Delete:** Permanently removes the record and **cannot be undone**.
+
+Whenever you are unsure, archive the record first rather than deleting it.
+
+## Use the two-step Archive → Show Archived → Delete workflow
+
+On **Quotes**, **Jobs**, and **Invoices**, CleanQuote requires archiving a record before permanent deletion is even offered in the row menu. Business owners, admins, and office staff with access to those pages follow the same two-step flow:
+
+1. Open **Quotes**, **Jobs**, or **Invoices** and open the three-dot actions menu on the row you want to remove.
+2. Select **Archive Quote**, **Archive Job**, or **Archive Invoice** and confirm in the dialog.
+3. To review archived records or delete one permanently, select **Show Archived** in the filter bar (select **Show Active** to return to your active list).
+4. Open the three-dot actions menu on the archived row and select **Delete Quote**, **Delete Job**, or **Delete Invoice**, then complete the confirmation dialog.
+
+## Quote archive, reopen, and delete rules
+
+- **Archiving a quote:** Moves the quote off the active list without deleting it. Archiving an unsent draft or an already-booked quote leaves the customer's Sales Pipeline card unchanged. Archiving an active sent or viewed quote stops follow-ups for that quote; if the customer has another open quote or job, their pipeline card stays open, otherwise it closes without sending any messages.
+- **Un-archiving or reopening:** Switch to **Show Archived** and select **Un-archive Quote** from the row menu to move it back to your active list (without changing the pipeline card). For an archived **declined** or **expired** quote, you can also send it again directly from the row menu—CleanQuote prompts **Send this quote again?** (**It will reopen the quote and clear the decline reason.**), and sending it automatically un-archives and reopens the quote.
+- **Deleting a quote:** **Delete Quote** appears **only** on archived quotes. Deleting permanently removes the quote, disables the customer's online quote link, and stops follow-ups for that quote while leaving the customer's Sales Pipeline card open.
+
+## Job archive, un-archive, and delete rules
+
+- **Archiving and un-archiving a job:** Archive a job from its row menu under **Jobs**; switch to **Show Archived** and select **Un-archive Job** anytime to restore it to the active list.
+- **Deleting a job:** Switch to **Show Archived**, open the row menu, and select **Delete Job**. CleanQuote permanently removes the job and all of its visits, so the confirmation dialog requires checking a box displaying the exact visit counts (**I understand this deletes X completed visit(s) and Y incomplete visit(s)**) before **Delete job** becomes enabled.
+- **Sales Pipeline card:** Deleting a job never deletes the customer's Sales Pipeline card—CleanQuote keeps the card and updates it automatically.
+
+## Invoice archive and delete rules
+
+- **No Un-archive option for invoices:** Once an invoice is archived from **Invoices**, the row menu under **Show Archived** offers **Delete Invoice** (and viewing options) but does **not** include an **Un-archive** action. Double-check before archiving an invoice.
+- **Payment history and disputes block deletion:** Invoices that have recorded payment history or payment disputes can **never** be deleted, even after archiving.
+- **Deleting a monthly invoice:** Deleting a monthly invoice permanently removes the invoice and unlinks its visits from that billing period so those visits show as **not invoiced** again. CleanQuote's automatic month-end monthly invoicing will **not** recreate a deleted monthly invoice—if those visits still need billing, create the monthly invoice manually from the job.
+
+## Archive, find, or delete a client (owners and admins only)
+
+Only **business owners** and **admins** can archive, unarchive, or permanently delete a client record. Office assistants and cleaners do not see these controls.
+
+### Archive a client
+
+1. Open the client's profile from **Clients** and scroll to the bottom of the page.
+2. Under **Archive Client**, select **Archive Client**.
+
+Archiving hides the client from the **Clients** list, closes their active Sales Pipeline card, and stops scheduled follow-ups while keeping all quotes, jobs, invoices, and notes intact.
+
+### Find and unarchive an archived client
+
+The **Clients** page does **not** have a **Show Archived** toggle. To open and restore an archived client:
+
+1. Open **Reports → Customer LTV** (or navigate from any linked quote, job, or invoice belonging to that client).
+2. In **Customer LTV**, change the status dropdown from **All Statuses** to **Archived** and select the customer to open their profile.
+3. Scroll to the bottom of the client profile (under **Archived Client**) and select **Unarchive Client**.
+
+### Permanently delete a client
+
+1. Open the client's profile and scroll to **Danger Zone** at the bottom of the page.
+2. Select **Delete Customer**.
+3. In the confirmation dialog, type the customer's exact display name (for example, **Bubbles O'Squeegee**) into the confirmation field, then select **Delete customer**.
+
+Deleting a customer cannot be undone. Their active Sales Pipeline card closes and scheduled follow-ups stop. Existing quotes, jobs, and invoices are preserved for your financial records, but they are no longer linked to a client profile.
+
+## Related guides
+
+- [Send, track, and follow up on quotes](/docs/quotes/send-and-track-quotes)
+- [How quotes auto-expire and how to reopen them](/docs/quotes/quote-auto-expire-and-reopen)
+- [Pause, resume, or close jobs](/docs/scheduling/pause-resume-or-close-jobs)
+- [Create and send invoices](/docs/invoices-payments/create-and-send-invoices)
+- [Monthly invoicing for recurring jobs](/docs/invoices-payments/monthly-invoicing-for-recurring-jobs)
+- [Add, search, and manage client profiles](/docs/clients/add-and-manage-clients)
+- [Quotes, lead sources, and customer lifetime value reports](/docs/reports/quotes-lead-sources-and-customer-ltv-reports)

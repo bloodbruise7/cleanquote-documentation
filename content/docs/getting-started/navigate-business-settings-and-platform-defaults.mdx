@@ -1,0 +1,97 @@
+---
+title: Navigate Business Settings, autosave, and platform defaults
+description: Explore all five Business Settings groups, understand who can open Settings, see how autosave and validation work, and manage Platform default versus Customized badges.
+---
+
+## Who can open Business Settings
+
+Only **business owners** and **admins** can open **Settings** (Business Settings).
+
+- **Office staff and cleaners:** Visiting Business Settings redirects you to **Home**. To update your own name, phone number, password, Google sign-in, or personal time zone, open **Account** (**Account Management**) instead.
+- **Owners and admins:** Your personal profile, subscription, and referral links are folded directly into the **Account** group at the bottom of **Settings**.
+
+## Navigate the five Settings groups
+
+On desktop, **Settings** displays a grouped navigation rail on the left. On phones and narrow screens, the same groups appear in a section dropdown at the top of the page.
+
+### Setup
+- **Business Profile:** Business name, logo, contact details, address (single-location accounts), timezone, Business Hours, Brand Colors, Quotes & Invoices defaults, Terms & Conditions, Online Booking lead time, Portal service coverage, coaching tips toggle, and $5 calculator rounding.
+- **Locations:** Branch addresses, per-location timezones, service areas, enabled calculators, per-service hourly rates, branch Google review links, and branch phone assignment.
+- **Services:** Service descriptions shown on quotes and custom add-ons.
+- **Pricing & Calibration:** Calculator pricing engine settings and calibration history.
+- **Payments:** Stripe connection, card surcharging, payouts, and payment disputes.
+
+### Customer Experience
+- **Message Templates:** Quote, invoice, payment receipt, and booking confirmation email and SMS templates.
+- **Automations:** Automated follow-ups, reminders, and delivery recovery.
+- **SMS & Communications:** Shown when your account has Communications Hub access—phone numbers, A2P registration, and call routing.
+- **Delivery Report:** Delivery status for customer emails and texts.
+
+### Team & Operations
+- **Team Members:** Invite office and cleaning staff, manage roles, pay rates, and location access.
+- **Timesheets:** Break and lunch rules and pay-period work-week settings.
+- **Notifications:** Email notification recipients and per-event switches.
+- **Checklists:** Reusable job checklists and visit assignment rules.
+- **Expense Categories:** Categories for tracking business and field expenses.
+- **Import Data:** Import customers and jobs from Jobber or a CSV spreadsheet.
+- **Accounting export:** QuickBooks-ready CSV exports.
+
+### Advanced
+- **AI Connections:** Connect AI assistants (ChatGPT, Claude, or Codex) to CleanQuote via MCP.
+- **Call Transcription Budget:** Shown when Communications Hub and call transcripts are enabled—set optional transcription spending caps.
+- **API & Webhooks:** API keys, Zapier/inbound lead setup, and outbound webhooks.
+- **Website Widget:** Embeddable instant quote and self-booking widgets plus conversion tracking.
+
+### Account
+- **My Profile:** Your personal name, phone number, personal timezone, password, Google sign-in, staff work texts, and weekly availability.
+- **Subscription & Billing:** CleanQuote plan, seats, payment method, and billing invoices.
+- **Referrals:** Invite other cleaning businesses and track referral rewards.
+
+## How autosave and validation work across Settings
+
+Most **Settings** sections save your edits automatically as you type or toggle switches—watch the save status indicator in the top-right corner of the page before leaving.
+
+When you select a different Settings section in the left rail or mobile dropdown, CleanQuote flushes any pending saves first:
+
+- If every field is valid, your edits save and the new section opens at the top of the page.
+- If a field has an active validation error (for example, an invalid **Online booking lead time (days)** or a **Business Hours** end time earlier than the start time), CleanQuote keeps you on the current page and displays **Review the unsaved settings before changing pages.** Fix the highlighted field, wait for autosave to finish, and then switch pages.
+
+## Understand Platform default versus Customized settings
+
+Many CleanQuote settings start from platform-wide defaults so new accounts work cleanly out of the box and automatically benefit from platform updates until you customize them.
+
+- **Platform default badge:** Indicates the setting is currently inheriting CleanQuote's default value. Future updates to that platform default will apply automatically.
+- **Customized badge:** Appears as soon as you save a different value. CleanQuote also displays a **Revert to platform default** button beside the badge.
+- **Re-enabling inheritance:** Select **Revert to platform default** (or save the exact platform default value again, or clear an inheritable text field like **Terms & Conditions**) to return to **Platform default** and resume receiving platform updates.
+
+### Which settings inherit platform defaults
+
+| Category | Settings that inherit platform defaults |
+| --- | --- |
+| **Branding & terms** | **Primary**, **Secondary**, and **Accent** brand colors; **Terms & Conditions** |
+| **Quotes & invoices** | **Quotes valid for (days)**, **Invoices due (days after issue)**, **Deposit on new quotes** (enabled, type, and amount), quote follow-up defaults, and **Card surcharge** percentage |
+| **Pricing & services** | Residential and specialty **Service descriptions**, residential soil-level adjustment percentages, and the starting hourly rate (until you save your own location rate) |
+| **Customer messages** | Quote, invoice, payment receipt, and booking confirmation email and SMS templates |
+| **Notifications** | Every switch across the seven standard event groups under **Settings → Notifications** |
+| **Timesheets** | Break and lunch durations and paid/unpaid switches |
+
+Business-specific settings—such as your business name, logo, contact info, address, timezone, **Business Hours**, **Online booking lead time (days)**, notification recipient email list, locations, checklists, team members, Stripe setup, and API keys—are always unique to your company and do not use platform-default inheritance.
+
+## Handle the "Settings are temporarily busy" screen
+
+If you reload or jump rapidly through **Settings**, CleanQuote may temporarily rate-limit settings requests and display **Settings are temporarily busy. Please wait Xs before trying again.** with a countdown button (**Try again in Xs**).
+
+Wait for the countdown to finish—the button updates to **Try again**—then select **Try again** to reload your settings cleanly.
+
+## Display settings and dark mode
+
+CleanQuote uses a single light workspace theme and does **not** have a dark-mode toggle or UI color-theme picker. The only per-browser interface preference is **Show coaching tips** under **Settings → Business Profile → General**, which shows or hides blue explainer boxes and dismissible page subtitle banners (and collapses or expands the Home first-customer checklist) in your current browser only.
+
+## Related guides
+
+- [Customize your logo, brand colors, and terms and conditions](/docs/getting-started/business-branding-and-terms)
+- [Configure business hours and timezones across locations and staff](/docs/getting-started/configure-business-hours-and-timezones)
+- [Set online booking lead time for self-booked quotes](/docs/getting-started/set-online-booking-lead-time)
+- [Choose which business alerts send email notifications](/docs/getting-started/configure-email-notifications)
+- [Manage your profile, password, and Google sign-in](/docs/account-and-help/manage-profile-password-and-google-signin)
+- [Understand team roles and feature permissions](/docs/team-and-payroll/team-roles-and-permissions)
