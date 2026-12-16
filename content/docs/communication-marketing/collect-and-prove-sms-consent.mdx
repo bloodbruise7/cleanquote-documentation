@@ -31,6 +31,14 @@ When you embed a CleanQuote calculator from **Settings → Website Widget**, the
 - **If the customer checks the box**: CleanQuote records SMS consent on their client record for the phone number they entered, with a date, time, and audit entry. When **Automatically send estimates** is turned on, CleanQuote texts the estimate link as well as emailing it.
 - **If the customer leaves the box unchecked**: CleanQuote creates the lead without recorded SMS consent and does not text the estimate automatically. A business owner can send an opt-in request from the client's profile later.
 
+<Screenshot
+  src="/docs-images/communication-marketing/collect-and-prove-sms-consent/website-widget-sms-checkbox.webp"
+  alt="Website Quote Widget contact step highlighting the optional SMS consent checkbox and disclosure beneath the phone field"
+  width={1040}
+  height={742}
+  kind="crop"
+/>
+
 See [Embedding the Instant Quote & Self-Booking Widget on Your Website](/docs/website-quote-widget) for embed setup.
 
 ## Pass SMS consent from your own custom website form
@@ -44,6 +52,14 @@ If you keep your own website form and push leads into CleanQuote using your priv
    - `sms_consent_url`: the public URL of the form where the customer opted in.
    - `sms_consent_text`: the exact SMS disclosure text shown beside the checkbox.
    - `submission_id`: a unique ID for that form submission. Reuse the exact same `submission_id` and values if your server retries a request.
+
+   <Screenshot
+     src="/docs-images/communication-marketing/collect-and-prove-sms-consent/custom-form-sms-approval-section.webp"
+     alt="Custom website form SMS approval section under API & Webhooks showing consent payload fields and the highlighted Copy example button"
+     width={1440}
+     height={1058}
+     kind="crop"
+   />
 3. Check `sms_consent_status` in the API response to confirm the outcome:
    - `recorded`: affirmative consent was saved.
    - `already_processed`: this `submission_id` was already handled.
@@ -87,6 +103,14 @@ If the customer's primary number has opted out, CleanQuote shows a red **Primary
 - **Send Opt-In Request** (shown when recorded consent is not yet on file): available to every business, with or without the Communications Hub add-on (without an approved business number, CleanQuote sends a fixed opt-in text from its shared platform number). If a request was already sent recently, CleanQuote tells you instead of sending a duplicate. If the customer previously replied `STOP` at the carrier, they must text `START` to the sending number before another request can be delivered.
 - **Confirm Verbal Consent** (shown when recorded consent is not yet on file): records manual verbal consent for the primary phone number with a timestamp and clears CleanQuote's saved opt-out date for that number. (Only do this after the customer agrees; it cannot clear a carrier-level `STOP` block—the customer must text `START` to resume.)
 - **Revoke Consent** (shown when recorded consent is on file): removes recorded consent **and** records an opt-out on the customer's primary phone number (displaying **Primary number opted out** and blocking outbound texts to that number).
+
+<Screenshot
+  src="/docs-images/communication-marketing/collect-and-prove-sms-consent/client-contact-info-consent-controls.webp"
+  alt="Client Contact Information card showing the SMS consent inferred badge with Send Opt-In Request and Confirm Verbal Consent buttons highlighted"
+  width={920}
+  height={418}
+  kind="crop"
+/>
 
 ## Related guides
 

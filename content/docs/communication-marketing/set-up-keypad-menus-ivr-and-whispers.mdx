@@ -12,6 +12,14 @@ A keypad menu (IVR) greets callers and lets them press a key to reach the right 
 3. Under **Edit profile**, choose **General** or a specific active location.
 4. Turn on **Enable \<Profile\> keypad menu** (for example, **Enable General keypad menu**).
 
+   <Screenshot
+     src="/docs-images/communication-marketing/set-up-keypad-menus-ivr-and-whispers/keypad-menu-profile-enable.webp"
+     alt="Keypad menus tab showing the Edit profile selector and highlighted Enable General keypad menu checkbox"
+     width={1360}
+     height={684}
+     kind="crop"
+   />
+
 Numbers set to use keypad routing always fall back to the **General** keypad menu until their assigned location has its own keypad menu enabled. Below the toggle, CleanQuote shows which numbers currently use the selected menu (and, for a location profile, which numbers are assigned to that location).
 
 ## Record or type the welcome greeting
@@ -23,6 +31,14 @@ Under **Welcome greeting**, choose how callers hear your menu prompt:
    - **Upload a recording**: upload an **MP3 or WAV** file up to **5 MB**. Once uploaded, use the inline audio player to verify the recording.
 2. Make sure every key you announce in your greeting matches the keypad choices configured below.
 
+   <Screenshot
+     src="/docs-images/communication-marketing/set-up-keypad-menus-ivr-and-whispers/welcome-greeting-editor.webp"
+     alt="Welcome greeting section showing Greeting format, spoken greeting text area, and highlighted Preview wording button"
+     width={1332}
+     height={862}
+     kind="crop"
+   />
+
 ## Add keypad choices and optional staff whispers
 
 Under **Keypad menu**, add up to **12 choices**:
@@ -33,6 +49,14 @@ Under **Keypad menu**, add up to **12 choices**:
    - **Choice label**: a short name for your reference (up to **80 characters**, such as `New estimate` or `Existing customer`).
    - **Send to route**: pick the call route that handles callers who press this key (create routes first on the **Call routes** tab if needed).
    - **Staff whisper (optional)**: enter up to **200 characters** of plain text that CleanQuote reads aloud only to the staff member who answers, right before connecting the caller (for example, `New estimate caller` or `Commercial inquiry`). Leave blank for no whisper.
+
+   <Screenshot
+     src="/docs-images/communication-marketing/set-up-keypad-menus-ivr-and-whispers/keypad-choice-and-staff-whisper.webp"
+     alt="Keypad menu choice card showing Press key, Choice label, Send to route, and highlighted Staff whisper input"
+     width={1248}
+     height={654}
+     kind="crop"
+   />
 3. Use the arrow buttons (**Move menu choice \<N\> up** / **Move menu choice \<N\> down**) and trash icon (**Remove menu choice \<N\>**) to reorder or delete choices.
 
 Keep the spoken choices in your **Welcome greeting** in sync whenever you add, change, or remove a key.
@@ -44,6 +68,14 @@ Under **If the caller makes no valid selection**, configure:
 1. **Wait for a key**: how long to wait for a key press (3 to 15 seconds; defaults to **5**).
 2. **Times to repeat the menu**: how many times to replay the greeting if the caller presses nothing or an invalid key (0 to 3).
 3. **Then send to**: the call route that receives the call after retries run out.
+
+   <Screenshot
+     src="/docs-images/communication-marketing/set-up-keypad-menus-ivr-and-whispers/keypad-no-valid-selection.webp"
+     alt="If the caller makes no valid selection section highlighting the Then send to route dropdown beside retry timing controls"
+     width={1332}
+     height={444}
+     kind="crop"
+   />
 
 ## Turn the keypad menu on for your phone numbers and publish
 

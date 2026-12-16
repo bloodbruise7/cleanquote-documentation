@@ -11,6 +11,14 @@ Imported numbers are billed like additional numbers ($5/month each, unless phone
 
 1. Open **Settings → SMS & Communications** and scroll to **Phone Numbers**.
 2. Select **Bring your own number**.
+
+   <Screenshot
+     src="/docs-images/communication-marketing/import-existing-phone-numbers/bring-your-own-number-button.webp"
+     alt="Phone Numbers section header highlighting the Bring your own number button next to Add a number"
+     width={1360}
+     height={320}
+     kind="crop"
+   />
 3. Review the automatic setup checkbox at the top of the dialog:
    - Keep **Automatically connect these numbers to my business when they arrive** checked if you want CleanQuote to attach each number automatically once the provider completes the move (this confirms standard additional-number billing and confirms the numbers have no active WhatsApp registration, or that your provider has already moved WhatsApp separately).
    - Uncheck it if you prefer support-assisted setup.
@@ -19,6 +27,14 @@ Imported numbers are billed like additional numbers ($5/month each, unless phone
    - **GoHighLevel / LC Phone**
    - **In my own Twilio account** — optionally enter **That account's Account SID (optional)** (34 characters starting with `AC`, shown on your Twilio Console home page; leave blank for GoHighLevel numbers).
    - **With another phone company** — optionally enter **Current phone company (optional)** (for example, Verizon or RingCentral).
+
+   <Screenshot
+     src="/docs-images/communication-marketing/import-existing-phone-numbers/bring-your-own-number-modal.webp"
+     alt="Bring your own number modal showing the automatic setup checkbox, Phone numbers box, and highlighted Where are they today? options"
+     width={976}
+     height={1628}
+     kind="crop"
+   />
 6. Optionally pick a **Location (optional)** (the first number attached at a location becomes its main number for outgoing texts and calls) and enter a **Label (optional)** (up to 60 characters).
 7. Select **Save and continue**.
 
@@ -29,6 +45,14 @@ Saving creates the import request(s) in CleanQuote—it does **not** submit a tr
 Complete these steps for each number listed under **Number imports** in **Settings → SMS & Communications → Phone Numbers**:
 
 1. Select **Continue import** next to the number.
+
+   <Screenshot
+     src="/docs-images/communication-marketing/import-existing-phone-numbers/number-imports-list.webp"
+     alt="Number imports list showing a pending import request with the Continue import button highlighted"
+     width={1400}
+     height={218}
+     kind="crop"
+   />
 2. Under **Where is this number held?**, confirm the provider and fill in the required details:
    - **GoHighLevel / LC Phone**: enter your **HighLevel Location ID** (in GoHighLevel, open the source sub-account → **Settings → Business Profile**).
    - **My own Twilio account**: enter the 34-character **Losing Twilio Account SID** starting with `AC`.
@@ -45,6 +69,14 @@ Only update these milestones after taking the corresponding action with your cur
 
 1. Once you have actually submitted the transfer or port request to your provider, enter the ticket or port number in **Provider ticket or port reference** (up to 120 characters).
 2. Select **I submitted the provider request** (enabled once both a provider and a reference are entered).
+
+   <Screenshot
+     src="/docs-images/communication-marketing/import-existing-phone-numbers/continue-import-instructions-and-milestones.webp"
+     alt="Continue number import dialog showing generated request text, Copy request text, reference input, and highlighted I submitted the provider request button"
+     width={1312}
+     height={960}
+     kind="crop"
+   />
 3. Wait for the provider to move the number:
    - **Automatic setup**: CleanQuote checks for arrival every 5 minutes and connects the number automatically once it arrives, so you do not need to report completion manually.
    - **Support-assisted setup**: once your provider confirms that the move is complete, reopen **Continue import** and select **Provider confirmed the move** (this button appears after you report submission). CleanQuote then verifies the transfer and attaches the number to your business.
