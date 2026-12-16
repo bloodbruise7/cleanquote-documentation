@@ -12,7 +12,7 @@ Overtime and double time start **off** for every business, with no built-in stat
 3. Check the work-week note at the top of **Overtime**:
    - If your **Pay period** is **Weekly** or **Every two weeks**, CleanQuote sets your work week to start on the weekday of **First day of a pay period**. Every-two-weeks periods check each 7-day work week separately rather than combining them into an 80-hour limit.
    - If your **Pay period** is **Twice a month (1st–15th, 16th–end)** or **Monthly**, choose **Work week starts on** (Sunday through Saturday). Weekly overtime and 7-day rules count the full work week even when a week crosses two pay periods.
-   - Hours always count on the day the shift started.
+   - Hours always count on the day the shift started. For how pay-period anchors align work weeks with **Home → Business Health** and how to troubleshoot autosave validation errors, see [How pay period anchor dates affect work weeks, overtime, and Home metrics](/docs/team-and-payroll/pay-period-anchor-and-work-week-alignment).
 
 ## Set daily, weekly, double-time, and 7th-day rules
 
@@ -26,7 +26,7 @@ You can enable any combination of the rules below:
 - **Double time** (optional): Turn on **Double time** to add a higher tier for long workdays:
   - **Pay double time after**: Enter 1 to 24 hours in 0.25-hour steps (defaults to 12 hours in a day). When **Daily overtime** is also on, this threshold must be higher than your daily overtime threshold.
   - **Double-time pay**: Set the multiplier from 1 to 5 in 0.05 steps (defaults to `2` × the regular rate).
-  - **Seventh day in a row**: Toggle on if working all 7 days of a work week triggers overtime on the 7th day. The 7th day's first hours (up to your daily overtime limit, or 8 hours by default) are paid at your **Overtime pay** multiplier, and any hours beyond that on the 7th day are paid at your **Double-time pay** multiplier.
+  - **Seventh day in a row**: Toggle on if working all 7 days of a work week triggers overtime on the 7th day. The 7th day's first hours (up to your daily overtime limit, or 8 hours by default) are paid at your **Overtime pay** multiplier, and any hours beyond that on the 7th day are paid at your **Double-time pay** multiplier. Turning **Double time** off automatically turns **Seventh day in a row** off as well.
 
 As you toggle rules or adjust numbers, check the live example box at the bottom of **Overtime** to verify how a sample workday or work week breaks down.
 
@@ -48,12 +48,13 @@ Manual paid-time adjustments work predictably with overtime:
 
 ## Locked periods and job profit margins
 
-- **Confirmed and Paid periods never change**: Turning overtime on, turning it off, or changing thresholds or multipliers affects only **Open** pay periods.
+- **Confirmed and Paid periods never change**: Turning overtime on, turning it off, or changing thresholds or multipliers affects only **Open** pay periods. The same open-only rule applies to **Mileage** below on **Settings → Timesheets**, which requires a **Price per mile** above $0 and up to $25 (at most 4 decimal places) whenever **Auto-calculate mileage** is turned on.
 - **Job profit margins stay at base pay**: Both the **Lifetime profit margin** section on a job page and **Reports → Job Profitability** calculate labor cost using each cleaner's base hourly pay rate—never overtime or double-time premiums.
 
 ## Related guides
 
 - [Configure break, lunch, and pay-period rules](/docs/team-and-payroll/configure-breaks-lunches-and-pay-periods)
+- [How pay period anchor dates affect work weeks, overtime, and Home metrics](/docs/team-and-payroll/pay-period-anchor-and-work-week-alignment)
 - [Review, confirm, mark paid, and export payroll](/docs/team-and-payroll/run-confirm-and-export-payroll)
 - [Track and reimburse driving mileage on Payroll](/docs/team-and-payroll/track-and-reimburse-mileage-on-payroll)
 - [Set and update employee hourly pay rates](/docs/team-and-payroll/set-team-pay-rates)
