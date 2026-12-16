@@ -121,10 +121,10 @@ The same picture in words:
 **Tier 1: guides and search.**
 
 - Guides are MDX in [content/docs](content/docs), with the order in [meta.json](content/docs/meta.json).
-- `/api/search` exports the Fumadocs keyword index once (`revalidate = false`). The browser then searches it, so typing costs no Worker requests.
+- `/api/search` exports the Fumadocs keyword index once (`revalidate = false`). It is prerendered at build time and served from Workers static assets (`cdn-cgi/_next_cache`) behind the Worker's launch gate. The browser then searches it, so typing costs no Worker requests.
 - Semantic results are added after a 600 ms pause when a query has no keyword page hits or has 3 or more words (`shouldFetchSemantic` in [lib/search-results.ts](lib/search-results.ts)).
 - `/api/semantic` is anonymous. It is limited to 20 requests per minute per client network (`SEMANTIC_RATE_LIMITER`, keyed by a hash of the network, never the address) and to a global budget of 90 per minute and 5,000 per UTC day in SQL.
-- The vector index is built by the deployed Worker's cron, not at build time: `npm run build:worker` writes the manifest `.open-next/docs-index.json`, and the cron embeds and publishes it blue/green ([search and indexing](docs/operator-workflows.md#search-and-indexing)).
+- The vector index is built by the deployed Worker's cron, not at build time: `npm run build:worker` writes chunkless metadata (`.open-next/docs-index-meta.json`, bundled into `worker.mjs`) plus the full chunk manifest (`.open-next/assets/cdn-cgi/docs-index.json`) and published page list (`.open-next/assets/cdn-cgi/docs-pages.json`) for the `ASSETS` binding. The cron loads the full manifest lazily from `ASSETS`, verifies its SHA-256 hash against the bundled metadata, and embeds and publishes it blue/green ([search and indexing](docs/operator-workflows.md#search-and-indexing)).
 
 **Tier 2: assistant.**
 
@@ -191,9 +191,9 @@ All routes sit behind the launch gate while staged. "Member" means a signed-in C
 | [components/](components) | Site header and footer, search UIs, the article ask panel, the `Screenshot` MDX component, draft fields and sign-out. |
 | [content/docs/](content/docs) | The public guides (MDX) and `meta.json` navigation. |
 | [content/screenshots.json](content/screenshots.json) | Registry of every guide screenshot (dimensions, bytes, app commit SHA and review sign-off). |
-| [lib/](lib) | Server logic. Auth: `auth.ts`, `auth-login.ts`, `auth-membership.ts`, `auth-navigation.ts`, `auth-sso.ts`. Assistant and index: `brain*.ts`, `brain-index-worker.mjs`, `ai-handler.ts`. Tickets: `tickets.ts`, `ticket-view.ts`, `ticket-email.ts`, `staff-settings.ts`, `staff-enrollment.tsx`. Gaps: `doc-gaps.ts`, `gap-access.ts`, `gap-sanitize.ts`. Operations: `launch-gate.mjs`, `ops-retention.mjs`, `ops-status.ts`. Storage: `db.ts`. Bindings: `cloudflare-env.ts`, `client-key.ts`. Plus `search-results.ts`, `site-links.ts`, `source.ts`. |
+| [lib/](lib) | Server logic. Auth: `auth.ts`, `auth-login.ts`, `auth-membership.ts`, `auth-navigation.ts`, `auth-sso.ts`. Assistant and index: `brain*.ts`, `brain-index-worker.mjs`, `ai-handler.ts`. Tickets: `tickets.ts`, `ticket-view.ts`, `ticket-email.ts`, `staff-settings.ts`, `staff-enrollment.tsx`. Gaps: `doc-gaps.ts`, `gap-access.ts`, `gap-sanitize.ts`. Operations: `launch-gate.mjs`, `worker-static.mjs`, `ops-retention.mjs`, `ops-status.ts`. Storage: `db.ts`. Bindings: `cloudflare-env.ts`, `client-key.ts`, `doc-pages.ts`. Plus `search-results.ts`, `site-links.ts`, `source.ts`. |
 | [public/](public) | Favicons, plus guide screenshots under `public/docs-images/<category>/<guide-slug>/<name>.webp`. |
-| [scripts/](scripts) | Build and check tools: `brain-sync.mjs` (manifest), `screenshot-check.mjs` (WebP, registry and MDX check), `safety-scan.mjs`, `check-bundle-size.mjs`, `ci-scope.mjs`, `db-test.mjs` (PGlite), `ci-db.mjs` (Docker Postgres). Agent and operator tools: `doc-gaps-mcp.mjs`, `brain-gaps.mjs`, `gap-client.mjs`, `brain-eval.mjs`. Their `*.test.mjs` files and SQL fixtures sit alongside. |
+| [scripts/](scripts) | Build and check tools: `build-worker.mjs` (OpenNext build, static-route stripping, cache-asset population and manifest output), `brain-sync.mjs` (manifest), `screenshot-check.mjs` (WebP, registry and MDX check), `safety-scan.mjs`, `check-bundle-size.mjs`, `ci-scope.mjs`, `db-test.mjs` (PGlite), `ci-db.mjs` (Docker Postgres). Agent and operator tools: `doc-gaps-mcp.mjs`, `brain-gaps.mjs`, `gap-client.mjs`, `brain-eval.mjs`. Their `*.test.mjs` files and SQL fixtures sit alongside. |
 | [sso/](sso) | The separate app-origin SSO Worker (`cleanquote-documentation-sso`): issuer, consent page, build script and its own `wrangler.jsonc`. |
 | [supabase/migrations/](supabase/migrations) | Documentation-project schema, applied in filename order. Never edit an applied file. |
 | [supabase/tests/](supabase/tests) | SQL fixtures that raise on failure. They run after all migrations in `npm run test:db` and CI. |
@@ -250,7 +250,7 @@ npx wrangler dev --test-scheduled
 | `npm run verify` | `next typegen` + TypeScript, every `node --test` suite in `tests/` and `scripts/`, the MDX manifest (`brain-sync.mjs --check`), the screenshot check (`screenshot-check.mjs`) and the public-repository safety scan. **Run before every commit.** | Nothing external |
 | `npm run test:db` | Applies every migration in order, then every `supabase/tests/*.sql` fixture, in an in-memory PGlite with pgvector | Nothing external (no Docker) |
 | `npm run build` | `next build` | Nothing external |
-| `npm run build:worker` | OpenNext Worker build plus `.open-next/docs-index.json` | Nothing external |
+| `npm run build:worker` | Runs [scripts/build-worker.mjs](scripts/build-worker.mjs): `next build`, OpenNext bundle (with the 4 prerendered-only routes stripped from the server function), `populateCache local` into `.open-next/assets/cdn-cgi/_next_cache`, and `brain-sync.mjs --manifest` (metadata + internal `ASSETS` files) | Nothing external |
 | `npx wrangler deploy --dry-run --outdir .worker-check` | Packages the Worker without uploading it | A prior `build:worker` |
 | `node scripts/check-bundle-size.mjs .worker-check/worker.js` | Gzipped bundle budget (2.9 MiB by default; `WORKER_GZIP_BUDGET_MIB` overrides) | A prior dry run |
 | `node sso/build.mjs && npx wrangler deploy --dry-run --config sso/wrangler.jsonc` | Builds and packages the SSO Worker | Nothing external |
@@ -304,7 +304,7 @@ Names only. Values never go in this repository, in logs, in issues or in chat. T
 | `CF_VERSION_METADATA` | Binding | `/admin/status` cannot show the serving version. |
 | `SEMANTIC_RATE_LIMITER` | Binding | Without it there is no per-client semantic limit (normally 20/min); only the global SQL budget applies. |
 | `PREVIEW_RATE_LIMITER` | Binding | Without it there is no per-client preview-form limit (normally 5/min); only the one-second wrong-guess delay applies. |
-| `ASSETS` | Binding | Static assets (CSS, JS, fonts, images). |
+| `ASSETS` | Binding | Static assets (CSS, JS, fonts, images), prerendered route cache (`cdn-cgi/_next_cache`), and internal Worker-only index metadata/chunks (`cdn-cgi/docs-index.json`, `cdn-cgi/docs-pages.json`). |
 
 The Cloudflare build/deploy credential lives in Workers Builds, separate from runtime secrets.
 
@@ -476,7 +476,7 @@ Also tracked, with how to reverse each decision, in [docs/decisions.md](docs/dec
 | Bound owner | The one account pinned in `support_owner_binding` at the owner's first sign-in. Only it can approve gaps for agents or open `/admin/status`. Another account that later reuses the email cannot take it over. |
 | Staff-only session | A documentation session for a CleanQuote platform account with no business. It is accepted only if `support_staff` lists the account, it never sees customer pages, and it reaches only `/admin`. |
 | Lease | A time-limited claim. An agent's gap claim lasts 2 hours. An index batch lease stops two cron ticks doing the same work. A notification `sending` claim lets a lost send be reconciled as `unknown`. |
-| Manifest | `.open-next/docs-index.json`, written by `npm run build:worker`: the ordered chunks of every guide and their hash. The Worker stamps the hash on every request, and the cron publishes an index for exactly that hash. |
+| Manifest | Written by `npm run build:worker`: chunkless `.open-next/docs-index-meta.json` (hash, input format and build commit, imported by `worker.mjs`) and the full `.open-next/assets/cdn-cgi/docs-index.json` (ordered chunks of every guide, loaded lazily from `ASSETS` by the cron and hash-verified). The Worker stamps the hash on every request, and the cron publishes an index for exactly that hash. |
 | Input format | The embedding input version (`docs-input-v2`). A change re-embeds everything into a separate index. |
 | Blue/green publication | The new index revision is fully built beside the old one, then switched in one transaction. Readers never see a half-built index. |
 | Staged gate | `PORTAL_LIVE` not `true`: every request gets the 503 unless it proves it knows the preview secret. Scheduled email is also off. |

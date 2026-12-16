@@ -37,7 +37,7 @@ before(async () => {
       if (specifier === './.open-next/worker.js') {
         return { url: appStubUrl, shortCircuit: true };
       }
-      if (specifier === './.open-next/docs-index.json') {
+      if (specifier === './.open-next/docs-index-meta.json') {
         return { url: manifestStubUrl, shortCircuit: true };
       }
       if (specifier === './lib/brain-index-worker.mjs') {

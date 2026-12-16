@@ -11,7 +11,7 @@ import {
   findPrivateContent,
   findPrivateContentInRefs,
 } from '@/lib/gap-sanitize';
-import { source } from '@/lib/source';
+import { hasPublishedDocPage } from '@/lib/doc-pages';
 import { rows, rpc, staffFor, TicketError, uuid } from '@/lib/tickets';
 
 const ACTIONS = new Set([
@@ -84,9 +84,17 @@ export async function POST(request: Request) {
     const article = form.get('article')?.trim() ?? '';
     if (
       form.get('confirmed') !== 'on' ||
-      !/^\/docs(?:\/[a-zA-Z0-9_-]+)+$/.test(article) ||
-      !source.getPage(article.slice(6).split('/'))
+      !/^\/docs(?:\/[a-zA-Z0-9_-]+)+$/.test(article)
     ) {
+      return redirectWithError('invalid');
+    }
+    let articleExists: boolean;
+    try {
+      articleExists = await hasPublishedDocPage(article);
+    } catch {
+      return redirectWithError('unavailable');
+    }
+    if (!articleExists) {
       return redirectWithError('invalid');
     }
     try {

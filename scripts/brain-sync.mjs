@@ -8,18 +8,22 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { EMBEDDING_INPUT_FORMAT } from '../lib/brain-gemini.ts';
 
+export function pageUrlFor(relativePath) {
+  const slug = relativePath
+    .replaceAll('\\', '/')
+    .replace(/\.mdx$/, '')
+    .split('/');
+  if (slug.at(-1) === 'index') slug.pop();
+  return ['', 'docs', ...slug.map(encodeURIComponent)].join('/');
+}
+
 export function sections(markdown, relativePath) {
   const front = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(markdown);
   if (!front) throw new Error('Missing front matter for ' + relativePath);
   const meta = parse(front[1]);
   if (!meta?.title || typeof meta.title !== 'string')
     throw new Error('Missing title for ' + relativePath);
-  const slug = relativePath
-    .replaceAll('\\', '/')
-    .replace(/\.mdx$/, '')
-    .split('/');
-  if (slug.at(-1) === 'index') slug.pop();
-  const url = ['', 'docs', ...slug.map(encodeURIComponent)].join('/');
+  const url = pageUrlFor(relativePath);
   const data = structure(markdown.slice(front[0].length), [remarkMdx]);
   const titles = new Map(data.headings.map((h) => [h.id, h.content]));
   const grouped = new Map();
@@ -49,19 +53,22 @@ export function sections(markdown, relativePath) {
   }
   return rows;
 }
-async function readDir(root, dir = root) {
+async function readCorpus(root, dir = root, pages = new Set()) {
   const rows = [];
   for (const item of (await readdir(dir, { withFileTypes: true })).sort(
     (a, b) => a.name.localeCompare(b.name),
   )) {
     const full = path.join(dir, item.name);
-    if (item.isDirectory()) rows.push(...(await readDir(root, full)));
-    else if (item.isFile() && item.name.endsWith('.mdx'))
-      rows.push(
-        ...sections(await readFile(full, 'utf8'), path.relative(root, full)),
-      );
+    if (item.isDirectory()) {
+      const child = await readCorpus(root, full, pages);
+      rows.push(...child.rows);
+    } else if (item.isFile() && item.name.endsWith('.mdx')) {
+      const rel = path.relative(root, full);
+      pages.add(pageUrlFor(rel));
+      rows.push(...sections(await readFile(full, 'utf8'), rel));
+    }
   }
-  return rows;
+  return { rows, pages: [...pages].sort((a, b) => a.localeCompare(b)) };
 }
 export function manifestFor(rows) {
   if (!rows.length) throw new Error('No publishable documentation found.');
@@ -106,14 +113,37 @@ export function buildCommit(environment = process.env, head = gitHead) {
   }
   return null;
 }
+export async function writeManifestFiles(
+  { manifest, pages, commit },
+  outputDir = '.open-next',
+) {
+  const build = { commit };
+  const internalAssetsDir = path.join(outputDir, 'assets', 'cdn-cgi');
+  await mkdir(internalAssetsDir, { recursive: true });
+  await Promise.all([
+    // Tiny metadata imported by worker.mjs (constant size, no chunk text).
+    writeFile(
+      path.join(outputDir, 'docs-index-meta.json'),
+      JSON.stringify({ hash: manifest.hash, format: manifest.format, build }),
+    ),
+    // Full manifest with chunk bodies, read lazily from env.ASSETS by cron.
+    writeFile(
+      path.join(internalAssetsDir, 'docs-index.json'),
+      JSON.stringify({ ...manifest, build }),
+    ),
+    // Published guide URLs, read from env.ASSETS by /api/tickets/gaps.
+    writeFile(
+      path.join(internalAssetsDir, 'docs-pages.json'),
+      JSON.stringify(pages),
+    ),
+  ]);
+}
+
 async function main() {
-  const manifest = manifestFor(await readDir('content/docs'));
+  const { rows, pages } = await readCorpus('content/docs');
+  const manifest = manifestFor(rows);
   if (process.argv.includes('--manifest')) {
-    await mkdir('.open-next', { recursive: true });
-    await writeFile(
-      '.open-next/docs-index.json',
-      JSON.stringify({ ...manifest, build: { commit: buildCommit() } }),
-    );
+    await writeManifestFiles({ manifest, pages, commit: buildCommit() });
   } else if (!process.argv.includes('--check')) {
     throw new Error(
       'Use --check or --manifest. The deployed Worker publishes the index.',
