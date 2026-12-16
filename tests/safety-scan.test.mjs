@@ -216,6 +216,72 @@ test('CLI positive-control: exits non-zero on a fixture repo containing a secret
   }
 });
 
+test('scans MDX <Screenshot> alt and caption for disallowed emails, phones, UUIDs, and SSNs while skipping .webp binaries', () => {
+  const realEmail = ['owner', 'real-cleaners.net'].join('@');
+  const escapedEmail = ['owner', 'real-cleaners.net'].join('\\u0040');
+  const entityEmail = ['owner', 'real-cleaners.net'].join('&#64;');
+  const uuid = ['123e4567', 'e89b', '12d3', 'a456', '426614174000'].join('-');
+  const phone = ['(312)', '555', '0199'].join(' ');
+  const ssn = ['123', '45', '6789'].join('-');
+
+  // WebP binary with a secret string is skipped.
+  const secret = ['sb', 'secret', '0123456789abcdefghijkl'].join('_');
+  const webpBuf = Buffer.concat([Buffer.from('RIFF\0\0\0\0WEBP'), Buffer.from(secret)]);
+  assert.equal(
+    scanBuffer('public/docs-images/root/demo/shot.webp', webpBuf).skipped,
+    true,
+  );
+
+  // Clean Screenshot with allowed example.invalid email passes.
+  const clean = [
+    '<Screenshot',
+    '  src="/docs-images/root/demo/shot.webp"',
+    '  alt="Client profile for Bubbles O\'Squeegee (bubbles@example.invalid)"',
+    '  width={400}',
+    '  height={120}',
+    '  kind="crop"',
+    '  caption="Support replies go to brandon@thecleanquote.com."',
+    '/>',
+  ].join('\n');
+  assert.deepEqual(scanText('content/docs/demo.mdx', clean).errors, []);
+
+  // Plain text leaks in content/docs MDX alt and caption.
+  const leaky = [
+    `<Screenshot src="/docs-images/root/demo/a.webp" alt="Email ${realEmail} in profile" width={400} height={120} kind="crop" caption="ID ${uuid}" />`,
+    `<Screenshot src="/docs-images/root/demo/b.webp" alt="Phone ${phone} field" width={400} height={120} kind="crop" caption="SSN ${ssn}" />`,
+  ].join('\n');
+  const leakyErrors = scanText('content/docs/demo.mdx', leaky).errors;
+  const leakyRules = new Set(leakyErrors.map((e) => e.rule));
+  assert.equal(leakyRules.has('screenshot-disallowed-email'), true);
+  assert.equal(leakyRules.has('screenshot-uuid'), true);
+  assert.equal(leakyRules.has('screenshot-phone-number'), true);
+  assert.equal(leakyRules.has('screenshot-ssn'), true);
+  for (const err of leakyErrors) {
+    const formatted = formatFinding('FAIL', err);
+    assert.equal(formatted.includes(realEmail), false);
+    assert.equal(formatted.includes(uuid), false);
+    assert.equal(formatted.includes(phone), false);
+    assert.equal(formatted.includes(ssn), false);
+  }
+
+  // Obfuscated JSX escape, HTML entity, and multi-line phone are caught even outside content/docs/.
+  const obfuscated = [
+    `<Screenshot src="/docs-images/root/demo/a.webp" alt={"Contact ${escapedEmail}"} width={400} height={120} kind="crop" />`,
+    `<Screenshot src="/docs-images/root/demo/b.webp" alt="Contact ${entityEmail} today" width={400} height={120} kind="crop" />`,
+    `<Screenshot src="/docs-images/root/demo/c.webp" alt="Call (312)\n555-0199 now" width={400} height={120} kind="crop" caption="Ref ${uuid}" />`,
+  ].join('\n');
+  const obfErrors = scanText('fixtures/sample.mdx', obfuscated).errors;
+  assert.deepEqual(
+    obfErrors.map((e) => e.rule),
+    [
+      'screenshot-disallowed-email',
+      'screenshot-disallowed-email',
+      'screenshot-phone-number',
+      'screenshot-uuid',
+    ],
+  );
+});
+
 test('current repository passes the public safety scan with zero errors', () => {
   const { scannedCount, errors } = scanRepo(process.cwd());
   assert.ok(scannedCount > 20, 'expected repository files to be scanned');

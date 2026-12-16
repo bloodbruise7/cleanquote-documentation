@@ -41,8 +41,80 @@ The [docs index](../content/docs/index.mdx) leads with the lead-to-paid path, an
 ## Known gaps
 
 - Sales tax has no configurable settings workflow in the app at the verified commit, so no guide documents one.
-- Platform-admin tools, SIP desk phones and marketing, legal or redirect pages are out of scope for customer guides.
+- Platform-admin tools and marketing, legal or redirect pages are out of scope for customer guides.
 - New questions arrive through the [documentation gap queue](operator-workflows.md#documentation-gap-to-published-guide).
+
+## Screenshots
+
+Guides may include UI screenshots using the `<Screenshot>` MDX component ([components/screenshot.tsx](../components/screenshot.tsx), registered in [components/mdx.tsx](../components/mdx.tsx)). Never use Markdown image syntax (`![...](...)`) or raw `<img>` tags in `content/docs/`.
+
+### Storage and format
+
+- **Path:** save category guide images at `public/docs-images/<category>/<guide-slug>/<name>.webp` (matching `content/docs/<category>/<guide-slug>.mdx`). Save root setup guide images (including `index.mdx`) at `public/docs-images/root/<guide-slug>/<name>.webp`. Use lowercase kebab-case filenames.
+- **Format and limits:** lowercase `.webp` only, at most **300 KB** (307,200 bytes) per file, pixel width at most **1600 px**, and stripped of `EXIF` and `XMP ` metadata chunks before committing.
+- **Retina capture:** capture at `deviceScaleFactor: 2`. `<Screenshot>` displays each image at half its pixel width, capped at 100% of the article column, so crops are never upscaled beyond their natural CSS size and wide shots scale down cleanly on narrow mobile screens.
+- **Serving:** the Cloudflare Worker serves `/docs-images/*.webp` through the `ASSETS` binding behind the launch gate. When live (`PORTAL_LIVE=true`), [lib/launch-gate.mjs](../lib/launch-gate.mjs) guarantees `Content-Type: image/webp` and sets `Cache-Control: public, max-age=604800, stale-while-revalidate=604800` (not `immutable`, because files are replaced in place when re-taken). While staged, responses stay `private, no-store` and `noindex`.
+
+### Capture source and fake cast
+
+Captures must come from a **local fake-data lab copy** of CleanQuote with **no production access** (never `app.thecleanquote.com`, real accounts, or real customer data). Re-take affected screenshots whenever the CleanQuote UI changes and update `app_sha` in the registry.
+
+Use obviously fictional records in every capture:
+
+- **Business:** **Sudsy Pretend Cleaning Co.**
+- **Customers and addresses:** clearly pretend names and streets such as **Bubbles O'Squeegee, 123 Make-Believe Lane** (plus similar fictional cast members when multiple rows are visible).
+- **Emails:** `example.invalid` addresses only (for example, `bubbles@example.invalid`).
+- **Phone numbers:** reserved `555-01xx` numbers inside the screenshot image. Note that [scripts/safety-scan.mjs](../scripts/safety-scan.mjs) still forbids 10-digit phone numbers in MDX text (including `<Screenshot>` `alt` and `caption`), so describe the phone field in MDX without typing a phone number.
+- **Never include** real names, emails, phone numbers, addresses, UUIDs, API keys, credentials, or payment details.
+
+### Framing, highlight ring and full-screen cap
+
+- **Crop-first:** default to `kind="crop"` showing a tight crop of the exact button, field, dialog, or panel the step refers to.
+- **Full-screen cap:** at most **10%** of all registered screenshots may be `kind="full"`. This ratio is enforced once there are 20 or more images; below 20 images, at most **2** full-screen shots are allowed.
+- **Orange highlight ring:** when calling out a specific control or field, bake a CleanQuote brand orange (`#ff8c00`) highlight ring directly into the cropped image so the callout matches the help center accent and stays aligned at every viewport width.
+
+### Embedding and alt text
+
+```mdx
+<Screenshot
+  src="/docs-images/getting-started/home-dashboard/quick-create.webp"
+  alt="Quick Create button in the top navigation bar, highlighted in orange"
+  width={420}
+  height={140}
+  kind="crop"
+  caption="Select Quick Create to add a lead, quote, or job from any screen."
+/>
+```
+
+- Pass the **exact WebP pixel** `width` and `height` as integer literals (`{px}`), and match `kind` (`"crop"` or `"full"`) to the registry entry. Keep `<Screenshot>` self-closing.
+- Write descriptive `alt` text of **at least 15 characters** that explains the UI element and context (not generic filler like `"screenshot"` or `"image"`).
+- `caption` is optional and renders as `<figcaption>` beside an **Open full size** link (clicking the image itself also opens the full-size `.webp` in a new tab).
+- Both `<Screenshot>` `alt` and `caption` are scanned by [scripts/safety-scan.mjs](../scripts/safety-scan.mjs) for disallowed emails, phone numbers, UUIDs and SSNs.
+- **Search indexing:** `<Screenshot>` tags are self-closing JSX with no child prose, so [scripts/brain-sync.mjs](../scripts/brain-sync.mjs) and the Fumadocs static keyword index ignore them completely (neither `alt` nor `caption` is indexed). Always keep essential instructions and UI labels in the guide text itself.
+
+### Registry and review
+
+Every file under `public/docs-images/` must have exactly one entry in [content/screenshots.json](../content/screenshots.json) (`{ "version": 1, "images": [ ... ] }`), and must be referenced by `<Screenshot>` in the exact guide listed in that entry (and in no other guide):
+
+```json
+{
+  "src": "/docs-images/getting-started/home-dashboard/quick-create.webp",
+  "guide": "content/docs/getting-started/home-dashboard.mdx",
+  "kind": "crop",
+  "width": 420,
+  "height": 140,
+  "bytes": 12480,
+  "app_sha": "0123456789abcdef0123456789abcdef01234567",
+  "review": {
+    "fake_data_ok": true,
+    "matches_step": true,
+    "reviewer": "reviewer-handle",
+    "date": "2026-12-16"
+  }
+}
+```
+
+Both `review.fake_data_ok` and `review.matches_step` must be `true`, `review.reviewer` must be a non-empty string (never a real customer or personal email address), `review.date` must be a valid `YYYY-MM-DD` date, and `app_sha` must be the 40-character lowercase app commit SHA. [scripts/screenshot-check.mjs](../scripts/screenshot-check.mjs) enforces all of these rules and runs inside `npm run verify`.
 
 ## Add or revise a guide
 

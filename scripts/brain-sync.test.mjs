@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { structure } from 'fumadocs-core/mdx-plugins';
+import { createSearchAPI } from 'fumadocs-core/search/server';
+import remarkMdx from 'remark-mdx';
 import { buildCommit, manifestFor, sections } from './brain-sync.mjs';
 test('uses Fumadocs duplicate heading anchors, excludes fenced fake headings, maps index routes', () => {
   const md = [
@@ -41,4 +44,84 @@ test('records the build commit next to the manifest without changing its hash', 
   const rows = [{ title: 'Guide', url: '/docs/guide', body: 'Body text.' }];
   assert.equal(manifestFor(rows).hash, manifestFor(rows).hash);
   assert.equal('build' in manifestFor(rows), false, 'the hash input never includes the commit');
+});
+test('<Screenshot> JSX leaves indexed chunks, manifest hash, and static keyword index unchanged', async () => {
+  const withoutShot = [
+    '---',
+    'title: Business Profile',
+    'description: Update your business details.',
+    '---',
+    '',
+    '## Hours',
+    '',
+    'Open **Settings → Business Profile** to adjust your hours.',
+    '',
+    '1. Pick your opening time.',
+    '2. Select **Save**.',
+    '',
+    'Changes apply right away.',
+  ].join('\n');
+
+  const withShot = [
+    '---',
+    'title: Business Profile',
+    'description: Update your business details.',
+    '---',
+    '',
+    '## Hours',
+    '',
+    'Open **Settings → Business Profile** to adjust your hours.',
+    '',
+    '<Screenshot src="/docs-images/root/profile/hours.webp" alt="AltSentinelTokenXYZ showing Business Hours card" width={600} height={240} kind="crop" caption="CaptionSentinelTokenXYZ below the hours card." />',
+    '',
+    '1. Pick your opening time.',
+    '',
+    '   <Screenshot',
+    '     src="/docs-images/root/profile/save.webp"',
+    '     alt="InlineAltSentinelABC Save button in orange ring"',
+    '     width={320}',
+    '     height={100}',
+    '     kind="crop"',
+    '   />',
+    '',
+    '2. Select **Save**.',
+    '',
+    'Changes apply right away.',
+  ].join('\n');
+
+  const baseRows = sections(withoutShot, 'profile.mdx');
+  const shotRows = sections(withShot, 'profile.mdx');
+  assert.deepEqual(shotRows, baseRows);
+  assert.equal(manifestFor(shotRows).hash, manifestFor(baseRows).hash);
+
+  const stripFront = (md) => md.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, '');
+  const baseStruct = structure(stripFront(withoutShot), [remarkMdx]);
+  const shotStruct = structure(stripFront(withShot), [remarkMdx]);
+  assert.deepEqual(shotStruct, baseStruct);
+
+  const serialized = JSON.stringify(shotRows) + JSON.stringify(shotStruct);
+  for (const sentinel of [
+    'AltSentinelTokenXYZ',
+    'CaptionSentinelTokenXYZ',
+    'InlineAltSentinelABC',
+    'docs-images',
+  ]) {
+    assert.equal(serialized.includes(sentinel), false, `must not index ${sentinel}`);
+  }
+
+  const server = createSearchAPI('advanced', {
+    indexes: [
+      {
+        id: '/docs/profile',
+        title: 'Business Profile',
+        description: 'Update your business details.',
+        url: '/docs/profile',
+        structuredData: shotStruct,
+      },
+    ],
+  });
+  const exported = await (await server.staticGET()).text();
+  assert.equal(exported.includes('AltSentinelTokenXYZ'), false);
+  assert.equal(exported.includes('CaptionSentinelTokenXYZ'), false);
+  assert.equal(exported.includes('Business Profile'), true);
 });

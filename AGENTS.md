@@ -123,7 +123,7 @@ Tools for each:
 
 | Command | When |
 | --- | --- |
-| `npm run verify` | Always. Types, every `node --test` suite, the MDX manifest check and the safety scan. |
+| `npm run verify` | Always. Types, every `node --test` suite, the MDX manifest check, the screenshot check and the safety scan. |
 | `npm run test:db` | Always. Every migration plus every SQL fixture in an in-memory PGlite with pgvector. No Docker, no network. |
 | `npm run build` | App, component or config changes. |
 | `npm run build:worker` then `npx wrangler deploy --dry-run --outdir .worker-check` | Worker, gate, bindings, `wrangler.jsonc` or dependency changes. Also run `node scripts/check-bundle-size.mjs .worker-check/worker.js`. |
@@ -155,6 +155,7 @@ Tools for each:
 - **Logs:** one JSON line with an `event` and a `status`. Never include secrets, user text, document text or row contents. Counts, hashes, HTTP statuses and setting names are fine.
 - **Errors:** user-facing failures say "temporarily unavailable" and fail closed. Never fall back to a less-checked path.
 - **Guides:** customer-facing guides live in [content/docs](content/docs). Verify every label and step against the app source at a known commit, in a read-only clone. The safety scan forbids UUIDs, phone numbers and SSN-like numbers in MDX. See [docs/content-program.md](docs/content-program.md).
+  - **Screenshots:** store stripped `.webp` captures under `public/docs-images/`, embed them with `<Screenshot>` (never Markdown images or raw `<img>`), register them in [content/screenshots.json](content/screenshots.json), and follow [docs/content-program.md#screenshots](docs/content-program.md#screenshots).
 
 ## Documentation agents (Tier 4)
 

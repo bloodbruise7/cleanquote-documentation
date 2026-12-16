@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
 import { test } from 'node:test';
 import {
+  DOCS_IMAGE_CACHE_CONTROL,
   INTERNAL_HEADERS,
   PREVIEW_COOKIE,
   PREVIEW_COOKIE_SECONDS,
@@ -223,6 +224,59 @@ test('decorate keeps headers a route set on purpose', async () => {
   const redirect = decorate(Response.redirect(origin + '/docs', 307), false);
   assert.equal(redirect.status, 307);
   assert.equal(redirect.headers.get('x-frame-options'), 'DENY');
+});
+
+test('decorate caches live /docs-images/*.webp with image/webp while keeping staged and 404 responses uncached', () => {
+  const shotPath = '/docs-images/getting-started/home/save-btn.webp';
+
+  const liveMissingType = decorate(new Response(new Uint8Array([1, 2, 3]), { status: 200 }), false, shotPath);
+  assert.equal(liveMissingType.headers.get('cache-control'), DOCS_IMAGE_CACHE_CONTROL);
+  assert.equal(liveMissingType.headers.get('content-type'), 'image/webp');
+  assert.equal(liveMissingType.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(liveMissingType.headers.get('content-security-policy'), "frame-ancestors 'none'");
+
+  const liveOctet = decorate(
+    new Response(new Uint8Array([1, 2, 3]), {
+      status: 200,
+      headers: { 'Content-Type': 'application/octet-stream', 'Cache-Control': 'public, max-age=0' },
+    }),
+    false,
+    shotPath,
+  );
+  assert.equal(liveOctet.headers.get('content-type'), 'image/webp');
+  assert.equal(liveOctet.headers.get('cache-control'), DOCS_IMAGE_CACHE_CONTROL);
+
+  const liveWebp = decorate(
+    new Response(new Uint8Array([1, 2, 3]), {
+      status: 200,
+      headers: { 'Content-Type': 'image/webp' },
+    }),
+    false,
+    shotPath,
+  );
+  assert.equal(liveWebp.headers.get('content-type'), 'image/webp');
+  assert.equal(liveWebp.headers.get('cache-control'), DOCS_IMAGE_CACHE_CONTROL);
+
+  const live304 = decorate(new Response(null, { status: 304 }), false, shotPath);
+  assert.equal(live304.headers.get('cache-control'), DOCS_IMAGE_CACHE_CONTROL);
+  assert.equal(live304.headers.get('content-type'), null);
+
+  const live404 = decorate(
+    new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/html' } }),
+    false,
+    shotPath,
+  );
+  assert.equal(live404.headers.get('content-type'), 'text/html');
+  assert.equal(live404.headers.get('cache-control'), null);
+
+  // Staged requests must never be publicly cached or indexed.
+  const stagedShot = decorate(
+    new Response(new Uint8Array([1, 2, 3]), { status: 200, headers: { 'Content-Type': 'image/webp' } }),
+    true,
+    shotPath,
+  );
+  assert.equal(stagedShot.headers.get('cache-control'), 'private, no-store');
+  assert.equal(stagedShot.headers.get('x-robots-tag'), 'noindex');
 });
 
 function form(body, { path = '/__preview', from = origin, type = 'application/x-www-form-urlencoded', headers = {} } = {}) {
@@ -525,6 +579,24 @@ test('worker.mjs gates fetch, stamps the manifest and decorates every response',
     assert.equal(open.headers.get('x-robots-tag'), null);
     assert.equal(open.headers.get('strict-transport-security'), 'max-age=31536000');
     assert.equal(open.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
+
+    globalThis.__launchGateApp = async () => new Response(new Uint8Array([0]), { status: 200 });
+    const shot = await worker.fetch(
+      request('/docs-images/getting-started/home/save-btn.webp'),
+      live,
+      {},
+    );
+    assert.equal(shot.status, 200);
+    assert.equal(shot.headers.get('content-type'), 'image/webp');
+    assert.equal(shot.headers.get('cache-control'), DOCS_IMAGE_CACHE_CONTROL);
+
+    const gatedShot = await worker.fetch(
+      request('/docs-images/getting-started/home/save-btn.webp'),
+      staged,
+      {},
+    );
+    assert.equal(gatedShot.status, 503);
+    assert.equal(gatedShot.headers.get('cache-control'), 'private, no-store');
   } finally {
     hooks.deregister();
     delete globalThis.__launchGateApp;
