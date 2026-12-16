@@ -1,0 +1,77 @@
+---
+title: How per-location pricing inheritance works across calculators and branches
+description: Understand how residential, pressure washing, carpet, window, and chemical recovery rates inherit defaults per branch, how calculator checkboxes roll up, and how calibration seeding works.
+---
+
+## Where per-location pricing lives
+
+In CleanQuote, target hourly rates, specialty minimums, chemical recovery rates, and enabled calculators are managed per branch rather than in **Settings → Business Profile**. Only business owners can edit location pricing.
+
+1. Open **Settings → Locations**.
+2. Select **Edit** next to a branch and scroll to **Pricing and calculators**.
+3. Calculator checkboxes save immediately; rate fields save automatically when you leave the field (look for **Pricing saved.** beneath the panel).
+
+On **Settings → Business Profile**, the **Hourly rate** row points you straight here via **Manage locations & rates** (or **Run Profitable Rate Wizard**).
+
+## Residential and Pressure Washing rate inheritance
+
+Residential and Pressure Washing hourly rates follow a clear fallback chain whenever a branch field is left blank:
+
+- **Residential cleaning ($/hr):**
+  1. The location's own saved residential hourly rate
+  2. Otherwise, the business's saved hourly rate
+  3. Otherwise, CleanQuote's **$50/hr** platform default
+- **Pressure washing ($/hr):**
+  1. The location's own saved pressure washing hourly rate
+  2. Otherwise, the location's own saved residential hourly rate
+  3. Otherwise, the business's saved hourly rate
+  4. Otherwise, CleanQuote's **$50/hr** platform default
+
+CleanQuote shows which source is currently active so you never have to guess:
+
+- On the **Locations** list card, a branch inheriting the business rate displays **Uses business rate ($XX/hr)**; a branch with neither a branch rate nor a saved business rate displays **$50/hr (default)**.
+- Inside **Hourly rates**, blank fields display the active inherited rate as placeholder text and show a helper line underneath: **Uses business rate ($XX/hr)** or **Uses residential rate ($XX/hr)** (or **(default)** next to the field label when falling back to $50/hr).
+
+### Clearing a rate vs. entering $0 or a negative number
+
+- **Clearing the field:** Deleting the value in **Residential cleaning ($/hr)** or **Pressure washing ($/hr)** and leaving the field reverts that branch to inheritance—it does **not** save `$0/hr`.
+- **Entering `$0` or a negative number:** CleanQuote refuses values less than or equal to `$0`, shows an error toast (*Enter an hourly rate greater than $0, or leave blank to use the business rate.*), and restores the previous value.
+
+## Carpet, Window, and Chemical recovery defaults
+
+When **Carpet Cleaning** or **Window Cleaning** is enabled at a branch, **Hourly rates** displays their rate and minimum fields:
+
+- **Carpet — residential ($/hr)** and **Carpet — commercial ($/hr)**
+- **Carpet — residential minimum ($)** and **Carpet — commercial minimum ($)**
+- **Window cleaning ($/hr)** and **Window cleaning minimum ($)**
+
+When **Pressure Washing** or **Carpet Cleaning** is enabled, expand **Chemical recovery rates** below **Hourly rates** to view or override per-square-foot chemical recovery (`$/sqft`, added on top of labor):
+
+- **PW — surface cleaning**, **PW — house washing**, **PW — deck & fence**, and **PW — roof cleaning**
+- **Carpet — chemical / solution**
+
+For all carpet rates, window rates, minimums, and chemical recovery fields, leaving a field blank inherits CleanQuote's platform default—which is always shown as the field's placeholder value. Clearing a customized field and leaving it reverts that field back to the platform default.
+
+## How Calculators at this location roll up
+
+Under **Calculators at this location**, check any combination of **Residential Cleaning**, **Pressure Washing**, **Carpet Cleaning**, and **Window Cleaning**:
+
+- **At least one calculator must stay enabled** per location (CleanQuote disables the last checked box so a branch is never left with zero calculators).
+- Enabling or disabling calculators at each branch automatically rolls up to your business-level enabled categories—which determines which calculators appear across your website quote widget snippets, reporting, and onboarding without needing a second switch elsewhere.
+
+## Seed calibration when adding a new location
+
+Each branch tracks its own pricing calibration independently once it starts completing visits. When you open **Settings → Locations → Add Location**, use **Seed calibration from** to decide where the new branch begins:
+
+- **Start fresh (platform defaults):** Starts the new branch on CleanQuote's standard platform curves until that branch completes enough visits to calibrate on its own.
+- **Copy from [Existing Branch]:** Copies an existing branch's current calibration offsets into the new branch so it opens with your established field timing from day one.
+
+After picking **Nickname**, **Hourly rate**, and **Seed calibration from**, select **Create** to save right away, or **Add location & set rate with Wizard** to calculate the new branch's rate with the Profitable Rate Wizard.
+
+## Related guides
+
+- [Set up and manage multiple business locations](/docs/getting-started/manage-multiple-locations)
+- [Enable carpet, window, and pressure washing calculators](/docs/getting-started/enable-specialty-service-categories)
+- [Configuring Residential House Cleaning Rates (Initial, Recurring, Deep & Move-Out)](/docs/residential-cleaning-rates)
+- [Customize built-in service descriptions and manage custom services](/docs/quotes/manage-service-descriptions-and-custom-services)
+- [Review pricing calibration recommendations and scope drift](/docs/quotes/pricing-calibration-and-scope-drift)

@@ -7,7 +7,7 @@ description: Filter and manage quotes on the Quotes page, send quotes by email o
 
 Use **Quotes** to manage drafts, send quotes by email or text message, and monitor which estimates have been viewed, approved, or returned with change requests. Owners and office assistants can access **Quotes** and send quotes to clients.
 
-Open **Quotes** from the navigation menu. The summary bar at the top displays recent counts for **Total Quotes**, **Approved**, **Declined**, and **Pending** scoped to the branch selected in the top-bar location switcher (or **All Locations**).
+Open **Quotes** from the navigation menu. The **Last 30 days** KPI summary strip at the top displays counts for **Total Quotes**, **Approved**, **Declined**, and **Pending**, scoped to the branch selected in the top-bar location switcher (or **All Locations**) and independent of your search text or list filters. Unlike **Jobs**—where clicking a KPI tile filters the list in place—clicking any tile (or **View report** above the strip) on **Quotes** opens the Quotes report for business owners (carrying your selected location). Office assistants see the counts as read-only summary tiles without report navigation.
 
 To narrow the list:
 
@@ -54,7 +54,14 @@ CleanQuote updates each quote's status badge as the client interacts with it:
 - **Declined**: Declined by the client or marked declined by staff with a required decline reason.
 - **Expired (auto-closed)** or **Archived**: Unanswered **Sent** or **Viewed** quotes that pass your **Quotes valid for (days)** window are automatically marked declined as **Quote Expired / Auto-Closed** and archived. Unsent drafts past the window are archived only. Neither is active for customer approval.
 
-Inside an open quote, delivery status lines appear near the top with 12-hour timestamps and standard time zone codes (for example, `2:30 PM EST`) whenever the email or SMS provider reports delivery progress (such as delivered or failed). From either **More Actions** inside a quote or the row **Actions** menu on **Quotes**, you can select **Create Similar Quote** to duplicate an existing quote as a fresh unsent draft. From the row **Actions** menu on **Quotes**, you can also select **Archive Quote** or **Un-archive Quote**.
+Inside an open quote, delivery status lines appear near the top with 12-hour timestamps and standard time zone codes (for example, `2:30 PM EST`) whenever the email or SMS provider reports delivery progress (such as delivered or failed).
+
+Additional quote actions are available from **More Actions** inside a quote or the row **Actions** menu on **Quotes**:
+
+- **Create Similar Quote:** Copies the customer, property, line items (preserving optional flags while totaling mandatory items), and discount into a brand-new **Unsent** quote with its own quote number and public link. On the new copy, status resets to **Unsent**, all sent/delivery timestamps, approval and signature records, decline reasons, deposit payments, and job links are cleared, and deposit requirements reset to your business's current default deposit settings.
+- **Mark as Sent:** Marks an unsent quote as **Sent** when you delivered it outside CleanQuote.
+- **Archive Quote / Un-archive Quote:** Hides an older quote from your active list or restores it from **Show Archived**.
+- **Delete Quote:** Permanent deletion is available only on archived quotes—switch to **Show Archived**, open the row **Actions** menu, choose **Delete Quote**, and confirm.
 
 To reopen a declined or expired quote (only declined or expired quotes can be reopened this way), open it—using **Show Archived** for expired quotes—select **Edit** if you want to update pricing or items, and choose **Save & Send** → **Continue to send**. Sending un-archives the quote, sets it back to **Sent**, clears the decline reason, restarts the validity window, and restarts pipeline automations.
 
