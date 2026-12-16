@@ -20,14 +20,14 @@ Under **Who should ring?**, steps run sequentially from top to bottom (**First**
 
 1. Select **Add step** to add up to **12 steps** per route.
 2. For each step, choose a **Destination**:
-   - **Selected people and their phones**: check one or more configured team members or added contacts under **Ring these people together**. Everyone checked in the step rings according to their personal settings in **People & groups**.
-   - **All eligible browsers**: rings every logged-in owner and office assistant who is eligible to receive incoming calls.
+   - **Selected people and their phones**: check 1 to **10** configured team members or added contacts under **Ring these people together**. Everyone checked in the step rings according to their personal settings in **People & groups** (at most **10 devices** can ring simultaneously in a single stage).
+   - **All eligible browsers**: rings every logged-in owner and office assistant who is eligible to receive incoming calls (also subject to the 10-device simultaneous stage limit).
    - **Ring group**: select a reusable group from the **Ring group** dropdown. Timing is controlled by the group's own settings, so the step hides **Ring time**.
    - **External phone**: enter an outside number in **Forward to** and choose whether to enable **Press 1 to accept** (recommended for personal cell phones so personal voicemail does not capture the call). You cannot enter one of your own CleanQuote business numbers here—use **Another company number** instead.
    - **Connected SIP phone**: select an enabled desk phone or softphone under **Connected phone**.
-   - **Another company number**: select another line under **Company number**. A company-number handoff transfers the call into that number's full routing, including its own phone hours and fallback. Numbers with an externally managed independent voice connection are excluded from this list.
-3. For every destination except **Ring group** and **Another company number**, set **Ring time** (10 to 60 seconds; defaults to **30**).
-4. Use the arrow buttons (**Move step up** / **Move step down**) and trash icon (**Remove step**) on any step to change the order or remove a step.
+   - **Another company number**: select another line under **Company number**. A company-number handoff transfers the call into that number's full routing, including its own phone hours and fallback. A company-number handoff must be the **only step** in its route (because the target number's route owns the fallback), circular forwarding is blocked, and chains are limited to **12 routing layers**. Numbers with an externally managed independent voice connection are excluded from this list.
+3. For every destination except **Ring group** and **Another company number**, set **Ring time** (10 to 60 seconds; defaults to **30**). If a **Selected people and their phones** step includes someone whose **Ringing order** rings their browser and assigned phones in separate stages, allow at least **20 seconds**.
+4. Use the arrow buttons (**Move step \<N\> up** / **Move step \<N\> down**) and trash icon (**Remove step \<N\>**) on any step to change the order or remove a step.
 
 ## Set the final fallback when nobody answers
 
@@ -39,14 +39,14 @@ Under **Final fallback**, choose **When nobody accepts** to control where unansw
   2. Set **Who answers this forwarding number?** to **Answering service or another number** or **AI answering agent**.
   3. Set **Wait for the answering service** (10 to 90 seconds; defaults to **30**).
   4. Choose **If forwarding fails or nobody answers**: **Voicemail** or **Closing message, then end call**.
-  5. If you chose **Closing message, then end call**, configure **Closing message** using **Type a greeting** (up to 3,000 characters with **Preview wording**) or **Upload a recording** (MP3 or WAV up to 5 MB).
+  5. If you chose **Closing message, then end call**, open **Closing message format** and choose **Type a greeting** (up to 3,000 characters with **Preview wording**) or **Upload a recording** (MP3 or WAV up to 5 MB).
 - **Play a closing message and end the call**: plays your typed or uploaded **Closing message** and hangs up without taking a voicemail.
 
 ## Connect routes to your phone numbers
 
 1. Switch to the **Numbers** tab inside **Call routing & phones**.
 2. Set **Default route for new or unconfigured numbers** so any newly added line has a safe starting route.
-3. Under each business phone number:
+3. Under each business phone number (up to **100** per-number routing entries):
    - Set **When someone calls** to **Go directly to a call route** and pick the line's route under **Call route** (or choose **Use keypad menu** if a keypad menu is enabled for that profile).
    - Optionally select a schedule under **Phone hours** and a separate **When closed** route for after-hours calls (see [Set phone hours and after-hours call routing per location](/docs/communication-marketing/set-phone-hours-and-after-hours-routing)).
 
@@ -64,8 +64,8 @@ If a team member, location, number, or SIP device referenced in your draft was d
 
 When you are ready to go live:
 
-1. Select **Preview & publish**.
-2. In **Review your call flow**, check every phone number's path, hours status, and step-by-step summary. If any validation warnings appear at the top of the dialog, select **Keep editing** and resolve them first.
+1. Select **Preview & publish**. If any validation issues block the preview, CleanQuote shows them in a **Review these settings** banner above the tabs—resolve them before retrying.
+2. In **Review your call flow**, check every phone number's path, hours status, and step-by-step summary. If a readiness alert appears at the top of the dialog (such as an unmatched **Business Profile** main phone), select **Keep editing** and resolve it first—**Publish call routing** stays disabled until it is cleared.
 3. Select **Publish call routing**. Calls already in progress finish on their previous flow; new incoming calls follow the published setup immediately.
 
 ## Related guides

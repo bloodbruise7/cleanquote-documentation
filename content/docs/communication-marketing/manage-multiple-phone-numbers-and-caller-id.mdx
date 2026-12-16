@@ -10,8 +10,8 @@ Your Communications Hub subscription ($49/month) includes one dedicated local ph
 1. Open **Settings → SMS & Communications** and scroll to **Phone Numbers**.
 2. Select **Add a number**. (This button stays disabled until your SMS registration is approved, or while an interrupted number purchase is waiting to be resumed.)
 3. Enter a 3-digit **Area code**.
-4. Optionally add a **Label (optional)** (such as `Sales` or a branch name) and choose a **Location (optional)** (**Unassigned** or an active location).
-5. Select **Add number**.
+4. Optionally add a **Label (optional)** (up to 80 characters, such as `Sales` or a branch name) and choose a **Location (optional)** (**Unassigned** or an active location).
+5. Select **Add number**. CleanQuote assigns an available local U.S. text-and-call number in that area code.
 
 At the bottom of **Phone Numbers**, CleanQuote shows your monthly add-on total (for example, base add-on plus additional lines).
 
@@ -25,28 +25,30 @@ If a previous **Add a number** purchase did not finish confirming (for example, 
 
 ## Label numbers, assign locations, and choose primary lines
 
-Each active line in **Phone Numbers** displays its capabilities (**Texts and calls** or **Texts only**), billing status (**Included with your plan.** or **Complimentary for this business.**), and role badges (**Primary** and **Main for \<Location\>**):
+Each active line in **Phone Numbers** displays its capabilities (**Texts and calls** or **Texts only**), billing status when applicable (**Included with your plan.** or **Complimentary for this business.**; paid additional lines show no billing text badge on the card and instead display **Release** unless they are primary), and role badges (**Primary** and **Main for \<Location\>**):
 
-- **Rename a number**: edit the **Label** field and click or tab outside the box. Labels save automatically as soon as the field loses focus.
+- **Rename a number**: edit the **Label** field (up to 80 characters) and click or tab outside the box. Labels save automatically as soon as the field loses focus.
 - **Assign a number to a location**: choose a branch from **Location**. The first number assigned to a location automatically becomes that branch's main number (**Main for \<Location\>**).
 - **Change a location's main number**: when a branch has more than one assigned number, select **Make this the main number for \<Location\>** on the line you want customers at that branch to see for outgoing texts and calls.
-- **Change your business primary number**: on any active non-primary line, select **Make business primary**. Your **Primary** number is the business-wide fallback when a location has no assigned main number (switching business primary leaves existing location main numbers unchanged).
+- **Change your business primary number**: on any active non-primary line, select **Make business primary** (disabled while a saved number purchase is waiting to be resumed). Your **Primary** number is the business-wide fallback when a location has no assigned main number (switching business primary leaves existing location main numbers unchanged and does not change which line is billed as included versus additional).
 
 If you change a number's **Location** to **Unassigned** while that number is configured to follow location-specific phone hours, CleanQuote opens **Choose hours before removing the location**. Choose **General business hours** or **No set hours** and select **Remove location**. This updates that number's published phone-hours policy immediately while keeping any other unpublished call-routing drafts as drafts.
 
 ## Verify outgoing caller ID rules
 
-CleanQuote automatically selects the outgoing caller ID for browser calling, cell-line calling, and SIP desk phones:
+Once call routing is published, CleanQuote automatically selects the outgoing caller ID for browser calling, cell-line calling, and SIP desk phones whenever a team member does not manually pick another eligible line under **Calling from** in the **Dialer** (SIP phones always use the automatic rule):
 
 - **Customers assigned to a location**: see their latest assigned location's **Main for \<Location\>** number.
-- **Non-customers, or customers without a usable location number**: see the main phone number saved in **Settings → Business Profile**.
+- **Non-customers, or customers without a usable location number**: see the **Phone** number saved in **Settings → Business Profile**.
+
+(Before your first call-routing publish, existing outbound caller ID settings remain in place.)
 
 To check that your outgoing caller ID is configured cleanly:
 
 1. Scroll to **Call routing & phones** and open the **Numbers** tab.
 2. Scroll to **Outgoing calls choose the right number** and verify **Business main**.
-3. If CleanQuote shows a red warning (`Set your business profile’s main phone to a connected, voice-enabled number before making calls.`), open **Settings → Business Profile** and set your business main phone to match one of your active **Texts and calls** CleanQuote numbers.
-4. Publish any pending call-routing changes via **Preview & publish → Publish call routing** so the rules apply across browsers and SIP phones.
+3. If CleanQuote shows a red warning (`Set your business profile’s main phone to a connected, voice-enabled number before making calls.`), open **Settings → Business Profile** and set **Phone** to match one of your active **Texts and calls** CleanQuote numbers. **Publish call routing** stays disabled until it matches.
+4. Publish any pending call-routing changes via **Preview & publish → Publish call routing** so the rules apply across browsers, cell-line calling, and SIP phones.
 
 ## Release an additional phone number
 
