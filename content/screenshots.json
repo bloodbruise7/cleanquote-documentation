@@ -915,6 +915,1041 @@
         "reviewer": "capture-review",
         "date": "2026-12-16"
       }
+    },
+    {
+      "src": "/docs-images/getting-started/api-keys-webhooks-zapier/api-keys-endpoint-and-create.webp",
+      "guide": "content/docs/getting-started/api-keys-webhooks-zapier.mdx",
+      "kind": "crop",
+      "width": 1520,
+      "height": 780,
+      "bytes": 36468,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/api-keys-webhooks-zapier/outbound-webhooks-and-delivery-log.webp",
+      "guide": "content/docs/getting-started/api-keys-webhooks-zapier.mdx",
+      "kind": "crop",
+      "width": 1520,
+      "height": 690,
+      "bytes": 22212,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/archive-or-delete-records-safely/client-archive-and-danger-zone.webp",
+      "guide": "content/docs/getting-started/archive-or-delete-records-safely.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 277,
+      "bytes": 24648,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/archive-or-delete-records-safely/delete-invoice-dialog.webp",
+      "guide": "content/docs/getting-started/archive-or-delete-records-safely.mdx",
+      "kind": "crop",
+      "width": 1000,
+      "height": 536,
+      "bytes": 25862,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/archive-or-delete-records-safely/delete-job-visit-count-dialog.webp",
+      "guide": "content/docs/getting-started/archive-or-delete-records-safely.mdx",
+      "kind": "crop",
+      "width": 1000,
+      "height": 676,
+      "bytes": 35786,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/archive-or-delete-records-safely/show-archived-toggle-and-menu.webp",
+      "guide": "content/docs/getting-started/archive-or-delete-records-safely.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 1180,
+      "bytes": 38192,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/business-branding-and-terms/brand-colors-pickers.webp",
+      "guide": "content/docs/getting-started/business-branding-and-terms.mdx",
+      "kind": "crop",
+      "width": 1408,
+      "height": 584,
+      "bytes": 31012,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/business-branding-and-terms/general-portal-review-and-toggles.webp",
+      "guide": "content/docs/getting-started/business-branding-and-terms.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 876,
+      "bytes": 75834,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/business-branding-and-terms/terms-and-conditions-section.webp",
+      "guide": "content/docs/getting-started/business-branding-and-terms.mdx",
+      "kind": "crop",
+      "width": 1408,
+      "height": 1078,
+      "bytes": 67374,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/complete-first-run-sample-quote-and-recovery/calculator-starting-rate-banner.webp",
+      "guide": "content/docs/getting-started/complete-first-run-sample-quote-and-recovery.mdx",
+      "kind": "crop",
+      "width": 1576,
+      "height": 258,
+      "bytes": 22034,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/complete-first-run-sample-quote-and-recovery/home-first-paying-customer-checklist.webp",
+      "guide": "content/docs/getting-started/complete-first-run-sample-quote-and-recovery.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 734,
+      "bytes": 29750,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/configure-business-hours-and-timezones/business-hours-weekly-editor.webp",
+      "guide": "content/docs/getting-started/configure-business-hours-and-timezones.mdx",
+      "kind": "crop",
+      "width": 1408,
+      "height": 1336,
+      "bytes": 51802,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/configure-business-hours-and-timezones/location-timezone-override.webp",
+      "guide": "content/docs/getting-started/configure-business-hours-and-timezones.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 362,
+      "bytes": 25304,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/configure-business-hours-and-timezones/my-profile-timezone-selector.webp",
+      "guide": "content/docs/getting-started/configure-business-hours-and-timezones.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 243,
+      "bytes": 12274,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/configure-email-notifications/notification-recipients-where-section.webp",
+      "guide": "content/docs/getting-started/configure-email-notifications.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 665,
+      "bytes": 45256,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/configure-email-notifications/pricing-engine-and-delivery-switches.webp",
+      "guide": "content/docs/getting-started/configure-email-notifications.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 303,
+      "bytes": 15912,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/create-business-account-after-signup/business-creation-form.webp",
+      "guide": "content/docs/getting-started/create-business-account-after-signup.mdx",
+      "kind": "crop",
+      "width": 1308,
+      "height": 1262,
+      "bytes": 52004,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/create-business-account-after-signup/email-signup-terms-and-create.webp",
+      "guide": "content/docs/getting-started/create-business-account-after-signup.mdx",
+      "kind": "crop",
+      "width": 1308,
+      "height": 568,
+      "bytes": 24138,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/create-job-checklists/checklists-list-overview.webp",
+      "guide": "content/docs/getting-started/create-job-checklists.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 639,
+      "bytes": 44148,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/create-job-checklists/new-checklist-fields-builder.webp",
+      "guide": "content/docs/getting-started/create-job-checklists.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 756,
+      "bytes": 21768,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/enable-specialty-service-categories/calculator-category-tabs.webp",
+      "guide": "content/docs/getting-started/enable-specialty-service-categories.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 161,
+      "bytes": 8902,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/enable-specialty-service-categories/location-calculators-and-rates.webp",
+      "guide": "content/docs/getting-started/enable-specialty-service-categories.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1138,
+      "bytes": 66350,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/enable-specialty-service-categories/services-select-description.webp",
+      "guide": "content/docs/getting-started/enable-specialty-service-categories.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 873,
+      "bytes": 38188,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/home-dashboard-overview/needs-attention-columns.webp",
+      "guide": "content/docs/getting-started/home-dashboard-overview.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 813,
+      "bytes": 44300,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/home-dashboard-overview/scope-drift-and-pricing-engine.webp",
+      "guide": "content/docs/getting-started/home-dashboard-overview.mdx",
+      "kind": "crop",
+      "width": 1126,
+      "height": 482,
+      "bytes": 21336,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/home-dashboard-overview/today-and-business-health.webp",
+      "guide": "content/docs/getting-started/home-dashboard-overview.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 679,
+      "bytes": 43064,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/install-cleanquote-app-on-phone/ios-install-walkthrough-drawer.webp",
+      "guide": "content/docs/getting-started/install-cleanquote-app-on-phone.mdx",
+      "kind": "crop",
+      "width": 720,
+      "height": 934,
+      "bytes": 38872,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/install-cleanquote-app-on-phone/mobile-install-banner.webp",
+      "guide": "content/docs/getting-started/install-cleanquote-app-on-phone.mdx",
+      "kind": "crop",
+      "width": 748,
+      "height": 150,
+      "bytes": 8468,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/install-cleanquote-app-on-phone/mobile-navigation-overview.webp",
+      "guide": "content/docs/getting-started/install-cleanquote-app-on-phone.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 156,
+      "bytes": 10446,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/manage-multiple-locations/add-location-dialog.webp",
+      "guide": "content/docs/getting-started/manage-multiple-locations.mdx",
+      "kind": "crop",
+      "width": 976,
+      "height": 920,
+      "bytes": 27672,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/manage-multiple-locations/header-location-switcher.webp",
+      "guide": "content/docs/getting-started/manage-multiple-locations.mdx",
+      "kind": "crop",
+      "width": 680,
+      "height": 418,
+      "bytes": 14796,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/manage-multiple-locations/location-show-address-and-active-switch.webp",
+      "guide": "content/docs/getting-started/manage-multiple-locations.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 697,
+      "bytes": 49228,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/navigate-business-settings-and-platform-defaults/autosave-status-indicator.webp",
+      "guide": "content/docs/getting-started/navigate-business-settings-and-platform-defaults.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 196,
+      "bytes": 11012,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/navigate-business-settings-and-platform-defaults/business-settings-grouped-rail.webp",
+      "guide": "content/docs/getting-started/navigate-business-settings-and-platform-defaults.mdx",
+      "kind": "full",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 99344,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/navigate-business-settings-and-platform-defaults/platform-default-vs-customized-badge.webp",
+      "guide": "content/docs/getting-started/navigate-business-settings-and-platform-defaults.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 282,
+      "bytes": 25568,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/resume-and-manage-unfinished-drafts/jobs-unfinished-drafts-card.webp",
+      "guide": "content/docs/getting-started/resume-and-manage-unfinished-drafts.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 213,
+      "bytes": 9872,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/resume-and-manage-unfinished-drafts/record-draft-status-bar.webp",
+      "guide": "content/docs/getting-started/resume-and-manage-unfinished-drafts.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 139,
+      "bytes": 9516,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/search-and-quick-create/global-search-results.webp",
+      "guide": "content/docs/getting-started/search-and-quick-create.mdx",
+      "kind": "crop",
+      "width": 948,
+      "height": 316,
+      "bytes": 9048,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/search-and-quick-create/quick-create-new-menu.webp",
+      "guide": "content/docs/getting-started/search-and-quick-create.mdx",
+      "kind": "crop",
+      "width": 720,
+      "height": 548,
+      "bytes": 12524,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/set-online-booking-lead-time/online-booking-lead-time-field.webp",
+      "guide": "content/docs/getting-started/set-online-booking-lead-time.mdx",
+      "kind": "crop",
+      "width": 1408,
+      "height": 676,
+      "bytes": 40020,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/set-online-booking-lead-time/online-booking-lead-time-validation-error.webp",
+      "guide": "content/docs/getting-started/set-online-booking-lead-time.mdx",
+      "kind": "crop",
+      "width": 1408,
+      "height": 726,
+      "bytes": 44568,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/troubleshoot-missing-job-checklists/checklist-editor-assignment-rules.webp",
+      "guide": "content/docs/getting-started/troubleshoot-missing-job-checklists.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 731,
+      "bytes": 36866,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/troubleshoot-missing-job-checklists/checklists-list-active-and-drag.webp",
+      "guide": "content/docs/getting-started/troubleshoot-missing-job-checklists.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 639,
+      "bytes": 44358,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/use-profitable-rate-wizard/results-ladder-and-breakdown.webp",
+      "guide": "content/docs/getting-started/use-profitable-rate-wizard.mdx",
+      "kind": "crop",
+      "width": 1280,
+      "height": 1758,
+      "bytes": 86790,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/use-profitable-rate-wizard/skip-for-now-manual-rate.webp",
+      "guide": "content/docs/getting-started/use-profitable-rate-wizard.mdx",
+      "kind": "crop",
+      "width": 1260,
+      "height": 718,
+      "bytes": 23976,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/use-profitable-rate-wizard/step-1-business-stage-cards.webp",
+      "guide": "content/docs/getting-started/use-profitable-rate-wizard.mdx",
+      "kind": "crop",
+      "width": 1244,
+      "height": 814,
+      "bytes": 43332,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/use-profitable-rate-wizard/step-2-cleaner-pay-burden.webp",
+      "guide": "content/docs/getting-started/use-profitable-rate-wizard.mdx",
+      "kind": "crop",
+      "width": 1260,
+      "height": 604,
+      "bytes": 32854,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/use-profitable-rate-wizard/step-6-admin-hours-override.webp",
+      "guide": "content/docs/getting-started/use-profitable-rate-wizard.mdx",
+      "kind": "crop",
+      "width": 1260,
+      "height": 1086,
+      "bytes": 44704,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/connect-ai-mcp/active-connections-revoke.webp",
+      "guide": "content/docs/connect-ai-mcp.mdx",
+      "kind": "crop",
+      "width": 1520,
+      "height": 1006,
+      "bytes": 85904,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/connect-ai-mcp/ai-connections-server-url-and-token.webp",
+      "guide": "content/docs/connect-ai-mcp.mdx",
+      "kind": "crop",
+      "width": 1480,
+      "height": 694,
+      "bytes": 54186,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/connect-ai-mcp/mcp-authorize-approval-screen.webp",
+      "guide": "content/docs/connect-ai-mcp.mdx",
+      "kind": "crop",
+      "width": 920,
+      "height": 1140,
+      "bytes": 66470,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/connect-ai-mcp/mcp-invalid-authorization-request.webp",
+      "guide": "content/docs/connect-ai-mcp.mdx",
+      "kind": "crop",
+      "width": 920,
+      "height": 538,
+      "bytes": 20038,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/connect-stripe/payments-ach-bank-transfer.webp",
+      "guide": "content/docs/connect-stripe.mdx",
+      "kind": "crop",
+      "width": 1480,
+      "height": 248,
+      "bytes": 11092,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/connect-stripe/payments-stripe-connected-status.webp",
+      "guide": "content/docs/connect-stripe.mdx",
+      "kind": "crop",
+      "width": 1240,
+      "height": 436,
+      "bytes": 19068,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/import-customers/import-center-setup.webp",
+      "guide": "content/docs/import-customers.mdx",
+      "kind": "crop",
+      "width": 1520,
+      "height": 462,
+      "bytes": 28588,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/import-customers/import-history-log.webp",
+      "guide": "content/docs/import-customers.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 355,
+      "bytes": 19748,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/index/home-workspace-overview.webp",
+      "guide": "content/docs/index.mdx",
+      "kind": "full",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 71266,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/invite-staff/invite-team-member-form.webp",
+      "guide": "content/docs/invite-staff.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1227,
+      "bytes": 71358,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/invite-staff/pending-invitations-actions.webp",
+      "guide": "content/docs/invite-staff.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 508,
+      "bytes": 31622,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/quickstart/business-profile-rate-wizard-button.webp",
+      "guide": "content/docs/quickstart.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 278,
+      "bytes": 14664,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/quickstart/locations-list-overview.webp",
+      "guide": "content/docs/quickstart.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 669,
+      "bytes": 47798,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/residential-cleaning-rates/location-residential-hourly-rate.webp",
+      "guide": "content/docs/residential-cleaning-rates.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 254,
+      "bytes": 10064,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/residential-cleaning-rates/pricing-and-calibration-card.webp",
+      "guide": "content/docs/residential-cleaning-rates.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1092,
+      "bytes": 65270,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/residential-cleaning-rates/services-custom-service-form.webp",
+      "guide": "content/docs/residential-cleaning-rates.mdx",
+      "kind": "crop",
+      "width": 1000,
+      "height": 1306,
+      "bytes": 41494,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/service-area-and-hours/business-profile-workweek-hours.webp",
+      "guide": "content/docs/service-area-and-hours.mdx",
+      "kind": "crop",
+      "width": 1408,
+      "height": 1336,
+      "bytes": 51284,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/service-area-and-hours/location-service-area-distance.webp",
+      "guide": "content/docs/service-area-and-hours.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 554,
+      "bytes": 28908,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/website-quote-widget/website-widget-location-and-snippet.webp",
+      "guide": "content/docs/website-quote-widget.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1039,
+      "bytes": 79052,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/website-quote-widget/widget-conversion-tracking.webp",
+      "guide": "content/docs/website-quote-widget.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 847,
+      "bytes": 89246,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/website-quote-widget/widget-starting-rate-warning.webp",
+      "guide": "content/docs/website-quote-widget.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 124,
+      "bytes": 9672,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
     }
   ]
 }

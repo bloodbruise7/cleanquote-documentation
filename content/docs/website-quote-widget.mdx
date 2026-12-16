@@ -14,11 +14,16 @@ Before embedding a widget, make sure each branch has its calculators, rates, and
 ## Copy and embed the widget code
 
 1. Open **Settings → Website Widget**. Under **Website Quote Widgets**, CleanQuote displays an embed snippet for each enabled calculator: **Residential Cleaning Calculator**, **Pressure Washing Calculator**, **Carpet Cleaning Calculator**, and **Window Cleaning Calculator**. If your business is still using CleanQuote's starting rate instead of your own, CleanQuote displays a warning (**Your widgets price with CleanQuote's starting rate, not yours.**) with a **Set your rate (3 min)** link to set your rate before publishing. See [Send your first-run sample quote and recover an interrupted sample](/docs/getting-started/complete-first-run-sample-quote-and-recovery) for more on replacing CleanQuote's starting rate.
+
+   <Screenshot src="/docs-images/root/website-quote-widget/widget-starting-rate-warning.webp" alt="Amber starting-rate warning banner on Settings Website Widget stating widgets price with CleanQuote's starting rate with the Set your rate link highlighted" width={1600} height={124} kind="crop" />
+
 2. If you operate more than one active location, use **Which location should these widgets quote for?**:
    - Leave it on **Ask the customer** for a general website page so visitors pick their location first and get priced from that branch's rates and calculators.
    - Select a specific location to pin the snippet to one branch on a branch-specific page.
 3. Select **Copy** on the snippet you want and paste the `<iframe>` code into your website page.
 4. Select **Preview Widget** to test the customer form before publishing.
+
+   <Screenshot src="/docs-images/root/website-quote-widget/website-widget-location-and-snippet.webp" alt="Settings Website Widget showing location selector, highlighted Automatically send estimates switch, Residential Cleaning Calculator iframe snippet, Copy, and Preview Widget" width={1600} height={1039} kind="crop" />
 
 ## Choose automatic delivery or draft review
 
@@ -66,6 +71,8 @@ To track widget leads as conversions, scroll to **Conversion tracking (Google An
 1. Enter your **GA4 measurement ID**, **Google Ads conversion ID**, and **Google Ads conversion label**. Leave a field empty to keep that destination off.
 2. Select **Save conversion tracking**.
 3. Select **Copy** on the tracking script and add it once to each website page that embeds a widget.
+
+   <Screenshot src="/docs-images/root/website-quote-widget/widget-conversion-tracking.webp" alt="Website Widget Conversion tracking card showing GA4 and Google Ads ID fields, highlighted Save conversion tracking button, and tracking script" width={1600} height={847} kind="crop" />
 
 GA4 records a `generate_lead` event that you can mark as a key event. Do not add this tracking code to pages where your website already logs conversions for widget leads, or each lead will be counted twice.
 

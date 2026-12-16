@@ -7,6 +7,8 @@ description: Connect AI assistants through CleanQuote's MCP server, choose stand
 
 Open **Settings → AI Connections**. Under **Connect your AI**, copy **Your Server URL**. Your CleanQuote password is never shared with your AI client, and every connection is scoped strictly to your business.
 
+<Screenshot src="/docs-images/root/connect-ai-mcp/ai-connections-server-url-and-token.webp" alt="Settings AI Connections Connect your AI panel showing the highlighted Your Server URL field and Claude setup instructions" width={1480} height={694} kind="crop" />
+
 ## Connect with sign-in or a connection token
 
 CleanQuote supports two ways to connect an operator AI client such as ChatGPT, Claude, Codex, or another MCP-compatible tool. Only the business owner can approve a connection, generate a token, or revoke access.
@@ -17,11 +19,16 @@ CleanQuote supports two ways to connect an operator AI client such as ChatGPT, C
   3. Select **Connect**. CleanQuote's approval page opens. Approve it while signed in as the business owner.
   4. Check the site named after **After you approve, you will be sent to** and make sure it belongs to the AI tool you are connecting.
   5. Read every item under **This will allow it to:**. This list shows what the AI tool requested. A tool that requests nothing specific gets the five standard permissions below, but a tool can also request additional permissions, such as **Charge saved cards**. Anything in this list is granted when you choose **Approve**.
+
+     <Screenshot src="/docs-images/root/connect-ai-mcp/mcp-authorize-approval-screen.webp" alt="AI Connection Request authorization page highlighting the return destination host above the five standard requested permissions" width={920} height={1140} kind="crop" />
+
   6. Under **Additional permissions you can allow**, check only the extra capabilities you want. Leaving a box unchecked keeps that access off.
   7. Choose **Approve**, or choose **Deny** if the list includes anything you do not want to grant.
 
   If the browser sign-in approval page displays an error instead of returning to your AI tool:
   - **Invalid authorization request** (*This link is missing required information. Start the connection again from your AI tool.*): the sign-in link was missing required client, redirect, or permission details. Close the page and restart the connector setup from your AI tool.
+
+    <Screenshot src="/docs-images/root/connect-ai-mcp/mcp-invalid-authorization-request.webp" alt="AI Connection Request error card showing Invalid authorization request and instructions to restart from the AI tool" width={920} height={538} kind="crop" />
   - **This authorization link is invalid.**: the destination shown after **After you approve, you will be sent to** is not a valid `https://` address (or local development address), so **Approve** stays disabled. Restart from your AI tool and verify the connector configuration.
   - **Staff work messaging has not been activated. Remove that optional permission before approving this connection.**: the AI tool requested staff work messaging while that feature is not active on your account. Restart the connection without requesting staff work messaging, or remove that permission from the AI tool's request.
   - **Could not safely return to the requesting application.** (or **Authorization denial failed.**): after selecting **Deny**, CleanQuote could not confirm a safe registered return address (or did not receive a return URL) for the requesting application. No connection was granted; close the page and check your AI tool's connector settings before trying again.
@@ -68,6 +75,8 @@ CleanQuote keeps automated phone agents and customer self-service separate from 
 Open **Active Connections** on **Settings → AI Connections** to see each connected client, its connection tier, when it was last used, and, for operator connections, any additional permissions it does not have.
 
 Existing connections keep the permissions they were issued. To add optional permissions later, reconnect your AI client and select them on the approval page, or generate a new token with those permissions. Select **Revoke** next to any connection to stop its access immediately, including any older connection you no longer use.
+
+<Screenshot src="/docs-images/root/connect-ai-mcp/active-connections-revoke.webp" alt="Settings AI Connections Active Connections list showing Voice and Operator connections with their permissions summary and highlighted Revoke button" width={1520} height={1006} kind="crop" />
 
 ## Related guides
 

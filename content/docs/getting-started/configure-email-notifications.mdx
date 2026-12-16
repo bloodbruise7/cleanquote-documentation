@@ -11,6 +11,8 @@ CleanQuote emails your office when leads arrive, customers approve quotes, payme
 2. In **Send notifications to**, enter one or more email addresses separated by semicolons (for example, `office@example.invalid; owner@example.invalid`). Commas and new lines are also accepted.
 3. Click outside the box or press Enter to save.
 
+   <Screenshot src="/docs-images/getting-started/configure-email-notifications/notification-recipients-where-section.webp" alt="Settings Notifications Where section showing the highlighted Send notifications to recipient box and active recipient summary" width={1600} height={665} kind="crop" />
+
 Keep these rules in mind:
 
 - You can list up to 10 addresses. Each listed address receives its own copy of every enabled business alert.
@@ -27,6 +29,8 @@ Scroll to the **What** section to turn individual event emails on or off. Change
 - **Customer portal:** **Customer asked for a call**, **Customer rescheduled a visit**, and **Customer cancelled a visit**. When a customer selects **Request a change** on a booked visit in the Customer Portal, CleanQuote emails your **Notifications** list (falling back to your business email, then the owner's login email) whenever either **Customer rescheduled a visit** or **Customer asked for a call** is turned on.
 - **Phone:** **New voicemail**.
 - **Pricing engine:** **Calibration recommendation or report**.
+
+  <Screenshot src="/docs-images/getting-started/configure-email-notifications/pricing-engine-and-delivery-switches.webp" alt="Notifications What section showing Pricing engine Calibration recommendation or report with its Platform default badge and highlighted switch" width={1600} height={303} kind="crop" />
 - **Payments:** **Payment received**, **Payment failed**, **Payment disputed**, **Payout failed**, and **Stripe account restricted**. When a Stripe refund on any invoice or quote deposit fails or is reversed, CleanQuote emails your **Notifications** list (the same list used by **Payment disputed**) under the **Payment failed** switch. Automatic overpayment credits never send email notifications.
 - **Customer delivery** (when delivery tracking is enabled): **Customer message not delivered**, which alerts you if a customer email bounced, a text failed, or an email was marked as spam. Problems are grouped into at most one email every 15 minutes, and the same customer address is reported at most once a week.
 
