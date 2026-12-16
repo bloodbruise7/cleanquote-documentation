@@ -1,0 +1,60 @@
+---
+title: Create ring groups and round-robin call rotation
+description: Group team members and added contacts into reusable ring groups that ring everyone together, in a set order, or in round-robin rotation.
+---
+
+## Create a ring group
+
+Ring groups let you combine staff and added contacts into a reusable pool — such as `Sales`, `Office`, or `Field Management` — that you can plug into any call route or keypad menu option. Ring groups rotate by person, regardless of how many devices each person has configured.
+
+Only the business owner can create or edit ring groups, and your business must have an active Communications Hub. You can create up to **30 ring groups**.
+
+Before adding team members to a group, make sure they are configured under **People and their phones** (see [Change who rings for incoming calls and set ringing order](/docs/communication-marketing/change-who-rings-and-ring-order)).
+
+1. Open **Settings → SMS & Communications** and scroll to **Call routing & phones**.
+2. Select the **People & groups** tab.
+3. Scroll to **Ring groups** and select **Add group**.
+4. Enter a **Group name** (up to 80 characters).
+
+## Choose how the group rings and set timing
+
+Inside the expanded ring group card, choose the ringing strategy and timeouts:
+
+1. Under **How this group rings**, pick one of three modes (new groups default to **Round robin · rotate the first person**):
+   - **Everyone together**: rings every member of the group at the same time (at most **10 devices** can ring simultaneously in a single stage).
+   - **In the order below**: rings the first person in the list, then moves down the list in order if nobody answers.
+   - **Round robin · rotate the first person**: rotates which person rings first on each new incoming call so leads are distributed evenly across your team. If the first person does not answer, CleanQuote tries the remaining members in order until someone answers or the group time limit is reached.
+2. Set the ring duration per attempt:
+   - When **How this group rings** is set to **Everyone together**, set **Ring time** (10 to 60 seconds; defaults to **30**).
+   - When set to **In the order below** or **Round robin · rotate the first person**, set **Time per person** (10 to 60 seconds; defaults to **30**). If any member in the group splits browser and assigned-phone ringing into separate stages, allow at least **20 seconds**.
+3. Set **Maximum time in this group** (10 to 600 seconds; defaults to **120**). Once this total time elapses without an answer, the call moves to the next step or final fallback in the call route.
+
+## Pick and reorder group members
+
+1. Under **Group members**, check every configured team member or added contact who belongs in this group. Every ring group must include at least one member before you can publish.
+2. If you chose **In the order below** or **Round robin · rotate the first person**, a numbered list appears below the checkboxes. Use the up arrow (**Move member up**), down arrow (**Move member down**), or trash icon (**Remove member**) to set the exact sequence.
+3. Review caller ID behavior when mixing added contacts with team members: if an added contact has **Show the caller's number** turned on and rings in an **Everyone together** group alongside team members' phones, CleanQuote displays a note reminding you that everyone sees your business number when they ring together.
+
+## Attach the ring group to a call route and publish
+
+Creating a ring group does not send calls to it until you add it to a route:
+
+1. Switch to the **Call routes** tab and select a route under **Edit a call route** (or select **New route**).
+2. Add or edit a step under **Who should ring?**, set **Destination** to **Ring group**, and select your group under **Ring group**. (The step's **Ring time** field is hidden because the ring group controls its own timing.)
+3. Confirm the route is assigned to your phone number(s) on the **Numbers** tab or to a keypad menu choice on **Keypad menus**.
+4. Select **Preview & publish** at the top of **Call routing & phones**, review the group summary in **Review your call flow**, and select **Publish call routing**.
+
+## Remove an unused ring group
+
+To delete a group you no longer need:
+
+1. First update any **Call routes** step that still points to the group so it targets another group, person, or destination. (Unlike **Remove unused route**, **Remove group** stays visible even while a route references the group.)
+2. Return to **People & groups → Ring groups**, expand the group, and select **Remove group**.
+3. Select **Preview & publish** → **Publish call routing** to push the change live.
+
+## Related guides
+
+- [Change who rings for incoming calls and set ringing order](/docs/communication-marketing/change-who-rings-and-ring-order)
+- [Build multi-step call routes, external forwarding, and fallbacks](/docs/communication-marketing/build-multi-step-call-routes-and-fallbacks)
+- [Set up keypad menus (IVR), welcome greetings, and staff whispers](/docs/communication-marketing/set-up-keypad-menus-ivr-and-whispers)
+- [Configure inbound call routing, call recording, and transcripts](/docs/communication-marketing/configure-call-routing-and-recordings)

@@ -1,0 +1,73 @@
+---
+title: Manage multiple business phone numbers, primary lines, and caller ID
+description: Add additional business numbers, recover interrupted purchases, assign location main lines and business primary numbers, verify outgoing caller ID, and release unused lines.
+---
+
+## Add additional business phone numbers
+
+Your Communications Hub subscription ($49/month) includes one dedicated local phone number. Once your A2P 10DLC SMS registration is approved, you can add extra lines for branches, marketing tracking, or individual managers at **$5/month per additional number**, with **no number limit** (accounts marked complimentary show no monthly number charge). Only the business owner can add, assign, or release phone numbers.
+
+1. Open **Settings → SMS & Communications** and scroll to **Phone Numbers**.
+2. Select **Add a number**. (This button stays disabled until your SMS registration is approved, or while an interrupted number purchase is waiting to be resumed.)
+3. Enter a 3-digit **Area code**.
+4. Optionally add a **Label (optional)** (up to 80 characters, such as `Sales` or a branch name) and choose a **Location (optional)** (**Unassigned** or an active location).
+5. Select **Add number**. CleanQuote assigns an available local U.S. text-and-call number in that area code.
+
+At the bottom of **Phone Numbers**, CleanQuote shows your monthly add-on total (for example, base add-on plus additional lines).
+
+## Recover an interrupted number purchase
+
+If a previous **Add a number** purchase did not finish confirming (for example, due to a connection drop), CleanQuote saves the pending attempt and displays a recovery card above your number list:
+
+1. Check the area code shown in the notice (`A saved number purchase for area code <area code> needs completion.`).
+2. Select **Resume saved purchase** to complete it. Your existing phone numbers stay untouched.
+3. Finish the saved purchase before trying to add another number. If recovery cannot complete, contact CleanQuote support.
+
+## Label numbers, assign locations, and choose primary lines
+
+Each active line in **Phone Numbers** displays its capabilities (**Texts and calls** or **Texts only**), billing status when applicable (**Included with your plan.** or **Complimentary for this business.**; paid additional lines show no billing text badge on the card and instead display **Release** unless they are primary), and role badges (**Primary** and **Main for \<Location\>**):
+
+- **Rename a number**: edit the **Label** field (up to 80 characters) and click or tab outside the box. Labels save automatically as soon as the field loses focus.
+- **Assign a number to a location**: choose a branch from **Location**. The first number assigned to a location automatically becomes that branch's main number (**Main for \<Location\>**).
+- **Change a location's main number**: when a branch has more than one assigned number, select **Make this the main number for \<Location\>** on the line you want customers at that branch to see for outgoing texts and calls.
+- **Change your business primary number**: on any active non-primary line, select **Make business primary** (disabled while a saved number purchase is waiting to be resumed). Your **Primary** number is the business-wide fallback when a location has no assigned main number (switching business primary leaves existing location main numbers unchanged and does not change which line is billed as included versus additional).
+
+If you change a number's **Location** to **Unassigned** while that number is configured to follow location-specific phone hours, CleanQuote opens **Choose hours before removing the location**. Choose **General business hours** or **No set hours** and select **Remove location**. This updates that number's published phone-hours policy immediately while keeping any other unpublished call-routing drafts as drafts.
+
+## Verify outgoing caller ID rules
+
+Once call routing is published, CleanQuote automatically selects the outgoing caller ID for browser calling, cell-line calling, and SIP desk phones whenever a team member does not manually pick another eligible line under **Calling from** in the **Dialer** (SIP phones always use the automatic rule):
+
+- **Customers assigned to a location**: see their latest assigned location's **Main for \<Location\>** number.
+- **Non-customers, or customers without a usable location number**: see the **Phone** number saved in **Settings → Business Profile**.
+
+(Before your first call-routing publish, existing outbound caller ID settings remain in place.)
+
+To check that your outgoing caller ID is configured cleanly:
+
+1. Scroll to **Call routing & phones** and open the **Numbers** tab.
+2. Scroll to **Outgoing calls choose the right number** and verify **Business main**.
+3. If CleanQuote shows a red warning (`Set your business profile’s main phone to a connected, voice-enabled number before making calls.`), open **Settings → Business Profile** and set **Phone** to match one of your active **Texts and calls** CleanQuote numbers. **Publish call routing** stays disabled until it matches.
+4. Publish any pending call-routing changes via **Preview & publish → Publish call routing** so the rules apply across browsers, cell-line calling, and SIP phones.
+
+## Release an additional phone number
+
+You can release any **additional, non-primary** active line you no longer need. Your included number and your current **Primary** number cannot be released directly (to release an additional number that is currently primary, first select **Make business primary** on another active line).
+
+1. On the number card under **Phone Numbers**, select **Release**.
+2. Review the confirmation dialog:
+   - Billing stops at the end of the current billing period.
+   - CleanQuote holds the number for **30 days**, then releases it permanently. This cannot be undone.
+   - If the number was imported from another provider via **Bring your own number**, releasing it returns it to Twilio's pool after 30 days and it cannot be recovered—port it out first if you want to keep it.
+3. Select **Release number** (or **Keep it** to cancel).
+
+While held, the number shows a **Releasing on \<date\>** badge in **Phone Numbers**.
+
+## Related guides
+
+- [Import existing business phone numbers (GoHighLevel, Twilio, or another carrier)](/docs/communication-marketing/import-existing-phone-numbers)
+- [Set phone hours and after-hours call routing per location](/docs/communication-marketing/set-phone-hours-and-after-hours-routing)
+- [Set up the Communications Hub, phone numbers, and A2P SMS registration](/docs/communication-marketing/set-up-communications-hub-and-a2p)
+- [Call customers from your cell line](/docs/communication-marketing/call-from-your-cell-line)
+- [Connect a SIP desk phone or softphone to CleanQuote](/docs/communication-marketing/connect-sip-desk-phone-or-softphone)
+- [Set up and switch between multiple business locations](/docs/getting-started/manage-multiple-locations)

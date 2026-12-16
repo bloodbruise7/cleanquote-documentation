@@ -1,0 +1,46 @@
+---
+title: Configure voicemail greetings, location mailboxes, and staff access
+description: Set up General or per-location voicemail greetings, choose which team members can view voicemails and receive unread alerts, and confirm voicemail fallbacks.
+---
+
+## Choose General or a location-specific voicemail profile
+
+Each business has a **General** voicemail profile, and multi-location businesses can optionally give any branch its own greeting and staff recipient list—independently of that branch's keypad menu and phone hours. Only the business owner can configure voicemail settings, and your business must have an active Communications Hub.
+
+1. Open **Settings → SMS & Communications** and scroll to **Call routing & phones**.
+2. Select the **Voicemail** tab.
+3. Under **Edit profile**, choose **General** or a specific active location.
+4. If you selected a location, turn off **Use General voicemail** to customize that branch's greeting and recipients. When **Use General voicemail** is on, the branch inherits **General** and the fields below remain locked until you turn it off.
+
+## Set your voicemail greeting
+
+Under **\<Profile\> voicemail**:
+
+1. Open **Voicemail greeting format** and choose either:
+   - **Type a greeting**: type your voicemail message (up to **3,000 characters**) and select **Preview wording** to test it. Preview uses your browser’s voice; callers hear the phone service’s voice.
+   - **Upload a recording**: upload an **MP3 or WAV** file up to **5 MB** and play it back with the built-in audio preview.
+
+## Choose who can access voicemail and see unread alerts
+
+1. Under **Who can access voicemail?**, check any non-admin staff members under **Additional voicemail access** who should be able to listen to, save, and manage voicemails for this profile:
+   - Business administrators always have voicemail access automatically.
+   - Only staff with Communications Hub access turned on in **Settings → Team Members** appear in this list.
+   - Added contacts without a CleanQuote login cannot receive voicemail access.
+2. Under **New voicemail notifications**, check everyone under **Notify these users** (administrators and any staff granted access above) who should see unread voicemail counts in the Communications Hub.
+   - If you later uncheck a non-admin staff member under **Additional voicemail access**, CleanQuote automatically removes them from **Notify these users** as well.
+
+## Verify voicemail assignment and publish
+
+1. Switch to the **Numbers** tab in **Call routing & phones** and check the **If sent to voicemail: \<Profile\>.** line under each phone number to confirm it uses **General** or the expected location mailbox.
+2. On the **Call routes** tab, confirm that any route meant to take messages has **Final fallback → When nobody accepts** set to **Voicemail** (or has **If forwarding fails or nobody answers** set to **Voicemail** when forwarding to an answering service).
+3. Select **Preview & publish**, verify each number's voicemail profile in **Review your call flow**, and select **Publish call routing**.
+
+To listen to, save, message back, or delete voicemails after setup, see [Text, call, and check voicemail in the Communications Hub](/docs/communication-marketing/two-way-texting-calls-and-voicemail).
+
+## Related guides
+
+- [Text, call, and check voicemail in the Communications Hub](/docs/communication-marketing/two-way-texting-calls-and-voicemail)
+- [Build multi-step call routes, external forwarding, and fallbacks](/docs/communication-marketing/build-multi-step-call-routes-and-fallbacks)
+- [Set phone hours and after-hours call routing per location](/docs/communication-marketing/set-phone-hours-and-after-hours-routing)
+- [Configure inbound call routing, call recording, and transcripts](/docs/communication-marketing/configure-call-routing-and-recordings)
+- [Understand team roles and feature permissions](/docs/team-and-payroll/team-roles-and-permissions)
