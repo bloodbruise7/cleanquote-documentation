@@ -1,0 +1,73 @@
+---
+title: Subscribe to the Marketing add-on, handle trial-end billing, and fix purchase errors
+description: Subscribe to the $49/month Marketing add-on during or after a free trial, resolve 3D Secure and past-due billing gates, understand billing review holds, and cancel anytime.
+---
+
+## Who can subscribe and what you see before turning Marketing on
+
+The **Marketing** add-on is **$49/month** (cancel anytime) and includes email and text campaigns, saved templates plus quote blocks and invoice blocks, a customer referral program with rewards, Google reviews for every location with AI replies, and **10,000** marketing emails per month. The built-in Google review request automation in **Settings → Automations** stays free even without Marketing.
+
+- **Business owners** (and platform administrators) can subscribe from the **Get Marketing** screen under **Marketing** by selecting **Subscribe for $49/month**.
+- **Office staff and cleaners** cannot purchase the add-on. When they open **Marketing** before it is enabled, they see the feature list and *Ask your account owner to subscribe to Marketing.*
+
+## Subscribe on an unpaid trial versus during paid-plan free days
+
+Marketing can only be added to an active paid CleanQuote plan, and CleanQuote handles the two trial states differently:
+
+- **Unpaid free trial (no paid plan chosen yet)**: the **Get Marketing** screen shows *Choose a CleanQuote plan to add Marketing.* with a **Choose a plan** link to the Pricing page. Pick a CleanQuote plan first, then return to **Marketing** to subscribe.
+- **Paid plan already chosen, still inside remaining free trial days**: you do not have to wait for your free days to finish.
+  1. On **Marketing**, review the amber notice explaining that adding Marketing starts your paid plan today and ends your remaining free days.
+  2. Select **Subscribe for $49/month**.
+  3. In the **Start paid plan & add Marketing?** confirmation dialog, review the exact amount billed today (your CleanQuote plan plus any extra seats plus $49 for Marketing).
+  4. Select **Confirm & pay $[X] today** (or **Confirm & start today** if a combined figure is not shown) to start billing immediately and turn Marketing on.
+
+## Fix 3D Secure card verification and payment-method refusals
+
+If your bank requires **3D Secure** (additional card authentication) when ending free trial days early, CleanQuote refuses the direct in-app purchase so no surprise charge occurs and displays an amber alert:
+
+*Your bank requires 3D Secure verification to end your free days early — nothing changed. Add a different card in Settings → Subscription & Billing, or wait until your free days end to add Marketing.*
+
+To resolve it:
+
+1. Select **Open Subscription & Billing** in the alert to go to **Settings → Subscription & Billing**.
+2. Add or switch to a card that does not require interactive 3D Secure verification for off-session billing, or wait until your free trial days finish and your paid CleanQuote plan bills normally.
+3. Return to **Marketing** and select **Subscribe for $49/month** again.
+
+If CleanQuote instead shows *Update your payment method in Settings → Subscription & Billing before subscribing to Marketing.*, update your saved payment method first and then retry.
+
+## Resolve platform billing gates and past-due holds
+
+CleanQuote blocks new Marketing subscriptions when your underlying CleanQuote subscription needs attention first:
+
+- **Past-due subscription**: displays *Your CleanQuote payment is past due. Update your payment method in Settings → Subscription & Billing before subscribing to Marketing.* Select **Update billing** to fix your card first.
+- **Pending subscription payment**: displays *Your CleanQuote subscription payment is pending. Update your payment method in Settings → Subscription & Billing before subscribing to Marketing.* Select **Update billing** to complete payment.
+- **Subscription scheduled to cancel**: displays *Your CleanQuote subscription is set to cancel. Manage your subscription in Settings → Subscription & Billing before subscribing to Marketing.* Select **Manage billing** to reactivate your plan before adding Marketing.
+- **Recorded Marketing purchase hit past due**: if Marketing was added to your bill right as your CleanQuote payment went past due, CleanQuote displays *Marketing was added to your bill, but your CleanQuote payment is past due. Update your payment method in Settings → Subscription & Billing, then return here to finish turning it on.* Select **Update billing**, resolve the payment, and return to **Marketing** to finish activation.
+- **Marketing turned off after an unpaid bill**: if your Marketing subscription later becomes inactive due to an unpaid CleanQuote bill, CleanQuote displays *Your last CleanQuote payment did not go through, so Marketing is off. Update your payment method in Settings → Subscription & Billing to turn it back on.* (While Stripe is still retrying a past-due payment, Marketing stays on and shows a **Payment due** badge in billing.)
+
+## What "Your Marketing purchase needs a billing review" means
+
+If an earlier subscription attempt returned an uncertain billing confirmation, CleanQuote places the purchase in a protective review state and disables the **Subscribe for $49/month** button:
+
+*Your Marketing purchase needs a billing review. No new charge was made.*
+
+Do **not** try to force another purchase or enter another card—CleanQuote disables the button specifically to prevent a duplicate charge. Use the Help Center link shown in the message to reach support so the billing state can be confirmed cleanly.
+
+## View your Marketing billing row and cancel anytime
+
+Once active, owners can check Marketing status, manage email packs, or cancel under **Settings → Subscription & Billing**:
+
+- Look for the **Marketing** section:
+  - Active paid add-on: **Marketing - $49/month** with an **Active** badge (or **Payment due** if a renewal payment is being retried).
+  - Complimentary access: **Marketing - complimentary**.
+  - Not subscribed: **Not subscribed** with a **Get Marketing for $49/month** link back to **Marketing**.
+- To add or remove 10,000-email packs, use the pack controls directly in that section (or in **Marketing → Marketing settings**).
+- To cancel Marketing:
+  1. Select **Cancel Marketing**.
+  2. Read the confirmation message (*Cancel Marketing? Sending stops right away and your email packs end with it. Your templates, lists and history are kept if you subscribe again.*) and select **Cancel Marketing** to confirm (or **Keep Marketing** to back out).
+
+## Related guides
+
+- [The Marketing suite: how every part fits together](/docs/communication-marketing/marketing-suite-overview)
+- [Handle marketing email sending pauses, customer unsubscribes, and monthly email packs](/docs/communication-marketing/manage-marketing-sending-pauses-unsubscribes-and-email-packs)
+- [Manage your CleanQuote subscription, plan, and extra seats](/docs/account-and-help/manage-cleanquote-subscription-and-seats)

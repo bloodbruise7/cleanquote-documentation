@@ -1,0 +1,64 @@
+---
+title: What customers see on rating links, Google review invitations, and tracked campaign links
+description: Walk through the customer-facing post-visit rating screen, Google review invitation page, public Google review carousel, and tracked marketing campaign link redirects.
+---
+
+## Private visit rating page
+
+When CleanQuote sends a customer their post-visit rating link (using `{{Rating Link}}` from **Settings → Message Templates** → **Customer Rating**), opening the link displays a mobile-friendly card branded with your business logo or name:
+
+1. **Heading and crew names**: the page asks **How did your cleaning go?** and, when cleaners were assigned to the visit, lists their names below (**Cleaned by: ...**; for three or more cleaners, it lists the first two followed by *and X other(s)*).
+2. **1-to-10 rating selector**: the customer taps a score from **1** to **10**.
+3. **Optional comment**: once a score is selected, a text box appears with placeholder **Anything else you'd like to share? (optional)** (up to **500** characters).
+4. **Submit**: selecting **Submit Rating** records the score and transitions to **Thank you, [First Name]!** (or **Thank you!**) with *Your feedback has been submitted.*
+
+### Google review button on the rating page
+
+Whenever your business (or the visit's location) has a valid `https://` **Google review link** configured in **Settings → Business Profile** or **Settings → Locations**, CleanQuote shows a **Leave a Google review** card directly below the rating card:
+
+- *You can also share your experience on Google. Leaving internal feedback is optional.*
+- Selecting **Leave a Google review** opens your Google review link in a new tab.
+- This button appears on **all** ratings and across the initial rating screen, the thank-you screen, and the already-rated screen—it is **not** hidden or gated to 9–10 scores, and customers can leave a Google review without submitting internal feedback first.
+
+### Rating page edge states
+
+- **Already rated**: revisiting a link that was already submitted shows **Thanks for your feedback!** (*You've already submitted a rating for this visit.*) alongside the **Leave a Google review** button if configured.
+- **Invalid or expired link**: missing, invalid, or expired links display **Something went wrong** (*This rating link is invalid or has expired.*).
+- **Paused business account**: if a business's online links are paused, customers see a neutral card titled with your business name (or **Online requests unavailable**): *This business isn't taking online requests right now. Please contact [Business Name] directly.* If your business phone or email is on file, clickable contact links appear below. The card never mentions trials, billing, or CleanQuote plans.
+
+## Dedicated Google review invitation page
+
+When a customer clicks the link in an automated Google review invitation sent by CleanQuote (via `{{Google Review Link}}` in **Settings → Automations**), they land on a dedicated review invitation page before jumping to Google:
+
+1. The page displays **Share your experience** and *Thank you for choosing [Business Name]. You are welcome to share your honest experience on Google.*
+2. Below the **Write a Google review** button, a note reassures the customer: *Opens Google. Your private feedback does not affect this invitation.*
+3. When the customer selects **Write a Google review**, CleanQuote records that the invitation was clicked and opens your configured Google review URL.
+
+Error and unavailable states:
+
+- If the invitation link is missing, expired, or invalid, the page shows *This invitation is unavailable.*
+- If Google's review link cannot be opened when the customer clicks **Write a Google review**, the page displays *Google reviews are unavailable. Please try again later.*
+
+## Public Google review carousel page
+
+When you publish a **Public review page** under **Marketing → Reviews → Google connection** (business-wide or per location) and share the **Open published review page** URL, visitors see a CleanQuote-hosted review carousel:
+
+- Displays your curated 4- and 5-star reviews under *Selected recent 4- and 5-star reviews · Reviews from Google*.
+- Visitors can browse reviews using **Previous review** and **Next review** buttons, left/right keyboard arrow keys, or horizontal swipe on touchscreens, and click **View on Google** to view any review directly on Google.
+- If no reviews have been selected yet, visitors see *There are no selected reviews to show yet.*; if reviews cannot be loaded, visitors see *Current reviews are unavailable.*
+
+## Tracked marketing campaign links
+
+Links inside marketing emails and texts route through a CleanQuote tracked redirect page so campaign clicks are counted accurately before sending the customer to your destination page (for example, your booking page or a seasonal offer):
+
+- **Opening automatically**: the page briefly shows **Opening your link** (*Checking the link from your message…*) and redirects the browser to the destination automatically.
+- **Manual fallback**: if the browser does not follow the automatic redirect right away, the page updates to **Your link is ready** (*If the page hasn’t opened, continue to [destination hostname].*) with a **Continue** button so the customer can see the destination domain and open it manually.
+- **Unavailable link**: if the link is invalid or no longer available, the page displays **This link is unavailable** (*Ask the business that sent your message for a new link.*).
+- **Connection error**: if a network error or timeout occurs while checking the link, the page shows **We couldn’t open your link** (*Check your connection and try again. If it still won’t open, contact the business that sent your message.*) with a **Try again** button.
+
+## Related guides
+
+- [Request post-visit ratings and Google reviews automatically](/docs/communication-marketing/collect-visit-ratings-and-google-reviews)
+- [Connect Google Business Profile and reply to reviews](/docs/communication-marketing/connect-and-reply-to-google-reviews)
+- [Troubleshoot Google Business Profile sync, rejected review replies, and AI reply limits](/docs/communication-marketing/troubleshoot-google-reviews-and-ai-replies)
+- [Understand marketing campaign attribution, booking credit, and revenue outcomes](/docs/communication-marketing/understand-marketing-campaign-attribution-and-outcomes)

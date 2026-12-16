@@ -1,0 +1,74 @@
+---
+title: Manage customer referral links, flagged reviews, manual gift card payouts, and the portal experience
+description: Attach referrers and replace sharing links on client profiles, resolve flagged referrals with Decision history, record manual gift card deliveries, and see what customers see.
+---
+
+## View referrals, attach a referrer, or replace a sharing link on a client profile
+
+On any client's profile (**Clients → [Customer]**), the **Customer referrals** card summarizes who referred that customer or whom they have referred, along with each referral's current status (**Needs review**, **Completed and paid**, **Awaiting completed and paid cleaning**, **Cleaning completion changed**, or **Not eligible**). Select **View referral details** to open that customer's filtered view under **Marketing → Referrals**.
+
+Staff with the **Marketing** permission (and business owners) have two operational controls right on the **Customer referrals** card:
+
+- **Attach referrer** (shown only when a lead is eligible to have a referrer attached):
+  1. Select **Attach referrer**.
+  2. Under **Find the referrer**, search for and select the referring customer.
+  3. Enter **Reason and evidence** (at least 3 characters, up to 2,000 characters), then select **Confirm attach referrer**.
+  - A referrer can only be attached **before** the lead's first qualifying cleaning and **within** the qualification window that began when the lead's profile was originally created. Attaching a referrer does not restart the window or backfill earned rewards.
+- **Manage sharing link**:
+  1. Select **Manage sharing link** to display the client's read-only **Customer sharing link** (select **Hide sharing link** to collapse it). If the client's email identity is not verified, CleanQuote notes *A current verified identity is required. Review the customer’s identity before creating a sharing link.*
+  2. To retire an old link and issue a fresh one, select **Replace sharing link**, read the warning (*The previous link will stop accepting new referrals. Previously attached referrals and reward history will remain.*), and select **Confirm replacement**.
+
+## Resolve flagged referrals and audit Decision history
+
+Open **Marketing → Referrals** (on the **Referrals** tab) to review attached referrals, filter by **From** / **To**, **Dates by** (**Referral attached** or **Referral qualified**), **Status**, and **Location**, and resolve holds.
+
+Expand **Review and actions** on any referral card to see the actions available for that record and your role:
+
+- **Review household**: appears when CleanQuote flags a possible same-household match. Under **Resolution**, choose **Separate households** or **Confirmed same household — excluded**.
+- **Resolve service history**: appears when earlier service history needs verification (also shown at the top of a customer's filtered referral view when history is unknown). Under **Resolution**, choose **Evidence confirms no earlier service** or **Evidence confirms earlier service**.
+- **Correct referrer**: choose **Find the correct referrer** to reassign the referral to the right existing client.
+- **Invalidate referral**: marks an ineligible referral as invalid.
+- **Restore after review**: restores a referral after a review hold is resolved.
+- **Restore prior referral identity** (business owners and administrators only, shown on a customer's filtered referral view when a retired identity matches): confirms that the current customer is the same person as a retired record after verifying more than a matching email address; retaining existing referral and reward history requires a verified current email.
+
+Every review action requires entering **Reason and evidence** (at least 3 characters) and selecting **Confirm [action]** (for example, **Confirm review household**). Expand **Decision history** inside **Review and actions** to view the timestamped audit log of every action and its recorded reason.
+
+## Fulfill manual gift card payouts and handle failed webhook deliveries
+
+Switch to **Marketing → Referrals → Rewards** to view **Earnings and credit balances** per referrer and currency alongside **Reward delivery records**. Each payout card shows its reward type (**Initial reward** or **Ongoing earnings**, **Service credit** or **Gift card**), earned timestamp, and status:
+
+- **Awaiting manual delivery** (manual gift card fulfillment):
+  1. Deliver the gift card to the referrer outside CleanQuote first.
+  2. On the reward card, select **Record manual delivery**.
+  3. Fill in **Delivery method** (for example, *digital Visa gift card*, up to 100 characters), **Receipt or transaction reference** (up to 200 characters), and **Delivery evidence** (at least 3 characters).
+  4. Select **Confirm actual delivery**. CleanQuote records your name, the delivery method, the reference, and the current time (the earned amount stays fixed).
+- **Delivery failed — review needed** (confirmed webhook failure):
+  - To retry sending through your connected gift card integration, select **Retry confirmed failure**, enter **Confirmed failure evidence** (at least 3 characters), and select **Confirm retry**. The reward keeps its original purchase identity and earned amount.
+  - Alternatively, after confirming the original provider attempt truly failed and was not paid, select **Record manual delivery** to fulfill it by hand and log the transaction reference.
+- **Provider outcome pending**: CleanQuote hides manual delivery and retry actions while the provider outcome is pending. Confirm the real outcome with your gift card provider first—webhook delivery alone does not confirm that a gift card was issued—before taking any manual action.
+
+For setting up automated gift card webhooks and callback credentials, see [Automate referral gift card fulfillment with outbound webhooks and callback credentials](/docs/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks).
+
+## What referred friends and existing clients see
+
+### When a friend opens a referral link
+
+1. The friend opens the shared link and sees **Referral invitation** (*A cleaner home starts here*) with *Continue with [Business Name] to verify your email and keep your referral invitation.*
+2. Selecting **Continue with email** takes the friend to Customer Portal email verification for your business so the invitation attaches to their verified account.
+3. If the link is retired or invalid, the page shows **Invitation unavailable**; if a temporary error occurs, it offers **Try again**.
+
+### What existing customers see in the Customer Portal
+
+Signed-in clients see a **Referrals and rewards** card inside the Customer Portal:
+
+- **Your referral link**: displays their personal link with **Copy link** (and **Share** on devices that support native sharing), plus **Current offer** summarizing your active referral terms (*Existing referrals keep the terms agreed when they joined. Rewards are funded and fulfilled by the business.*). If the program is paused for new referrals, customers see a note that existing referral and reward history remains available; if their email is unverified or their link needs review, CleanQuote prompts them to contact the business.
+- **People you referred**: lists referred friends by **first name and last initial only** (for example, *Bubbles O.*) to protect each person's privacy.
+- **Your rewards**: shows balances grouped by currency (**Total earned**, **Rewards issued**, **Awaiting payout or issuance**, **Ongoing balance**, **Service credit available**, **Service credit used**, **Service credit expired** when applicable, and **Next credit expiry** when unused credit has an expiration date). Available service credit applies automatically to the customer's next eligible invoice.
+- **Payout history**: lists each **Initial reward** or **Ongoing reward** (**Service credit** or **Gift card**), amount, date, and customer-friendly status (**Awaiting business fulfillment**, **Being processed**, **Issued**, or **Needs business attention**).
+
+## Related guides
+
+- [Launch a customer referral program and track rewards](/docs/communication-marketing/run-customer-referral-program)
+- [Automate referral gift card fulfillment with outbound webhooks and callback credentials](/docs/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks)
+- [Share and manage the self-service Customer Portal](/docs/clients/client-portal-setup-and-experience)
+- [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history)

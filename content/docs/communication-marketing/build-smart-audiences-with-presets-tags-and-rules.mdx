@@ -1,0 +1,87 @@
+---
+title: Build smart marketing audiences with presets, tags, and nested condition groups
+description: Start from built-in presets or templates, include or exclude customers by tags, combine nested property, opportunity, and job rules, and count or preview eligible recipients.
+---
+
+## Access Audiences and understand permissions
+
+Smart audiences live under **Marketing → Audiences**. Business owners have full access across **All locations** or any single branch via the top-bar Location Switcher. Office staff granted the **Marketing** permission in **Settings → Team Members** can create, preview, and edit lists within their assigned locations.
+
+- If your role is limited to specific branches, you can view who matches an **All locations** list at your branches, but editing an all-locations list requires access to all locations.
+- Filtering by **Invoiced service sales (USD)** also requires the **Financial reports** permission. Team members without financial access do not see that condition in the rule builder.
+- Downloading preview rows via **Download these customers (CSV)** requires export permission.
+
+For an overview of manual lists and sending campaigns, see [Segment customer lists and send email or SMS marketing campaigns](/docs/communication-marketing/build-audience-lists-and-campaigns).
+
+## Start quickly from presets and starter templates
+
+On **Marketing → Audiences**, scroll to **Start from a common list** below your saved lists (hidden when **Show archived lists** is checked). Select any item to open a pre-filled smart list editor.
+
+Six presets are complete and ready to save right away (you can still adjust any rule before saving):
+
+- **Former recurring customers**: customers who completed recurring service before and have no active recurring job now.
+- **One-time customers only**: customers with at least one completed one-time cleaning who have never received recurring service.
+- **Recurring customers**: customers with an active, scheduled, or in-progress recurring cleaning now.
+- **No visit in 60 days**: customers whose latest completed visit was 60 or more days ago (you can adjust the number of days).
+- **Sent a quote, not booked yet**: customers with an active pipeline opportunity at the **quote sent** stage.
+- **Declined quote (not recurring)**: customers tagged **Declined Quote**, automatically leaving out anyone tagged **Active Recurring**.
+
+Three starter templates open with an empty condition ready for your choice:
+
+- **Customers at a location**: choose one or more locations, then select **Save list**.
+- **Customers with a tag**: check one or more tags under **Tags**, then select **Save list**.
+- **Customers in a ZIP code**: enter one or more ZIP codes separated by commas, then select **Save list**.
+
+To start from scratch instead, select **New list**, enter a **List name** (up to 100 characters), keep **Type** set to **Smart list — follows rules**, and pick a **Location** (**All locations** or a specific branch). Type and location lock after the first save.
+
+## Filter with the Tags panel
+
+When your business has customer tags, the **Tags** panel appears at the top of a smart list editor so you can pick tags in one step:
+
+1. Under **Include customers with these tags**, check up to **20** tags.
+2. When you check two or more tags, a **Customers need** dropdown appears so you can choose **Any of these tags** (matches if the customer has at least one selected tag) or **All of these tags** (matches only if the customer has every selected tag).
+3. Under **Leave out customers with these tags**, check up to **20** tags to exclude. A tag already selected under include cannot also be selected under leave out, and vice versa.
+
+Tags work together with the conditions below them, and leave-out tags always win: a customer with any leave-out tag stays off the list even if they match every other rule. Tags saved on a list remain listed so you can uncheck them later even if no customer currently carries them.
+
+## Build conditions and nested rule groups
+
+Below **Tags**, use **Customers who match** (shown as **Other conditions** once you select include tags) to build precise rule logic:
+
+1. Choose **Match**: **All conditions** (every rule in the group must be true) or **Any condition** (at least one rule must be true).
+2. Select **Add condition** to add a customer-level rule and pick its field, **Comparison**, and **Value**:
+   - Customer fields include **Customer locations**, **Has active recurring service**, **Has received recurring service**, **Completed one-time cleanings**, **Days since completed visit**, **Days since sent quote**, **Invoiced service sales (USD)** (when you have financial report access, entered as **Amount in USD**), **Referred customer status**, **Email readiness**, and **SMS readiness**.
+   - Multi-value comparisons (**is one of**, **is none of**, **has any**, **has all**, **has none**) accept 1 to 20 comma-separated values.
+   - Blank values only match an **is missing** condition.
+3. Select **Add group** to add nested logic:
+   - **Group of conditions (AND / OR)**: groups additional conditions under their own **All conditions** or **Any condition** toggle.
+   - **Conditions on one property**: checks **Property city**, **Property state**, and **Property ZIP code** on the same saved property. When viewing or scoping to a single location, properties without a location are left out.
+   - **Conditions on one pipeline opportunity**: checks **Pipeline stage**, **Opportunity location**, and **Active opportunity** on the same opportunity.
+   - **Conditions on one job**: checks **Service type**, **Job location**, **Job status**, and **Recurring job** on the same job.
+4. To add exclusions beyond tags, select **Leave some customers out** to open the **Leave out customers** section and add any condition or group. Exclusions always win: if a customer matches a leave-out rule—or if CleanQuote cannot determine whether a customer should be left out—that customer stays off the list.
+
+Smart lists support up to **50** conditions and groups in total, up to **20** conditions per group, and up to **4** levels deep (**Add group** is available on the first two levels so nested conditions stay within 4 levels).
+
+## Count customers, preview eligibility, and manage saved lists
+
+After building your rules, select **Save list** and verify who matches before attaching the list to a campaign:
+
+- **Count customers**: on the **Audiences** list screen, select **Count customers** on any active saved list to see the total matching customers alongside **can get email** and **can get texts** counts. Large lists count in parts with a progress bar and a **Stop counting** button. Counts are cached for **15 minutes** per saved list version.
+- **Preview list**: inside the list editor, select **Preview list** to open **Who is on this list** with four summary counts (**On the list**, **Left out**, **Not on the list**, and **Can't tell**) plus **Can get email** and **Can get texts** breakdowns (including customers held back because they share an email or phone number with another customer).
+  - Expand **Details for [Customer]** on any row to see exactly which rules matched or left them out and why email or text is eligible or ineligible.
+  - Select **Show the next 50** to page through results, **Check again** to refresh, or **Download these customers (CSV)** (when your role has export permission; downloads include names, customer IDs, and status only).
+  - Expand **About this check** to see when the preview was evaluated and when it expires.
+- **List options**: on a saved list, open the **List options** menu (three dots) in the top right to:
+  - **Duplicate**: create a copy of the list (save edits first).
+  - **Change history**: view when the list was created, saved, duplicated, archived, or had manual members changed.
+  - **Archive**: confirm **Archive list** to hide the list from new campaigns while keeping history for campaigns that already used it (select **Show archived lists** on **Audiences** to review archived lists later).
+
+Being on a list never grants permission to contact someone—CleanQuote re-checks unsubscribes, SMS opt-outs, Do Not Disturb, and sending limits right before every message sends.
+
+## Related guides
+
+- [Segment customer lists and send email or SMS marketing campaigns](/docs/communication-marketing/build-audience-lists-and-campaigns)
+- [Send large marketing campaigns in daily batches and exclude overlapping lists](/docs/communication-marketing/send-marketing-campaigns-in-daily-batches)
+- [Set up automated marketing campaigns](/docs/communication-marketing/automated-marketing-campaigns)
+- [Add contacts, tags, and internal notes to client profiles](/docs/clients/client-contacts-tags-and-notes)
+- [Understand team roles and feature permissions](/docs/team-and-payroll/team-roles-and-permissions)

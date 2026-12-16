@@ -1,0 +1,69 @@
+---
+title: Handle marketing email sending pauses, customer unsubscribes, and monthly email packs
+description: Resolve bounce or spam-complaint sending pauses, understand what customers see when unsubscribing, add or remove monthly email packs, and check text readiness.
+---
+
+## Understand email list warnings and sending pauses
+
+CleanQuote monitors bounces and spam complaints on your marketing emails to protect your sender reputation and keep messages landing in customer inboxes. Alerts appear at the top of both **Marketing → Home** and **Marketing → Marketing settings**:
+
+- **Check your email lists** (warning): appears when bounce or complaint activity is elevated, giving you a chance to clean up outdated addresses before sending is paused. On **Marketing → Home**, select **Open Marketing settings** to review the alert.
+- **Marketing email is paused** (sending pause): appears when bounces or spam complaints exceed CleanQuote's safety guardrail. Marketing emails stop going out until the pause is cleared. On **Marketing → Home**, select **Fix and resume sending** to jump straight to the pause banner in **Marketing → Marketing settings**.
+
+Before resuming sending, review your audience lists and recent campaign skips:
+
+1. Open **Marketing → Results**, pick your recent campaign, and select **Details** → **How activity is counted** to see **Bounced** and **Marked as spam** counts.
+2. Review your smart or manual lists under **Marketing → Audiences** to remove outdated, imported, or unengaged addresses, and confirm your **Business mailing address** and **Sender** details in **Marketing → Marketing settings**.
+3. Open **Marketing → Marketing settings** and select **Resume sending** inside the **Marketing email is paused** card.
+   - **Who can resume**: business owners and staff with the **Marketing** permission can select **Resume sending** whenever the pause is eligible to be resumed. Team members without that permission see *Ask someone with the Marketing permission to resume sending.*
+   - Once resumed, CleanQuote confirms *Marketing email is sending again.*
+
+## What customers see when they click Unsubscribe
+
+Every marketing email includes an unsubscribe link in its footer. Opening that link takes the customer to a dedicated confirmation page that names your business and never unsubscribes on page load alone (preventing email security scanners from accidentally opting customers out):
+
+1. The page checks the link and displays **Unsubscribe from [Business Name]** along with: *You will stop getting marketing email from [Business Name]. Messages about your service, like quotes and invoices, still arrive.*
+2. The customer selects **Unsubscribe**.
+3. Once confirmed, the page displays **You are unsubscribed** (*[Business Name] will not send you marketing email again.*).
+
+Important details about marketing unsubscribes:
+
+- **Marketing emails stop permanently for that business**: CleanQuote checks unsubscribes before every campaign send, so unsubscribed customers are skipped automatically even if they still match a smart list.
+- **Service emails keep arriving**: quotes, invoices, visit reminders, and other transactional service messages are not affected by a marketing email unsubscribe.
+- **Invalid or temporary error states**: if a link is invalid, the page shows **This link is not valid** (*Use the unsubscribe link in the email you received.*). If a connection error occurs, it shows **Please try again** with a **Try again** button.
+
+## Monitor Email this month and manage monthly email packs
+
+Your Marketing add-on includes **10,000** marketing emails per month, and **nothing is charged automatically** if you approach or reach that allowance.
+
+You can check your current usage bar under **Email this month** on both **Marketing → Home** and **Marketing → Marketing settings** (for example, *4,250 of 10,000 emails*). When you approach or hit your limit on **Marketing → Home**, a link (**Add 10,000 emails for $10/month**) jumps directly to **More emails** in **Marketing → Marketing settings**.
+
+Business owners can add or remove capacity in **Marketing → Marketing settings** under **More emails** (or under **Settings → Subscription & Billing** inside the **Marketing** row):
+
+1. Select **Add 10,000 emails for $10/month** to add one pack of 10,000 monthly emails (you can add multiple packs as needed). If an earlier pack purchase was interrupted, the button reads **Finish adding 10,000 emails**.
+2. To reduce capacity later, select **Remove one pack** (or **Remove all packs** when you have more than one pack), then confirm **Remove one pack** / **Remove all packs** (or choose **Keep my packs**).
+   - Removing packs lowers your monthly bill by $10/month per pack going forward. **There is no refund for the current month.**
+
+Who sees what under **More emails**:
+
+- **Non-owner staff**: see current pack counts and *Ask your account owner to add or remove emails.*
+- **Complimentary plans**: cannot add paid packs; CleanQuote displays *Your plan includes [X] emails a month.* instead of pack purchase buttons.
+- **Billing issues**: if a payment is overdue or inactive, CleanQuote notes *Your payment needs attention.* or *These packs are paused until your subscription is paid.* If a pack purchase is under billing review, CleanQuote displays *Your email packs need a billing review. No new charge was made.*
+
+## Check Text status for marketing SMS
+
+Scroll to **Text status** at the bottom of **Marketing → Marketing settings** to verify whether your business can send marketing text campaigns. CleanQuote checks three prerequisites and shows a green checkmark beside each ready item:
+
+- **Comms Hub**: **On** or **Off**
+- **Texting registration**: **Not started**, **Being reviewed**, **Approved**, or **Needs attention**
+- **Your own phone number**: **Active** or **None yet**
+
+When all three are ready, CleanQuote displays *Marketing texts are ready to send.* (along with your daily text allowance details when available). If any requirement is incomplete, CleanQuote explains what is missing and displays a **Finish setup** link directly to **Settings → SMS & Communications**.
+
+## Related guides
+
+- [Configure your marketing sender domain and track campaign results](/docs/communication-marketing/configure-marketing-sender-and-results)
+- [Subscribe to the Marketing add-on, handle trial-end billing, and fix purchase errors](/docs/communication-marketing/subscribe-to-marketing-addon-and-billing-errors)
+- [Set up Communications Hub, dedicated phone numbers, and A2P texting](/docs/communication-marketing/set-up-communications-hub-and-a2p)
+- [Check why a customer email or text was not delivered](/docs/account-and-help/troubleshoot-email-and-sms-delivery)
+- [Manage customer communication preferences and Do Not Disturb](/docs/clients/client-communication-preferences-and-dnd)
