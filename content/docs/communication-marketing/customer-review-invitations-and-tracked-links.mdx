@@ -14,7 +14,7 @@ When CleanQuote sends a customer their post-visit rating link (using `{{Rating L
 
 ### Google review button on the rating page
 
-Whenever your business (or the visit's location) has a valid `https://` **Google review link** configured in **Settings → Business Profile** or **Settings → Locations**, CleanQuote shows a **Leave a Google review** card directly below the rating card:
+Whenever your business (or the visit's location) has a valid `https://` **Google review link** configured in **Settings → Business Profile** or **Settings → Locations**, CleanQuote shows a **Leave a Google review** panel at the bottom of the rating card:
 
 - *You can also share your experience on Google. Leaving internal feedback is optional.*
 - Selecting **Leave a Google review** opens your Google review link in a new tab.
@@ -24,11 +24,11 @@ Whenever your business (or the visit's location) has a valid `https://` **Google
 
 - **Already rated**: revisiting a link that was already submitted shows **Thanks for your feedback!** (*You've already submitted a rating for this visit.*) alongside the **Leave a Google review** button if configured.
 - **Invalid or expired link**: missing, invalid, or expired links display **Something went wrong** (*This rating link is invalid or has expired.*).
-- **Paused business account**: if a business's online links are paused, customers see a neutral card titled with your business name (or **Online requests unavailable**): *This business isn't taking online requests right now. Please contact [Business Name] directly.* If your business phone or email is on file, clickable contact links appear below. The card never mentions trials, billing, or CleanQuote plans.
+- **Paused business account**: if a business's online links are paused, customers see a neutral card titled with your business name (or **Online requests unavailable**): *This business isn't taking online requests right now. Please contact [Business Name] directly.* (or *this business* if no name is available). If your business phone or email is on file, clickable contact links appear below. The card never mentions trials, billing, or CleanQuote plans.
 
 ## Dedicated Google review invitation page
 
-When a customer clicks the link in an automated Google review invitation sent by CleanQuote (via `{{Google Review Link}}` in **Settings → Automations**), they land on a dedicated review invitation page before jumping to Google:
+The built-in **Google Review Request** rule in **Settings → Automations** substitutes `{{Google Review Link}}` with your configured HTTPS Google review URL directly. When a customer opens a tokenized CleanQuote review-invitation link (sent by CleanQuote's earlier Marketing review request policy), they land on a dedicated review invitation page before jumping to Google:
 
 1. The page displays **Share your experience** and *Thank you for choosing [Business Name]. You are welcome to share your honest experience on Google.*
 2. Below the **Write a Google review** button, a note reassures the customer: *Opens Google. Your private feedback does not affect this invitation.*

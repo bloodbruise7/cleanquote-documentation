@@ -8,7 +8,7 @@ description: Learn how CleanQuote credits bookings and Google reviews to marketi
 Open **Marketing → Results** to review how your campaigns, referrals, and reviews performed over a single date range:
 
 1. Choose **From** and **To** dates covering up to **366 days** (defaults to the last 30 days).
-2. Select your branch scope in the top-bar Location Switcher. Owners can view **All Locations** or a single branch; location-restricted staff must select one of their assigned locations before results load.
+2. Select your branch scope in the top-bar Location Switcher. Owners can view **All Locations** or a single branch; office staff must select one of their assigned locations before results load.
 3. Under **Campaigns**, review headline totals across all campaigns (**Sent**, **Delivered**, **Opened (approximate)**, **Clicked**, **Replied**, **Unsubscribed or opted out**, **Bookings**, and **Revenue**).
 4. Select **Details** on any individual campaign row to open its full activity, attribution, and financial breakdown. Select **Back to all campaigns** to return to the overview.
 
@@ -34,10 +34,10 @@ Under a campaign's **Details**, expand **Bookings and reviews, one by one** to a
 
 - CleanQuote displays up to **100** credited bookings and up to **100** matched reviews for the selected period, using newly observed booking confirmations (earlier historical bookings are not retroactively reconstructed).
 - The summary line notes how many attributed bookings are currently cancelled (**X attributed bookings are currently cancelled**). On the **Results** overview, the **Bookings** tile also notes **X cancelled since** when any credited bookings were later cancelled.
-- Each booking row shows the customer name (linking to their client profile when your role has access), job title (linking to the job page), campaign name, credit source (**Verified campaign booking**, **Last recorded click**, or **Last recorded reply**), booking timestamp, and current job status.
+- Each booking row shows the customer name (linking to their client profile when your role has access), job title (linking to the job page when your role has access), campaign name, credit source (**Verified campaign booking**, **Last recorded click**, or **Last recorded reply**), booking timestamp, and current job status.
 - Each matched review row shows the customer name, **Confirmed review match**, campaign name, credit source, and staff confirmation timestamp.
 
-You can also expand **How activity is counted** (for **Messages created**, **Customers reached**, **Accepted by the email or text provider**, **Failed**, **Bounced**, and **Marked as spam**), **Who was checked when it was sent**, and **Skipped** (when recipients were skipped during enrollment) to diagnose delivery alongside outcomes.
+You can also expand **How activity is counted** (for **Messages created**, **Customers reached**, **Accepted by the email or text provider**, **Failed**, **Bounced**, and **Marked as spam**) and **Who was checked when it was sent**, and review the **Skipped** card directly below (when recipients were skipped during enrollment) to diagnose delivery alongside outcomes.
 
 ## Read Attributed sales and collected cash
 
@@ -50,15 +50,15 @@ When your role has the **Financial reports** permission, expand **Attributed sal
   - **Incomplete invoices**: if any linked invoices have missing dates or invalid amounts, CleanQuote notes how many were excluded, shows the **Known service subtotal**, and marks the complete period total unavailable (**Incomplete**).
 - **Cash observations** (grouped by currency and dated by receipt, refund, or reversal date):
   - **Received, including tips**, **Refunds and corrections**, **Reversals**, **Net collected**, **Recorded receipt tips**, and **Net tips after refunds**.
-  - **What is excluded**: payments still processing and applied account credit are excluded from collected cash. Collected tax allocation and refund/reversal tip allocation are not retained, so net tips may be incomplete.
+  - **What is excluded**: payments still processing and applied account credit are excluded from collected cash. Collected tax allocation and refund/reversal tip allocation are not retained, so net tips may be incomplete. If any cash observations have missing dates or invalid amounts, **Net collected** is marked **Incomplete** and the other lines show only known dated amounts.
   - Up to **100** individual invoices and cash rows list below the totals (with links to the invoice, client, and job where permitted), while the summary totals cover all permitted records in the period.
 
 Below **Attributed sales and collected cash**, expand **Provider price coverage** to see how many submitted messages have a recorded provider price versus how many remain unpriced (email message prices are unavailable, and recorded SMS prices may exclude other provider fees; total campaign cost and return on spend are unavailable while prices are missing).
 
 ## Download CSV reports
 
-- **From Marketing → Results**: select **Download CSV** next to the date pickers to download `marketing-results-[from]-to-[to].csv` containing overall and per-campaign counts, bookings, revenue (when permitted), referral totals, and Google review totals for the selected period.
-- **From a campaign's Details view**: scroll to the bottom of the **Messages** section to select **Export this page** (downloads `campaign-deliveries-page.csv` for the current page of up to 100 message rows) or **Export bookings and sales** (downloads `campaign-outcome-details.csv` with up to 100 bookings, reviews, invoices, and cash rows).
+- **From Marketing → Results**: select **Download CSV** next to the date pickers (enabled once campaign results finish loading) to download `marketing-results-[from]-to-[to].csv` containing overall and per-campaign counts, bookings, revenue (when permitted), referral totals, and Google review totals for the selected period.
+- **From a campaign's Details view**: scroll to the bottom of the **Messages** section to select **Export this page** (downloads `campaign-deliveries-page.csv` for the current page of up to 100 message rows) or **Export bookings and sales** (downloads `campaign-outcome-details.csv` with up to 100 of each: bookings, reviews, and—when your role has **Financial reports** access—invoices and cash rows).
 
 ## Related guides
 

@@ -29,7 +29,8 @@ Expand **Review and actions** on any referral card to see the actions available 
 - **Correct referrer**: choose **Find the correct referrer** to reassign the referral to the right existing client.
 - **Invalidate referral**: marks an ineligible referral as invalid.
 - **Restore after review**: restores a referral after a review hold is resolved.
-- **Restore prior referral identity** (business owners and administrators only, shown on a customer's filtered referral view when a retired identity matches): confirms that the current customer is the same person as a retired record after verifying more than a matching email address; retaining existing referral and reward history requires a verified current email.
+
+When you open a customer's filtered referral view (via **View referral details** on their profile), customer-level cards appear at the top outside **Review and actions** when applicable: **Service history needs review** (**Resolve service history**), **Attach an existing lead's referrer** (**Attach referrer**), and—for business owners and administrators only, when a retired identity matches—**Prior identity needs review** (**Restore prior referral identity**, which confirms that the current customer is the same person as a retired record after verifying more than a matching email address; retaining existing referral and reward history requires a verified current email).
 
 Every review action requires entering **Reason and evidence** (at least 3 characters) and selecting **Confirm [action]** (for example, **Confirm review household**). Expand **Decision history** inside **Review and actions** to view the timestamped audit log of every action and its recorded reason.
 
@@ -40,10 +41,10 @@ Switch to **Marketing → Referrals → Rewards** to view **Earnings and credit 
 - **Awaiting manual delivery** (manual gift card fulfillment):
   1. Deliver the gift card to the referrer outside CleanQuote first.
   2. On the reward card, select **Record manual delivery**.
-  3. Fill in **Delivery method** (for example, *digital Visa gift card*, up to 100 characters), **Receipt or transaction reference** (up to 200 characters), and **Delivery evidence** (at least 3 characters).
+  3. Fill in all three required fields: **Delivery method** (for example, *digital Visa gift card*, up to 100 characters), **Receipt or transaction reference** (up to 200 characters), and **Delivery evidence** (3 to 2,000 characters).
   4. Select **Confirm actual delivery**. CleanQuote records your name, the delivery method, the reference, and the current time (the earned amount stays fixed).
 - **Delivery failed — review needed** (confirmed webhook failure):
-  - To retry sending through your connected gift card integration, select **Retry confirmed failure**, enter **Confirmed failure evidence** (at least 3 characters), and select **Confirm retry**. The reward keeps its original purchase identity and earned amount.
+  - To retry sending through your connected gift card integration, select **Retry confirmed failure**, enter **Confirmed failure evidence** (3 to 2,000 characters), and select **Confirm retry**. The reward keeps its original purchase identity and earned amount.
   - Alternatively, after confirming the original provider attempt truly failed and was not paid, select **Record manual delivery** to fulfill it by hand and log the transaction reference.
 - **Provider outcome pending**: CleanQuote hides manual delivery and retry actions while the provider outcome is pending. Confirm the real outcome with your gift card provider first—webhook delivery alone does not confirm that a gift card was issued—before taking any manual action.
 

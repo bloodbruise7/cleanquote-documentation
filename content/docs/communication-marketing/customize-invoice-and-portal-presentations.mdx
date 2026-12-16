@@ -14,14 +14,14 @@ In **Marketing → Templates**, business owners and staff granted the **Marketin
 
 **Customer portal** templates are legacy-only: CleanQuote no longer offers **Customer portal** as a choice when creating a new template. However, if your business already created a **Customer portal** template earlier, it remains visible in **Marketing → Templates** with the **Customer portal** label, can still be edited and assigned under **Used automatically**, and continues to render inside your Customer Portal.
 
-For building individual sections (text, photos, before-and-after comparisons, guarantees, FAQs, buttons, video links, and Google reviews) and managing your **Photo library**, see [Design marketing emails with templates and the photo library](/docs/communication-marketing/marketing-templates-and-photo-library). For **Quote blocks**, see [Apply marketing layouts and quote presentations](/docs/quotes/customize-quote-presentations).
+For building individual sections (text, photos, before-and-after comparisons, guarantees, FAQs, buttons, video links, and Google reviews) and managing the **Photos** tab, see [Design marketing emails with templates and the photo library](/docs/communication-marketing/marketing-templates-and-photo-library). For **Quote blocks**, see [Apply marketing layouts and quote presentations](/docs/quotes/customize-quote-presentations).
 
 ## Set default Invoice blocks for hosted invoices and invoice emails
 
 Unlike open quotes, CleanQuote's staff invoice screen does not include a per-invoice template selector. Instead, hosted customer invoices and invoice emails automatically use your default **Invoice blocks** template:
 
 1. Open **Marketing → Templates** and select **New template**.
-2. Enter a **Template name**, set **Type** to **Invoice blocks**, and optionally limit the template to a specific **Location** (invoices are scoped by location only, not by service type).
+2. Enter a **Template name** (up to 120 characters), set **Type** to **Invoice blocks**, and optionally expand **Limit to a location** to pick a specific **Location** (invoices are scoped by location only, not by service type).
 3. Add your sections and use **Show this section** on each block to place it **Above invoice details** or **Below invoice details**. You can insert merge fields such as **Customer first name**, **Business name**, **Business phone**, **Location name**, and **Invoice number**.
 4. Save the template and set it as default using **Make default** / **Save and make default** (or under **Used automatically** on **Marketing → Templates**). A default scoped to a specific location wins over an **All locations** default.
 
@@ -35,7 +35,7 @@ Where your default **Invoice blocks** appear:
 
 If your business has a published default **Customer portal** template, CleanQuote displays it automatically inside the signed-in Customer Portal:
 
-- **On the Schedule, Properties, and Invoices tabs**: published portal content appears in a card below the tab content.
+- **On the Schedule, Properties, and Invoices tabs**: published portal content appears in a card below the tab content using your business-wide default (because no property or service is selected on those tabs; a **Google reviews** block appears there only when business-wide fallback is opted in).
 - **On the Quotes tab**: published portal content appears scoped to the customer's currently selected property (its location) and chosen service category, refreshing automatically as the customer switches properties or services.
 
 ### Live Google Review carousels inside portal blocks

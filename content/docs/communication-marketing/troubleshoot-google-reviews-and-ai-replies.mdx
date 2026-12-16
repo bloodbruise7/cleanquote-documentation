@@ -10,9 +10,9 @@ Managing your Google Business Profile connection and replying to reviews require
 ### Google account statuses under 1. Google account
 
 - **Connected as [email]** (or **Connected to Google**): CleanQuote has an active Google login. If the login was connected before CleanQuote recorded the email address, CleanQuote shows a note inviting you to select **Switch Google account** so the email displays.
-- **Not connected**: select **Connect Google account** and sign in with the Google account that owns or manages your Business Profiles. If you return from Google to *Google authorization was not completed. Return to Reviews to reconnect.* or *The connection could not be confirmed.*, select **Return to Reviews** and start the connection again.
-- **Google access was removed** or **Connection failed**: Google revoked access or the connection failed. Read the amber status note under **1. Google account**, then select **Connect Google account** (or **Switch Google account**) to reconnect.
-- **Disconnecting…**: if a disconnect did not finish, select **Retry disconnecting Google**.
+- **Not connected**: select **Connect Google account** and sign in with the Google account that owns or manages your Business Profiles. If you return from Google to *Google authorization was not completed. Return to Reviews to reconnect.* or *The connection could not be confirmed. Return to Reviews to check its current status.*, select **Return to Reviews** and start the connection again.
+- **Google access was removed** or **Connection failed**: Google revoked access or the connection failed. Read the amber status note under **1. Google account**, then select **Connect Google account** to reconnect.
+- **Connecting…** or **Disconnecting…**: if a connection is still completing, wait and refresh; if a disconnect did not finish, select **Retry disconnecting Google**.
 
 ### Location statuses under 3. Match each location to its Google profile
 
@@ -21,7 +21,7 @@ Managing your Google Business Profile connection and replying to reviews require
 - **Not matched**: pick the listing in the location's dropdown and select **Match**. Verify the city, service area, or phone number—names alone can be identical across branches.
 - **Reviews need a refresh**: select **Refresh reviews** on that location row (or **Refresh** at the top of **Marketing → Reviews**).
 - **Reviews couldn't load** or **This Google account can't read this listing**: the connected Google account no longer has permission to manage that profile, or the profile was originally matched under a different Google account.
-  - If the listing appears in your current account's dropdown under **2. Your Google Business Profiles**, choose that profile again and select **Match again** to re-bind it to the current login.
+  - If the listing appears under **2. Your Google Business Profiles**, choose that profile again in the location's dropdown under **3. Match each location to its Google profile** and select **Match again** to re-bind it to the current login.
   - If the listing is missing from **2. Your Google Business Profiles**, Google only shows profiles the connected login owns or manages. Either add that Google email as an owner or manager in Google Business Profile and select **Reload profiles**, or select **Switch Google account** (existing location matches stay intact; re-match any listing the new account needs to manage with **Match again**).
 
 ### When to use Reload profiles
@@ -33,7 +33,7 @@ CleanQuote caches your discovered Google Business Profiles in the browser for **
 In **Marketing → Reviews → Reviews**, use the **Reply** filter dropdown to isolate reviews that need follow-up. Reviews needing attention (**Needs a reply**, **Draft saved, not posted**, **Google rejected the reply**, **Posted, not confirmed yet**, and **Review changed, check your reply**) always sort above **Replied** reviews.
 
 - **Posted, Google is still processing it**: CleanQuote sent your reply to Google and is waiting for Google to finish processing it. It updates to **Replied** automatically shortly—do not repost.
-- **Posted, not confirmed yet**: Google accepted the request but has not confirmed the published reply yet (*Google took the reply but hasn't confirmed it yet. It is checked again automatically, so there is no need to post it again.*). CleanQuote re-checks Google automatically when you open **Reviews** and every 5 minutes while the page is open.
+- **Posted, not confirmed yet**: Google accepted the request but has not confirmed the published reply yet (*Google took the reply but hasn't confirmed it yet. It is checked again automatically, so there is no need to post it again.*). CleanQuote re-checks Google automatically when you open **Reviews** and every 5 minutes while the browser tab stays visible (re-reading locations whose copy is older than 10 minutes; select **Refresh** to force an immediate check).
 - **Google rejected the reply**: Google refused the reply text (*Google rejected this reply. Change it and post it again.*). Open the review, edit the text under **Reply** (or **Edit your reply**), and select **Post reply** (or **Update reply**).
 - **Review changed, check your reply**: the customer edited their review text or star rating after you previously replied or drafted a reply. Read the updated review carefully, update your text under **Edit your reply**, and select **Update reply**.
 - **Some reviews are out of date**: if a sync fell behind or Google was temporarily unreachable (*Google couldn't be reached just now, so these are the reviews from the last check.*), select **Refresh** to force a fresh read from Google.
@@ -65,9 +65,9 @@ Open **Marketing → Reviews → Request history** (requires reporting permissio
 
 - Pick **From** and **Before** dates and use the top-bar Location Switcher to scope by branch.
 - Summary cards show **Requests**, **Sent**, **Not delivered**, **Not sent**, **Waiting to send**, **Cancelled**, **Customers asked**, and **Reviews after a request (about)**.
-  - **Reviews after a request (about)** is an approximate count of Google reviews posted at the same location within the configured window (14 days) after a request was sent, because Google does not report which customer wrote a review.
+  - **Reviews after a request (about)** is an approximate count of Google reviews posted at the same location within the configured window (14 days by default) after a request was sent, because Google does not report which customer wrote a review.
 - Select **Export CSV** to download `review-requests.csv` for the selected dates. If an export spans more than 100 pages, CleanQuote asks you to choose a narrower date range.
-- **Earlier Marketing review requests**: if your business previously sent requests under the older Marketing review request policy, an expandable **Earlier Marketing review requests** section appears below the current list so you can inspect past records (**Load more earlier requests**) or download them via **Export earlier requests**.
+- **Earlier Marketing review requests**: if your business previously sent requests under the older Marketing review request policy, an expandable **Earlier Marketing review requests** section appears below the current list so you can inspect past records (**Load more earlier requests**) or download them via **Export earlier requests** (`earlier-review-requests.csv`).
 
 ## Related guides
 

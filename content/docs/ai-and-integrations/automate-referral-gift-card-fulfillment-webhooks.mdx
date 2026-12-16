@@ -31,8 +31,8 @@ First, register your HTTPS receiver and subscribe it to CleanQuote's referral ev
 
 Next, link your active webhook endpoint to your referral program and control exactly which customer details CleanQuote shares:
 
-1. Open **Marketing → Referrals** and select **Program settings**.
-2. Under **Referral settings**, make sure at least one reward (**Initial reward** or **Ongoing percentage reward**) has its reward type set to **Gift card** so the **Gift cards** section appears.
+1. Open **Marketing → Referrals** and, from the **Referrals** tab, select **Program settings**.
+2. Under **Referral settings**, make sure at least one reward (**Initial reward** or **Ongoing percentage reward**) is checked (turned on) and has its reward type set to **Gift card** so the **Gift cards** section appears.
 3. Under **Gift cards**, select **Send them to my gift card connection** (instead of **I deliver gift cards myself**).
 4. Under **Reward connection**, pick your active endpoint from the dropdown. Only active endpoints subscribed to `customer_referral.reward_ready` appear here; select **Manage connections** if you need to return to **Settings → API & Webhooks** to add or update one.
 5. Choose exactly which contact details CleanQuote includes when sending reward events:
@@ -57,10 +57,10 @@ Your fulfillment receiver uses CleanQuote callback credentials to report back wh
 
 Receiving an HTTP `2xx` response on a webhook does **not** mean a gift card was actually issued to the referrer. CleanQuote tracks webhook delivery and final reward fulfillment separately so no customer is paid twice or silently skipped:
 
-- **Webhook delivery statuses** (shown on **Marketing → Referrals → Referrals** and in **Settings → API & Webhooks → Delivery Log**):
+- **Webhook delivery statuses** (shown on **Marketing → Referrals → Referrals**; **Settings → API & Webhooks → Delivery Log** shows short badges of `success`, `pending`, `failed`, or `exhausted`):
   - **Update delivered to reward service**: your endpoint acknowledged the webhook, which confirms delivery of the event only—not that a gift card was sent.
   - **Waiting for reward service connection**: delivery is queued or retrying.
-  - **Reward service connection failed** or **Reward service connection needs review**: delivery failed or exhausted its 5 retry attempts. Open **Settings → API & Webhooks → Delivery Log** and select **Refresh** to inspect the HTTP response code and last error.
+  - **Reward service connection failed** or **Reward service connection needs review**: delivery failed or exhausted its 5 delivery attempts. Open **Settings → API & Webhooks → Delivery Log** and select **Refresh** to inspect the HTTP response code and last error.
 - **Reward payout statuses** (shown on **Marketing → Referrals → Rewards** under **Reward delivery records**):
   - **Provider outcome pending**: CleanQuote is waiting for confirmed fulfillment or failure from your reward provider (*The original provider attempt is still pending or uncertain. Delivery of a webhook does not confirm that the reward was issued.*). Reconcile the real transaction status in your gift card provider first—CleanQuote blocks manual delivery and retries while the outcome is pending.
   - **Issued**: the gift card payout is confirmed complete, with timestamp and provider reference when recorded.
