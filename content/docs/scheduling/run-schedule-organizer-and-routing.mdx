@@ -9,10 +9,26 @@ The Schedule Organizer analyzes your calendar for a single location, arranges vi
 
 1. Open **Schedule** and make sure a single location is selected in the top header. **Organize** is disabled when **All Locations** is selected or while you are in **Month** view—switch to **Week** or **Day** view first.
 2. Select **Organize** in the toolbar to open **Organize Schedule**.
+
+   <Screenshot
+     src="/docs-images/scheduling/run-schedule-organizer-and-routing/schedule-organize-toolbar-button.webp"
+     alt="Desktop Schedule toolbar highlighting the Organize button when a single branch is active in Week view"
+     width={1600}
+     height={110}
+     kind="crop"
+   />
 3. Set **Start date** and **End date**. You can organize 1 to 7 days at a time from today onward (the end date can be at most 6 days after the start date). The dialog defaults to the dates currently shown on your calendar.
 4. If your start date falls within the next 5 days, check **Include the next 5 days** to acknowledge that customers in that window may already have received visit reminders, or move your start date out past the 5-day window.
 5. Review **Keep one-off appointments locked**, which is checked by default so one-off jobs stay pinned at their exact date, time, and crew while recurring work organizes around them. Unscheduled one-offs are still placed. If you uncheck it, confirm **Unlock one-offs** on the warning dialog.
 6. Select **Run Organizer**. Busy weeks can take a minute or two; you can select **Cancel** at any time without changing your schedule.
+
+<Screenshot
+  src="/docs-images/scheduling/run-schedule-organizer-and-routing/organize-schedule-setup-dialog.webp"
+  alt="Organize Schedule dialog with Start date, End date, Include the next 5 days, Keep one-off appointments locked, and Run Organizer button"
+  width={1088}
+  height={1612}
+  kind="crop"
+/>
 
 ## How the organizer places visits
 
@@ -31,6 +47,14 @@ When analysis finishes, **Review organizer changes** opens with a summary of how
 
 - **Drive time summary:** When complete Google Maps data is available, the top card shows total drive time before and after along with minutes saved. Expand **By cleaner and day** to compare each cleaner's or team's stops and driving minutes (a team riding together counts once).
 - **Addresses to check:** If any property address could not be found, could not be read, or matched loosely on Google Maps, an **Addresses to check** panel appears. Select an address, pick the right map place, and select **Run again** to recalculate routes with the corrected point. Picking a routing place does not overwrite the customer's saved address text.
+
+<Screenshot
+  src="/docs-images/scheduling/run-schedule-organizer-and-routing/organizer-review-changes-summary.webp"
+  alt="Review organizer changes modal showing drive-time summary, proposed visit moves, status counts, and Apply changes controls"
+  width={1600}
+  height={1390}
+  kind="crop"
+/>
 
 ## Select and apply changes
 

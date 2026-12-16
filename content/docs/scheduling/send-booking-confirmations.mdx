@@ -12,6 +12,14 @@ You can open the **Send Booking Confirmation** dialog in two ways:
 - **Right after creating a job:** When you save a new job, CleanQuote shows a confirmation banner asking if you want to send a booking confirmation. Select **Review & send** to open the job and launch the dialog right away. (If you created both a one-off initial job and a recurring job together, **Review & send** opens the first job so you confirm the initial visit.)
 - **From any active job:** Open **Jobs**, open the job, and select **More Actions → Send Booking Confirmation**.
 
+  <Screenshot
+    src="/docs-images/scheduling/send-booking-confirmations/job-more-actions-send-confirmation.webp"
+    alt="Job page More Actions menu highlighting the Send Booking Confirmation option"
+    width={600}
+    height={510}
+    kind="crop"
+  />
+
 **Send Booking Confirmation** is only available on active, non-archived jobs that have an upcoming scheduled visit. Closed, cancelled, paused, or archived jobs hide the option, and active jobs with no future visits show **No upcoming visit to confirm**.
 
 ## Review, edit, and send the confirmation
@@ -28,6 +36,14 @@ You can open the **Send Booking Confirmation** dialog in two ways:
    - If your account has an active Communications Hub with approved A2P 10DLC SMS registration, you can edit **Message** (up to 1,600 characters). Until SMS customization is unlocked, the text uses CleanQuote's platform wording.
 6. Select **Send Confirmation**.
 
+<Screenshot
+  src="/docs-images/scheduling/send-booking-confirmations/send-booking-confirmation-dialog.webp"
+  alt="Send Booking Confirmation dialog displaying the Next visit summary card, Email and Text toggles, editable message fields, and Send Confirmation button"
+  width={1408}
+  height={1612}
+  kind="crop"
+/>
+
 ## Common edge cases while sending
 
 - **Visit moved while the dialog was open:** Before sending, CleanQuote verifies that the job's next visit has not changed. If someone rescheduled or edited that visit while you were reviewing, CleanQuote stops the send, shows a notice, and reloads the updated visit details so you can review before sending.
@@ -41,6 +57,14 @@ Only business owners can edit default message templates:
 1. Open **Settings → Message Templates** and scroll to **Booking Confirmation**.
 2. Edit **Email Subject**, **Email Body**, and **SMS Template** (when SMS editing is unlocked). Use the variable menu to insert merge tags such as `{{Customer First Name}}`, `{{Visit Date}}`, and `{{Arrival Window}}`.
 3. Changes save automatically. Use the preview button to check how the email looks with sample data, or reset any field back to CleanQuote's platform default anytime.
+
+<Screenshot
+  src="/docs-images/scheduling/send-booking-confirmations/booking-confirmation-template-settings.webp"
+  alt="Settings Message Templates Booking Confirmation section showing Email Subject, Email Body, SMS Template, and variable merge tags"
+  width={1600}
+  height={757}
+  kind="crop"
+/>
 
 ## Related guides
 

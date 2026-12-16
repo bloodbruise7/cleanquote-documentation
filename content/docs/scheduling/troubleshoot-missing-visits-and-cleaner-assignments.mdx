@@ -21,6 +21,14 @@ In multi-location businesses, a cleaner must be eligible for the job's branch be
 2. Under **Location Access**, confirm the job's branch is selected. **Location Access** controls which locations a staff member can open and view.
 3. Under **Available to work at**, confirm the job's branch is also selected. **Available to work at** controls which accessible locations a staff member can be booked to clean at (for example, an owner or office assistant with access to every branch might only be bookable at one).
 
+<Screenshot
+  src="/docs-images/scheduling/troubleshoot-missing-visits-and-cleaner-assignments/team-member-work-locations.webp"
+  alt="Settings Team Members row showing Location Access checkboxes, Available to work at branches, and Available to Clean toggle"
+  width={1600}
+  height={622}
+  kind="crop"
+/>
+
 If a branch is turned off under **Available to work at**, that staff member will not be available to book for jobs at that branch. Note that every bookable team member must keep at least one work location checked; to take someone off the schedule everywhere, turn off **Available to Clean** instead.
 
 ## Fix a grayed-out or missing cleaner in the assignment picker
@@ -40,6 +48,14 @@ Note: For non-billable team tasks (not cleaning jobs), office accounts that are 
 If you click one cleaner under **Individuals** in a job or visit assignment picker and CleanQuote selects additional teammates automatically, that cleaner belongs to an active cleaning team:
 
 - Each team member under **Individuals** shows their team name followed by **· selects the whole team** on cleaning jobs and visits. Checking one member selects the full team so team jobs stay together.
+
+  <Screenshot
+    src="/docs-images/scheduling/troubleshoot-missing-visits-and-cleaner-assignments/assignment-picker-teams-and-individuals.webp"
+    alt="Job assignment picker listing Teams and Individuals with team members labeled selects the whole team"
+    width={832}
+    height={738}
+    kind="crop"
+  />
 - To swap or adjust the crew for **one single visit** without breaking up the team on the rest of the recurring series, edit that single visit and create a one-visit crew exception. One-visit crew exceptions override team membership for that occurrence only (which also explains why a cleaner might see—or not see—one specific date even though they are on the job's usual team). See [Lock a visit time or change the crew for one visit](/docs/scheduling/lock-visits-and-crew-exceptions).
 
 ## Check office calendar filters and the Location Switcher
@@ -49,6 +65,14 @@ If an owner or office assistant cannot see a visit on **Schedule** even though t
 1. **Check the top-bar Location Switcher:** Confirm you are viewing the visit's branch or **All Locations**. A visit booked at another branch stays hidden when a different single branch is selected.
 2. **Check the Assigned filter in the toolbar:** Open **Assigned** in the **Schedule** toolbar. If specific cleaners were unchecked earlier, their visits stay hidden until you re-check them or select **Select All**.
 3. **Check Unassigned visits:** Selecting **Select All** checks every team member and clears the **Unassigned** checkbox. If you are looking for unassigned visits on the calendar, open **Assigned** and check **Unassigned**.
+
+   <Screenshot
+     src="/docs-images/scheduling/troubleshoot-missing-visits-and-cleaner-assignments/schedule-assigned-filter-popover.webp"
+     alt="Schedule toolbar Assigned filter popover listing Select All, Unassigned, and individual team member checkboxes"
+     width={512}
+     height={704}
+     kind="crop"
+   />
 4. **Check Hide Weekends (Week view):** In desktop **Week** view, if **Show Weekends** appears in the toolbar, Saturday and Sunday are currently hidden. Select **Show Weekends** to display weekend visits.
 
 Cleaning staff do not have an **Assigned** filter in the toolbar because their schedule is always locked to their own assigned work.

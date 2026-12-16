@@ -1800,6 +1800,1101 @@
         "reviewer": "capture-review",
         "date": "2026-12-16"
       }
+    },
+    {
+      "src": "/docs-images/field-work/cleaner-daily-schedule-mobile/cleaner-schedule-mobile-day-view.webp",
+      "guide": "content/docs/field-work/cleaner-daily-schedule-mobile.mdx",
+      "kind": "crop",
+      "width": 740,
+      "height": 896,
+      "bytes": 29188,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/cleaner-daily-schedule-mobile/cleaner-schedule-mobile-list.webp",
+      "guide": "content/docs/field-work/cleaner-daily-schedule-mobile.mdx",
+      "kind": "full",
+      "width": 780,
+      "height": 1688,
+      "bytes": 55690,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/cleaner-daily-schedule-mobile/cleaner-schedule-week-header.webp",
+      "guide": "content/docs/field-work/cleaner-daily-schedule-mobile.mdx",
+      "kind": "crop",
+      "width": 772,
+      "height": 324,
+      "bytes": 10382,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/cleaner-work-text-notifications/account-personal-info-phone.webp",
+      "guide": "content/docs/field-work/cleaner-work-text-notifications.mdx",
+      "kind": "crop",
+      "width": 720,
+      "height": 884,
+      "bytes": 22034,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/cleaner-work-text-notifications/work-texts-enrollment-card.webp",
+      "guide": "content/docs/field-work/cleaner-work-text-notifications.mdx",
+      "kind": "crop",
+      "width": 720,
+      "height": 836,
+      "bytes": 49642,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/cleaning-staff-app-overview/cleaner-quick-create-new-task-only.webp",
+      "guide": "content/docs/field-work/cleaning-staff-app-overview.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 446,
+      "bytes": 14786,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/cleaning-staff-app-overview/cleaner-visit-detail-modal.webp",
+      "guide": "content/docs/field-work/cleaning-staff-app-overview.mdx",
+      "kind": "crop",
+      "width": 720,
+      "height": 1118,
+      "bytes": 43080,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/clock-in-and-out-of-visits/timesheets-visits-timer-controls.webp",
+      "guide": "content/docs/field-work/clock-in-and-out-of-visits.mdx",
+      "kind": "crop",
+      "width": 720,
+      "height": 644,
+      "bytes": 24880,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/clock-in-and-out-of-visits/visit-start-timer-panel.webp",
+      "guide": "content/docs/field-work/clock-in-and-out-of-visits.mdx",
+      "kind": "crop",
+      "width": 712,
+      "height": 286,
+      "bytes": 11110,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/complete-a-visit-in-the-field/owner-complete-visit-invoice-dialog.webp",
+      "guide": "content/docs/field-work/complete-a-visit-in-the-field.mdx",
+      "kind": "crop",
+      "width": 960,
+      "height": 416,
+      "bytes": 16232,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/complete-a-visit-in-the-field/visit-internal-notes-section.webp",
+      "guide": "content/docs/field-work/complete-a-visit-in-the-field.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 764,
+      "bytes": 19382,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/complete-visit-checklists-and-photos/visit-checklist-collapsed-row.webp",
+      "guide": "content/docs/field-work/complete-visit-checklists-and-photos.mdx",
+      "kind": "crop",
+      "width": 700,
+      "height": 332,
+      "bytes": 9942,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/complete-visit-checklists-and-photos/visit-checklist-email-confirm.webp",
+      "guide": "content/docs/field-work/complete-visit-checklists-and-photos.mdx",
+      "kind": "crop",
+      "width": 708,
+      "height": 586,
+      "bytes": 21764,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/complete-visit-checklists-and-photos/visit-checklist-expanded-items.webp",
+      "guide": "content/docs/field-work/complete-visit-checklists-and-photos.mdx",
+      "kind": "crop",
+      "width": 700,
+      "height": 998,
+      "bytes": 31324,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/get-directions-to-a-visit/visit-directions-app-menu.webp",
+      "guide": "content/docs/field-work/get-directions-to-a-visit.mdx",
+      "kind": "crop",
+      "width": 600,
+      "height": 442,
+      "bytes": 11314,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/get-directions-to-a-visit/visit-directions-button.webp",
+      "guide": "content/docs/field-work/get-directions-to-a-visit.mdx",
+      "kind": "crop",
+      "width": 746,
+      "height": 238,
+      "bytes": 10558,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/send-on-my-way-texts/on-my-way-custom-eta.webp",
+      "guide": "content/docs/field-work/send-on-my-way-texts.mdx",
+      "kind": "crop",
+      "width": 756,
+      "height": 454,
+      "bytes": 10504,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/send-on-my-way-texts/on-my-way-dialog-eta-and-preview.webp",
+      "guide": "content/docs/field-work/send-on-my-way-texts.mdx",
+      "kind": "crop",
+      "width": 756,
+      "height": 1504,
+      "bytes": 53436,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/send-on-my-way-texts/schedule-card-on-my-way-button.webp",
+      "guide": "content/docs/field-work/send-on-my-way-texts.mdx",
+      "kind": "crop",
+      "width": 700,
+      "height": 356,
+      "bytes": 17252,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/submit-field-expenses-and-receipts/add-expense-form-reimbursement.webp",
+      "guide": "content/docs/field-work/submit-field-expenses-and-receipts.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 1688,
+      "bytes": 40410,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/create-and-schedule-tasks/new-task-dialog-repeat.webp",
+      "guide": "content/docs/scheduling/create-and-schedule-tasks.mdx",
+      "kind": "crop",
+      "width": 960,
+      "height": 1612,
+      "bytes": 41088,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/create-and-schedule-tasks/task-detail-modal-actions.webp",
+      "guide": "content/docs/scheduling/create-and-schedule-tasks.mdx",
+      "kind": "crop",
+      "width": 960,
+      "height": 928,
+      "bytes": 32792,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/create-and-schedule-tasks/tasks-list-and-filters.webp",
+      "guide": "content/docs/scheduling/create-and-schedule-tasks.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 503,
+      "bytes": 31366,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/create-one-off-and-recurring-jobs/new-job-availability-and-create.webp",
+      "guide": "content/docs/scheduling/create-one-off-and-recurring-jobs.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 468,
+      "bytes": 26308,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/create-one-off-and-recurring-jobs/new-job-client-services.webp",
+      "guide": "content/docs/scheduling/create-one-off-and-recurring-jobs.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1147,
+      "bytes": 35000,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/create-one-off-and-recurring-jobs/new-job-scheduling-recurring.webp",
+      "guide": "content/docs/scheduling/create-one-off-and-recurring-jobs.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 834,
+      "bytes": 35354,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/edit-active-job-services-and-schedule/edit-schedule-saved-duration.webp",
+      "guide": "content/docs/scheduling/edit-active-job-services-and-schedule.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 838,
+      "bytes": 56656,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/edit-active-job-services-and-schedule/job-details-instructions-tooltip.webp",
+      "guide": "content/docs/scheduling/edit-active-job-services-and-schedule.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 558,
+      "bytes": 26378,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/edit-active-job-services-and-schedule/scheduled-visits-edit-schedule.webp",
+      "guide": "content/docs/scheduling/edit-active-job-services-and-schedule.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 504,
+      "bytes": 26542,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/edit-active-job-services-and-schedule/services-pricing-line-items.webp",
+      "guide": "content/docs/scheduling/edit-active-job-services-and-schedule.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1140,
+      "bytes": 57236,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/find-open-slots-with-smart-schedule/scheduling-find-best-slot-button.webp",
+      "guide": "content/docs/scheduling/find-open-slots-with-smart-schedule.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 490,
+      "bytes": 21962,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/find-open-slots-with-smart-schedule/smart-schedule-best-slots-results.webp",
+      "guide": "content/docs/scheduling/find-open-slots-with-smart-schedule.mdx",
+      "kind": "crop",
+      "width": 1088,
+      "height": 1612,
+      "bytes": 60840,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/find-open-slots-with-smart-schedule/smart-schedule-enter-availability.webp",
+      "guide": "content/docs/scheduling/find-open-slots-with-smart-schedule.mdx",
+      "kind": "crop",
+      "width": 1088,
+      "height": 1176,
+      "bytes": 67764,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/handle-customer-change-requests/job-change-request-banner.webp",
+      "guide": "content/docs/scheduling/handle-customer-change-requests.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 230,
+      "bytes": 21510,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/handle-customer-change-requests/portal-request-a-change-button.webp",
+      "guide": "content/docs/scheduling/handle-customer-change-requests.mdx",
+      "kind": "crop",
+      "width": 728,
+      "height": 612,
+      "bytes": 24830,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/handle-customer-change-requests/portal-request-a-change-dialog.webp",
+      "guide": "content/docs/scheduling/handle-customer-change-requests.mdx",
+      "kind": "crop",
+      "width": 764,
+      "height": 890,
+      "bytes": 32428,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/handle-customer-change-requests/portal-request-sent-confirm.webp",
+      "guide": "content/docs/scheduling/handle-customer-change-requests.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 478,
+      "bytes": 17216,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/horizontal-and-colored-day-views/schedule-day-horizontal-view.webp",
+      "guide": "content/docs/scheduling/horizontal-and-colored-day-views.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 737,
+      "bytes": 30488,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/horizontal-and-colored-day-views/schedule-day-layout-toggle.webp",
+      "guide": "content/docs/scheduling/horizontal-and-colored-day-views.mdx",
+      "kind": "crop",
+      "width": 1240,
+      "height": 162,
+      "bytes": 7866,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/horizontal-and-colored-day-views/schedule-mobile-sorted-list.webp",
+      "guide": "content/docs/scheduling/horizontal-and-colored-day-views.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 794,
+      "bytes": 30524,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/job-view-property-and-metrics-card/job-metrics-lifetime-profit-margin.webp",
+      "guide": "content/docs/scheduling/job-view-property-and-metrics-card.mdx",
+      "kind": "crop",
+      "width": 680,
+      "height": 472,
+      "bytes": 14306,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/job-view-property-and-metrics-card/job-metrics-three-section-card.webp",
+      "guide": "content/docs/scheduling/job-view-property-and-metrics-card.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 349,
+      "bytes": 23948,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/job-view-property-and-metrics-card/job-metrics-time-accuracy-toggle.webp",
+      "guide": "content/docs/scheduling/job-view-property-and-metrics-card.mdx",
+      "kind": "crop",
+      "width": 548,
+      "height": 448,
+      "bytes": 13982,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/lock-visits-and-crew-exceptions/unlock-visit-review-dialog.webp",
+      "guide": "content/docs/scheduling/lock-visits-and-crew-exceptions.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 756,
+      "bytes": 41642,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/lock-visits-and-crew-exceptions/visit-modal-lock-button.webp",
+      "guide": "content/docs/scheduling/lock-visits-and-crew-exceptions.mdx",
+      "kind": "crop",
+      "width": 1332,
+      "height": 608,
+      "bytes": 32324,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/navigate-the-schedule-calendar/schedule-toolbar-filters-and-views.webp",
+      "guide": "content/docs/scheduling/navigate-the-schedule-calendar.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 110,
+      "bytes": 6412,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/navigate-the-schedule-calendar/schedule-week-overview.webp",
+      "guide": "content/docs/scheduling/navigate-the-schedule-calendar.mdx",
+      "kind": "full",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 61244,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/pause-resume-or-close-jobs/job-more-actions-status-menu.webp",
+      "guide": "content/docs/scheduling/pause-resume-or-close-jobs.mdx",
+      "kind": "crop",
+      "width": 600,
+      "height": 510,
+      "bytes": 16058,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/pause-resume-or-close-jobs/jobs-kpi-strip-filter-tiles.webp",
+      "guide": "content/docs/scheduling/pause-resume-or-close-jobs.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 278,
+      "bytes": 8890,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/pause-resume-or-close-jobs/pause-job-confirm-dialog.webp",
+      "guide": "content/docs/scheduling/pause-resume-or-close-jobs.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 704,
+      "bytes": 51382,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/reschedule-skip-or-cancel-visit/completed-visit-mark-incomplete.webp",
+      "guide": "content/docs/scheduling/reschedule-skip-or-cancel-visit.mdx",
+      "kind": "crop",
+      "width": 1298,
+      "height": 1642,
+      "bytes": 77000,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/reschedule-skip-or-cancel-visit/scheduled-visits-add-and-delete.webp",
+      "guide": "content/docs/scheduling/reschedule-skip-or-cancel-visit.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 680,
+      "bytes": 36246,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/reschedule-skip-or-cancel-visit/visit-edit-date-time-form.webp",
+      "guide": "content/docs/scheduling/reschedule-skip-or-cancel-visit.mdx",
+      "kind": "crop",
+      "width": 1384,
+      "height": 1276,
+      "bytes": 57048,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/review-and-resolve-scheduling-conflicts/availability-green-same-day-and-finder.webp",
+      "guide": "content/docs/scheduling/review-and-resolve-scheduling-conflicts.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 488,
+      "bytes": 42230,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/review-and-resolve-scheduling-conflicts/availability-red-conflict-banner.webp",
+      "guide": "content/docs/scheduling/review-and-resolve-scheduling-conflicts.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 326,
+      "bytes": 30852,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/run-schedule-organizer-and-routing/organize-schedule-setup-dialog.webp",
+      "guide": "content/docs/scheduling/run-schedule-organizer-and-routing.mdx",
+      "kind": "crop",
+      "width": 1088,
+      "height": 1612,
+      "bytes": 123836,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/run-schedule-organizer-and-routing/organizer-review-changes-summary.webp",
+      "guide": "content/docs/scheduling/run-schedule-organizer-and-routing.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1390,
+      "bytes": 67740,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/run-schedule-organizer-and-routing/schedule-organize-toolbar-button.webp",
+      "guide": "content/docs/scheduling/run-schedule-organizer-and-routing.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 110,
+      "bytes": 6334,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/schedule-organizer-deep-dive/organizer-by-cleaner-and-day.webp",
+      "guide": "content/docs/scheduling/schedule-organizer-deep-dive.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1390,
+      "bytes": 57688,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/schedule-organizer-deep-dive/team-member-driving-time-and-home-base.webp",
+      "guide": "content/docs/scheduling/schedule-organizer-deep-dive.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 536,
+      "bytes": 36942,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/send-booking-confirmations/booking-confirmation-template-settings.webp",
+      "guide": "content/docs/scheduling/send-booking-confirmations.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 757,
+      "bytes": 81008,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/send-booking-confirmations/job-more-actions-send-confirmation.webp",
+      "guide": "content/docs/scheduling/send-booking-confirmations.mdx",
+      "kind": "crop",
+      "width": 600,
+      "height": 510,
+      "bytes": 15940,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/send-booking-confirmations/send-booking-confirmation-dialog.webp",
+      "guide": "content/docs/scheduling/send-booking-confirmations.mdx",
+      "kind": "crop",
+      "width": 1408,
+      "height": 1612,
+      "bytes": 78662,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/troubleshoot-missing-visits-and-cleaner-assignments/assignment-picker-teams-and-individuals.webp",
+      "guide": "content/docs/scheduling/troubleshoot-missing-visits-and-cleaner-assignments.mdx",
+      "kind": "crop",
+      "width": 832,
+      "height": 738,
+      "bytes": 27206,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/troubleshoot-missing-visits-and-cleaner-assignments/schedule-assigned-filter-popover.webp",
+      "guide": "content/docs/scheduling/troubleshoot-missing-visits-and-cleaner-assignments.mdx",
+      "kind": "crop",
+      "width": 512,
+      "height": 704,
+      "bytes": 18524,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/troubleshoot-missing-visits-and-cleaner-assignments/team-member-work-locations.webp",
+      "guide": "content/docs/scheduling/troubleshoot-missing-visits-and-cleaner-assignments.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 622,
+      "bytes": 29086,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/understand-visit-timing-breakdown-and-buffers/overnight-note-and-reset-auto.webp",
+      "guide": "content/docs/scheduling/understand-visit-timing-breakdown-and-buffers.mdx",
+      "kind": "crop",
+      "width": 1332,
+      "height": 382,
+      "bytes": 16290,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/understand-visit-timing-breakdown-and-buffers/visit-timing-breakdown-three-columns.webp",
+      "guide": "content/docs/scheduling/understand-visit-timing-breakdown-and-buffers.mdx",
+      "kind": "crop",
+      "width": 1228,
+      "height": 480,
+      "bytes": 24704,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/use-ai-booking-link/ai-booking-link-daily-limit.webp",
+      "guide": "content/docs/scheduling/use-ai-booking-link.mdx",
+      "kind": "crop",
+      "width": 1560,
+      "height": 316,
+      "bytes": 18136,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/use-ai-booking-link/ai-booking-link-readiness-and-toggle.webp",
+      "guide": "content/docs/scheduling/use-ai-booking-link.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 939,
+      "bytes": 86608,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/use-ai-booking-link/ai-booking-link-share-snippets.webp",
+      "guide": "content/docs/scheduling/use-ai-booking-link.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 909,
+      "bytes": 77572,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/why-client-preferences-matter/client-scheduling-preferences-editor.webp",
+      "guide": "content/docs/scheduling/why-client-preferences-matter.mdx",
+      "kind": "crop",
+      "width": 668,
+      "height": 922,
+      "bytes": 35842,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/why-client-preferences-matter/client-scheduling-preferences-view.webp",
+      "guide": "content/docs/scheduling/why-client-preferences-matter.mdx",
+      "kind": "crop",
+      "width": 752,
+      "height": 454,
+      "bytes": 19188,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
     }
   ]
 }

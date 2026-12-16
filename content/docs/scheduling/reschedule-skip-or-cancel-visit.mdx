@@ -22,6 +22,14 @@ If the visit is locked, unlock it first: on **Schedule**, the **Edit** button st
 4. Optionally update **Special instructions** for this visit. Note that visit-level instructions are replaced if you later change the parent job's instructions.
 5. Select **Save Changes** (from the calendar) or **Update Visit** (from the job page).
 
+<Screenshot
+  src="/docs-images/scheduling/reschedule-skip-or-cancel-visit/visit-edit-date-time-form.webp"
+  alt="Visit editor dialog with Date, Start time, Reserved through, Assigned to, Special instructions, Save Changes, and Delete visit controls"
+  width={1384}
+  height={1276}
+  kind="crop"
+/>
+
 If the new date or time creates a conflict with another visit, task, or team availability, CleanQuote prompts you to review the conflict before saving (see [Review and resolve scheduling conflicts when booking or moving visits](/docs/scheduling/review-and-resolve-scheduling-conflicts)). Moving an unscheduled visit to a date automatically changes its status to scheduled.
 
 Changing a single visit affects only that visit. To rebuild all future visits on a recurring series instead, open the job and select **Edit Schedule** above **Scheduled Visits** (see [Edit an active job's services, pricing, instructions, and recurring schedule](/docs/scheduling/edit-active-job-services-and-schedule)).
@@ -32,6 +40,14 @@ In CleanQuote, office staff skip an individual upcoming visit by deleting that s
 
 - **From the Schedule calendar:** Open the visit, select **Edit**, and choose **Delete visit**. Confirm **Delete visit** on **Delete this visit?**.
 - **From the job page:** Under **Scheduled Visits**, select the trash icon button on a scheduled visit and confirm **Delete visit**.
+
+<Screenshot
+  src="/docs-images/scheduling/reschedule-skip-or-cancel-visit/scheduled-visits-add-and-delete.webp"
+  alt="Scheduled Visits list on a job page highlighting the Add Visit button, Edit Visit buttons, and single-visit trash delete icons"
+  width={1600}
+  height={680}
+  kind="crop"
+/>
 
 Deleting one visit removes it from the schedule and the job while leaving every other visit in the recurring series untouched. A deleted recurring date will not be recreated automatically unless you explicitly reset the job's schedule using **Edit Schedule**.
 
@@ -49,6 +65,14 @@ Owners and office assistants can put a completed visit back onto the active sche
 
 - **From the Schedule calendar:** Open the completed visit and select **Mark incomplete**.
 - **From the job page:** Find the completed visit under **Scheduled Visits** and select **Mark incomplete**.
+
+<Screenshot
+  src="/docs-images/scheduling/reschedule-skip-or-cancel-visit/completed-visit-mark-incomplete.webp"
+  alt="Completed visit modal displaying finished status alongside the Mark incomplete button to reopen the visit"
+  width={1298}
+  height={1642}
+  kind="crop"
+/>
 
 CleanQuote moves the visit back to scheduled status. If the visit's original slot now conflicts with another appointment, CleanQuote shows a schedule review for you to confirm before reopening it. Cleaning staff see **Completed** instead of **Mark incomplete** and must ask the office to reopen a visit.
 
