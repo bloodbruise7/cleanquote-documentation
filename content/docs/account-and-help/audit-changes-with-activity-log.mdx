@@ -15,7 +15,7 @@ The workspace **Activity log** is available while your business has an active su
 
 ## Open and filter the workspace Activity Log
 
-1. On desktop, select the bell icon (**Activity log**) in the top header bar. A red dot on the bell indicates new unread activity. On mobile, open the navigation menu and select **Activity Log**.
+1. On desktop, select the bell icon (**Activity log**) in the top header bar. Until you open the log for the first time in a browser, the red dot appears whenever any entry is present; after that, it appears whenever there are entries from other users or the system newer than the last time you opened the log in that browser (your own actions never trigger it, and opening the log clears it). On mobile, open the navigation menu and select **Activity Log**.
 2. Review the newest entries at the top of the **Activity log** dialog.
 3. To narrow the list, open the filter menu (set to **All activity** by default) and choose a specific action type from the entries currently loaded.
 4. Select **Refresh** to fetch the latest entries right away (the dialog also refreshes automatically every 30 seconds while open).
@@ -32,6 +32,17 @@ Each entry in the **Activity log** or a record's **History** card shows:
 - Actor: Listed at the bottom as "By" followed by the team member's name (or system action).
 
 To keep the log readable, CleanQuote hides internal bookkeeping updates and folds duplicate status echoes into the main event rather than showing two rows for one action.
+
+### Automated message and scheduling detail rows
+
+Two common event types show structured detail blocks inside the entry:
+
+- **Automated messages:** Lists the rule name, customer, **Channel** (**SMS**, **Email**, or **SMS & Email**), **Triggered by** event, recipient contact (**SMS to** / **Email to**), and exact message text sent (including **Subject** for emails), alongside one of four delivery statuses (or **Delivery status unconfirmed** if a status is missing or unrecognized):
+  - **Accepted for sending:** Handed off to the email or SMS provider.
+  - **Delivery needs review:** The attempt could not be confirmed; CleanQuote notes that an unconfirmed attempt may already have been accepted, so check provider history before manually sending and do not resend accepted channels.
+  - **Not sent:** Skipped before sending.
+  - **Waiting to send:** Queued and waiting to go out.
+- **Online bookings and reschedules:** Online bookings show the customer's name, **Email** and **Phone** (clickable to call or text), **Scheduled** date and time, **Visits booked** when multiple visits were booked together, and **Assigned to** crew names. Job reschedules show **From** and **To** dates and times along with **Assigned to** crew names.
 
 ## Inspect per-record edit history
 

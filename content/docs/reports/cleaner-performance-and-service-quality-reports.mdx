@@ -39,7 +39,23 @@ Use **Reports → Service Quality & Recleans** to audit customer feedback, log c
 1. Open **Reports → Service Quality & Recleans**, set your **Date preset** or **Start date** and **End date**, and choose a **Location** if needed.
 2. Check the headline metrics above the cards: **Average customer rating** (on the 1–10 scale), **% of completed visits rated**, and **Recleans as % of completed visits**. Both percentages cover completed visits with a service date in the selected range and ignore table filters.
 3. Review the summary tiles for **Ratings / issues**, **Known correction cost**, and **Ratings of 6 or lower**.
-4. Filter or search the table by **Type** (**Customer rating**, **Complaint**, or **Reclean**), **Status** (**Rated**, **Open**, **In progress**, or **Resolved**), or cleaner, and select **Export CSV** when needed.
+4. Filter or search the table using **Search**, the column filter dropdowns (**Type**: **Customer rating**, **Complaint**, or **Reclean**; **Status**: **Rated**, **Open**, **In progress**, or **Resolved**; and **Location**), or **Group summary** (**Customer**, **Cleaner**, **Type**, or **Location**) to see per-group row counts and totals above the table. Select **Clear filters** to reset, or **Export CSV** to download all matching rows.
+
+### Service Quality & Recleans table columns
+
+| Column | What it shows |
+| --- | --- |
+| **Recorded at** | Timestamp when the customer submitted a rating or when staff recorded the complaint or reclean (in your business timezone). |
+| **Customer** | The customer's name. |
+| **Cleaner** | Who cleaned the rated visit (or the original visit for a complaint or reclean): the cleaner(s) who recorded time on the visit, or the assigned crew if nobody logged time. |
+| **Type** | **Customer rating**, **Complaint**, or **Reclean**. |
+| **Rating** | The customer's 1–10 score on rating rows (`—` on complaint and reclean rows). |
+| **Feedback / issue** | The customer's rating comment or the staff-entered complaint/reclean reason. |
+| **Status** | **Rated** for customer ratings, or **Open**, **In progress**, or **Resolved** for complaints and recleans. |
+| **Resolution** | Current staff-entered resolution notes for complaints and recleans. |
+| **Resolution hours** | Elapsed hours from when the issue was recorded in CleanQuote until it was first marked **Resolved** (`0` if entered as already resolved). |
+| **Recorded correction cost** | Optional operator-entered correction amount (tracked for quality reporting only; not added to **Expenses**). |
+| **Location** | The visit or issue's business location. |
 
 ## Record or update a complaint or reclean
 

@@ -1,0 +1,72 @@
+---
+title: "Export your data from CleanQuote: every CSV, PDF, and download option"
+description: Find every CSV export, PDF download, and call recording download in CleanQuote, along with role permissions, row limits, and spreadsheet formatting details.
+---
+
+## Every export and download in CleanQuote
+
+CleanQuote does not have a one-click full-workspace backup button. Instead, you export records from the specific area you need—accounting, payroll, expenses, reports, marketing, calls, invoices, or visit checklists.
+
+| Area | Where to open it | Format | Who can export | Key limits and notes |
+| --- | --- | --- | --- | --- |
+| QuickBooks-ready **Invoices**, **Customers**, **Payments**, and **Expenses** | **Settings → Accounting export** | CSV (4 files) | Business owners only | Up to 50,000 records per export (refuses larger ranges rather than cutting rows); logs the last 40 exports in **Export history** |
+| **Payroll** period summary | **Payroll** → **Export CSV** | CSV | Business owners and office staff | Also recorded in **Settings → Accounting export** → **Export history** |
+| **Expenses** list | **Expenses** → **Export CSV** | CSV | Business owners and office staff (cleaners see only their own expenses and cannot export) | Exports the currently loaded rows for your selected date range (`expenses-<start>-to-<end>.csv`; loads 1,000 rows at a time—select **Show more expenses** first if more exist) |
+| Financial, customer, and operations **Reports** | **Reports** → any report → **Export CSV** | CSV | Business owners; office staff with **Reports access** | Exports matching rows for your active date range, search, and filters (and visible **Columns** where supported); server-backed reports cap at 50,000 rows per export |
+| **Business insights** underlying rows | **Reports → Business insights** → **View records** → **Export CSV** | CSV | Business owners; staff with both **Financial reports** and **Marketing** turned on (**Reports access** is not required) | Exports matching rows for the selected **Record period** (`business-insights-<metric>-<YYYY-MM-DD>.csv`), up to 50,000 records per export |
+| **Customer Referrals** report | **Reports → Customer Referrals** (or **Marketing → Referrals**) → **Export CSV** | CSV | Business owners; staff with **Marketing** turned on (plus **Reports access** to open from **Reports**) | Exports `customer-referrals.csv` matching active filters (up to 367-day range and 10,000 rows per export) |
+| **Marketing → Results** overview | **Marketing → Results** → **Download CSV** | CSV | Business owners; staff with **Marketing** turned on | Exports `marketing-results-<from>-to-<to>.csv` for a date range up to 366 days |
+| **Marketing** campaign deliveries and outcomes | **Marketing → Results** (open a campaign) → **Export this page** / **Export bookings and sales** | CSV | Business owners; staff with **Marketing** turned on | Exports the current page of deliveries (`campaign-deliveries-page.csv`, up to 100 per page), or `campaign-outcome-details.csv` (up to 100 each of bookings, reviews, and sales) |
+| **Review** request history | **Marketing → Reviews → Request history** → **Export CSV** | CSV | Business owners; staff with **Marketing** turned on | Exports `review-requests.csv`; also offers **Export earlier requests** (`earlier-review-requests.csv`) when legacy marketing review requests exist |
+| **Call transcript** | **Messages → Calls** (or a call in a conversation thread) → **View transcript** → **Export CSV** | CSV | Business owners; staff with **Communications Hub** access, **Call transcripts**, and **Marketing** turned on | Requires an active **Communications Hub** subscription; available only when transcript status is **Transcript ready** and within retention |
+| **Call recording** audio | **Messages → Calls** (or a call in a conversation thread) → **Download recording** | Audio file (MP3, WAV, or OGG) | Business owners; staff with **Communications Hub** access and **Call transcripts** turned on | Requires an active **Communications Hub** subscription; available while the recording is within retention |
+| **Invoice PDF** | Open a saved invoice → **More Actions** → **Download PDF** | PDF (letter size) | Business owners and office staff | Generated from the saved invoice and confirmed payment history |
+| **Visit checklist PDF** | Open a visit → checklist section → **PDF** | PDF (letter size) | Business owners, office staff, and assigned cleaners | Letter-size PDF with all checklist fields (including completion percentage) and embedded photos or signatures |
+
+## Accounting export for QuickBooks (CSV)
+
+Business owners can download four separate QuickBooks Online-ready CSV files from **Settings → Accounting export**:
+
+1. Choose a **Period** (**This month**, **Last month**, or **Custom range** with **From** and **To**), or turn on **Only rows created since my last export of this type** to export only records created after your previous download of that file type (types with no previous export fall back to the date range).
+2. Select **Export Customers**, **Export Invoices**, **Export Payments**, or **Export Expenses**:
+   - **Customers:** Name, contact details, and billing address from the first property (import this file first in QuickBooks).
+   - **Invoices:** One row per line item; drafts and cancelled invoices are excluded.
+   - **Payments:** Balance payments net of tips and card surcharges, with refunds as negative rows and deposits matched by quote (promotional referral service credits are excluded).
+   - **Expenses:** Date, payee, category, amount, job, and who to reimburse.
+3. Check **Export history** at the bottom of the page to see the 40 most recent exports—including **When**, **Type**, **By**, **Range**, and **Rows**. **Export history** logs both accounting exports and **Payroll** CSV exports.
+
+Each accounting export handles up to 50,000 matching records. If a range contains more than 50,000 records, CleanQuote asks you to narrow the date range instead of silently truncating the file. For step-by-step QuickBooks import instructions, see [Export invoices, customers, payments, and expenses for QuickBooks](/docs/invoices-payments/export-data-for-quickbooks).
+
+## Operational and report CSV exports
+
+- **Payroll:** Open **Payroll**, choose a pay period, and select **Export CSV** to download `payroll-<start>-to-<end>.csv` (owners and office staff). CleanQuote also logs the download in **Settings → Accounting export → Export history**.
+- **Expenses:** Open **Expenses**, set your date range, and select **Export CSV** to download `expenses-<start>-to-<end>.csv` (owners and office staff; cleaners only see their own personal expense view without CSV export). The page loads up to 1,000 rows at a time, so select **Show more expenses** first if more expenses fall in your range.
+- **Reports:** Almost every report under **Reports** includes an **Export CSV** button that downloads matching rows for your current filters, search, and date range—including list reports with customizable **Columns**, suite reports like **All Transactions** and **Service Quality & Recleans** (up to 50,000 rows on server-backed exports), and **Customer Referrals** (`customer-referrals.csv`, up to 10,000 rows and a 367-day range).
+- **Business insights:** Open any period metric's **View records** panel and select **Export CSV** (up to 50,000 records). Staff members need both **Financial reports** and **Marketing** turned on under **Settings → Team Members → Marketing & growth access** to export from **Business insights** (**Reports access** is not required).
+
+## Marketing, review, and call exports
+
+- **Marketing → Results:** Choose a **From** and **To** date range of up to 366 days and select **Download CSV**. Inside an individual campaign report, you can also select **Export this page** for the current page of message deliveries or **Export bookings and sales** for up to 100 each of attributed bookings, reviews, and sales.
+- **Marketing → Reviews → Request history:** Pick **From** and **Before** dates and select **Export CSV** to download `review-requests.csv`. If your business has older marketing review requests, expand **Earlier Marketing review requests** and select **Export earlier requests**.
+- **Messages → Calls:** Open a call row (or expand a call inside a customer's conversation thread) and select **Download recording** to save the audio file (MP3, WAV, or OGG) while it is still within its retention window. To export the transcript, select **View transcript** and then **Export CSV** (shown when the transcript is **Transcript ready** and your account has **Marketing** export access).
+
+## Customer-facing PDF downloads
+
+- **Invoice PDF:** Open any saved invoice, select **More Actions**, and choose **Download PDF**. Save any unsaved edits first (and refresh payment history if prompted)—CleanQuote builds the letter-size PDF from the saved invoice and its confirmed payment history, in the same layout sent on paid customer receipts.
+- **Visit checklist PDF:** Open a visit, locate the checklist, and select **PDF** to download a letter-size PDF containing all checklist fields (with completion percentage) and any uploaded photos or signatures.
+
+## Spreadsheet compatibility and CSV safety
+
+Every CSV downloaded through CleanQuote's standard exporter (accounting, payroll, expenses, and standard reports) is formatted so it opens reliably in Microsoft Excel, Google Sheets, and accounting software:
+
+- **Excel character support:** Standard exports (as well as **Business insights** and call transcript CSVs) include a UTF-8 marker so accented customer names and currency symbols open cleanly in Excel without garbled characters. **Marketing → Results**, campaign exports, and **Customer Referrals** export UTF-8 CSV without that marker.
+- **Standard quoting:** Cells containing commas, quotes, or line breaks are wrapped in quotes following standard CSV rules so multi-line addresses and notes stay in a single cell.
+- **Spreadsheet formula safety:** Text cells beginning with `=`, `+`, `-`, `@`, a tab character, or a carriage return are automatically prefixed with an apostrophe so spreadsheet apps treat them as plain text instead of executable formulas, while plain numbers (including negative refund amounts) remain numeric so totals still sum normally.
+
+## Related guides
+
+- [Export invoices, customers, payments, and expenses for QuickBooks](/docs/invoices-payments/export-data-for-quickbooks)
+- [Run, confirm, and export payroll](/docs/team-and-payroll/run-confirm-and-export-payroll)
+- [Use Business Insights and filter reports by location](/docs/reports/business-insights-and-reports-hub)
+- [Review the Customer Referrals report and manage referral rewards](/docs/reports/customer-referrals-report)
+- [Cancel your CleanQuote subscription or delete a business](/docs/account-and-help/cancel-subscription-or-delete-business)
