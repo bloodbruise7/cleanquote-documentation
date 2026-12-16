@@ -19,6 +19,12 @@ CleanQuote supports two ways to connect an operator AI client such as ChatGPT, C
   5. Read every item under **This will allow it to:**. This list shows what the AI tool requested. A tool that requests nothing specific gets the five standard permissions below, but a tool can also request additional permissions, such as **Charge saved cards**. Anything in this list is granted when you choose **Approve**.
   6. Under **Additional permissions you can allow**, check only the extra capabilities you want. Leaving a box unchecked keeps that access off.
   7. Choose **Approve**, or choose **Deny** if the list includes anything you do not want to grant.
+
+  If the browser sign-in approval page displays an error instead of returning to your AI tool:
+  - **Invalid authorization request** (*This link is missing required information. Start the connection again from your AI tool.*): the sign-in link was missing required client, redirect, or permission details. Close the page and restart the connector setup from your AI tool.
+  - **This authorization link is invalid.**: the destination shown after **After you approve, you will be sent to** is not a valid `https://` address (or local development address), so **Approve** stays disabled. Restart from your AI tool and verify the connector configuration.
+  - **Staff work messaging has not been activated. Remove that optional permission before approving this connection.**: the AI tool requested staff work messaging while that feature is not active on your account. Restart the connection without requesting staff work messaging, or remove that permission from the AI tool's request.
+  - **Could not safely return to the requesting application.** (or **Authorization denial failed.**): after selecting **Deny**, CleanQuote could not confirm a safe registered return address (or did not receive a return URL) for the requesting application. No connection was granted; close the page and check your AI tool's connector settings before trying again.
 - Connection token (header-based), for clients that ask for a bearer token or an Authorization header:
   1. Under **Connect your AI**, review **Optional permissions** and check any additional access this connection needs (or choose **Select all additional permissions**).
   2. Select **Generate Connection Token**.

@@ -28,7 +28,7 @@ CleanQuote supports nine outbound webhook event types:
 - `opportunity.stage_changed`: fires when a client's pipeline stage or tags change. Includes `stage`, `previous_stage`, `tags_added`, `tags_removed`, and contact fields (plus `quote_total` and `closed_reason` when triggered from an opportunity update). Ended recurring services emit `recurring_cancelled` as the stage so downstream systems can separate them from one-off cancellations (`cancelled`). Events for the same customer and stage within one minute share a deduplicated event ID.
 - `visit.completed`: fires when a cleaning visit transitions to completed. Includes visit ID, job ID, customer ID, external ID, scheduled date, completion timestamp, assigned cleaner IDs, and actual `duration_minutes` when time was tracked.
 - `sms.received`: fires after an incoming customer SMS or MMS is saved. Includes business ID, message ID, customer ID (if matched), customer phone, business phone, received timestamp, channel (`sms` or `mms`), and whether a customer match is still needed. Message text is omitted intentionally so a custom AI agent or app can verify the webhook and fetch the thread through MCP.
-- `customer_referral.qualified`, `customer_referral.corrected`, and `customer_referral.reward_ready`: customer referral lifecycle and fulfillment events for connected referral reward workflows.
+- `customer_referral.qualified`, `customer_referral.corrected`, and `customer_referral.reward_ready`: customer referral lifecycle and fulfillment events for connected referral reward workflows. See [Automate referral gift card fulfillment with outbound webhooks and callback credentials](/docs/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks).
 - `test.ping`: test payload (`event_id`, `event_type`, and `"CleanQuote test event"`) sent when you manually test an endpoint.
 
 ## Verify signatures and deduplicate events
@@ -58,6 +58,7 @@ To pause deliveries without deleting an endpoint, turn its **Active** switch off
 
 ## Related guides
 
+- [Automate referral gift card fulfillment with outbound webhooks and callback credentials](/docs/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks)
 - [Connect Zapier, custom lead forms, and webhooks](/docs/getting-started/api-keys-webhooks-zapier)
 - [Send inbound leads from Zapier, CRMs, and custom forms](/docs/ai-and-integrations/inbound-leads-from-zapier-and-forms)
 - [Connect external apps to call transcripts and outcomes](/docs/ai-and-integrations/connect-call-transcript-integrations)
