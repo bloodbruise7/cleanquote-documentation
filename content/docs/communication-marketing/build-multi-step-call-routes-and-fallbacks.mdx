@@ -10,6 +10,14 @@ A call route defines the exact sequence of people, phones, or groups CleanQuote 
 1. Open **Settings → SMS & Communications** and scroll to **Call routing & phones**.
 2. Select the **Call routes** tab.
 3. Choose an existing route under **Edit a call route**, or select **New route** to create one (defaults to 120 seconds total time, one initial step, and a **Voicemail** fallback).
+
+   <Screenshot
+     src="/docs-images/communication-marketing/build-multi-step-call-routes-and-fallbacks/edit-call-route-selector.webp"
+     alt="Call routes tab showing the Edit a call route dropdown and the highlighted New route button to select when creating a route"
+     width={1332}
+     height={670}
+     kind="crop"
+   />
 4. Under **Route details**, enter a **Route name** (up to 80 characters) and set **Maximum time trying this route** (10 to 600 seconds; defaults to **120**).
 
 To delete a route you no longer need, select it under **Edit a call route** and select **Remove unused route**. The **Remove unused route** button only appears when the route is not referenced by your **Default route for new or unconfigured numbers**, any phone number's direct or **When closed** route, or any keypad menu choice or fallback.
@@ -20,6 +28,14 @@ Under **Who should ring?**, steps run sequentially from top to bottom (**First**
 
 1. Select **Add step** to add up to **12 steps** per route.
 2. For each step, choose a **Destination**:
+
+   <Screenshot
+     src="/docs-images/communication-marketing/build-multi-step-call-routes-and-fallbacks/route-step-destination-card.webp"
+     alt="First step under Who should ring? on the Call routes tab, highlighting the Destination dropdown to select a target type (set to Ring group, with the Ring group dropdown and Add step button shown)"
+     width={1256}
+     height={760}
+     kind="crop"
+   />
    - **Selected people and their phones**: check 1 to **10** configured team members or added contacts under **Ring these people together**. Everyone checked in the step rings according to their personal settings in **People & groups** (at most **10 devices** can ring simultaneously in a single stage).
    - **All eligible browsers**: rings every logged-in owner and office assistant who is eligible to receive incoming calls (also subject to the 10-device simultaneous stage limit).
    - **Ring group**: select a reusable group from the **Ring group** dropdown. Timing is controlled by the group's own settings, so the step hides **Ring time**.
@@ -40,6 +56,14 @@ Under **Final fallback**, choose **When nobody accepts** to control where unansw
   3. Set **Wait for the answering service** (10 to 90 seconds; defaults to **30**).
   4. Choose **If forwarding fails or nobody answers**: **Voicemail** or **Closing message, then end call**.
   5. If you chose **Closing message, then end call**, open **Closing message format** and choose **Type a greeting** (up to 3,000 characters with **Preview wording**) or **Upload a recording** (MP3 or WAV up to 5 MB).
+
+  <Screenshot
+    src="/docs-images/communication-marketing/build-multi-step-call-routes-and-fallbacks/final-fallback-answering-service.webp"
+    alt="Final fallback card highlighting the When nobody accepts dropdown set to Forward to an answering service / another number, with forwarding number, timeout, and backup fallback fields below"
+    width={1332}
+    height={986}
+    kind="crop"
+  />
 - **Play a closing message and end the call**: plays your typed or uploaded **Closing message** and hangs up without taking a voicemail.
 
 ## Connect routes to your phone numbers
@@ -49,6 +73,14 @@ Under **Final fallback**, choose **When nobody accepts** to control where unansw
 3. Under each business phone number (up to **100** per-number routing entries):
    - Set **When someone calls** to **Go directly to a call route** and pick the line's route under **Call route** (or choose **Use keypad menu** if a keypad menu is enabled for that profile).
    - Optionally select a schedule under **Phone hours** and a separate **When closed** route for after-hours calls (see [Set phone hours and after-hours call routing per location](/docs/communication-marketing/set-phone-hours-and-after-hours-routing)).
+
+   <Screenshot
+     src="/docs-images/communication-marketing/build-multi-step-call-routes-and-fallbacks/numbers-tab-route-assignment.webp"
+     alt="Numbers tab card for a business line highlighting the Call route dropdown to select a route, alongside When someone calls, Phone hours, and When closed"
+     width={1248}
+     height={804}
+     kind="crop"
+   />
 
 If a phone number uses an externally managed voice connection (such as a verified independent answering service), CleanQuote marks it as an externally managed voice connection on the **Numbers** tab and leaves its provider routing untouched when you publish. You can still use that number as a **Final forwarding number** in another route.
 

@@ -581,5 +581,6 @@ test('CLI exits 0 on valid repo and non-zero on invalid repo, and real repo pass
 
   const repoResult = checkScreenshots(process.cwd());
   assert.deepEqual(repoResult.errors, []);
-  assert.equal(repoResult.stats.images, 0);
+  assert.equal(repoResult.stats.images, repoResult.stats.registered);
+  assert.ok(repoResult.stats.tags >= repoResult.stats.images);
 });
