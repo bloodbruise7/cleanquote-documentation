@@ -30,14 +30,14 @@ For recurring jobs, the live availability check inspects the **first visit** of 
 
 Because future weeks shift as clients reschedule or new bookings arrive, CleanQuote does not reorganize your whole calendar automatically during booking. Instead:
 
-- If the first visit has a conflict—or you want a tighter driving route—select **Find best slots this week** directly below the availability banner to open Smart Schedule for that customer and address. Picking a suggested slot updates the date, start time, end time, and crew automatically.
+- If the first visit has a conflict—or you want a tighter driving route—and you have entered estimated labor hours (greater than 0) and a customer address, select **Find best slots this week** directly below the availability banner to open Smart Schedule for that customer and address. Picking a suggested slot updates the date, start time, end time, and crew automatically.
 - After saving a recurring job, use the **Schedule Organizer** on **Schedule** to optimize upcoming weeks a week at a time.
 
 ## Warnings versus availability conflicts
 
 Not every yellow message means a cleaner is double-booked. CleanQuote separates **non-blocking warnings** from **availability conflicts**:
 
-- **Non-blocking warnings (yellow strip):** Informational notes that do not prevent an available slot, such as crew-size or business-hours advisories, `Drive time unavailable; using 30 minutes.` (when routing falls back to a 30-minute drive allowance), or `Booked duration retained.` / `Labor estimate missing; booked duration retained.` (when your manual duration is kept).
+- **Non-blocking warnings (yellow strip):** Informational notes that do not mark a slot unavailable in the live banner, such as crew-size or business-hours advisories, `Drive time unavailable; using 30 minutes.` (when routing falls back to a 30-minute drive allowance), or `Booked duration retained.` / `Labor estimate missing; booked duration retained.` (when your manual duration is kept). Note that when you save, server-returned advisories or warnings can still trigger the conflict review dialog below so you explicitly acknowledge them.
 - **Availability conflicts (red banner):** Overlapping visits, overlapping calendar tasks, staff outside their working hours, temporary reservations, or closed business days. Saving an unavailable slot requires explicit confirmation in a conflict review dialog.
 
 ## Override a conflict intentionally with conflict review
@@ -46,15 +46,15 @@ CleanQuote never blocks owners or office staff from scheduling an exception when
 
 ### Creating a job, editing a schedule, or changing job service times
 
-1. In the red availability banner, select **Review and schedule anyway** (or select **Create Job** / **Save Schedule** / **Save Job**).
-2. CleanQuote opens **Book with these schedule conflicts?**, listing every conflict under **Schedule review** along with each **Proposed booking** summary (customer, date, visit count, time with time zone, and team).
+1. In the red availability banner, select **Review and schedule anyway** (or select **Create Job**, **Create Jobs**, **Save Schedule**, or **Save Job**).
+2. If any conflict or advisory applies, CleanQuote opens **Book with these schedule conflicts?**, listing every conflict and advisory under **Schedule review ([count] records)** along with each **Proposed booking** summary (customer, service, date and proposed visit count—or saved visit count when updating an existing schedule—time with time zone, and team).
 3. Review the list—nothing is saved yet. Select **Book this schedule** to commit the override, or select **Cancel** to pick another time.
 
 If someone else changes the schedule while the review dialog is open, CleanQuote cancels the save cleanly and asks you to save again so you review the latest state.
 
 ### Moving or editing a single visit, dragging on Schedule, reopening, or saving tasks
 
-1. Perform the action (save a visit edit, drop a dragged visit card, add a visit, reopen a completed visit, resume a paused job, or save a team task).
+1. Perform the action (save a visit edit, drop a dragged visit card, add a visit, place an unscheduled visit with **Find Best Slot** on the job page, reopen a completed visit, resume a paused job, or save a team task).
 2. If any conflict or warning applies, CleanQuote opens **Schedule despite these conflicts?**, listing the affected appointments, temporary reservations, and working hours.
 3. Select **Schedule anyway** to save, or **Cancel** to leave the schedule unchanged (cancelling a drag drop snaps the visit card back to its original slot).
 
@@ -66,7 +66,7 @@ CleanQuote runs a server-side conflict review automatically across every manual 
 - **Editing a job's schedule** via **Scheduled Visits → Edit Schedule**.
 - **Changing line-item estimated service times** on an active job under **Services & Pricing → Save Job**.
 - **Dragging and dropping a visit** to a new time, day, or cleaner row on **Schedule**.
-- **Adding or editing a single visit** from **Schedule → Edit** or **Jobs → [Job] → Scheduled Visits**.
+- **Adding, editing, or placing a single visit** from **Schedule → Edit** or **Jobs → [Job] → Scheduled Visits** (including choosing a **Find Best Slot** suggestion for an unscheduled visit).
 - **Reopening a completed visit** via **Mark incomplete** (if another booking has since taken its original slot).
 - **Resuming a paused job** via **More Actions → Resume Job**.
 - **Saving team tasks** for owners and office staff (checking the first occurrence on repeating tasks).

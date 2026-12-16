@@ -5,13 +5,13 @@ description: Read the three-column Visit Timing Breakdown for cleaning duration,
 
 ## Where to find Visit Timing Breakdown
 
-When you open a visit card from **Schedule**, CleanQuote displays a **Visit Timing Breakdown** panel below the visit's date and clock time. This breakdown is visible to business owners and office assistants only—cleaning staff see their booked start and end times without the underlying estimate and travel breakdown.
+When you open a visit card from **Schedule**, CleanQuote displays a timing breakdown panel below the visit's date and clock time (a compact version also appears inside the **Schedule Organizer**). This breakdown is visible to business owners and office assistants only—cleaning staff see their booked start and end times without the underlying estimate and travel breakdown.
 
 1. Open **Schedule** and select any scheduled, in-progress, or completed visit card.
 2. In the visit details window, look inside the schedule summary panel beneath the date and time line.
 3. Read the three columns—**Cleaning**, **Drive** (or **Travel / extra time**), and **Buffer**—followed by the summary line showing how much time is reserved after cleaning and when the visit block ends.
 
-If a visit does not have valid estimated labor hours, has no assigned crew, or is a non-billable task, CleanQuote shows *Time breakdown unavailable. The booked start and end are unchanged.*
+If a visit does not have valid estimated labor hours, has no assigned crew, is missing a start or end time, has a rounded cleaning duration of 0 minutes or 24 hours or more, or is a non-billable task, CleanQuote shows *Time breakdown unavailable. The booked start and end are unchanged.*
 
 ## How Cleaning duration is calculated
 
@@ -25,7 +25,7 @@ The **Cleaning** column converts the job's total estimated labor hours into on-s
 
 The middle column shows the travel allowance after cleaning. Its label and detail line tell you exactly where the estimate came from:
 
-- **Google Maps estimate (`Drive`):** Shows `Google Maps: [Xm Ys] · nearest 15 min` (plus `· longest crew trip` when a multi-person crew has different next stops and CleanQuote reserves time for the longest drive).
+- **Google Maps estimate (`Drive`):** Shows `Google Maps: [Xm Ys] · nearest 15 min` (omitting seconds when the estimate is an exact number of minutes), plus `· longest crew trip` for any multi-person crew (reflecting the longest outgoing drive among crew members). Opening a visit reads cached Google Maps estimates rather than running a new paid lookup.
 - **Last visit of the day (`Drive`):** Shows **Last visit for the crew** when no later visit follows for that crew on that day.
 - **Back-to-back at the same property (`Drive`):** Shows **Next visit at the same address** when the crew's next stop is at the same address.
 - **Fallback when routing is unavailable (`Drive`):** Shows **Drive unavailable; 30 min fallback included** when CleanQuote cannot calculate a live driving estimate (for example, an unmapped address or temporary routing error).
@@ -37,13 +37,13 @@ The third column, **Buffer**, is always **15 min** to cover arrival wrap-up, par
 
 Below the three columns, CleanQuote adds explanatory lines whenever the total booked block differs from the simple sum of the three displayed numbers:
 
-- **Combined rounding adjustment:** Appears as `Combined rounding adjustment: +15 min` or `−15 min. The scheduler rounds cleaning and driving together.` Because CleanQuote rounds cleaning plus driving together to a 15-minute increment rather than rounding each part independently, the combined total can be 15 minutes shorter or longer than adding the independently rounded **Cleaning** and **Drive** columns.
+- **Combined rounding adjustment:** Appears as `Combined rounding adjustment: +15 min` or `−15 min. The scheduler rounds cleaning and driving together.` While the **Cleaning** and **Drive** columns above each round to the **nearest** 15 minutes for display, the scheduler rounds unrounded cleaning plus driving **up to the next** 15-minute increment before adding the 15-minute buffer—so the combined total can be 15 minutes shorter or longer than adding the independently rounded **Cleaning** and **Drive** columns.
 - **Additional reserved time:** Appears as `Additional reserved time: [duration].` when the visit's booked end time gives the crew more time than the calculated cleaning + drive + buffer estimate (for example, if you manually extended the end time).
 - **Summary line:** Shows `[duration] reserved after cleaning · [end time]` when the booked block covers at least cleaning plus the 15-minute buffer, or `Booked through [end time]` when it does not.
 
 ## What to do if the booked block is shorter than the estimate
 
-If a visit's booked end time is shorter than the calculated cleaning, drive, and buffer total—for example, after a manual end-time edit, a crew reduction, or a nearby route change—CleanQuote displays an amber warning inside the breakdown:
+If a visit's booked end time is shorter than the calculated cleaning, drive, and buffer total (or shorter than cleaning plus the 15-minute buffer when no verified drive estimate is available)—for example, after a manual end-time edit, a crew reduction, or a nearby route change—CleanQuote displays an amber warning inside the breakdown:
 
 > The booked block is [X] shorter than this estimate. Review the schedule; its end has not changed.
 
@@ -55,9 +55,9 @@ CleanQuote never silently shifts a booked end time on its own when displaying th
 
 ## Overnight visits and Reset to auto-calculated
 
-When a visit's booked end time crosses midnight, CleanQuote shows **Ends the following day.** beneath the end-time field in the visit editor, job schedule editor, and **Scheduled Visits** list (and appends `next day` to the timing breakdown summary line).
+When a visit's booked end time crosses midnight, CleanQuote shows **Ends the following day.** beneath the end-time field in the visit editor, in the read-only visit details window (when the displayed end time crosses midnight), in the job schedule editor, and in the **Scheduled Visits** list (and appends `next day` to the timing breakdown summary line).
 
-Whenever you have manually typed a custom **Reserved through** or **End Time**, CleanQuote preserves that manual end time until you clear it. To return to automatic duration calculation:
+Whenever you have manually typed a custom **Reserved through** or **End Time**, CleanQuote preserves that manual end time until you reset it. To return to automatic duration calculation (available when the visit or job has estimated labor hours greater than 0, and at least one person assigned in the job schedule editor):
 
 1. Open the visit editor (from **Schedule → Edit** or **Jobs → [Job] → Scheduled Visits → Edit Visit**) or the job schedule editor.
 2. Select **Reset to auto-calculated** below **Reserved through** (or **End Time**).

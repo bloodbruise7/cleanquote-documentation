@@ -22,25 +22,25 @@ The table lists five columns for every excluded visit:
 - **Estimated** hours and **Actual** hours logged
 - **Why:**
   - **Under half (`[ratio]×`):** Actual time was less than half (0.5×) of the estimated hours—for example, a cleaner forgot to start a timer or a client turned the crew away early.
-  - **Ran `[ratio]×` over:** Actual time exceeded the outlier cap for that visit—for example, a cleaner forgot to stop their timer or an unquoted heavy clean ran far over scope.
+  - **Ran `[ratio]×` over:** Actual time exceeded the outlier cap for that visit (`2.5×` for **Deep Clean** and **Move In/Out**, and `2×` for all other residential service kinds)—for example, a cleaner forgot to stop their timer or an unquoted heavy clean ran far over scope.
   - **Flagged for review:** Other visits flagged outside normal bounds.
 
 Reviewing these rows helps you spot timer habits or under-scoped jobs without distorting your calculator curves.
 
 ## Read the "Not used for calibration" kind-exclusion panel
 
-For Residential calibration, CleanQuote calibrates each of the six residential service kinds separately: **Initial Cleaning**, **Deep Cleaning**, **Move In/Out**, **Weekly**, **Bi-Weekly**, and **Monthly**. Every visit must clearly belong to **one** of those six kinds to be used.
+For Residential calibration, CleanQuote calibrates each of the six residential service kinds separately: **Initial Clean**, **Deep Clean**, **Move In/Out**, **Weekly**, **Bi-weekly**, and **Monthly**. Every visit must clearly belong to **one** of those six kinds to be used.
 
-Inside an expanded Residential **Calibration History** entry, **Not used for calibration ([count])** lists any visits skipped under this rule, grouped by reason:
+Inside an expanded Residential **Calibration History** entry, **Not used for calibration ([count])** lists any visits skipped under this rule using plain-language counts for each reason:
 
-- **Uncalibrated recurring schedules:** Visits on jobs repeating on a non-standard schedule (such as every 3, 6, or 8 weeks).
-- **Mixed service kinds:** Visits that combine two different residential cleaning kinds on the same visit.
-- **Schedule mismatch:** Visits priced for a different frequency than the job's actual recurring schedule.
-- **Unknown kind:** Visits that do not map to one of the six known residential cleaning kinds.
+- Visits on jobs that repeat on another schedule, such as every 3, 6, or 8 weeks.
+- Visits that mix two kinds of cleaning on the same visit.
+- Visits priced for a different schedule than the job's actual recurring schedule.
+- Visits with no known kind of cleaning (that do not map to one of the six residential kinds).
 
 ## Why a specific service kind can still be waiting
 
-Even after a branch passes **25 completed visits** overall and runs calibration, an individual residential service kind will not receive an offset recommendation until that specific kind has collected at least **15 sample equivalents** of its own qualifying visits.
+Even after a branch passes **25 sample equivalents** overall and runs calibration, an individual residential service kind will not receive an offset recommendation until that specific kind has collected at least **15 sample equivalents** of its own qualifying visits.
 
 When some kinds are still building history, **Calibration History** notes them right below the exclusion breakdown:
 
@@ -52,11 +52,11 @@ Once a waiting kind reaches 15 sample equivalents on a later calibration cycle, 
 
 Each service category calibrates independently per location with a few category-specific differences:
 
-- **Initial threshold:**
-  - **Residential:** First calibration requires **25 completed visits** with tracked hours across residential services.
-  - **Pressure Washing**, **Carpet**, and **Window:** First calibration requires **25 completed one-off visits** with tracked hours for each category.
+- **Initial and subsequent cycle threshold:**
+  - **Residential:** First calibration (and each subsequent cycle) requires **25 sample equivalents** of qualifying completed visits with tracked hours across residential services (25 unedited visits, or more raw visits when manual time edits carry 0.5 weight).
+  - **Pressure Washing**, **Carpet**, and **Window:** First calibration (and each subsequent cycle) requires **25 sample equivalents** of qualifying completed one-off visits with tracked hours for each category.
 - **Calibration History headings:** Expanded runs show **Applied Changes** or **Recommended Changes (Pending Your Review)** on the **Residential** tab, and **Applied Changes** or **Recommended Changes** on the **Pressure Washing**, **Carpet**, and **Window** tabs.
-- **Estimated monthly impact:** Appears in expanded history rows only on **Residential** (**Estimated monthly impact**) and **Pressure Washing** (**Estimated monthly PW impact**), and only when the estimated impact is **$20/mo or more** (otherwise it reads *Impact estimate not available.* or *PW impact estimate not available.*). Carpet and Window tabs do not display a monthly impact line.
+- **Estimated monthly impact:** Appears in expanded history rows only on **Residential** (**Estimated monthly impact**) and **Pressure Washing** (**Estimated monthly PW impact**), and only when the location has a saved hourly rate and the estimated net upward impact is **+$20/mo or more** (otherwise it reads *Impact estimate not available.* or *PW impact estimate not available.*). Carpet and Window tabs do not display a monthly impact line.
 
 ## Why non-owners see "An owner or admin can apply this"
 
@@ -67,5 +67,5 @@ Calibration recommendations never change your pricing until they are explicitly 
 - [Review pricing calibration recommendations and scope drift](/docs/quotes/pricing-calibration-and-scope-drift)
 - [Review and apply calibration recommendations](/docs/quotes/calibration-recommendations-and-approval)
 - [Set service times on line items and custom services](/docs/quotes/set-service-times-on-line-items)
-- [Track cleaner timers, time accuracy, and data quality](/docs/account-and-help/timers-and-data-quality)
+- [Fix blocked timers, missing data, and workspace loading issues](/docs/account-and-help/troubleshoot-timers-and-data-quality)
 - [How per-location pricing inheritance works across calculators and branches](/docs/quotes/location-pricing-inheritance-and-defaults)

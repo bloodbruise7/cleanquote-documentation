@@ -28,8 +28,8 @@ Scroll to **Services & Pricing** to adjust what your crew cleans and what future
 
 Keep two rules in mind as you edit:
 
-- **Changing estimated service time keeps the price unchanged.** If you want to adjust both duration and price, update each field separately.
-- **Changing estimated service time triggers a schedule review.** When you select **Save Job**, CleanQuote displays **Checking service time & schedule…** and checks your updated visit length against the calendar. If any conflicts or advisories apply, review **Book with these schedule conflicts?** and select **Book this schedule** to confirm (or cancel to adjust first).
+- **Changing estimated service time keeps the price unchanged** for calculator-generated and fixed-price line items. If you want to adjust both duration and price on those items, update each field separately. (The exception is a custom service line item configured with **Use Target Hourly Rate**, whose price recalculates automatically from the job's branch hourly rate when you edit its time.)
+- **Changing estimated service time triggers a schedule review.** When you select **Save Job**, CleanQuote displays **Checking service time & schedule…** (with a **Cancel** button) and checks your updated visit length against the calendar. If any conflicts or advisories apply, review **Book with these schedule conflicts?** and select **Book this schedule** to confirm (or **Cancel** to adjust first).
 - **Only eligible future visits update.** Price changes apply to future billing, and service-time changes update eligible future visits automatically while keeping your first-visit discount and schedule details intact. Completed visits and existing invoices keep their saved details.
 
 ## Change crew, recurrence, times, or duration with Edit Schedule
@@ -37,15 +37,15 @@ Keep two rules in mind as you edit:
 To update the recurring schedule or default crew for all future visits at once instead of editing visits one by one:
 
 1. Scroll to **Scheduled Visits** on the job page and select **Edit Schedule**.
-2. Review the customer and property (locked on existing jobs) and scroll to **Scheduling**.
+2. Review the customer (locked on existing jobs) and confirm or change the **Property** (you can pick another saved property or select **+ Add Property**), then scroll to **Scheduling**.
 3. Update any of the following:
    - **Job Type** (**One-Off Job** or **Recurring Job**). If a recurring job is currently invoiced monthly, switch its invoice settings to **After each visit** on the job page before changing it to a one-off job.
-   - **Assigned** crew (select individuals or a cleaning team).
+   - **Assigned (required)** crew (select individuals or a cleaning team).
    - **Start Date**, **Start Time**, and **End Time** (or select **Find Best Slot** to search open windows). If you type a custom end time, select **Reset to auto-calculated** anytime to return to automatic duration calculation.
    - **Recurrence Pattern** (**Daily**, **Weekly**, **Bi-Weekly**, **Monthly**, **Custom**, or **As needed - we won't prompt you**), **Select Days**, or monthly day/weekday rules.
    - **Saved duration** (on existing recurring schedules): select **Change duration** (or **Set end date** on an ongoing series) to update **Duration (up to 2 years)** and **Unit** (**Weeks**, **Months**, or **Years**).
 4. Review the live availability check below **Scheduling**. For recurring jobs, CleanQuote checks the first visit inline and lets you open **Find best slots this week** if you want an alternative slot.
-5. Select **Save Schedule**. If any scheduling conflicts or advisories appear, review **Book with these schedule conflicts?** and select **Book this schedule** to commit.
+5. Select **Save Schedule**. CleanQuote displays **Checking the complete booking…** (with a **Cancel schedule check** button) while checking the series. If any scheduling conflicts or advisories appear, review **Book with these schedule conflicts?** and select **Book this schedule** to commit.
 
 ## Which visits stay untouched
 
@@ -61,7 +61,7 @@ To move or customize just one upcoming date without rebuilding the rest of the s
 If your connection drops while saving a job or schedule, CleanQuote locks the editor so your unsaved edits cannot overwrite a change whose result was not confirmed yet:
 
 - **On the job page:** Look for **Verify previous save and reload** next to **Save Job**. Select it, review **Verify the previous job save?**, and choose **Verify submitted request** (or **Keep reviewing** to wait). CleanQuote checks and finishes the exact request you already submitted, reloads the latest saved job, and unlocks editing. Later form edits are discarded so you start from the confirmed record.
-- **In Edit Schedule:** Look for the alert banner at the top of the page offering **Review previous save** or **Verify previous booking**. Select the button to confirm the prior request and unlock the schedule editor.
+- **In Edit Schedule:** Look for the alert banner at the top of the page. If a prior schedule save was not confirmed, select **Review previous save**, review **Verify the previous job save?**, and choose **Verify previous save** (or **Keep reviewing**). If a prior booking submission was not confirmed, select **Verify previous booking** to confirm it and unlock the editor.
 
 ## Related guides
 

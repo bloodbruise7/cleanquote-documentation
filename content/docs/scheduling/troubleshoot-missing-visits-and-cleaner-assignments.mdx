@@ -7,7 +7,7 @@ description: Troubleshoot visits that do not appear on a cleaner's or office cal
 
 Cleaning staff see only visits assigned directly to their own account on **Schedule**. If a cleaner says a visit is missing from their phone or desktop calendar, check these basics first from an owner or office assistant account:
 
-1. Open the job from **Jobs** (or open the visit on **Schedule**) and check **Assigned** on that specific visit.
+1. Open the job from **Jobs** (or open the visit on **Schedule**) and check **Assigned To** on that specific visit (or **Assigned (required)** in the job editor).
 2. Confirm the visit's status is **Scheduled** or **In Progress** (or **Completed** if looking at past work).
    - **Unassigned** visits never appear on a cleaner's schedule.
    - **Unscheduled** visits (visits with no date and time yet) appear only in the **Unscheduled** panel for owners and office staff—never for cleaning staff.
@@ -19,13 +19,13 @@ In multi-location businesses, a cleaner must be eligible for the job's branch be
 
 1. As a business owner, open **Settings → Team Members** and find the team member.
 2. Under **Location Access**, confirm the job's branch is selected. **Location Access** controls which locations a staff member can open and view.
-3. Under **Available to work at**, confirm the job's branch is also selected. **Available to work at** controls which accessible locations a staff member can be booked to clean at (an owner or manager with access to every branch might only be bookable at one).
+3. Under **Available to work at**, confirm the job's branch is also selected. **Available to work at** controls which accessible locations a staff member can be booked to clean at (for example, an owner or office assistant with access to every branch might only be bookable at one).
 
 If a branch is turned off under **Available to work at**, that staff member will not be available to book for jobs at that branch. Note that every bookable team member must keep at least one work location checked; to take someone off the schedule everywhere, turn off **Available to Clean** instead.
 
 ## Fix a grayed-out or missing cleaner in the assignment picker
 
-When assigning a crew to a job or visit under **Assigned**, CleanQuote only lets you check active staff who can clean at that location. If a cleaner's checkbox is grayed out or their name is missing from **Individuals**:
+When assigning a crew to a job or visit under **Assigned (required)** (on a job) or **Assigned** (on a visit), CleanQuote only lets you check active staff who can clean at that location. If a cleaner's checkbox is grayed out or their name is missing from **Individuals**:
 
 - **Available to Clean is switched off:** Open **Settings → Team Members** and check whether the cleaner's toggle shows **Not Available to Clean**. Turn it on to **Available to Clean**. If no one is eligible at all, the picker displays: *No one is available to clean yet. Turn on "Available to clean" or invite staff in Settings › Team.*
 - **Account is disabled:** Disabled accounts cannot be newly assigned to jobs or visits (existing assignments remain visible so you can remove them).
@@ -55,7 +55,7 @@ Cleaning staff do not have an **Assigned** filter in the toolbar because their s
 
 ## Resolve "The selected location is unavailable"
 
-If an office assistant or manager opens **Schedule**, **Jobs**, **Quotes**, or **Clients** and sees:
+If an owner or office assistant opens **Jobs**, **Quotes**, **Invoices**, or a location-scoped report page and sees:
 
 > The selected location is unavailable. Select an available location or retry.
 

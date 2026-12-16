@@ -29,13 +29,13 @@ Residential and Pressure Washing hourly rates follow a clear fallback chain when
 
 CleanQuote shows which source is currently active so you never have to guess:
 
-- On the **Locations** list card, a branch inheriting the business rate displays **Uses business rate ($XX/hr)**; a branch with neither a branch rate nor a saved business rate displays **$50/hr (default)**.
-- Inside **Hourly rates**, blank fields display the active inherited rate as placeholder text and show a helper line underneath: **Uses business rate ($XX/hr)** or **Uses residential rate ($XX/hr)** (or **(default)** next to the field label when falling back to $50/hr).
+- On the **Locations** list card, a branch inheriting the business rate displays **Uses business rate ($XX.XX/hr)**; a branch with neither a branch rate nor a saved business rate displays **$50.00/hr (default)**.
+- Inside **Hourly rates**, blank fields display the active inherited rate as placeholder text and show a helper line underneath: **Uses business rate ($XX.XX/hr)** or **Uses residential rate ($XX.XX/hr)** (or **(default)** next to the field label when falling back to $50/hr).
 
 ### Clearing a rate vs. entering $0 or a negative number
 
 - **Clearing the field:** Deleting the value in **Residential cleaning ($/hr)** or **Pressure washing ($/hr)** and leaving the field reverts that branch to inheritance—it does **not** save `$0/hr`.
-- **Entering `$0` or a negative number:** CleanQuote refuses values less than or equal to `$0`, shows an error toast (*Enter an hourly rate greater than $0, or leave blank to use the business rate.*), and restores the previous value.
+- **Entering `$0` or a negative number:** CleanQuote refuses values less than or equal to `$0`, shows an error toast (*Enter an hourly rate greater than $0, or leave blank to use the business rate.*—the same wording appears for both **Residential cleaning ($/hr)** and **Pressure washing ($/hr)**, even when pressure washing falls back to the location's residential rate), and restores the previous value.
 
 ## Carpet, Window, and Chemical recovery defaults
 
