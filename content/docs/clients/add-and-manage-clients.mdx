@@ -40,7 +40,7 @@ Inside the **Overview** card, switch between four tabs (or use the dropdown on m
 - **Jobs** — one-off and recurring jobs with service type, property address, total, and status.
 - **Invoices** — issued and draft invoices with due date, total, remaining balance, status, and quick SMS or email send buttons.
 
-To start new work for that client, select **New** at the top right of **Overview** and choose **New Quote**, **New Job**, **New Invoice**, or **New Task**.
+To start new work for that client, select **New** at the top right of **Overview** and choose **New Quote**, **New Job**, **New Invoice**, or **New Task**. See [Use the Record Lifecycle strip, Client Overview actions, and click-to-call phone links](/docs/clients/client-overview-lifecycle-and-phone-shortcuts) for details on inline actions, the **Tasks** card, and click-to-call phone links.
 
 Other cards on the profile let you manage **Contact Information**, **Scheduling Preferences**, **Properties**, **Customer Tags**, **Locations**, **Communication Preferences**, **Tasks**, **Latest Communication**, **Payments & balance**, and internal **Notes**. On the **Locations** card, check or uncheck which branches a client belongs to; every client must stay assigned to at least one location.
 
@@ -48,11 +48,13 @@ Other cards on the profile let you manage **Contact Information**, **Scheduling 
 
 Only business owners and admins can archive or delete a client at the bottom of the client profile:
 
-- **Archive Client** hides the client from **Clients**, closes their active sales pipeline card, and stops scheduled follow-ups while keeping all quotes, jobs, invoices, and notes intact. Select **Unarchive Client** later if they return.
+- **Archive Client** hides the client from **Clients**, closes their active sales pipeline card, and stops scheduled follow-ups while keeping all quotes, jobs, invoices, and notes intact. Unlike **Quotes**, **Jobs**, and **Invoices**, the **Clients** list has no **Show Archived** toggle. You can check which clients are archived in **Reports → Customer LTV** (change **All Statuses** to **Archived**), though report rows do not open the client profile directly—to select **Unarchive Client** if they return, owners and admins must reopen the client's profile from a linked quote, job, invoice, or **Activity Log** entry.
 - **Danger Zone** → **Delete Customer** permanently deletes the client record. CleanQuote requires you to type the client's display name shown in the prompt and select **Delete customer** to confirm. Their active pipeline card closes and scheduled follow-ups stop; past quotes, jobs, and invoices stay on record but are no longer linked to a client. Use **Archive Client** unless you are sure the record should be removed permanently.
 
 ## Related guides
 
+- [Use the Record Lifecycle strip, Client Overview actions, and click-to-call phone links](/docs/clients/client-overview-lifecycle-and-phone-shortcuts)
+- [Prepare and map CSV columns when importing customers from Jobber or another tool](/docs/clients/prepare-and-map-customer-csv-import)
 - [Import customers from Jobber or a CSV](/docs/import-customers)
 - [Add and edit multiple service properties for a client](/docs/clients/manage-multiple-client-properties)
 - [Organize clients with additional contacts, tags, and notes](/docs/clients/client-contacts-tags-and-notes)

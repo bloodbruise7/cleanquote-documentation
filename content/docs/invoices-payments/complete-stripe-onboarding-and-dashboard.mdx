@@ -1,0 +1,75 @@
+---
+title: Complete Stripe onboarding, check account status, and open your Stripe Dashboard
+description: Prepare required onboarding details, connect or resume Stripe setup, verify active card and ACH status, open your Stripe Express Dashboard, and clear account restrictions.
+---
+
+## What to have ready before connecting Stripe
+
+CleanQuote processes online credit card and ACH bank payments through Stripe Connect—CleanQuote never stores raw card numbers. Connecting and managing your Stripe account in **Settings → Payments** is limited to business owners and admins.
+
+Before you select **Connect Stripe Account**, gather these three items listed under **What you will need**:
+
+- **Business or personal bank account details** (routing and account numbers for receiving payouts).
+- **Tax identification number (EIN or SSN)** for business or sole-proprietor verification.
+- **Valid government-issued ID** for identity verification with Stripe.
+
+## Connect your Stripe account or resume setup
+
+1. Open **Settings → Payments** and stay on the **Stripe Account** section.
+2. In the **Connect Stripe Account** card, select **Connect Stripe Account**. CleanQuote redirects you to Stripe's hosted onboarding form.
+3. Complete each business, identity, and bank-account step in Stripe and submit your details.
+
+If you close Stripe partway through—or Stripe needs additional verification before activating your account—**Settings → Payments → Stripe Account** displays **Stripe Setup In Progress** with a **Pending** badge and your **Account ID**:
+
+- Select **Resume Setup** to return to Stripe and complete any remaining onboarding steps.
+- Select **Check Status** after finishing in Stripe to refresh your account state in CleanQuote right away.
+
+## Verify active status and enable ACH bank transfers
+
+Once Stripe finishes verifying your account, the card updates to **Stripe Account Connected** and displays:
+
+- **Active** badge — your account is ready to accept online payments.
+- **Cards Enabled** badge — customers can pay invoices and quote deposits by credit or debit card.
+- **ACH Enabled** badge — shown once you turn on bank transfers.
+- **Account ID** — your connected Stripe account identifier (helpful if you ever review disputes or payouts in Stripe).
+
+To let customers pay directly from their bank account:
+
+1. Scroll to **Payment Methods** below **Stripe Account Connected**.
+2. Switch **ACH Bank Transfer** on.
+3. Confirm the **ACH Enabled** badge appears under **Stripe Account Connected**.
+
+## Open your Stripe Express Dashboard
+
+To update bank accounts, inspect tax documents, review Stripe payout transfers, or check compliance requests:
+
+1. Open **Settings → Payments → Stripe Account**.
+2. In **Stripe Account Connected**, select **Open Stripe Dashboard**.
+
+CleanQuote opens a new browser tab immediately when you tap **Open Stripe Dashboard** (so mobile browsers do not block the new tab while CleanQuote loads your Stripe Express login link). If your browser still blocks popups, CleanQuote opens the Stripe Express Dashboard in your current tab instead.
+
+## Understand platform fees, Stripe fees, and optional card surcharging
+
+At the top of **Settings → Payments**, CleanQuote displays its fee disclosure:
+
+> CleanQuote payment fee: **1%** of each card or bank payment taken through CleanQuote. Stripe's processing fees are separate.
+
+- **CleanQuote platform fee (1%):** Deducted automatically on card and bank payments processed through CleanQuote.
+- **Stripe processing fees:** Charged separately by Stripe according to your Stripe account rates.
+- **Card Processing Surcharge (optional):** Under **Payment Methods**, you can optionally switch **Card Processing Surcharge** on to pass a credit card surcharge (from **0%** to **4%** in `0.1`% steps, after reading and accepting **Card Surcharge Disclosure & Acceptance**) to customers who pay by credit card. Connecting Stripe does not require turning on a surcharge; debit and prepaid cards are excluded under federal law and card network rules, and surcharges never apply to ACH bank transfers. See [Pass credit card fees to clients with card surcharging](/docs/invoices-payments/configure-credit-card-surcharging).
+
+## What to do if your Stripe account is restricted
+
+Stripe can temporarily pause charges or payouts if it needs updated identity documents, business verification, or compliance details.
+
+- **Email alert:** CleanQuote emails your business email when the **Stripe account restricted** switch is enabled under **Settings → Notifications → Payments**.
+- **How to clear it:** Open **Settings → Payments → Stripe Account**. Select **Open Stripe Dashboard** if the card still shows **Stripe Account Connected**, or select **Resume Setup** if your account switched to **Stripe Setup In Progress** with a **Pending** badge (you can also sign in directly to Stripe). Follow Stripe's required-actions banner to submit any requested documents or account details.
+- **Confirm clearance:** After Stripe lifts the restriction, return to **Settings → Payments → Stripe Account** and select **Check Status** (if shown) to verify your account shows **Active** and your **Payouts** section loads normally.
+
+## Related guides
+
+- [Connect Stripe for card and bank payments](/docs/connect-stripe)
+- [Pass credit card fees to clients with card surcharging](/docs/invoices-payments/configure-credit-card-surcharging)
+- [Monitor Stripe payouts and request instant payouts](/docs/invoices-payments/track-stripe-payouts-and-instant-payouts)
+- [Respond to Stripe payment disputes and chargebacks](/docs/invoices-payments/handle-payment-disputes-and-chargebacks)
+- [Choose which business alerts send email notifications](/docs/getting-started/configure-email-notifications)

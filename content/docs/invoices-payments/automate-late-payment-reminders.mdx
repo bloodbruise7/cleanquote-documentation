@@ -22,14 +22,16 @@ Automated SMS reminders require the Communications Hub add-on with approved A2P 
 
 ## Customize default late payment templates and schedules
 
-You can also review and edit CleanQuote's default late payment copy in **Settings → Message Templates**:
+For standard CleanQuote accounts, all automatic late payment reminder wording—email subject, email body, SMS template, and schedule—is managed exclusively in **Settings → Automations** on each **Invoice Overdue** rule. **Settings → Message Templates → Late Payment Reminders** no longer has an **SMS Template** field and points standard accounts straight to **Settings → Automations**.
+
+Only older accounts with CleanQuote's legacy late-payment reminder setting enabled still see editable email-only fields under **Settings → Message Templates → Late Payment Reminders**:
 
 1. Open **Settings → Message Templates** and select **Late Payment Reminders**.
-2. Edit **Email Subject**, **Email Body**, and (when Communications Hub SMS customization is unlocked) **SMS Template**. Use merge tags such as `{{Customer First Name}}`, `{{Invoice Number}}`, `{{Invoice Total}}`, `{{Due Date}}`, `{{Days Overdue}}`, and `{{Invoice Link}}`.
-3. Under **Reminder Schedule (days overdue)**, enter comma-separated days after the due date (for example, `3, 7, 14`). One reminder is sent at each milestone.
+2. Edit **Legacy Email Subject** and **Legacy Email Body** (email only; SMS late-payment reminders are configured only in **Settings → Automations**). Use merge tags such as `{{Customer First Name}}`, `{{Invoice Number}}`, `{{Invoice Total}}`, `{{Due Date}}`, `{{Days Overdue}}`, and `{{Invoice Link}}`.
+3. Under **Legacy Reminder Schedule (days overdue)**, enter comma-separated days after the due date (for example, `3, 7, 14`). One email reminder is sent at each milestone while Stripe Connect is active and master **Message automations** are on.
 4. Select **Preview** to inspect the rendered email, or **Reset to platform defaults** to restore CleanQuote's standard wording. Changes autosave.
 
-If you have any **Invoice Overdue** automation rule enabled in **Settings → Automations**, CleanQuote automatically defers these legacy late-payment reminders to your automation rules so customers never receive duplicate reminders. After a trial or billing pause ends, **Invoice Overdue** automation rules catch up with only the latest overdue step each invoice has reached, instead of sending every step it missed.
+If you have any **Invoice Overdue** automation rule enabled in **Settings → Automations**, CleanQuote automatically switches reminders to your automation rules and stops those legacy emails so customers never receive duplicate reminders. After a trial or billing pause ends, **Invoice Overdue** automation rules catch up with only the latest overdue step each invoice has reached, instead of sending every step it missed.
 
 When a built-in rule in **Settings → Automations** has been customized, you can revert it back to CleanQuote's current template at any time using **Reset to platform template**.
 
