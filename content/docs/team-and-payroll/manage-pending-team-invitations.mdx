@@ -11,7 +11,7 @@ Each row shows a badge—either **Pending** or **Locked**—along with a status 
 
 - **Email accepted for sending; awaiting sign-in.**: CleanQuote handed the invitation email off for delivery and is waiting for the person to accept.
 - **Email acceptance is unconfirmed.**: The invitation was saved, but email delivery could not be confirmed when it was created. Share the link directly or select **Send new link**.
-- **Link expired. Send a new link to continue.**: The 14-day invitation link has expired. Select **Send new link** to issue a fresh link.
+- **Link expired. Send a new link to continue.**: The 14-day invitation link has expired (the badge still reads **Pending** unless the invite is also locked, in which case it reads **Locked**). Select **Send new link** to issue a fresh link.
 - **Locked after too many wrong emails — send a new link to unlock.**: The invitation shows a **Locked** badge after five incorrect email attempts on a shared invite link. **Copy invite link** and **Text the invite** stay disabled until you select **Send new link**.
 
 ## Copy or text an invite link directly
@@ -39,7 +39,7 @@ Use **Send new link** when an invitation email went missing, the link expired, o
 1. Under **Settings → Team Members → Pending Invitations**, select **Send new link** on the person's row.
 2. Review the **Send a new invitation link?** confirmation dialog and select **Send new link**.
 
-CleanQuote invalidates the previous link, unlocks the invitation if it was locked, and emails a fresh link valid for 14 days. Any prepared **Member settings** and the person's reserved seat stay intact. Check with the person first if an earlier email may already have arrived so they do not click the invalidated link.
+CleanQuote invalidates the previous link, unlocks the invitation if it was locked, resets the wrong-email attempt count, and emails a fresh link valid for 14 days (the new emailed link does not ask the person to confirm their email again unless you copy or text it). Any prepared **Member settings** and the person's reserved seat stay intact. For unlocked invitations, wait 2 minutes between resends; locked invitations can be resent right away to unlock them. Check with the person first if an earlier email may already have arrived so they do not click the invalidated link.
 
 ## Cancel an invitation and free the team seat
 

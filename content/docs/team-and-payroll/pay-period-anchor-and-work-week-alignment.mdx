@@ -31,13 +31,13 @@ As soon as your change autosaves under **Settings → Timesheets**, **Home → B
 
 ## Troubleshoot Settings → Timesheets that won't autosave
 
-**Settings → Timesheets** saves automatically, and the save indicator at the top right shows when changes are stored. If a field has an invalid value, CleanQuote refuses to autosave that change until you fix it. Check these exact limits:
+**Settings → Timesheets** saves automatically, and the save indicator at the top right shows when changes are stored. If a field has an invalid value, CleanQuote refuses to autosave that change until you fix it. (Note: clearing a break, lunch, or overtime number to blank—or entering a decimal or out-of-range break/lunch duration—pauses autosave without showing a red inline alert.) Check these exact limits:
 
 - **Break duration (minutes)** and **Lunch duration (minutes)**: Must be whole numbers from **1 to 120** (no blanks or decimals).
 - **Daily overtime** (**Pay overtime after**): Must be between **1 and 24 hours** in **0.25-hour steps** (for example, `8` or `8.5`).
 - **Weekly overtime** (**Pay overtime after**): Must be between **1 and 168 hours** in **0.25-hour steps** (for example, `40`).
 - **Overtime pay** and **Double-time pay** multipliers: Must be between **1 and 5** in **0.05 steps** (defaults are `1.5` and `2`).
-- **Double time** (**Pay double time after**): Must be between **1 and 24 hours** in **0.25-hour steps**. When **Daily overtime** is also turned on, this threshold must be **strictly higher** than your daily overtime hours (for example, above `8` hours)—otherwise an inline error warns **Must be more than your daily overtime threshold**.
+- **Double time** (**Pay double time after**): Must be between **1 and 24 hours** in **0.25-hour steps**. When **Daily overtime** is also turned on, this threshold must be **strictly higher** than your daily overtime hours (for example, above `8` hours)—otherwise an inline error warns **Must be more than your daily overtime threshold ([X] hours).**
 - **Mileage** (**Price per mile**): Required whenever **Auto-calculate mileage** is turned on (**Enter a price per mile to turn on auto-calculate mileage.**). Must be **above $0 and up to $25**, with **at most 4 decimal places** (for example, `0.725`).
 
 Wait for the save indicator at the top right to confirm your settings are saved before navigating away.

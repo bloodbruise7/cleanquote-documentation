@@ -8,8 +8,8 @@ description: Understand blocking errors versus confirmation warnings on Timeshee
 When you add or edit time on **Timesheets** (from **Add Time**, clicking a timestamp to open **Edit time entry**, or selecting **More options** to open **Edit Time Entry**), CleanQuote checks the entry before turning on the Save button:
 
 - **Fix this before saving** (or **Fix these before saving**): A red alert listing hard errors that cannot be saved until you correct the times (for example, an entry ending in the future, overlapping another entry, or placing a break outside its parent shift).
-- **Double-check before saving**: An amber panel flagging unusual but valid entries (shifts longer than 12 hours or running past midnight). Review the times—especially **AM/PM**—and check **These times are right** to enable saving. If you edit the times again afterward, the checkbox resets so you confirm the updated range.
-- **Missing required fields**: If the Save button is still disabled with no red or amber panel, check the line underneath—CleanQuote tells you what is still required (for example, **To save, enter the start and end times and add a reason.**). Every manual addition or edit requires both complete times and a note under **Reason for adding**, **Reason for change (required)**, or **Reason for Change**.
+- **Double-check before saving**: An amber panel flagging unusual but valid entries (shifts strictly longer than 12 hours or running past midnight), shown once all red blocking errors are cleared. Review the times—especially **AM/PM**—and check **These times are right** to enable saving. If you change the times so the warning message changes (for example, changing the total length or the ending time past midnight), the checkbox resets so you confirm the updated entry.
+- **Missing required fields**: If the Save button is still disabled with no red or amber panel, check the line underneath—CleanQuote tells you what is still required (for example, **To save, enter the start and end times and add a reason.**). Every manual addition or edit requires both complete times and a note under **Reason for adding**, **Reason for change**, **Reason for change (required)**, or **Reason for Change**.
 
 ## Fix future-time errors caused by AM/PM mix-ups
 
@@ -52,7 +52,7 @@ To record a missed break or lunch after the fact, select **More options** on the
 
 CleanQuote allows legitimate long shifts and overnight work, but asks you to confirm them so a mistyped **AM/PM** does not inflate payroll:
 
-- **Over 12 hours**: Displays *This entry is [X] h [Y] min long.*
+- **Over 12 hours** (strictly longer than 12 hours—an exact 12-hour entry does not trigger this): Displays *This entry is [X] h [Y] min long.*
 - **Crossing midnight**: Displays *It runs past midnight and ends at [time] on [day].*
 
 1. Double-check **AM/PM** on both **Start Time** and **End Time** (for example, confirm `9:00 AM` to `10:00 PM` was not meant to be `9:00 AM` to `10:00 AM`).
