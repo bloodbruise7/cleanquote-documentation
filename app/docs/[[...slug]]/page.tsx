@@ -8,6 +8,9 @@ import Link from 'next/link';
 
 type Props = { params: Promise<{ slug?: string[] }> };
 
+export const dynamic = 'force-static';
+export const dynamicParams = false;
+
 export function generateStaticParams() { return source.generateParams(); }
 export async function generateMetadata({params}: Props): Promise<Metadata> {
   const page = source.getPage((await params).slug);

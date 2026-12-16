@@ -1,9 +1,18 @@
 import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 import { structure } from 'fumadocs-core/mdx-plugins';
 import { createSearchAPI } from 'fumadocs-core/search/server';
 import remarkMdx from 'remark-mdx';
-import { buildCommit, manifestFor, sections } from './brain-sync.mjs';
+import {
+  buildCommit,
+  manifestFor,
+  pageUrlFor,
+  sections,
+  writeManifestFiles,
+} from './brain-sync.mjs';
 test('uses Fumadocs duplicate heading anchors, excludes fenced fake headings, maps index routes', () => {
   const md = [
     '---',
@@ -124,4 +133,40 @@ test('<Screenshot> JSX leaves indexed chunks, manifest hash, and static keyword 
   assert.equal(exported.includes('AltSentinelTokenXYZ'), false);
   assert.equal(exported.includes('CaptionSentinelTokenXYZ'), false);
   assert.equal(exported.includes('Business Profile'), true);
+});
+
+test('writeManifestFiles splits chunkless metadata from internal ASSETS manifest and page list', async () => {
+  assert.equal(pageUrlFor('index.mdx'), '/docs');
+  assert.equal(pageUrlFor('quickstart.mdx'), '/docs/quickstart');
+  assert.equal(pageUrlFor('account\\index.mdx'), '/docs/account');
+  assert.equal(pageUrlFor('billing/invoices.mdx'), '/docs/billing/invoices');
+
+  const manifest = manifestFor([
+    { title: 'Guide', url: '/docs/guide', body: 'Body text.' },
+  ]);
+  const pages = ['/docs', '/docs/guide'];
+  const commit = 'f'.repeat(40);
+  const dir = mkdtempSync(path.join(tmpdir(), 'cq-manifest-'));
+  try {
+    await writeManifestFiles({ manifest, pages, commit }, dir);
+    const meta = JSON.parse(readFileSync(path.join(dir, 'docs-index-meta.json'), 'utf8'));
+    assert.deepEqual(meta, {
+      hash: manifest.hash,
+      format: manifest.format,
+      build: { commit },
+    });
+    assert.equal('chunks' in meta, false);
+
+    const full = JSON.parse(
+      readFileSync(path.join(dir, 'assets', 'cdn-cgi', 'docs-index.json'), 'utf8'),
+    );
+    assert.deepEqual(full, { ...manifest, build: { commit } });
+
+    const writtenPages = JSON.parse(
+      readFileSync(path.join(dir, 'assets', 'cdn-cgi', 'docs-pages.json'), 'utf8'),
+    );
+    assert.deepEqual(writtenPages, pages);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

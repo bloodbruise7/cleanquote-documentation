@@ -85,6 +85,7 @@ before(async () => {
 
 after(() => {
   delete globalThis.__ticketTestDocPages;
+  delete globalThis.__ticketTestDocPagesError;
   hooks?.deregister();
 });
 
@@ -93,6 +94,7 @@ beforeEach(() => {
   restoreEnv = withTestEnv();
   authStub.setIdentity(null);
   globalThis.__ticketTestDocPages = new Set(['/docs/billing/invoices']);
+  delete globalThis.__ticketTestDocPagesError;
 });
 
 afterEach(() => {
@@ -583,6 +585,24 @@ test('POST /api/tickets/gaps blocks every PII category and verbatim overlap, and
   assert.equal(
     unknownArticle.headers.get('location'),
     `${TEST_DOCS_ORIGIN}/admin/doc-gaps?gap=${gapId}&error=invalid`,
+  );
+  assert.equal(rpcCalls.length, 1);
+
+  // Missing/unreadable published guide list asset -> error=unavailable, fail closed.
+  globalThis.__ticketTestDocPagesError = new Error('Published guide list is temporarily unavailable.');
+  const unavailableArticle = await gapsRoute.POST(
+    formRequest({
+      gap: gapId,
+      action: 'published',
+      confirmed: 'on',
+      article: '/docs/billing/invoices',
+    }),
+  );
+  delete globalThis.__ticketTestDocPagesError;
+  assert.equal(unavailableArticle.status, 303);
+  assert.equal(
+    unavailableArticle.headers.get('location'),
+    `${TEST_DOCS_ORIGIN}/admin/doc-gaps?gap=${gapId}&error=unavailable`,
   );
   assert.equal(rpcCalls.length, 1);
 

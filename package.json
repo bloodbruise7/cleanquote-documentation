@@ -7,7 +7,7 @@
     "dev": "next dev",
     "start": "next start",
     "types:check": "next typegen && tsc --noEmit",
-    "build:worker": "opennextjs-cloudflare build && node scripts/brain-sync.mjs --manifest",
+    "build:worker": "node scripts/build-worker.mjs",
     "test:db": "node scripts/db-test.mjs",
     "build:cloudflare": "npm run verify && npm run build:worker",
     "deploy:cloudflare": "npm run verify && npx wrangler deploy",

@@ -542,7 +542,7 @@ test('worker.mjs gates fetch, stamps the manifest and decorates every response',
           url: 'data:text/javascript,export default { fetch: (r) => globalThis.__launchGateApp(r) }',
           shortCircuit: true,
         };
-      if (specifier === './.open-next/docs-index.json')
+      if (specifier === './.open-next/docs-index-meta.json')
         return {
           url:
             'data:text/javascript;base64,' +
