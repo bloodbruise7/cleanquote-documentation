@@ -9,7 +9,7 @@ Use **Schedule** on your phone to see where you need to be today, check arrival 
 
 <Screenshot
   src="/docs-images/field-work/cleaner-daily-schedule-mobile/cleaner-schedule-mobile-list.webp"
-  alt="Full mobile Cleaning Staff Schedule List view showing assigned visits, week strip, and the four-tab bottom navigation bar"
+  alt="Full mobile Cleaning Staff Schedule List view showing Day, List, Week, and Month tabs, week strip, assigned visits, and the four-tab bottom navigation bar"
   width={780}
   height={1688}
   kind="full"
@@ -19,34 +19,63 @@ Owners and office assistants can also view today's visits and live timers in the
 
 ## Switch days and views
 
-The mobile **Schedule** header gives you three ways to move through your week:
+The mobile **Schedule** header gives you flexible ways to move through your schedule:
 
-1. **Tap a day in the week strip** below the header to load that day's visits and tasks. Swipe sideways or tap the left and right arrows to browse other weeks.
-2. **Tap the month name** at the top left to open a calendar picker and jump straight to any date.
-3. **Tap the calendar icon** (**Today**) at the top right to jump back to today.
+1. **In List and Day views, tap a day in the week strip** below the tabs to load that day's visits and tasks. Swipe sideways or tap the left and right arrows to browse other weeks.
+2. **In Week and Month views, use the range navigation bar** below the tabs to step backward or forward a week or month at a time.
+3. **Tap the month name** at the top left in any view to open a calendar picker and jump straight to any date.
+4. **Tap the calendar icon** (**Today**) at the top right in any view to jump back to today.
 
 <Screenshot
   src="/docs-images/field-work/cleaner-daily-schedule-mobile/cleaner-schedule-week-header.webp"
-  alt="Mobile Schedule header with the month selector, Day and List tabs, weekly day strip, and the Today calendar icon highlighted in orange"
+  alt="Mobile Schedule header with the month selector, Day, List, Week, and Month tabs, weekly day strip, and the Today calendar icon highlighted in orange"
   width={772}
   height={324}
   kind="crop"
 />
 
-Below the month header, switch between **List** (the default on phones) and **Day**:
+Below the month header, switch between **Day**, **List** (the default on phones), **Week**, and **Month**. CleanQuote remembers whichever view you used last on your phone—including **Week** and **Month**—and separately remembers whether you last used **Day** or **List** so tapping a day from **Week** or **Month** opens it in your preferred single-day view:
 
 - **List** shows your visits and tasks merged together in chronological time order as easy-to-tap uncolored cards.
 - **Day** shows your day on a color-coded hour-by-hour timeline using each cleaner's staff color.
 
   <Screenshot
     src="/docs-images/field-work/cleaner-daily-schedule-mobile/cleaner-schedule-mobile-day-view.webp"
-    alt="Mobile Schedule Day view with the Day tab highlighted in orange, displaying assigned visits and reserved time on an hour-by-hour vertical timeline"
-    width={740}
+    alt="Mobile Schedule Day view with the Day tab highlighted in orange among Day, List, Week, and Month tabs, displaying assigned visits and reserved time on an hour-by-hour vertical timeline"
+    width={768}
     height={896}
     kind="crop"
   />
+- **Week** shows seven Sunday-first day columns with a sticky weekday-and-date header (today highlighted) and no hour gutter. Each column stacks that day's visits and tasks in start-time order (shorter items appear first when two start at the same time), with all-day and untimed tasks at the top labeled **All day** and visits with no start time at the bottom labeled **No time**. Each item shows up to two single-line rows: the customer's name (or task title), truncated to fit, and a compact time span that drops `:00` and uses a single lowercase `a` or `p` (for example, `8–10a`, `8a–12:15p`, `1–3:30p`, or `9:30a–2p`). Tap any visit or task to open it directly, or tap a column's header date or empty space in a column to jump to that day in your last-used **Day** or **List** view.
 
-Cleaners see only visits assigned to them; cancelled and unscheduled visits do not appear. Owners and office assistants also see the **Assigned** filter button at the top right to filter by team member or **Unassigned** work.
+  <Screenshot
+    src="/docs-images/field-work/cleaner-daily-schedule-mobile/cleaner-schedule-mobile-week-view.webp"
+    alt="Mobile Schedule Week view showing seven Sunday-first day columns, compact time spans, and an All day task highlighted in orange"
+    width={764}
+    height={820}
+    kind="crop"
+  />
+- **Month** shows a Sunday-first grid of the entire month (scroll vertically if needed) with today highlighted. Each item displays the customer's name (or task title) on one truncated line—visits use the assigned cleaner's staff color (or the default light tint when none is set) and tasks use a light tinted chip—with a green bar along the left edge when a visit timer is running and grayed-out strikethrough text for completed items. Each day combines visits and tasks in order (all-day tasks first, then timed items by start time, and untimed tasks and visits last) and shows as many items as fit, followed by a **+N** button when more items exist.
+
+  <Screenshot
+    src="/docs-images/field-work/cleaner-daily-schedule-mobile/cleaner-schedule-mobile-month-grid.webp"
+    alt="Mobile Schedule Month view showing color-coded one-line visit and task chips across December with the +2 overflow button on a busy Friday highlighted in orange"
+    width={764}
+    height={1232}
+    kind="crop"
+  />
+
+  Tap **+N** to expand that day in place and display all of its visits and tasks (the week row grows to fit), then tap **Show less** to collapse it back; expanded days reset when you change months. Tap any visit or task chip (including newly expanded items) to open it directly, or tap the date number or empty space in a day cell to jump to that date in your last-used **Day** or **List** view.
+
+  <Screenshot
+    src="/docs-images/field-work/cleaner-daily-schedule-mobile/cleaner-schedule-mobile-month-expanded.webp"
+    alt="Mobile Schedule Month view with Friday expanded in place showing all five visits and the Show less button highlighted in orange"
+    width={780}
+    height={402}
+    kind="crop"
+  />
+
+Cleaners see only visits and tasks assigned to them across all four views; cancelled and unscheduled visits do not appear. Owners and office assistants also see the **Assigned** filter button at the top right to filter **Day**, **List**, **Week**, and **Month** by team member or **Unassigned** work.
 
 ## Read visit cards and status indicators
 
@@ -63,7 +92,17 @@ Visits and tasks are merged and sorted together by scheduled time: overnight car
 
 ## Open full visit details
 
-Tap any visit card to open its details window. From top to bottom, you will find:
+Tap any visit card in **List** or **Day** view—or tap any visit chip directly in **Week** or **Month** view (including expanded **+N** items)—to open its full-screen details window. Tapping any task chip opens the task details window the same way.
+
+<Screenshot
+  src="/docs-images/field-work/cleaner-daily-schedule-mobile/cleaner-schedule-mobile-tap-visit.webp"
+  alt="Full-screen mobile visit details window opened directly from mobile Schedule, showing client phone, address, Directions, On my way, scheduled time, assigned team, and Start Timer and Complete buttons"
+  width={780}
+  height={1120}
+  kind="crop"
+/>
+
+From top to bottom inside the visit window, you will find:
 
 - Client contact numbers, property address, and **Access Codes** (shown automatically when an access code is saved for that property).
 - **Directions** and **On my way** buttons.

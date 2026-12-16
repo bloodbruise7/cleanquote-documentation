@@ -16,11 +16,11 @@ The **Schedule** page is your live dispatch board for cleaning visits and team t
 />
 
 1. Open **Schedule** from the navigation menu.
-2. On desktop, switch between **Day**, **Week**, and **Month** views at the top of the toolbar. When **Day** view is active on desktop, use the **Vertical** / **Horizontal** toggle next to the view switcher to show staff as columns (**Vertical**) or as rows with time running left to right from your business start time (**Horizontal**). CleanQuote remembers your chosen Day layout on that device. On mobile, switch between **List** and **Day** views.
+2. On desktop, switch between **Day**, **Week**, and **Month** views at the top of the toolbar (**Week** is the default on desktop). When **Day** view is active on desktop, use the **Vertical** / **Horizontal** toggle next to the view switcher to show staff as columns (**Vertical**) or as rows with time running left to right from your business start time (**Horizontal**). CleanQuote remembers your chosen Day layout on that device. On phones, switch between **Day**, **List**, **Week**, and **Month** tabs (**List** is the default).
 3. Move through dates with the back and forward arrows, select **Today** to jump back to the current date, or click the month heading above **Schedule** to jump to any date on the calendar picker.
-4. In **Week** view, select **Hide Weekends** (or **Show Weekends**) to focus on Monday through Friday.
+4. In desktop **Week** view, select **Hide Weekends** (or **Show Weekends**) to focus on Monday through Friday.
 5. To narrow by branch, use the location switcher in the top header. Switching to a single location is required before running **Organize**.
-6. For owners and office staff, open **Assigned** in the toolbar to check or uncheck individual team members or **Unassigned** visits, or select **Select All** to check every team member again (which clears **Unassigned**). If a visit or cleaner is missing from the calendar, see [Why is a visit missing from a cleaner's schedule (or why can't I assign a cleaner)?](/docs/scheduling/troubleshoot-missing-visits-and-cleaner-assignments).
+6. For owners and office staff, open **Assigned** in the toolbar (or tap the filter icon at the top right on a phone) to check or uncheck individual team members or **Unassigned** visits, or select **Select All** to check every team member again (which clears **Unassigned**). Your **Assigned** filter applies across every view, including mobile **Week** and **Month**. If a visit or cleaner is missing from the calendar, see [Why is a visit missing from a cleaner's schedule (or why can't I assign a cleaner)?](/docs/scheduling/troubleshoot-missing-visits-and-cleaner-assignments).
 
 <Screenshot
   src="/docs-images/scheduling/navigate-the-schedule-calendar/schedule-toolbar-filters-and-views.webp"
@@ -30,11 +30,57 @@ The **Schedule** page is your live dispatch board for cleaning visits and team t
   kind="crop"
 />
 
+## Browse Month view on desktop
+
+Desktop **Month** view displays whole weeks Sunday through Saturday across the entire month, with the weekday headers pinned at the top and vertical scrolling inside the calendar so every week of a 4-, 5-, or 6-week month is reachable.
+
+1. Select **Month** in the desktop toolbar. Each day cell shows its visit count pill (when visits are scheduled), up to 3 visit chips, and up to 2 task blocks.
+2. When a day has additional visits or tasks, **+N more** (for visits) and **+N more tasks** (for tasks) appear as clickable buttons below that day's visit chips and task blocks.
+
+   <Screenshot
+     src="/docs-images/scheduling/navigate-the-schedule-calendar/schedule-month-all-weeks-more.webp"
+     alt="Desktop Schedule Month view displaying all five weeks of December with the +2 more visits overflow button on a busy Friday highlighted in orange"
+     width={1600}
+     height={807}
+     kind="crop"
+   />
+3. Select **+N more** or **+N more tasks** to expand that day's visits or tasks in place—the week row grows automatically to fit, and visits and tasks expand independently. Select **Show less** to collapse that list back down. Expanded days reset automatically when you navigate to another month.
+
+   <Screenshot
+     src="/docs-images/scheduling/navigate-the-schedule-calendar/schedule-month-day-expanded.webp"
+     alt="Desktop Schedule Month view with Friday expanded in place to show all five visits and the Show less button highlighted in orange"
+     width={1600}
+     height={421}
+     kind="crop"
+   />
+
+Clicking any visit or task inside an expanded day opens its details normally, and clicking **+N more**, **+N more tasks**, or **Show less** never opens **Create on the schedule**.
+
+## Use Schedule views on a phone
+
+On phones, **Schedule** provides four tabs—**Day**, **List**, **Week**, and **Month**—for owners, office assistants, and cleaning staff:
+
+<Screenshot
+  src="/docs-images/scheduling/navigate-the-schedule-calendar/schedule-mobile-tabs-header.webp"
+  alt="Mobile Schedule header for an owner showing the month picker, Today and Assigned icons, and the Day, List, Week, and Month view tabs highlighted in orange"
+  width={772}
+  height={324}
+  kind="crop"
+/>
+
+- **Who sees what:** Owners and office assistants see all visits and tasks for the selected location (or across their assigned locations in **All Locations**; cancelled visits stay hidden and unscheduled visits sit in the **Unscheduled** panel below) and have the **Assigned** filter icon at the top right. Cleaning staff see only their own assigned visits and tasks (cancelled and unscheduled visits do not appear).
+- **View memory:** CleanQuote remembers whichever view you last opened on your phone (**Day**, **List**, **Week**, or **Month**) and separately remembers your last single-day mode (**Day** or **List**, defaulting to **List**) for drilling down from **Week** or **Month**.
+- **Date navigation:** In **Day** and **List** views, pick days from the week strip below the tabs. In **Week** and **Month** views, the week strip switches to a compact bar showing the week range or month and year with previous and next arrows. The month picker at the top left and the **Today** icon at the top right work in all four views.
+- **Phone Week view:** Shows seven Sunday-first day columns with a sticky weekday-and-date header and no hour gutter. Visits and tasks stack in start-time order (shorter items first when start times match), with all-day and untimed tasks at the top labeled **All day** and visits with no start time at the bottom labeled **No time**. Each item shows up to two single-line rows: customer name (or task title), truncated to fit, and a compact time span such as `8–10a`, `8a–12:15p`, `1–3:30p`, or `9:30a–2p`. Tap any visit or task to open it directly, or tap a header date or empty column space to open that date in your last-used **Day** or **List** view.
+- **Phone Month view:** Shows a Sunday-first grid of the whole month where each item displays the customer's name (or task title) on one truncated line—visits use the assigned cleaner's staff color (or the default light tint when none is set) and tasks use a light tinted chip. Each day combines visits and tasks in order (all-day tasks first, then timed items by start time, and untimed tasks and visits last) and shows as many items as fit, followed by **+N** when more items exist. Tap **+N** to expand that day in place and **Show less** to collapse it back (expanded days reset when you change months). Tap any visit or task to open it directly, or tap the date number or empty space in a day cell to jump to that day in your last-used **Day** or **List** view.
+
+For a step-by-step phone walkthrough with mobile screenshots, see [View your daily cleaning schedule on mobile](/docs/field-work/cleaner-daily-schedule-mobile).
+
 ## Read visit cards, timers, and tasks
 
 Each card on the calendar gives you a quick status summary before you click into it:
 
-- **Assignee colors:** Scheduled visits use the assigned cleaner's staff color (multi-cleaner visits use the first assignee's color) across desktop **Day** (both **Vertical** and **Horizontal**), mobile **Day**, **Week**, and **Month** views. Only the mobile **List** view stays uncolored.
+- **Assignee colors:** Scheduled visits use the assigned cleaner's staff color (multi-cleaner visits use the first assignee's color) across desktop **Day** (both **Vertical** and **Horizontal**), **Week**, and **Month**, as well as mobile **Day**, **Week**, and **Month** views. Only the mobile **List** view stays uncolored.
 - **12-hour times:** Calendar slots, cards, conflict warnings, and customer messages display 12-hour times with standard US time zone codes where shown (for example, `2:30 PM EST`, or a GMT offset outside the 50 US states).
 - **Running timers:** A green vertical bar along the left edge of a visit card indicates a cleaner's visit timer is currently running.
 - **Completed visits:** Completed visits appear grayed out with a green checkmark and strikethrough text.
