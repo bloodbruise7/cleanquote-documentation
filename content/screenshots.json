@@ -2982,7 +2982,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -2997,7 +2997,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -3012,7 +3012,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -3027,7 +3027,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -3042,7 +3042,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -3057,7 +3057,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -3072,7 +3072,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -6492,7 +6492,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -6582,7 +6582,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -6597,7 +6597,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -6612,7 +6612,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },
@@ -7857,7 +7857,7 @@
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-self-check",
+        "reviewer": "capture-review",
         "date": "2026-12-16"
       }
     },

@@ -46,7 +46,7 @@ Below the month header, switch between **Day**, **List** (the default on phones)
     height={896}
     kind="crop"
   />
-- **Week** shows seven Sunday-first day columns with a sticky weekday-and-date header (today highlighted) and no hour gutter. Each column stacks that day's visits and tasks in start-time order (shorter items appear first when two start at the same time), with untimed tasks at the top labeled **All day**. Each item shows up to two single-line rows: the customer's first and last name (or task title) and a compact time span that drops `:00` and uses a single lowercase `a` or `p` (for example, `8–10a`, `8a–12:15p`, `1–3:30p`, or `9:30a–2p`). Tap any visit or task to open it directly, or tap a column's header date or empty space in a column to jump to that day in your last-used **Day** or **List** view.
+- **Week** shows seven Sunday-first day columns with a sticky weekday-and-date header (today highlighted) and no hour gutter. Each column stacks that day's visits and tasks in start-time order (shorter items appear first when two start at the same time), with all-day and untimed tasks at the top labeled **All day** and visits with no start time at the bottom labeled **No time**. Each item shows up to two single-line rows: the customer's name (or task title), truncated to fit, and a compact time span that drops `:00` and uses a single lowercase `a` or `p` (for example, `8–10a`, `8a–12:15p`, `1–3:30p`, or `9:30a–2p`). Tap any visit or task to open it directly, or tap a column's header date or empty space in a column to jump to that day in your last-used **Day** or **List** view.
 
   <Screenshot
     src="/docs-images/field-work/cleaner-daily-schedule-mobile/cleaner-schedule-mobile-week-view.webp"
@@ -55,11 +55,11 @@ Below the month header, switch between **Day**, **List** (the default on phones)
     height={820}
     kind="crop"
   />
-- **Month** shows a Sunday-first grid of the entire month (scroll vertically if needed) with today highlighted. Each item displays the customer's first and last name (or task title) on one line in the cleaner's staff color, with a green bar along the left edge when a timer is running and grayed-out strikethrough text for completed or cancelled items. Each day cell shows as many items as fit, followed by a **+N** button when more items exist.
+- **Month** shows a Sunday-first grid of the entire month (scroll vertically if needed) with today highlighted. Each item displays the customer's name (or task title) on one truncated line—visits use the assigned cleaner's staff color (or the default light tint when none is set) and tasks use a light tinted chip—with a green bar along the left edge when a visit timer is running and grayed-out strikethrough text for completed items. Each day combines visits and tasks in order (all-day tasks first, then timed items by start time, and untimed tasks and visits last) and shows as many items as fit, followed by a **+N** button when more items exist.
 
   <Screenshot
     src="/docs-images/field-work/cleaner-daily-schedule-mobile/cleaner-schedule-mobile-month-grid.webp"
-    alt="Mobile Schedule Month view showing color-coded one-line visit chips across December with the +2 overflow button on a busy Friday highlighted in orange"
+    alt="Mobile Schedule Month view showing color-coded one-line visit and task chips across December with the +2 overflow button on a busy Friday highlighted in orange"
     width={764}
     height={1232}
     kind="crop"
@@ -96,7 +96,7 @@ Tap any visit card in **List** or **Day** view—or tap any visit chip directly 
 
 <Screenshot
   src="/docs-images/field-work/cleaner-daily-schedule-mobile/cleaner-schedule-mobile-tap-visit.webp"
-  alt="Full-screen mobile visit details window opened directly from Schedule Week view, showing client phone, address, Directions, On my way, scheduled time, assigned team, and Start Timer and Complete buttons"
+  alt="Full-screen mobile visit details window opened directly from mobile Schedule, showing client phone, address, Directions, On my way, scheduled time, assigned team, and Start Timer and Complete buttons"
   width={780}
   height={1120}
   kind="crop"
