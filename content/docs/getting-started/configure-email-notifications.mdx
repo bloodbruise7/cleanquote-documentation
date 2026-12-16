@@ -26,7 +26,7 @@ Scroll to the **What** section to turn individual event emails on or off. Change
 - **Customer messages:** **Customer replied** (by text or email).
 - **Customer portal:** **Customer asked for a call**, **Customer rescheduled a visit**, and **Customer cancelled a visit**. When a customer selects **Request a change** on a booked visit in the Customer Portal, CleanQuote emails your **Notifications** list (falling back to your business email, then the owner's login email) whenever either **Customer rescheduled a visit** or **Customer asked for a call** is turned on.
 - **Phone:** **New voicemail**.
-- **Pricing engine:** **Calibration report or adjustment**.
+- **Pricing engine:** **Calibration recommendation or report**.
 - **Payments:** **Payment received**, **Payment failed**, **Payment disputed**, **Payout failed**, and **Stripe account restricted**. When a Stripe refund on any invoice or quote deposit fails or is reversed, CleanQuote emails your **Notifications** list (the same list used by **Payment disputed**) under the **Payment failed** switch. Automatic overpayment credits never send email notifications.
 - **Customer delivery** (when delivery tracking is enabled): **Customer message not delivered**, which alerts you if a customer email bounced, a text failed, or an email was marked as spam. Problems are grouped into at most one email every 15 minutes, and the same customer address is reported at most once a week.
 
@@ -43,9 +43,21 @@ Some alerts do not follow the custom list in **Send notifications to** or cannot
 
 These switches only control email delivery. Turning an email off never hides the underlying event inside CleanQuote—items still appear on **Home** (under **Needs Attention** and **Disputes**), under **Settings → Payments**, in your **Activity Log**, and under **Settings → Delivery Report** for bounced or failed customer messages.
 
+## Troubleshoot missing notification emails
+
+If an expected notification email did not arrive—or went to the wrong inbox—check these six rules:
+
+1. **Check the recipient fallback chain:** Notifications go to every address saved in **Send notifications to** (up to 10 addresses separated by semicolons, commas, or new lines). If that box is blank (or contains only your business email), CleanQuote sends to the **Email** saved in **Settings → Business Profile**. If neither is set, CleanQuote falls back to the business owner's login email.
+2. **Check emails that bypass the custom list:** **Payout failed**, **Stripe account restricted**, CleanQuote billing, account, team invitation, and password emails always go to your **Business Profile** email (or the invited user) rather than the custom **Send notifications to** list.
+3. **Verify your recipient list saved when you left the box:** Click outside **Send notifications to** or press Enter to save. Leaving it with an invalid email format (for example, consecutive dots like `a..b@example.invalid` or a leading or trailing dot before `@`) or more than **10 addresses** displays an inline error and blocks saving until you fix it.
+4. **Check Platform default versus Customized switches:** Confirm the event switch under **What** is turned on. Any customized switch shows a **Customized** badge with a **Revert to platform default** button to restore CleanQuote's default setting.
+5. **Check delivery alert throttling and visibility:** **Customer message not delivered** groups issues into at most **one email every 15 minutes** and reports the same customer address **at most once per week**, so repeated failures within that window will not send another email. If delivery tracking is turned off for your account, this switch is hidden.
+6. **Expect manual-pricing quote alerts even with New lead off:** Website quote requests and custom-schedule Customer Portal drafts that require manual pricing always email your notifications list even when **New lead** is switched off.
+
 ## Related guides
 
 - [Use the Home dashboard to run your day](/docs/getting-started/home-dashboard-overview)
+- [Navigate Business Settings, autosave, and platform defaults](/docs/getting-started/navigate-business-settings-and-platform-defaults)
 - [Embedding the Instant Quote & Self-Booking Widget on Your Website](/docs/website-quote-widget)
 - [Respond to Stripe payment disputes and chargebacks](/docs/invoices-payments/handle-payment-disputes-and-chargebacks)
 - [Enroll in staff work text alerts](/docs/field-work/cleaner-work-text-notifications)

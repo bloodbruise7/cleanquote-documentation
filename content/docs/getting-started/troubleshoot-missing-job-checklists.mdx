@@ -1,0 +1,56 @@
+---
+title: Troubleshoot missing job checklists or unconfirmed checklist saves
+description: Fix checklists that do not appear on visits, check assignment rules and capacity limits, recover unconfirmed saves, and understand standard checklist offers.
+---
+
+## Why a new or edited checklist does not appear on existing visits
+
+When CleanQuote schedules a visit, it copies all matching active checklists onto that visit as a snapshot. Because of this:
+
+- **Creating a new checklist** or **editing fields on an existing checklist** only applies to **new visits created afterward**—already-scheduled visits keep the checklists that were copied when they were created.
+- **Exception — checklist order:** Dragging a checklist into a new position in **Settings → Checklists** immediately updates the display order across existing visits carrying those checklists, as well as future visits.
+
+If you need a newly created checklist on an existing visit, make sure the template is active with the right assignment rules for future visits; for existing visits, check the visit details directly on **Schedule**.
+
+## Check assignment rules and Active status
+
+Only business owners and admins can review checklist templates under **Settings → Checklists**. If a newly created visit is missing a checklist you expected to see, check these four items in order:
+
+1. **Check the Active toggle:** In **Settings → Checklists**, look for an **Inactive** badge next to the template name. Toggle the switch on so the checklist is active—inactive checklists are always skipped on new visits.
+2. **Confirm at least one assignment rule is set:** Look at the summary line beneath the checklist name (for example, `5 fields · no assignment rules`). Select **Edit**, scroll to **Assignment rules**, and verify either **Apply to all visits** is on or at least one rule below it is selected.
+3. **Check Service types and Service categories:** All matching checklists stack onto a visit, and a checklist matches if **any** selected rule matches. Make sure the visit's service type (**Initial**, **Weekly**, **Biweekly**, **Monthly**, **Deep**, **Move**, **Pressure Washing**, **Carpet Cleaning**, or **Window Cleaning**) or service category (**Residential**, **Pressure Washing**, **Carpet Cleaning**, or **Window Cleaning**) is checked.
+4. **Check Line item names wording:** If you assigned the checklist using **Line item names (matched against visit line items)**, verify the saved tag matches the wording of the line item on the visit (for example, `Oven cleaning`).
+
+## Respect checklist capacity and text limits
+
+CleanQuote enforces size limits on checklist templates saved under **Settings → Checklists**:
+
+- **Checklists per business:** Up to **500 checklists** (CleanQuote's built-in **CleanQuote standard checklists** library holds up to **20** ready-made templates)
+- **Fields per checklist:** Up to **60 fields**
+- **Checklist name:** Up to **120 characters**
+- **Total checklist size:** Up to **128 KB** per saved checklist template
+
+When creating or editing a checklist, every checklist must have a non-empty **Checklist name** and every field must have a non-empty label—otherwise CleanQuote stops saving with **Give the checklist a name** or **Every field needs a label**.
+
+## Recover from an unconfirmed checklist save
+
+If your connection drops while creating or editing a checklist, CleanQuote pauses further edits so you do not accidentally create duplicates or overwrite a save in progress:
+
+- **Unconfirmed new checklist:** The editor locks the fields and shows **This checklist save is not yet confirmed. Retry the same details before creating another checklist.** Select **Check checklist creation** to confirm whether the original checklist was created before starting another one.
+- **Unconfirmed edit to an existing checklist:** CleanQuote locks the editor, shows a message (**Failed to confirm checklist. Refresh before editing again.**), and displays a **Reload checklists** button. Select **Reload checklists** to load the confirmed server copy, then reopen **Edit** if any change still needs to be applied.
+
+## Why CleanQuote standard checklists stopped appearing
+
+At the top of **Settings → Checklists**, CleanQuote offers any ready-made templates from the **CleanQuote standard checklists** library that your business does not already have.
+
+If you previously selected **Not now**, CleanQuote hides that offer in **your current browser only** (stored in local browser storage for your business). Because the dismissal is browser-specific:
+
+- Opening **Settings → Checklists** on another device or in a different browser (or after clearing browser site data for CleanQuote) shows the **CleanQuote standard checklists** panel again so you can select **Add these checklists**.
+- If all standard checklists have already been added to your business, the panel stays hidden automatically.
+
+## Related guides
+
+- [Create cleaning checklists for your services](/docs/getting-started/create-job-checklists)
+- [Fill out checklists, attach photos, and capture signatures on a visit](/docs/field-work/complete-visit-checklists-and-photos)
+- [Create one-off and recurring cleaning jobs](/docs/scheduling/create-one-off-and-recurring-jobs)
+- [Navigate Business Settings, autosave, and platform defaults](/docs/getting-started/navigate-business-settings-and-platform-defaults)
