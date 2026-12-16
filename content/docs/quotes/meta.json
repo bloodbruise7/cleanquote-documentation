@@ -7,6 +7,8 @@
     "carpet-cleaning-calculator",
     "window-cleaning-calculator",
     "pressure-washing-calculator",
+    "manage-service-descriptions-and-custom-services",
+    "location-pricing-inheritance-and-defaults",
     "edit-quote-line-items-and-options",
     "set-service-times-on-line-items",
     "send-and-track-quotes",
@@ -16,8 +18,10 @@
     "quote-decline-reasons-and-reporting",
     "quote-auto-expire-and-reopen",
     "pricing-calibration-and-scope-drift",
+    "understand-calibration-outliers-and-exclusions",
     "calibration-recommendations-and-approval",
     "portal-quote-requests-and-booking-rules",
+    "customer-portal-request-a-quote",
     "customize-quote-presentations"
   ]
 }

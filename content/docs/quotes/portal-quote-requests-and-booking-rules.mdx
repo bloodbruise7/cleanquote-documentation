@@ -5,7 +5,7 @@ description: Understand how Customer Portal instant quotes and new addresses wor
 
 ## How Customer Portal instant quotes work
 
-When signed-in customers request a quote from the **Quotes** tab of your Customer Portal, CleanQuote creates a normal quote on their existing client record—with no duplicate lead and no staff-review lock—and opens the same **quote → approve → book** page used by your website quote widget.
+When signed-in customers request a quote from the **Quotes** tab of your Customer Portal, CleanQuote creates a normal quote on their existing client record—with no duplicate lead and no staff-review lock—and opens the same **quote → approve → book** page used by your website quote widget. For a customer-facing walkthrough you can share with clients, see [Customer Portal guide: request an instant or custom cleaning quote online](/docs/quotes/customer-portal-request-a-quote).
 
 - **Instant pricing regardless of widget auto-send:** Because portal customers already verified their email to sign in, standard portal quotes open immediately even if your website widget is set to save drafts. Customers are not asked for an extra 6-digit email verification code.
 - **Saved or new US addresses:** Customers can pick a saved property or select **Use a new address** to add a US street address during quoting. Google validates new addresses; PO boxes and non-US addresses are refused. If Google cannot verify an address, the customer can choose **Use my address as entered** to save it unconfirmed.
@@ -34,19 +34,29 @@ Scroll to **Portal service coverage** to define postal-code rules for each branc
 ### Add or toggle postal coverage rules
 
 1. Choose **Service location**, **Country** (**United States** or **Canada**), and enter a **ZIP or postal code**.
+   - **United States:** CleanQuote trims the entry to a 5-digit ZIP code.
+   - **Canada:** CleanQuote normalizes postal codes to uppercase with spaces removed so entries match consistently.
 2. Set **Coverage** to **Served** or **Not served**, then select **Add coverage rule**.
-3. Use **Disable** or **Enable** next to any saved rule to turn it off or back on.
+3. Use **Disable** or **Enable** next to any saved rule to turn it off or back on without deleting its saved history.
 
 ### Resolve Customer review requests
 
 Portal-added addresses with an unconfirmed branch appear directly on the client's **Properties** card and surface on **Home** when quoted (**Portal quote needs branch check and booking** / **Approved — needs branch check and a day**) rather than waiting in a separate review queue.
 
-If any pending items remain under **Customer review requests** (with no appointment reserved yet):
+If any pending items remain under **Customer review requests** (each marked **no appointment reserved**):
 
-- **Coverage review:** Select **Review coverage**. Under **Coverage decision for this property**, choose **Service location**, set **Decision** to **In service area** or **Outside service area**, enter a **Reason**, and select **Record decision**.
-- **Apply an address change to existing work:** Select **Review appointment addresses** to review and apply a customer's address update to selected upcoming visits.
+- **Coverage review:** Select **Review coverage**. Under **Coverage decision for this property**, choose **Service location**, set **Decision** to **In service area** or **Outside service area**, enter a required **Reason** (up to 2,000 characters), and select **Record decision**.
+- **Apply an address change to existing work:** Select **Review appointment addresses** to review and apply a customer's address update to selected upcoming visits. See [Apply a customer's portal address change to scheduled visits](/docs/clients/apply-portal-address-change-to-visits).
+- **Inactive properties:** Both **Review coverage** and **Review appointment addresses** stay disabled on properties that are no longer active.
 
-Expand **Recent profile and property changes** to inspect an audit log of customer contact, property, and coverage updates.
+Expand **Recent profile and property changes** to inspect the timestamped audit log (including Before/After values) across all six tracked change types:
+
+- **Contact details changed**
+- **Property added**
+- **Property updated**
+- **Property removed**
+- **Coverage reviewed**
+- **Selected appointment addresses updated** (lists each affected visit's scheduled date and before-and-after address)
 
 ## Online booking lead time
 
@@ -56,6 +66,8 @@ For online self-booking lead time across approved quotes (1–30 days ahead; def
 
 ## Related guides
 
+- [Customer Portal guide: request an instant or custom cleaning quote online](/docs/quotes/customer-portal-request-a-quote)
+- [Apply a customer's portal address change to scheduled visits](/docs/clients/apply-portal-address-change-to-visits)
 - [Share and manage the self-service Customer Portal](/docs/clients/client-portal-setup-and-experience)
 - [Handle a customer's change request for booked work](/docs/scheduling/handle-customer-change-requests)
 - [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history)

@@ -1,13 +1,22 @@
 {
   "title": "Getting started",
   "pages": [
+    "create-business-account-after-signup",
+    "use-profitable-rate-wizard",
+    "complete-first-run-sample-quote-and-recovery",
     "home-dashboard-overview",
     "business-branding-and-terms",
+    "navigate-business-settings-and-platform-defaults",
+    "configure-business-hours-and-timezones",
+    "set-online-booking-lead-time",
     "manage-multiple-locations",
     "install-cleanquote-app-on-phone",
     "create-job-checklists",
+    "troubleshoot-missing-job-checklists",
     "enable-specialty-service-categories",
     "search-and-quick-create",
+    "resume-and-manage-unfinished-drafts",
+    "archive-or-delete-records-safely",
     "configure-email-notifications",
     "api-keys-webhooks-zapier"
   ]

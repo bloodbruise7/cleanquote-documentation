@@ -8,7 +8,7 @@ description: Calculate residential cleaning labor hours and prices by home size,
 Use the residential pricing calculator during phone calls, walkthroughs, or office quoting to turn home details into accurate labor hours and line-item pricing. Owners and office assistants can access **Calculator** and save quotes; cleaning staff do not have access to the calculator. Residential pricing uses the target hourly rate and calibration data configured for a specific branch.
 
 1. Open **Calculator** from the main navigation menu.
-2. If your location switcher is set to **All Locations**, CleanQuote prompts **Select a Location**. Pick a branch from **Choose a location** to load that location's rates.
+2. If your global location switcher is set to **All Locations**, CleanQuote displays a **Select a Location** gate (*The calculator requires a specific location to use location pricing. Please select a location to continue.*). Pick a branch from **Choose a location**—this switches your active location across CleanQuote and unlocks that branch's rates and calculators.
 3. If your location offers more than one service category, select the **Residential Cleaning** tab at the top of the page.
 
 If your location still uses CleanQuote's starting rate instead of your own, CleanQuote shows a warning (**This is CleanQuote's starting rate, not yours.**) with a link to set your rate. (During first-run setup, pricing the sample quote at CleanQuote's starting rate leaves the rate unsaved unless you change it to a different number.) If you see **Set Your Hourly Rate First**, set a residential hourly rate for that location under **Settings → Locations** before quoting.
@@ -32,6 +32,8 @@ Under **Choose the services you want to quote for.**, select the cleaning option
 - **Deep Cleaning**: Quotes an intensive one-time clean. Selecting it deselects **Move In/Out** and replaces **Initial Cleaning** if **Recurring** is also on.
 - **Move In/Out**: Quotes a move-in or move-out clean. Selecting it deselects **Deep Cleaning** and replaces **Initial Cleaning** if **Recurring** is also on.
 
+Once a service card is selected, select **What's Included?** at the bottom of the card to flip it over and check the service scope, then select **Flip Back** to return to the front.
+
 ## Step 3: Set the home's soil level
 
 Under **Choose the soil level of the home to increase quote accuracy.**, pick the condition that matches the property:
@@ -50,11 +52,14 @@ Once you enter **Square Feet**, at least one service, and a soil level, **Review
 
 - **Estimated Time** shows one-cleaner labor hours alongside wall-clock estimates for **Team of 1**, **Team of 2**, and **Team of 3**. You can copy any card's price or time breakdown to paste into a message or call notes.
 - Select **Mark as Optional** on any service card you want to offer as a customer choice rather than include in the required **Total Estimate**.
-- Check the **Quote Confidence:** score (from **Low confidence — add more details** up to **Excellent confidence**). Filling in bedrooms, bathrooms, pets, and appliance answers raises the score, and locations with completed-visit calibration data earn an additional boost and show a **Calibrated pricing** badge.
+- Check the **Quote Confidence:** score (from **Low confidence — add more details** up to **Excellent confidence**). Filling in bedrooms, bathrooms, pets, and appliance answers raises the score, and locations with completed-visit calibration data earn an additional boost and show a **Calibrated pricing — v[version]** badge. Select the badge to open **Your Pricing is Calibrated**, which displays the number of completed jobs analyzed for that location, **Last updated**, **Calibration version**, and a **View calibration history** link to **Settings → Pricing & Calibration**.
 
 ## Attach a client and save the draft quote
 
-1. Select **Save Quote** to open **Customer Information**.
+1. Select **Save Quote**. CleanQuote first verifies your calculation against the branch's current pricing settings and opens **Customer Information**.
+   - If someone changed your location's pricing settings while you were quoting, **Prepare this quote** displays *Your pricing settings were updated. Recalculate to update this quote with your latest rates and settings.*—select **Recalculate** (or, if inline recalculation is unavailable and you see *Close this window and recalculate before saving.*, select **Close** and recalculate).
+   - If a CleanQuote app update was deployed while the calculator was open, **Prepare this quote** displays *CleanQuote was just updated. Refresh this page and recalculate before saving.*—select **Refresh page**, then recalculate before saving.
+   - If a temporary connection issue interrupts verification, select **Retry original calculation**.
 2. Search for an existing client under **Select Client** by name, email, phone, or address, or select **+ New Client** to create a new client record (first name, last name, contact details, property address, and optional **Lead Source**).
 3. Select the client's service property (required). If an existing client belongs to multiple locations, choose the branch under **Which location is this quote for?**.
 4. If CleanQuote spots a matching contact already on file, choose **Use Existing Client** to avoid duplicates or **Continue Anyway** to create a separate record.
@@ -68,4 +73,6 @@ CleanQuote saves the quote as an unsent draft and opens the quote editor, where 
 - [Configuring residential house cleaning rates](/docs/residential-cleaning-rates)
 - [Edit quote line items, custom add-ons, and optional choices](/docs/quotes/edit-quote-line-items-and-options)
 - [Set service times on line items and custom services](/docs/quotes/set-service-times-on-line-items)
+- [How per-location pricing inheritance works across calculators and branches](/docs/quotes/location-pricing-inheritance-and-defaults)
+- [Customize built-in service descriptions and manage custom services](/docs/quotes/manage-service-descriptions-and-custom-services)
 - [Review pricing calibration recommendations and scope drift](/docs/quotes/pricing-calibration-and-scope-drift)

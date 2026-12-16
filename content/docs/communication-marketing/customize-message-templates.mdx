@@ -13,7 +13,7 @@ Each section explains when its message is sent:
 - **Booking Confirmation**: **Email Subject**, **Email Body**, and **SMS Template** sent manually from a scheduled job's **More Actions** menu (never sent automatically; staff can also tweak the message before sending).
 - **Invoices**: **Email Template** and **SMS Template** sent when you email or text an invoice.
 - **Payment Receipts**: **Email Subject**, **Email Body**, and **SMS Template** sent automatically when a customer's payment is received.
-- **Late Payment Reminders**: **Email Subject**, **Email Body**, **SMS Template**, and **Reminder Schedule (days overdue)** (comma-separated milestones such as `3, 7, 14` days past the due date).
+- **Late Payment Reminders**: standard accounts see a notice directing you to **Settings → Automations**, where overdue email wording, SMS wording, and reminder timing are managed (no **SMS Template** field exists in **Message Templates**). Only older legacy accounts with legacy email reminders enabled see **Legacy Email Subject**, **Legacy Email Body**, and **Legacy Reminder Schedule (days overdue)** (comma-separated milestones such as `3, 7, 14`), which send email only while no **Invoice Overdue** automation rule is enabled.
 - **On My Way**: **SMS Template** sent when cleaners or staff tap **On My Way** from the schedule.
 - **Your Name in Messages**: controls how `{{Current User}}` appears across quotes, booking confirmations, invoices, and On My Way texts.
 - **Customer Rating**: **SMS Template** sent after a completed visit to invite a customer rating using `{{Rating Link}}`.
@@ -22,7 +22,7 @@ Each section explains when its message is sent:
 
 1. Open **Settings → Message Templates** and scroll to the section you want to update.
 2. Edit the **Email Subject**, **Email Body**, **Email Template**, or **SMS Template** field. Changes save automatically a moment after you stop typing.
-3. Insert merge tags in double curly braces (such as `{{Customer First Name}}`, `{{Business Name}}`, `{{Arrival Window}}`, `{{Invoice Link}}`, or `{{Current User}}`) from the editor's variable menu or by checking the **Variable Reference** section at the bottom of the page.
+3. Insert merge tags in double curly braces (such as `{{Customer First Name}}`, `{{Business Name}}`, `{{Arrival Window}}`, `{{Invoice Link}}`, or `{{Current User}}`) from a long-text editor's **Insert variable** menu or by selecting **Variable Reference** in the section list. See [Use merge tags, platform defaults, and sender name formats in customer messages](/docs/communication-marketing/message-template-merge-tags-reference) for the complete tag reference.
    - For **Booking Confirmation**, use only the variables offered in that section's picker (such as `{{Visit Date}}`, `{{Arrival Window}}`, and `{{Visit Service Type}}`); CleanQuote strips unsupported tags before customers see the message.
    - Keep SMS templates under 160 characters when possible for single-segment delivery.
 4. Select **Preview** in any email-enabled section to open **Template Preview** and inspect how the subject and body render with sample data before sending to real clients.
@@ -53,6 +53,8 @@ Every field starts inherited from CleanQuote's platform defaults, shown by its d
 
 ## Related guides
 
+- [Use merge tags, platform defaults, and sender name formats in customer messages](/docs/communication-marketing/message-template-merge-tags-reference)
+- [What emails and texts customers receive, how they look, and where to edit them](/docs/communication-marketing/customer-emails-and-texts-overview)
 - [Set up the Communications Hub, phone numbers, and A2P SMS registration](/docs/communication-marketing/set-up-communications-hub-and-a2p)
 - [Build automated follow-ups, visit reminders, and stage rules](/docs/communication-marketing/set-up-automated-followups-and-reminders)
 - [Send quotes by email or text and track quote status](/docs/quotes/send-and-track-quotes)

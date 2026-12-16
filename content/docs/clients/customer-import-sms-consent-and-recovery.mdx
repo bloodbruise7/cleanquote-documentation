@@ -1,0 +1,71 @@
+---
+title: Attest SMS consent and recover an interrupted customer import
+description: Choose the right branch for imported customers, record verbal SMS consent accurately, recover an interrupted import, and read Import History.
+---
+
+## Choose the destination branch before uploading
+
+Every customer CSV import assigns all newly created customers to a single location. Access to **Settings → Import Data** is limited to business owners and admins.
+
+1. Open **Settings → Import Data**.
+2. Under **Set up your import**, select a branch from **Import customers to**.
+   - Every **new** customer in the uploaded CSV joins the selected location.
+   - **Existing** customers matched in the file keep their current location unchanged.
+   - If you run multiple branches, split your CSV into one file per branch so each customer lands in the right location.
+3. If your account has no assigned location yet, CleanQuote shows a message asking you to have an administrator assign a location and keeps the file upload hidden until a location is selected.
+
+## Record verbal SMS consent for imported customers
+
+Business owners and admins see an optional SMS consent checkbox under **Set up your import**:
+
+**These customers already gave [Your Business] verbal consent to receive service-related texts.**
+
+Check this box **only** if every customer with a phone number in that CSV file has already given your business verbal consent to receive service-related text messages. Select **Consent script** below the checkbox if you need CleanQuote's recommended verbal consent wording.
+
+Before checking the box, keep these rules in mind:
+
+- **Who receives recorded consent:** Your confirmation is recorded with today's date only for **new** customers in the file who have a usable primary phone number. New customers without a usable primary phone number are still imported, without SMS consent recorded.
+- **Existing customers stay unchanged:** Existing consent settings on existing client records are never overwritten by an import.
+- **Mixed lists:** Leave the checkbox **unchecked** if even one customer in the file has not given verbal consent—or split consented and non-consented customers into separate CSV files.
+- **Optional and silent:** Recorded consent is optional. Saved customer numbers can still be texted without it, customer opt-outs and **Do Not Disturb** still block texting, and starting an import **never sends any messages** to customers.
+
+## Review your import before starting
+
+After uploading, mapping columns, and verifying rows, CleanQuote opens **Review your import** showing three details:
+
+- **Ready to import** — the number of new customers that will be created.
+- **Location** — the branch where every new customer will be placed.
+- **SMS consent** — either **Record prior consent for new customers with a usable primary phone number** or **Do not record consent for imported customers**.
+
+If anything looks wrong, select **Change import settings** to return to **Set up your import** (your uploaded file and column mappings remain selected so you can pick **Continue with this file** and re-verify after adjusting settings). When everything looks right, select **Start Import** once.
+
+## Keep the page open and recover an interrupted import
+
+While **Importing Records...** is running, CleanQuote processes customers row by row, shows a live progress bar with **Successful**, **Skipped**, and **Failed** counts, and—when consent was checked—displays **SMS consent recorded for N imported clients**.
+
+CleanQuote displays a yellow reminder: **Keep this page open while importing. If interrupted, reopen the same file to continue; customers already imported will be skipped.**
+
+If your internet connection drops, your browser tab closes, or some rows fail to confirm:
+
+1. **Wait for automatic retries first:** If the page is still open, CleanQuote automatically tries each row up to **3 times** (up to **2 retries** on temporary connection errors) before marking a row failed.
+2. **Check what already saved:** Once the import finishes, check **Import History** at the bottom of **Settings → Import Data**. If you closed the tab before the run finished, check your **Clients** list directly—an interrupted run that never completes does not write an **Import History** entry, though every row that already finished saving stays saved.
+3. **Re-upload the same CSV file:** Return to **Settings → Import Data**, select the same **Importing from:** preset, **Import customers to** location, and SMS consent setting, upload the same CSV file, map the same columns, and run verification. Customers already imported (matched by **External ID** or name) are skipped automatically as duplicates, and only the remaining rows import.
+4. **Check Error Details if rows failed:** On the results screen, review **Error Details** for each failed row number and reason. If an import stopped because account or location access became unavailable, confirm your location access before retrying.
+
+## Read Import Results and Import History
+
+When the run finishes, **Import Complete** (or **Import Completed with Errors** / **Import Failed**) shows:
+
+- **File**, **Data type**, and **Total rows**.
+- When consent was attested, the **SMS consent** summary showing how many imported clients had consent recorded and—if any lacked a usable phone number—how many were **imported without consent (no usable phone number)**.
+- **Imported**, **Skipped**, and **Failed** totals, plus an **Error Details** list for any failed rows.
+- **Import More Data** to reset the wizard for another batch.
+
+Below the wizard, **Import History** lists your **20 most recent imports** with **Date**, **File**, **Type**, **Source**, **Result** (showing the **ok** count, plus **skipped** and **failed** counts when above zero, and **consented** when SMS consent was attested), **Status** badge (**Done**, **Partial**, or **Failed**), and **By** (who ran the import).
+
+## Related guides
+
+- [Prepare and map CSV columns when importing customers from Jobber or another tool](/docs/clients/prepare-and-map-customer-csv-import)
+- [Import customers from Jobber or a CSV](/docs/import-customers)
+- [Manage per-client reminder switches and Do Not Disturb](/docs/clients/client-communication-preferences-and-dnd)
+- [Set up and switch between multiple business locations](/docs/getting-started/manage-multiple-locations)

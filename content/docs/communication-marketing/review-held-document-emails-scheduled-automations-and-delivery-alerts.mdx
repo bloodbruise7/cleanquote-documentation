@@ -1,0 +1,86 @@
+---
+title: Review and recover held document emails, scheduled automations, and delivery alerts
+description: Resolve held document emails and payment reminders without causing duplicates, audit scheduled automation runs, configure owner delivery-failure alert emails, and handle delivery issue chips.
+---
+
+## Why CleanQuote holds unconfirmed emails instead of auto-retrying
+
+If a network timeout or provider hiccup happens while CleanQuote is sending a quote, invoice, payment receipt, checklist, booking confirmation, or legacy late payment reminder email, the email provider may have already accepted the message even though CleanQuote did not get a confirmation back. Automatically retrying would risk sending duplicate quotes or invoices to a customer.
+
+Instead, CleanQuote places uncertain email attempts on hold under **Settings → Automations** in the **Delivery review and recovery** section so a business owner can check the outcome before allowing another send. Only business owners can open **Settings → Automations**.
+
+## Resolve held document emails and payment reminders
+
+### Document emails needing review
+
+Use **Document emails needing review** for held quote, invoice, receipt, checklist, and booking confirmation emails (up to 50 items per page, with **Older** and **Newest** buttons when more exist):
+
+1. Open **Settings → Automations** and scroll to **Delivery review and recovery → Document emails needing review**. Select **Refresh** to confirm the latest list.
+2. Allow at least **5 minutes** for the original request to finish before resolving a newly held item.
+3. Find the held email's subject, document type, timestamp, recipients, and **Provider reference**.
+4. Check your email provider records using that **Provider reference** to verify whether the email was accepted for sending. (Provider acceptance means the provider accepted the email for sending; it does not prove inbox delivery.)
+5. Select **Review outcome** on the held row.
+6. Enter at least **8 characters** (up to 1,000 characters) in **Provider record or review note** describing what you confirmed.
+7. Check **I checked the provider record and confirmed the outcome.**
+8. Choose the matching outcome:
+   - **Record accepted**: records provider acceptance and updates the document's send history without sending another email. (When a row notes that the provider accepted the email and only its document history still needs to be recorded, this is the only completion choice.)
+   - **Confirmed not accepted**: clears the hold so you can return to the quote, invoice, or job, review the message, and start a fresh send. (Disabled if the provider already accepted the email.)
+   - **Keep on hold**: closes the review panel without changing the hold if the outcome is still uncertain.
+
+### Payment reminders needing review
+
+Held automatic late-payment reminder emails appear in the companion **Payment reminders needing review** card right above **Document emails needing review** (select **Refresh** to reload):
+
+1. Inspect the subject, recipient, attempt time, reminder number, reason, and **Provider reference** on the held reminder row, then select **Review outcome**.
+2. Enter at least **8 characters** (up to 1,000 characters) in **Provider record or review note** and check **I checked the provider record and confirmed the outcome.**
+3. Choose an outcome:
+   - **Record accepted**: records provider acceptance so that attempt is not sent again.
+   - **Confirmed not accepted — allow new attempt**: queues one fresh attempt for that recipient only (CleanQuote rechecks the invoice status and recipient preferences before sending).
+   - **Keep on hold**: leaves the reminder paused until you confirm the outcome.
+
+## Audit scheduled automations and clear failed alerts
+
+Use **Scheduled message review** under **Settings → Automations → Delivery review and recovery** to audit scheduled automation messages (up to 50 messages per page, with **Previous**, **Next**, and **Refresh**):
+
+1. Open the **Show** dropdown to filter across all five statuses:
+   - **Needs review**: the delivery outcome was not confirmed. Check provider history before making any new attempt.
+   - **Cleared alerts**: shows **Alert cleared · Delivery unconfirmed** with the date and time the alert was cleared. Clearing keeps the failed attempt in history and never sends a message or confirms delivery.
+   - **Waiting to send**: scheduled for a future time (or awaiting processing if the scheduled time has already passed).
+   - **Not sent**: skipped messages with the reason shown (for example, customer opt-out or preference settings). Skipped messages are not automatically retried.
+   - **Accepted for sending**: the provider accepted the message for sending (not confirmation of final inbox or handset delivery).
+2. Read the rule name, recipient, scheduled time, error or status details, and **Review reference** ID on each item.
+3. On a **Needs review** item, select **Clear alert** once you have resolved the issue or decided no further review is needed. (Clearing requires quote-creation permission; owners have it by default.) The item moves to **Cleared alerts** with its delivery history unchanged.
+
+## Turn owner delivery-failure email alerts on or off
+
+When delivery tracking is enabled, CleanQuote can email you whenever a customer's email bounces, a text cannot be delivered, or a customer marks an email as spam.
+
+1. Open **Settings → Notifications** and scroll to **Customer delivery**.
+2. Review the **Customer message not delivered** switch:
+   - It is **on by default** for every business.
+   - **Only the business owner** can open **Settings → Notifications** and change this switch.
+   - To avoid inbox floods, CleanQuote groups delivery problems into **at most one email every 15 minutes**, and reports the same email address or phone number **at most once per week**.
+3. Toggle the switch on or off—changes save immediately.
+
+## Understand and dismiss May be incorrect delivery chips
+
+Every delivery problem from the last 30 days is listed in **Settings → Delivery Report** alongside 30-day totals for **Email** and **Texts** (**Sent**, **Delivered**, **Not delivered**, and **Delayed**; for **Email**, **Delivered** includes any delivered emails later marked as spam, with a spam count shown when at least one occurs; for **Texts**, carriers that never send a receipt leave those messages counted under **Sent** only, not **Not delivered**).
+
+Addresses and phone numbers whose last message could not be delivered also show an inline amber chip on the customer's **Contacts** card, when selecting recipients before sending a quote or invoice (read-only there), and in **Settings → Delivery Report → May be incorrect**:
+
+- **Bounce or undelivered chip**: reads **May be incorrect: [reason] ([date])** (for example, when an email bounced or a text could not be delivered).
+- **Spam report chip**: reads **Marked as spam on [date]: email to this address is no longer delivered**.
+
+Important rules for delivery issue chips:
+
+- **Informational only**: a **May be incorrect** chip never blocks or disables sending.
+- **Automatic clearing**: a chip clears on its own as soon as a later message gets through or you update the customer's email address or phone number.
+- **Manual dismissal**: select the **X** button on the chip on the customer's **Contacts** card—or select **Dismiss** beside the address in **Settings → Delivery Report** (where you can also select **Open customer** to jump straight to their profile)—to mark it as checked.
+
+## Related guides
+
+- [Check why a customer email or text was not delivered](/docs/account-and-help/troubleshoot-email-and-sms-delivery)
+- [Build automated follow-ups, visit reminders, and stage rules](/docs/communication-marketing/set-up-automated-followups-and-reminders)
+- [Every automation in Settings → Automations, explained](/docs/communication-marketing/automations-settings-guide)
+- [Set up automated voicemail drops and check voicemail drop history](/docs/communication-marketing/set-up-automated-voicemail-drops)
+- [Configure owner email notifications](/docs/getting-started/configure-email-notifications)

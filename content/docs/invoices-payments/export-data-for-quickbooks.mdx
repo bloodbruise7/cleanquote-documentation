@@ -38,7 +38,16 @@ All monetary values export as plain decimals and dates export as `YYYY-MM-DD`. E
 
 ## Check past downloads in Export history
 
-Scroll to **Export history** at the bottom of **Settings → Accounting export** to see your most recent logged downloads (up to 40 entries)—including **When**, **Type**, **By** (who ran it), **Range**, and **Rows** exported. This log powers the **Only rows created since my last export of this type** switch and helps you confirm what has already been handed to your bookkeeper.
+Scroll to **Export history** at the bottom of **Settings → Accounting export** to see your most recent logged downloads (up to **40** entries)—including **When**, **Type**, **By** (who ran it), **Range**, and **Rows** exported. In addition to the four QuickBooks export types (**Invoices**, **Customers**, **Payments**, and **Expenses**), **Export history** also records **Payroll** CSV exports. This log powers the **Only rows created since my last export of this type** switch and helps you confirm what has already been handed to your bookkeeper.
+
+## Troubleshoot missing rows, empty files, and export limits
+
+- **Backdated invoices or expenses with "Only rows created since my last export of this type":** When this switch is on, CleanQuote ignores the selected **Date range** and filters every export type by when each record was created in CleanQuote—not by invoice issue date or expense date. If you backdate a newly created invoice or expense to an earlier month, it still appears in your next export; conversely, editing an older invoice or expense does not re-export it. If a file type has never been exported before, CleanQuote falls back to your selected **Date range** (each card displays **Using the date range.**).
+- **Empty exports still download and log a row:** If no records match your selected dates or since-last-export window, CleanQuote still downloads a CSV file (headers only), shows a notice that nothing matched that range, and adds a **0**-row entry to **Export history**. Because that entry becomes the new latest timestamp for that export type, avoid running extra exports unnecessarily if you plan to rely on an earlier export timestamp.
+- **Exports over 50,000 records fail without a partial file:** CleanQuote refuses to download a silently truncated file when a date range exceeds **50,000** records. Instead, the export fails with an error message, downloads no file, and writes no **Export history** entry so you can narrow the **Date range** and export in smaller batches.
+- **Intentionally excluded items:**
+  - **Invoices** exclude draft and cancelled invoices.
+  - **Payments** exclude tips, credit card surcharges, and promotional referral service credits (when referral service credits are skipped, CleanQuote displays an on-screen notice with the exact count excluded so you can record their accounting treatment separately in QuickBooks).
 
 ## Related guides
 

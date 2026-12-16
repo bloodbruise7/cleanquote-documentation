@@ -1,0 +1,89 @@
+---
+title: Read unified conversation timelines, photo galleries, and text allowance in Messages
+description: Understand timeline badges and email replies in Messages, browse MMS photos in the Photo lightbox, send photo attachments, and track daily text allowance and SMS segment estimates.
+---
+
+## Read every event and badge in a customer's conversation timeline
+
+When your business has an active Communications Hub, opening a customer's thread in **Messages** displays their complete communication history in chronological order—manual texts, automated texts, customer email replies, phone calls, customer voicemails, and automated voicemail drops—grouped by date.
+
+Select **Load earlier** at the top of a thread to page back through older history without losing your scroll position.
+
+### Automated and system message badges
+
+Manual texts typed by your team appear without a source badge. Texts sent on your business's behalf display a small badge above the bubble (and emails show the same badge beside **Email** inside the top of the email card) so anyone on your team can tell at a glance why the customer received it:
+
+- **Quote**: sent from a quote or estimate action.
+- **Invoice**: sent from an invoice action.
+- **Visit**: visit-related updates such as **On My Way** texts or visit reminders.
+- **Automated**: sent by a rule in **Settings → Automations**.
+- **Consent**: an SMS opt-in request or consent confirmation message.
+- **Lead**: sent from an incoming lead or instant estimate submission.
+- **System**: system-generated customer notices.
+
+Every text bubble (inbound and outbound) shows the sending and receiving numbers (`From … · To …`) and an **MMS** label when photos are attached. On outbound texts, **Delivered** appears when the carrier sends back a delivery receipt, and **Not delivered** appears if the carrier reported a failure. (Carriers do not always return a receipt; no receipt means nothing extra is shown, not that the text failed.)
+
+### Calls, voicemails, and read-only email replies
+
+- **Phone calls** appear centered in the timeline showing direction (**Incoming call** or **Outgoing call**, plus **Not connected** for missed or failed calls), phone numbers, who handled the call, any **Caller ID** name, duration, an expandable routing summary, and an expand arrow to play recordings or view transcripts (for authorized users).
+- **Customer voicemails** appear with an inline player and a **New** tag while unheard. **Automated voicemail drops** appear with their status label and a **Play voicemail** button once playback completes.
+- **Emails and customer email replies** appear with **Email** (plus any source badge and **Automated** when applicable), **From**, **To**, status notes such as **Accepted for sending · delivery unconfirmed** (for accepted outbound emails) or **Sender not verified** when unconfirmed, subject line, body text, and an attachment count note directing you to your connected mailbox to view email attachments. If a thread contains only emails (no SMS conversation), CleanQuote keeps the thread read-only and displays **To reply by email, use your email provider.** in place of the text box.
+
+## Browse every photo in a conversation with the Photo lightbox
+
+Whenever a thread contains MMS photos—sent by your team or texted in by a customer—you can view full-resolution originals without hunting through messages one by one:
+
+1. Select any photo inside the conversation thread to open the **Photo** viewer.
+2. When the thread has multiple photos (or older unloaded history), use the **Previous photo** and **Next photo** buttons, your keyboard's left and right arrow keys, or a horizontal swipe on a phone to move through every photo in the conversation.
+   - The header shows your position (for example, `2 of 5`) out of the photos loaded so far.
+   - Moving past the earliest loaded photo automatically loads older conversation history if more exists, and skips unavailable photos in the same direction.
+3. Select **Download** in the top-right corner of the **Photo** viewer to save the original image file.
+
+## Send MMS photos in Messages
+
+Owners and office staff with Communications Hub access can attach photos to outgoing texts when the sending business line supports MMS (cleaners cannot upload MMS photo attachments):
+
+1. Open a customer's text thread in **Messages** and check **Sending from** above the message box (if your business has multiple lines, switch the line before typing or attaching photos).
+2. Select the paperclip icon (**Attach a photo**) to choose images from your device:
+   - **Maximum photos per message**: up to **10** photos.
+   - **Supported formats**: **JPEG**, **PNG**, or **GIF** only. WebP, HEIC, video, audio, and document files are not supported and will be rejected.
+   - **Combined size limit**: **5 MB total** across all attached photos in one message.
+3. Review the attached file chips above the message box (select the **X** on a chip to remove it before sending).
+4. Optionally type a caption in **Type a message…**—photos can also be sent without any text—and select **Send message** (or press `Ctrl+Enter` / `Cmd+Enter` on a desktop keyboard).
+
+If a customer has **Do Not Disturb** turned on or their number opted out (for example, by replying `STOP`), CleanQuote replaces the message box with a notice explaining why texting is blocked.
+
+## Understand your daily text allowance and SMS segment estimates
+
+CleanQuote protects messaging deliverability with a **Daily text allowance** (when enabled for your business) that resets once per day in your business time zone:
+
+- **How units are counted**: each standard SMS segment counts as **1 unit**, and each MMS message (even with up to 10 photos attached) counts as **1 MMS allowance unit** (separate from carrier messaging charges).
+- **Protected service capacity**: part of your daily allowance is automatically protected for service messages (such as two-way replies, estimates, invoices, and visit updates) so marketing campaigns cannot exhaust capacity needed for daily operations.
+- **Held and failed sends**: texts currently reserved or awaiting confirmation temporarily hold units until confirmed. Failed deliveries do not return used units.
+- **Time zone requirement**: make sure your business time zone is set accurately in **Settings → Business Profile** so CleanQuote can calculate daily resets and confirm sending readiness.
+
+### Where to check your daily text allowance
+
+Daily text allowance is not shown inside the **Messages** reply box. When daily limits are enabled for your business, check it in **Marketing**:
+
+- **Marketing → Marketing settings → Text status** (visible to owners, and to staff with both **Marketing** and **Communications Hub** access): shows **Marketing SMS units remaining** (with reset time), **Business SMS units used today** (showing your total business daily allowance and how many remaining units are protected for service messages), and **Reserved or unconfirmed** held units.
+- **Marketing campaign confirmation**: before you launch an SMS campaign, the confirmation dialog shows **Texts today** with remaining total units, remaining marketing units, and the next reset time.
+
+### Where to see live SMS segment estimates
+
+Longer plain-text messages—or messages containing special characters and emoji—split into multiple SMS segments, each counting toward your daily allowance. (Live segment estimates are not shown inside the **Messages** thread reply box.) CleanQuote shows a live segment estimate directly beneath the message box when drafting texts in:
+
+- **Quote and invoice SMS dialogs** (**Send Quote SMS** from a client profile, and **Confirm SMS Message** for quotes and invoices): estimates the message text before the automatic link and footer are added, noting `Estimated [count] SMS segment(s) for the message text; the automatic link and footer can add segments.` (or a range such as `1–2` when the sending line type is not yet specified).
+- **Send Booking Confirmation** and **Send "On My Way" Message** dialogs: includes the automatic SMS footer in the estimate (no extra link is appended).
+- **Marketing → Templates** (text templates) and **Marketing → Campaigns** (SMS steps), including the automatic `Reply STOP to opt out.` footer.
+
+Final provider segment counts can adjust actual usage after the carrier processes the message.
+
+## Related guides
+
+- [Text, call, and check voicemail in the Communications Hub](/docs/communication-marketing/two-way-texting-calls-and-voicemail)
+- [Answer browser calls, switch audio devices, use call waiting, and read call routing logs](/docs/communication-marketing/answer-calls-switch-audio-call-waiting-and-routing-logs)
+- [Record calls, set retention, and play or export recordings and transcripts](/docs/communication-marketing/record-calls-set-retention-and-use-transcripts)
+- [Set up automated voicemail drops and check voicemail drop history](/docs/communication-marketing/set-up-automated-voicemail-drops)
+- [What emails and texts customers receive, how they look, and where to edit them](/docs/communication-marketing/customer-emails-and-texts-overview)
+- [Manage per-client reminder switches and Do Not Disturb](/docs/clients/client-communication-preferences-and-dnd)

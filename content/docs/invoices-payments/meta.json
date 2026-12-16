@@ -1,8 +1,10 @@
 {
   "title": "Invoices and payments",
   "pages": [
+    "complete-stripe-onboarding-and-dashboard",
     "create-and-send-invoices",
     "how-customers-pay-invoices-online",
+    "troubleshoot-pending-payments-and-verification",
     "charge-card-on-file-and-record-payments",
     "save-and-manage-client-payment-methods",
     "monthly-invoicing-for-recurring-jobs",
@@ -12,6 +14,7 @@
     "track-stripe-payouts-and-instant-payouts",
     "home-payout-card-and-instant-payout-fees",
     "handle-payment-disputes-and-chargebacks",
+    "recover-held-dispute-upload-or-submission",
     "export-data-for-quickbooks"
   ]
 }

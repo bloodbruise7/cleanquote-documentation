@@ -1,0 +1,62 @@
+---
+title: Apply a customer's portal address change to scheduled visits
+description: Review pending address-change requests under Portal service coverage, select upcoming visits to update, enter a reason, and recover unconfirmed updates.
+---
+
+## When an address-change review item appears
+
+Only business owners and admins can view and manage **Portal service coverage** under **Settings → Business Profile**.
+
+Inside the Customer Portal today, saved property addresses on the **Properties** tab are view-only—customers add a new address by requesting a quote on the **Quotes** tab, and they call your office to change an existing address. However, if your account still has a pending **Apply an address change to existing work** item in the **Customer review requests** queue from an earlier portal address update, use this workflow to apply the updated address selectively to future visits.
+
+1. Open **Settings → Business Profile** and scroll to **Portal service coverage**.
+2. Look under **Customer review requests** for any item labeled **Apply an address change to existing work · no appointment reserved**.
+3. Select **Review appointment addresses** on that item to open **Update selected appointments**. (The button stays disabled if the property is no longer active.)
+
+## Select which upcoming visits should use the new address
+
+When **Update selected appointments** opens, CleanQuote loads eligible future appointments for that property.
+
+1. Review each listed appointment carefully. Every row shows:
+   - The visit date and 12-hour start time.
+   - **From:** the visit's current address (or **Inherited job address** if the visit inherits its address from the job).
+   - **To:** the property's updated address.
+2. Check the box next to each upcoming appointment you want to update. Only the appointments you select will change.
+
+Keep these rules and limits in mind while choosing visits:
+
+- **What stays unchanged:** Applying the new address updates the address on the selected visits only. Visit prices, scheduled times, crew assignments, schedule locks, original quotes, and invoices all stay exactly as they are.
+- **Excluded visits:** Completed visits and invoiced visits are automatically excluded and never appear in the list.
+- **Preview and batch limits:** CleanQuote previews up to the next **101** eligible upcoming appointments and lets you select up to **100** appointments per update. Once you check 100 visits, additional checkboxes lock until you apply the first batch—later appointments remain unchanged until you run another update.
+- **No matching visits:** If CleanQuote displays **No eligible appointments match this property. Resolve its coverage or review the existing appointment details first.**, check whether the property still needs a coverage review or open the client's upcoming jobs directly.
+
+## Enter a reason and apply the update
+
+1. Under **Reason for applying this address**, type a clear note explaining why the address is being applied (required; up to **2,000 characters**).
+2. Select **Apply to N selected appointments** (showing your selected count). The button stays disabled until at least one appointment is checked and a reason is entered.
+3. Wait for CleanQuote to confirm how many selected appointment addresses were updated.
+
+If the list fails to load before you submit, select **Refresh appointments** to try loading eligible visits again.
+
+## Recover an unconfirmed address update
+
+If your connection drops or the page reloads while CleanQuote is applying an address update, CleanQuote saves your exact selection and reason in your browser session so you do not apply a different set of visits by mistake:
+
+- If **Update selected appointments** is still open, it displays **An update for N selected appointments needs confirmation.** along with your saved **Reason**, and the action button changes to **Check same address update**. Select **Check same address update** to confirm whether the original update completed before making any other changes.
+- If you closed the panel and returned to **Portal service coverage**, select **Review appointment addresses** on that review item (or, if the review item is no longer listed, look for **An appointment address update still needs confirmation.** and select **Check unconfirmed address update**), then select **Check same address update**.
+
+If the property or an appointment changed while you were reviewing (or the update could not be accepted), CleanQuote clears the pending selection, refreshes the list of eligible appointments, and asks you to review and select again.
+
+## Verify the updated addresses in the audit log
+
+After confirming the update, expand **Recent profile and property changes** inside **Portal service coverage** to verify what changed:
+
+- Look for the **Selected appointment addresses updated** entry with its date and time.
+- Each updated appointment lists its date followed by the exact **before → after** address change alongside your recorded **Reason**.
+
+## Related guides
+
+- [Manage Customer Portal quotes, coverage, and booking rules](/docs/quotes/portal-quote-requests-and-booking-rules)
+- [Share and manage the self-service Customer Portal](/docs/clients/client-portal-setup-and-experience)
+- [Customer Portal guide: sign in, update your contact info, view properties, and manage saved cards](/docs/clients/customer-portal-account-profile-and-cards)
+- [Add and edit multiple service properties for a client](/docs/clients/manage-multiple-client-properties)
