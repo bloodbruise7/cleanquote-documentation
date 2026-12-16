@@ -29,10 +29,10 @@ Use **Document emails needing review** for held quote, invoice, receipt, checkli
 
 ### Payment reminders needing review
 
-Held automatic late-payment reminder emails appear in the companion **Payment reminders needing review** card right beside **Document emails needing review**:
+Held automatic late-payment reminder emails appear in the companion **Payment reminders needing review** card right above **Document emails needing review** (select **Refresh** to reload):
 
-1. Select **Review outcome** on the held reminder to inspect the subject, recipient, attempt time, reminder number, reason, and **Provider reference**.
-2. Enter at least **8 characters** in **Provider record or review note** and check **I checked the provider record and confirmed the outcome.**
+1. Inspect the subject, recipient, attempt time, reminder number, reason, and **Provider reference** on the held reminder row, then select **Review outcome**.
+2. Enter at least **8 characters** (up to 1,000 characters) in **Provider record or review note** and check **I checked the provider record and confirmed the outcome.**
 3. Choose an outcome:
    - **Record accepted**: records provider acceptance so that attempt is not sent again.
    - **Confirmed not accepted — allow new attempt**: queues one fresh attempt for that recipient only (CleanQuote rechecks the invoice status and recipient preferences before sending).
@@ -58,15 +58,15 @@ When delivery tracking is enabled, CleanQuote can email you whenever a customer'
 1. Open **Settings → Notifications** and scroll to **Customer delivery**.
 2. Review the **Customer message not delivered** switch:
    - It is **on by default** for every business.
-   - **Only the business owner** can change it (other staff see the switch read-only with a note that only the business owner can change it).
+   - **Only the business owner** can open **Settings → Notifications** and change this switch.
    - To avoid inbox floods, CleanQuote groups delivery problems into **at most one email every 15 minutes**, and reports the same email address or phone number **at most once per week**.
 3. Toggle the switch on or off—changes save immediately.
 
 ## Understand and dismiss May be incorrect delivery chips
 
-Every delivery problem from the last 30 days is listed in **Settings → Delivery Report** alongside 30-day totals for **Email** and **Texts** (**Sent**, **Delivered**, **Not delivered**, and **Delayed**, plus spam counts for email).
+Every delivery problem from the last 30 days is listed in **Settings → Delivery Report** alongside 30-day totals for **Email** and **Texts** (**Sent**, **Delivered**, **Not delivered**, and **Delayed**; for **Email**, **Delivered** includes any delivered emails later marked as spam, with a spam count shown when at least one occurs; for **Texts**, carriers that never send a receipt leave those messages counted under **Sent** only, not **Not delivered**).
 
-Addresses and phone numbers whose last message could not be delivered also show an inline amber chip on customer records and in **Settings → Delivery Report → May be incorrect**:
+Addresses and phone numbers whose last message could not be delivered also show an inline amber chip on the customer's **Contacts** card, when selecting recipients before sending a quote or invoice (read-only there), and in **Settings → Delivery Report → May be incorrect**:
 
 - **Bounce or undelivered chip**: reads **May be incorrect: [reason] ([date])** (for example, when an email bounced or a text could not be delivered).
 - **Spam report chip**: reads **Marked as spam on [date]: email to this address is no longer delivered**.
@@ -75,7 +75,7 @@ Important rules for delivery issue chips:
 
 - **Informational only**: a **May be incorrect** chip never blocks or disables sending.
 - **Automatic clearing**: a chip clears on its own as soon as a later message gets through or you update the customer's email address or phone number.
-- **Manual dismissal**: select the **X** button on the chip on a customer record—or select **Dismiss** beside the address in **Settings → Delivery Report** (where you can also select **Open customer** to jump straight to their profile)—to mark it as checked.
+- **Manual dismissal**: select the **X** button on the chip on the customer's **Contacts** card—or select **Dismiss** beside the address in **Settings → Delivery Report** (where you can also select **Open customer** to jump straight to their profile)—to mark it as checked.
 
 ## Related guides
 

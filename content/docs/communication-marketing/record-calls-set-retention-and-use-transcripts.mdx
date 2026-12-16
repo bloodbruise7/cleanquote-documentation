@@ -5,12 +5,12 @@ description: Turn on call recording, choose how long recordings and transcripts 
 
 ## Turn on call recording and review your caller notice
 
-When the call recording and transcription feature is enabled for your business, business owners configure it under **Settings → SMS & Communications** in the **Call recording & transcripts** section. You can prepare these settings before activating the Communications Hub, though recording and transcription only run while your Communications Hub add-on is active.
+When the call recording and transcription feature is enabled for your business and your Communications Hub add-on is active, business owners configure it under **Settings → SMS & Communications** in the **Call recording & transcripts** section. (The section does not appear in **SMS & Communications** until your Communications Hub is active.)
 
-1. Open **Settings → SMS & Communications** and scroll to **Call recording & transcripts**.
-2. Enter or edit **Notice callers hear before recording** (up to 1,000 characters).
+1. Open **Settings → SMS & Communications** and select **Call recording & transcripts** from the section list.
+2. Enter or edit **Notice callers hear before recording** (at least **10** characters and up to **1,000** characters when recording is enabled).
 3. Check **I have reviewed this notice and the consent requirements for the locations where we record calls.** Whenever you edit the notice text, CleanQuote clears this checkbox so you confirm the updated wording again.
-4. Check **Enable recording for eligible calls**. Both a non-empty notice and the review confirmation checkbox are required before CleanQuote saves recording as enabled.
+4. Check **Enable recording for eligible calls**. Both a reviewed notice (at least 10 characters) and the confirmation checkbox are required before CleanQuote saves recording as enabled.
 5. Changes save automatically. Select **Refresh settings** if you need to reload the latest saved state; any unsaved notice or retention entries stay in place until you review them.
 
 ## Set how long recordings and transcripts are kept
@@ -27,11 +27,11 @@ CleanQuote keeps recordings and transcripts for a business-wide retention period
 
 Call transcription requires an active Communications Hub, a reviewed recording notice, a verified provider pricing option, and an approved monthly spending limit.
 
-1. In **Call recording & transcripts**, open **Transcription pricing** and choose an option marked **Verified**. If no option shows **Verified**, transcription stays on hold until pricing and data controls are verified.
-2. Select **Review shared AI budget** (or open **Settings → Call Transcription Budget**, visible to owners when call transcription and the Communications Hub are available).
-3. Review **Actual usage this month**, **Reserved / awaiting confirmation**, and **Available**. Monthly limits reset in UTC, and pending commitments carry forward.
-4. Enter a **Monthly limit in USD** (up to six decimal places) and check the approval box below it to authorize transcription processing up to that limit.
-   - If CleanQuote covers call transcription costs for your business up to a monthly cap, the page states that your business is not billed for those calls and lets you set the same or a lower limit.
+1. In **Call recording & transcripts**, open **Transcription pricing** (starts on **Provider setup required** when none is selected). Each listed option shows the model, rate per hour per channel, and **Verified** or **Not verified**. Choose an option marked **Verified**—if no option shows **Verified**, transcription stays on hold until pricing and data controls are verified.
+2. Select **Review shared AI budget** (or open **Settings → Call Transcription Budget** under **Advanced**, visible to owners when call transcription is enabled for the business).
+3. Review **Actual usage this month**, **Reserved / awaiting confirmation**, and **Available**. This shared limit covers optional call transcription and any earlier metered AI work. Monthly limits reset in UTC, and pending commitments carry forward.
+4. Enter a **Monthly limit in USD** from **$0** to **$100,000** (up to six decimal places) and check **I approve call transcription processing and provider-cost billing up to this limit.**
+   - If CleanQuote covers call transcription costs for your business up to a monthly cap (up to **$20.00** per month, depending on your account's grant), the page states that your business is not billed for those calls, lets you choose the same or a lower limit, and shows **I approve call transcription processing up to this limit, with the costs covered by CleanQuote.**
    - If spending is paused because provider cost evidence needs review, changing the limit will not clear the hold.
 5. Changes save automatically. Select **Refresh usage** anytime to confirm current totals.
 
@@ -42,7 +42,7 @@ Owners can also expand **Connect your app** at the bottom of **Call recording & 
 By default, only business owners can view recordings and transcripts. To grant access to an office assistant or another active staff member:
 
 1. Open **Settings → Team Members** and select the team member.
-2. Confirm they have **Communications Hub** access enabled.
+2. Confirm they have **Communications Hub** access enabled (changes to **Communications Hub** access take effect after the staff member reloads CleanQuote).
 3. Scroll to **Marketing & growth access** (visible to owners for active staff members when at least one growth feature is enabled for the business).
 4. Turn on **Call transcripts** (shown when call transcription is enabled for the business). Staff members need both **Call transcripts** and **Communications Hub** access, plus an active Communications Hub subscription, to open call recordings and transcripts.
 5. If you also want that staff member to download transcripts with **Export CSV**, turn on **Marketing** in **Marketing & growth access** as well. Changes save automatically.
@@ -56,15 +56,15 @@ Owners and staff with **Call transcripts** and **Communications Hub** access can
 
 Inside the expanded call details:
 
-1. Check the recording or transcript status and duration. For calls with more than one recording, each clip is labeled **Recording 1**, **Recording 2**, and so on (or **Voicemail** for voicemail recordings).
+1. Check the recording or transcript status and duration. A single non-voicemail recording is labeled **Call recording**; for calls with more than one recording, each clip is labeled **Recording 1**, **Recording 2**, and so on (or **Voicemail** for voicemail recordings).
 2. Select **Play recording** to stream the audio right inside the row. Starting another recording in the same call pauses the previous player automatically.
 3. Select **Download recording** to save the audio file (`.mp3`, `.wav`, or `.ogg`, depending on the recording format). CleanQuote rechecks your access on every playback and download request.
-4. Select **View transcript** to open the **Call transcript** dialog (this stops inline audio playback in the expanded row):
+4. Select **View transcript** (hidden when the call status is **Not recorded** or **Retention ended**) to open the **Call transcript** dialog (this stops inline audio playback in the expanded row):
    - Review the status summary, who handled the call, any inbound **Caller ID** name, and the **Available until** expiration timestamp.
    - If the transcript was updated after an earlier pass, CleanQuote displays **Corrected · Revision [number]** and notes that earlier analyses in connected apps may describe an earlier revision.
    - Read each speaker-labeled segment (**Staff channel**, **Customer channel**, or **Speaker**) with its recording timestamps.
    - Select **Refresh call** (in either the expanded row or the **Call transcript** dialog) if a recent call is still processing.
-   - When the status is **Transcript ready**, owners and staff with export permission see **Export CSV** to download the transcript as a UTF-8 CSV file.
+   - When the status is **Transcript ready**, owners and staff with export permission see **Export CSV** to download the transcript as a CSV file.
 
 ## Understand the nine recording and transcript statuses
 
