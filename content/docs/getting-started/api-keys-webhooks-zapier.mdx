@@ -21,13 +21,13 @@ In the API keys list, each key shows its **Label**, short prefix under **Key**, 
 
 ## Connect inbound leads with Zapier or custom forms
 
-Inside **Settings → API & Webhooks** → **API Keys**, expand **How to connect with Zapier — step by step** for the built-in checklist, or send `POST` requests directly from GoHighLevel or your own form server using your **Inbound endpoint URL** and `Authorization: Bearer <your-api-key>` (or `X-API-Key`).
+Inside **Settings → API & Webhooks → API Keys**, expand **How to connect with Zapier — step by step** for the built-in checklist, or send `POST` requests directly from GoHighLevel or your own form server using your **Inbound endpoint URL** and `Authorization: Bearer <your-api-key>` (or `X-API-Key`).
 
 CleanQuote matches existing clients automatically (`external_id`, then `email`, then phone), assigns leads to a branch when you pass `location`, and supports optional unchecked SMS consent fields from custom website forms (separate from carrier A2P 10DLC registration in **Settings → SMS & Communications**). For full Zapier field mapping, deduplication rules, rate limits, and the custom-form SMS consent JSON format, see [Send inbound leads from Zapier, CRMs, and custom forms](/docs/ai-and-integrations/inbound-leads-from-zapier-and-forms).
 
 ## Set up outbound webhooks and check the Delivery Log
 
-Under **Settings → API & Webhooks** → **Outbound Webhooks**, you can subscribe a public `https://` endpoint (such as a Zapier Catch Hook, GoHighLevel workflow, or custom receiver) to up to nine real-time events—including `customer.created`, `customer.updated`, `opportunity.stage_changed`, `visit.completed`, `sms.received`, referral lifecycle events, and `test.ping`.
+Under **Settings → API & Webhooks → Outbound Webhooks**, you can subscribe a public `https://` endpoint (such as a Zapier Catch Hook, GoHighLevel workflow, or custom receiver) to up to nine real-time events—including `customer.created`, `customer.updated`, `opportunity.stage_changed`, `visit.completed`, `sms.received`, referral lifecycle events, and `test.ping`.
 
 Every delivery is signed with HMAC-SHA256 in the `X-CleanQuote-Signature` header using the one-time **Signing secret** shown when you create the endpoint. You can pause endpoints with **Active**, send a manual test event, and inspect up to 50 recent deliveries (including retry state up to 5 attempts) under **Delivery Log**. For transport rules, payload details, signature verification, and retry schedules, see [Build and verify outbound webhook integrations](/docs/ai-and-integrations/outbound-webhooks).
 
