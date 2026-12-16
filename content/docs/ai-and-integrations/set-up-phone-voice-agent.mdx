@@ -17,7 +17,7 @@ Before generating a token, confirm three things:
 
 1. Open **Settings → AI Connections**.
 2. Under **Connect your AI**, copy **Your Server URL**.
-3. Select **Phone Voice Agent** and select **Generate Voice Agent Token**.
+3. Select **Phone Voice Agent** from the section list and select **Generate Voice Agent Token**.
 
    <Screenshot
      src="/docs-images/ai-and-integrations/set-up-phone-voice-agent/phone-voice-agent-token-section.webp"
@@ -32,13 +32,13 @@ Before generating a token, confirm three things:
 7. Paste **Voice Agent Token** (including `Bearer`) into **Secret Token**.
 8. Choose the **HTTP streamable** transport and save. Your voice agent loads CleanQuote's voice tool set automatically.
 
-A voice token stays active for one year unless you revoke it sooner. To disconnect an agent immediately, open **Settings → AI Connections** → **Active Connections** and select **Revoke** next to the voice connection.
+A voice token stays active for one year unless you revoke it sooner. To disconnect an agent immediately, open **Settings → AI Connections → Active Connections** and select **Revoke** next to the voice connection.
 
 ## Route incoming business calls to your voice agent
 
 If your business uses the Communications Hub, you can add your AI voice agent to CleanQuote's call routing so it rings first — without creating a CleanQuote login for it:
 
-1. Open **Settings → SMS & Communications**, scroll to **Call routing & phones**, and switch to the **People & groups** tab.
+1. Open **Settings → SMS & Communications**, select **Call routing & phones** from the section list, and switch to the **People & groups** tab.
 2. Under **People and their phones**, select **Add a person**.
 3. Enter a **Name** (for example, `AI receptionist`), leave **Who is this?** set to **AI agent**, enter your voice agent's **Phone number**, and select **Add person**.
 4. In the added entry (it opens automatically), keep **Show the caller's number** turned on (on by default for **AI agent**) and **Press 1 to accept** turned off. When the AI agent rings on its own in a step, CleanQuote passes the caller's real phone number so the agent can look up the caller right away. (If the AI agent rings at the same time as team phones in a shared step or an **Everyone together** ring group, everyone sees your business number instead.)
