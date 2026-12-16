@@ -32,18 +32,18 @@ Inside the expanded ring group card, choose the ringing strategy and timeouts:
    - **Everyone together**: rings every member of the group at the same time (at most **10 devices** can ring simultaneously in a single stage).
    - **In the order below**: rings the first person in the list, then moves down the list in order if nobody answers.
    - **Round robin · rotate the first person**: rotates which person rings first on each new incoming call so leads are distributed evenly across your team. If the first person does not answer, CleanQuote tries the remaining members in order until someone answers or the group time limit is reached.
-2. Set the ring duration per attempt:
-   - When **How this group rings** is set to **Everyone together**, set **Ring time** (10 to 60 seconds; defaults to **30**).
-   - When set to **In the order below** or **Round robin · rotate the first person**, set **Time per person** (10 to 60 seconds; defaults to **30**). If any member in the group splits browser and assigned-phone ringing into separate stages, allow at least **20 seconds**.
-3. Set **Maximum time in this group** (10 to 600 seconds; defaults to **120**). Once this total time elapses without an answer, the call moves to the next step or final fallback in the call route.
 
    <Screenshot
      src="/docs-images/communication-marketing/create-ring-groups-and-round-robin/ring-group-mode-and-timing.webp"
-     alt="Expanded ring group card highlighting the How this group rings dropdown beside Time per person and Maximum time in this group"
+     alt="Expanded ring group card highlighting the How this group rings dropdown beside Group name, with Time per person and Maximum time in this group below"
      width={1188}
      height={480}
      kind="crop"
    />
+2. Set the ring duration per attempt:
+   - When **How this group rings** is set to **Everyone together**, set **Ring time** (10 to 60 seconds; defaults to **30**).
+   - When set to **In the order below** or **Round robin · rotate the first person**, set **Time per person** (10 to 60 seconds; defaults to **30**). If any member in the group splits browser and assigned-phone ringing into separate stages, allow at least **20 seconds**.
+3. Set **Maximum time in this group** (10 to 600 seconds; defaults to **120**). Once this total time elapses without an answer, the call moves to the next step or final fallback in the call route.
 
 ## Pick and reorder group members
 

@@ -12,13 +12,13 @@ Each screen scopes its picker to the tags that its sending engine can actually r
 - **Settings → Message Templates**: organized as a section list (**Quotes**, **Booking Confirmation**, **Invoices**, **Payment Receipts**, **Late Payment Reminders**, **On My Way**, **Your Name in Messages**, **Customer Rating**, and **Variable Reference**). Every long-text editor has an **Insert variable** dropdown at the cursor (single-line **Email Subject** fields do not show the dropdown, though you can still type tags directly into them), and selecting **Variable Reference** in the section list displays every tag. Standard quote, invoice, payment receipt, **On My Way**, and **Customer Rating** sections pull from the Customer, Property, Quote & job, Invoice, Payment, Your business, and You groups.
 - **Settings → Automations**: email and SMS fields in a rule editor (including **Email Subject**) provide an **Insert Tag** dropdown scoped to the Customer, Your business, Quote & job, Visit, Invoice, and Links & pipeline groups. Notice that `{{Current User}}` is intentionally omitted in Automations because scheduled automations run in the background without a signed-in sender.
 
-<Screenshot
-  src="/docs-images/communication-marketing/message-template-merge-tags-reference/automations-insert-tag-dropdown.webp"
-  alt="Automations rule editor Insert Tag dropdown menu listing grouped customer merge tags"
-  width={720}
-  height={672}
-  kind="crop"
-/>
+  <Screenshot
+    src="/docs-images/communication-marketing/message-template-merge-tags-reference/automations-insert-tag-dropdown.webp"
+    alt="Automations rule editor Insert Tag dropdown menu listing grouped customer merge tags"
+    width={720}
+    height={672}
+    kind="crop"
+  />
 - **Marketing → Templates**: text and email blocks provide an **Insert field** dropdown using CleanQuote's Marketing merge fields—**Business name** (`{{business.name}}`), **Business phone** (`{{business.phone}}`), **Location name** (`{{location.name}}`), and **Customer first name** (`{{customer.first_name}}`), plus **Customer referral link** (`{{customer.referral_url}}`) in **Email**, **Text**, and **Quote blocks** (not **Invoice blocks**), **Quote number** (`{{quote.number}}`) on **Quote blocks** only, and **Invoice number** (`{{invoice.number}}`) on **Invoice blocks** only.
 
 ## Complete merge-tag reference by group
@@ -153,7 +153,7 @@ CleanQuote handles platform defaults differently in **Settings → Message Templ
 In **Settings → Message Templates**, the **Late Payment Reminders** section does **not** have an **SMS Template** field—all automated SMS late-payment reminders live exclusively in **Settings → Automations**.
 
 - **Standard accounts**: see an amber notice explaining that automatic late payment reminders—email subject, email body, SMS wording, and timing—are controlled in **Settings → Automations**, with a direct link to turn on or edit the built-in overdue rules there.
-- **Legacy accounts**: older accounts that previously used legacy automatic late-payment emails see **Legacy Email Subject**, **Legacy Email Body**, and **Legacy Reminder Schedule (days overdue)** (comma- or space-separated positive whole numbers such as `3, 7, 14`) along with **Preview** and **Reset to platform defaults**. Those legacy fields send **email only** (while Stripe Connect is active, master **Message automations** is on, and no **Invoice Overdue** rule is enabled). As soon as you enable any **Invoice Overdue** rule in **Settings → Automations**, CleanQuote switches reminders to Automations and stops sending legacy emails.
+- **Legacy accounts**: older accounts that previously used legacy automatic late-payment emails see an amber notice linking to **Settings → Automations**, along with **Legacy Email Subject**, **Legacy Email Body**, and **Legacy Reminder Schedule (days overdue)** (comma- or space-separated positive whole numbers such as `3, 7, 14`) along with **Preview** and **Reset to platform defaults**. Those legacy fields send **email only** (while Stripe Connect is active, master **Message automations** is on, and no **Invoice Overdue** rule is enabled). As soon as you enable any **Invoice Overdue** rule in **Settings → Automations**, CleanQuote switches reminders to Automations and stops sending legacy emails.
 
 <Screenshot
   src="/docs-images/communication-marketing/message-template-merge-tags-reference/late-payment-reminders-amber-notice.webp"
