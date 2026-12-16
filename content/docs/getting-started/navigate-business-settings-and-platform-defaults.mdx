@@ -24,7 +24,7 @@ On desktop, **Settings** displays a grouped navigation rail on the left. On phon
 ### Customer Experience
 - **Message Templates:** Quote, invoice, payment receipt, and booking confirmation email and SMS templates.
 - **Automations:** Automated follow-ups, reminders, and delivery recovery.
-- **SMS & Communications:** Shown when your account has Communications Hub access—phone numbers, A2P registration, and call routing.
+- **SMS & Communications:** Phone numbers, A2P registration, and call routing (including activating the Communications Hub add-on).
 - **Delivery Report:** Delivery status for customer emails and texts.
 
 ### Team & Operations
@@ -54,7 +54,7 @@ Most **Settings** sections save your edits automatically as you type or toggle s
 When you select a different Settings section in the left rail or mobile dropdown, CleanQuote flushes any pending saves first:
 
 - If every field is valid, your edits save and the new section opens at the top of the page.
-- If a field has an active validation error (for example, an invalid **Online booking lead time (days)** or a **Business Hours** end time earlier than the start time), CleanQuote keeps you on the current page and displays **Review the unsaved settings before changing pages.** Fix the highlighted field, wait for autosave to finish, and then switch pages.
+- If a pending save cannot complete (for example, a failed save or an out-of-range value on **Quotes valid for (days)**, **Invoices due (days after issue)**, or **Deposit amount**), CleanQuote keeps you on the current page and displays **Review the unsaved settings before changing pages.** Fix any highlighted field, wait for autosave to finish, and then switch pages.
 
 ## Understand Platform default versus Customized settings
 
@@ -69,13 +69,13 @@ Many CleanQuote settings start from platform-wide defaults so new accounts work 
 | Category | Settings that inherit platform defaults |
 | --- | --- |
 | **Branding & terms** | **Primary**, **Secondary**, and **Accent** brand colors; **Terms & Conditions** |
-| **Quotes & invoices** | **Quotes valid for (days)**, **Invoices due (days after issue)**, **Deposit on new quotes** (enabled, type, and amount), quote follow-up defaults, and **Card surcharge** percentage |
+| **Quotes & invoices** | **Quotes valid for (days)**, **Invoices due (days after issue)**, **Deposit on new quotes** (enabled, type, and amount), quote follow-up defaults, and **Surcharge Percentage** |
 | **Pricing & services** | Residential and specialty **Service descriptions**, residential soil-level adjustment percentages, and the starting hourly rate (until you save your own location rate) |
-| **Customer messages** | Quote, invoice, payment receipt, and booking confirmation email and SMS templates |
+| **Customer messages** | Quote, invoice, payment receipt, late payment reminder (including reminder intervals), On My Way, rating, and booking confirmation templates, plus the staff name display format |
 | **Notifications** | Every switch across the seven standard event groups under **Settings → Notifications** |
 | **Timesheets** | Break and lunch durations and paid/unpaid switches |
 
-Business-specific settings—such as your business name, logo, contact info, address, timezone, **Business Hours**, **Online booking lead time (days)**, notification recipient email list, locations, checklists, team members, Stripe setup, and API keys—are always unique to your company and do not use platform-default inheritance.
+Business-specific settings—such as your business name, logo, contact info, address, timezone, **Business Hours**, **Online booking lead time (days)**, notification recipient email list, locations, checklists, team members, Stripe setup, and API keys—are always unique to your company and do not use platform-default inheritance. (Built-in rules under **Settings → Automations** are seeded copies rather than live-inherited settings: they show **Matches platform template** or **Reset to platform template** instead of automatically updating when CleanQuote edits a template.)
 
 ## Handle the "Settings are temporarily busy" screen
 
@@ -85,7 +85,7 @@ Wait for the countdown to finish—the button updates to **Try again**—then se
 
 ## Display settings and dark mode
 
-CleanQuote uses a single light workspace theme and does **not** have a dark-mode toggle or UI color-theme picker. The only per-browser interface preference is **Show coaching tips** under **Settings → Business Profile → General**, which shows or hides blue explainer boxes and dismissible page subtitle banners (and collapses or expands the Home first-customer checklist) in your current browser only.
+CleanQuote uses a single light workspace theme and does **not** have a dark-mode toggle or UI color-theme picker. The only per-browser interface preference is **Show coaching tips** under **Settings → Business Profile → General**, which shows or hides blue explainer boxes and dismissible page subtitle banners (and keeps the Home first-customer checklist collapsed while turned off) in your current browser only.
 
 ## Related guides
 

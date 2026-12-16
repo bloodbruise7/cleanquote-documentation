@@ -24,7 +24,7 @@ On **Quotes**, **Jobs**, and **Invoices**, CleanQuote requires archiving a recor
 ## Quote archive, reopen, and delete rules
 
 - **Archiving a quote:** Moves the quote off the active list without deleting it. Archiving an unsent draft or an already-booked quote leaves the customer's Sales Pipeline card unchanged. Archiving an active sent or viewed quote stops follow-ups for that quote; if the customer has another open quote or job, their pipeline card stays open, otherwise it closes without sending any messages.
-- **Un-archiving or reopening:** Switch to **Show Archived** and select **Un-archive Quote** from the row menu to move it back to your active list (without changing the pipeline card). For an archived **declined** or **expired** quote, you can also send it again directly from the row menu—CleanQuote prompts **Send this quote again?** (**It will reopen the quote and clear the decline reason.**), and sending it automatically un-archives and reopens the quote.
+- **Un-archiving or reopening:** Switch to **Show Archived** and select **Un-archive Quote** from the row menu to move it back to your active list (without changing the pipeline card). For an archived **declined** or **expired** quote, you can also send it again directly from the row menu—CleanQuote prompts **Send this quote again?** (**It will reopen the quote and clear the decline reason.**). Select **Continue to send**, and sending it automatically un-archives and reopens the quote.
 - **Deleting a quote:** **Delete Quote** appears **only** on archived quotes. Deleting permanently removes the quote, disables the customer's online quote link, and stops follow-ups for that quote while leaving the customer's Sales Pipeline card open.
 
 ## Job archive, un-archive, and delete rules
@@ -35,7 +35,7 @@ On **Quotes**, **Jobs**, and **Invoices**, CleanQuote requires archiving a recor
 
 ## Invoice archive and delete rules
 
-- **No Un-archive option for invoices:** Once an invoice is archived from **Invoices**, the row menu under **Show Archived** offers **Delete Invoice** (and viewing options) but does **not** include an **Un-archive** action. Double-check before archiving an invoice.
+- **No Un-archive option for invoices:** Once an invoice is archived from **Invoices**, clicking the row still opens the invoice, but the row menu under **Show Archived** offers **only** **Delete Invoice**—it does **not** include an **Un-archive** action. Double-check before archiving an invoice.
 - **Payment history and disputes block deletion:** Invoices that have recorded payment history or payment disputes can **never** be deleted, even after archiving.
 - **Deleting a monthly invoice:** Deleting a monthly invoice permanently removes the invoice and unlinks its visits from that billing period so those visits show as **not invoiced** again. CleanQuote's automatic month-end monthly invoicing will **not** recreate a deleted monthly invoice—if those visits still need billing, create the monthly invoice manually from the job.
 
@@ -52,10 +52,10 @@ Archiving hides the client from the **Clients** list, closes their active Sales 
 
 ### Find and unarchive an archived client
 
-The **Clients** page does **not** have a **Show Archived** toggle. To open and restore an archived client:
+The **Clients** page does **not** have a **Show Archived** toggle. To find and restore an archived client:
 
-1. Open **Reports → Customer LTV** (or navigate from any linked quote, job, or invoice belonging to that client).
-2. In **Customer LTV**, change the status dropdown from **All Statuses** to **Archived** and select the customer to open their profile.
+1. If you need to confirm which client is archived (or check their name and totals), open **Reports → Customer LTV** and change the status dropdown from **All Statuses** to **Archived**. Rows in **Customer LTV** display the customer's details and totals without linking directly to their profile.
+2. To open the archived client's profile, open any linked quote, job, or invoice belonging to that client under **Quotes**, **Jobs**, or **Invoices** (switching to **Show Archived** if that record is also archived) and select the **Client** link.
 3. Scroll to the bottom of the client profile (under **Archived Client**) and select **Unarchive Client**.
 
 ### Permanently delete a client
