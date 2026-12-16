@@ -27,7 +27,7 @@ To edit an existing rule, select its edit icon; to add a new one, select **New A
 4. Under **Action**, select **Send:**
    - **Email**: available on every plan. Enter **Email Subject:** and **Email Body:** and use the merge-tag picker to insert variables.
    - **SMS** or **Both**: requires an active Communications Hub add-on with approved A2P registration. Without it, automated texting is disabled—except for the built-in SMS appointment reminder, which can still send on CleanQuote's shared number using CleanQuote's standard wording. **Upcoming Visit (reminder)** rules are single-channel (**SMS** or **Email**, not **Both**).
-   - **Voicemail**: available on custom rules for pipeline stages only (not **Visit Completed**, **Upcoming Visit (reminder)**, or **Invoice Overdue**), once your Communications Hub setup is complete. Upload an audio recording to deliver a voicemail drop.
+   - **Voicemail**: available on custom rules for pipeline stages only (not **Visit Completed**, **Upcoming Visit (reminder)**, or **Invoice Overdue**), once your Communications Hub setup is complete. Upload an audio recording to deliver a voicemail drop (see [Set up automated voicemail drops and check voicemail drop history](/docs/communication-marketing/set-up-automated-voicemail-drops)).
 5. Set the sending schedule:
    - Choose start and end times (half-hour increments from 6:00 AM to 10:30 PM; start must be before end).
    - Optionally set **Desired send time (optional):** within that window (otherwise messages send at window start).
@@ -51,13 +51,15 @@ On any **Built-In Templates** rule you have modified, select **Reset to platform
 Business owners can audit automation delivery under **Delivery review and recovery** at the bottom of **Settings → Automations**:
 
 - Open **Scheduled message review** and filter **Show** by **Needs review**, **Cleared alerts**, **Waiting to send**, **Not sent**, or **Accepted for sending**. Clearing a failed alert records that you reviewed it without resending the message.
-- Review overdue invoice alerts, document email logs, and automated voicemail history in the companion cards in the same section.
+- Review overdue invoice alerts, document email logs, and automated voicemail history in the companion cards in the same section. See [Review and recover held document emails, scheduled automations, and delivery alerts](/docs/communication-marketing/review-held-document-emails-scheduled-automations-and-delivery-alerts) and [Set up automated voicemail drops and check voicemail drop history](/docs/communication-marketing/set-up-automated-voicemail-drops).
 
 To pause automations for a single customer or lead without turning off business rules, toggle **Visit reminders**, **Payment reminders**, **Marketing & automations**, or **Do Not Disturb** on the client's profile, or pause stage automations inside their pipeline opportunity.
 
 ## Related guides
 
 - [Every automation in Settings → Automations, explained](/docs/communication-marketing/automations-settings-guide)
+- [Set up automated voicemail drops and check voicemail drop history](/docs/communication-marketing/set-up-automated-voicemail-drops)
+- [Review and recover held document emails, scheduled automations, and delivery alerts](/docs/communication-marketing/review-held-document-emails-scheduled-automations-and-delivery-alerts)
 - [Request post-visit ratings and Google reviews automatically](/docs/communication-marketing/collect-visit-ratings-and-google-reviews)
 - [Customize quote, invoice, and booking confirmation templates](/docs/communication-marketing/customize-message-templates)
 - [Manage per-client reminder switches and Do Not Disturb](/docs/clients/client-communication-preferences-and-dnd)
