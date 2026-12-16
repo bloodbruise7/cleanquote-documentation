@@ -24,6 +24,14 @@ Managing your Google Business Profile connection and replying to reviews require
   - If the listing appears under **2. Your Google Business Profiles**, choose that profile again in the location's dropdown under **3. Match each location to its Google profile** and select **Match again** to re-bind it to the current login.
   - If the listing is missing from **2. Your Google Business Profiles**, Google only shows profiles the connected login owns or manages. Either add that Google email as an owner or manager in Google Business Profile and select **Reload profiles**, or select **Switch Google account** (existing location matches stay intact; re-match any listing the new account needs to manage with **Match again**).
 
+<Screenshot
+  src="/docs-images/communication-marketing/troubleshoot-google-reviews-and-ai-replies/google-connection-status-and-match.webp"
+  alt="Google connection troubleshooting view showing Google access was removed with Connect Google account alongside the location match status row"
+  width={1600}
+  height={672}
+  kind="crop"
+/>
+
 ### When to use Reload profiles
 
 CleanQuote caches your discovered Google Business Profiles in the browser for **15 minutes** while **Marketing** stays open, and the server's discovery list expires after **20 minutes**. If you try to match a listing after 15 minutes, CleanQuote reloads profiles automatically first. Select **Reload profiles** anytime you just added or updated access in Google Business Profile, or if you see *That profile isn't in this Google account's list any more. Reload profiles and choose again.*
@@ -31,6 +39,14 @@ CleanQuote caches your discovered Google Business Profiles in the browser for **
 ## Resolve non-standard reply statuses in the Reviews inbox
 
 In **Marketing → Reviews → Reviews**, use the **Reply** filter dropdown to isolate reviews that need follow-up. Reviews needing attention (**Needs a reply**, **Draft saved, not posted**, **Google rejected the reply**, **Posted, not confirmed yet**, and **Review changed, check your reply**) always sort above **Replied** reviews.
+
+<Screenshot
+  src="/docs-images/communication-marketing/troubleshoot-google-reviews-and-ai-replies/reviews-reply-status-filter.webp"
+  alt="Marketing Reviews inbox filter bar highlighting the Reply status dropdown beside Rating and Search"
+  width={1600}
+  height={156}
+  kind="crop"
+/>
 
 - **Posted, Google is still processing it**: CleanQuote sent your reply to Google and is waiting for Google to finish processing it. It updates to **Replied** automatically shortly—do not repost.
 - **Posted, not confirmed yet**: Google accepted the request but has not confirmed the published reply yet (*Google took the reply but hasn't confirmed it yet. It is checked again automatically, so there is no need to post it again.*). CleanQuote re-checks Google automatically when you open **Reviews** and every 5 minutes while the browser tab stays visible (re-reading locations whose copy is older than 10 minutes; select **Refresh** to force an immediate check).
@@ -46,6 +62,14 @@ When CleanQuote auto-links a reviewer to the wrong client—or a team member lin
 - **From Confirmed customer links**: scroll to the bottom of **Marketing → Reviews → Reviews**, expand **Confirmed customer links**, find the customer name, and select **Remove mistaken link**.
   - This works even if the customer later deleted their Google review and the review card is no longer visible in the inbox.
   - Removing a mistaken link leaves **Request history** unchanged and tells CleanQuote never to auto-link that review again (future lookups only offer suggestions).
+
+<Screenshot
+  src="/docs-images/communication-marketing/troubleshoot-google-reviews-and-ai-replies/confirmed-customer-links-remove.webp"
+  alt="Expanded Confirmed customer links section at the bottom of Marketing Reviews highlighting the Remove mistaken link button"
+  width={1600}
+  height={264}
+  kind="crop"
+/>
 
 ## Troubleshoot AI reply pauses and missing auto-replies
 
@@ -68,6 +92,14 @@ Open **Marketing → Reviews → Request history** (requires reporting permissio
   - **Reviews after a request (about)** is an approximate count of Google reviews posted at the same location within the configured window (14 days by default) after a request was sent, because Google does not report which customer wrote a review.
 - Select **Export CSV** to download `review-requests.csv` for the selected dates. If an export spans more than 100 pages, CleanQuote asks you to choose a narrower date range.
 - **Earlier Marketing review requests**: if your business previously sent requests under the older Marketing review request policy, an expandable **Earlier Marketing review requests** section appears below the current list so you can inspect past records (**Load more earlier requests**) or download them via **Export earlier requests** (`earlier-review-requests.csv`).
+
+<Screenshot
+  src="/docs-images/communication-marketing/troubleshoot-google-reviews-and-ai-replies/request-history-metrics-export.webp"
+  alt="Marketing Reviews Request history tab showing date filters, summary metric cards, and the highlighted Export CSV button"
+  width={1600}
+  height={482}
+  kind="crop"
+/>
 
 ## Related guides
 

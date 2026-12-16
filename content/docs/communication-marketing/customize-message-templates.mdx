@@ -18,6 +18,14 @@ Each section explains when its message is sent:
 - **Your Name in Messages**: controls how `{{Current User}}` appears across quotes, booking confirmations, invoices, and On My Way texts.
 - **Customer Rating**: **SMS Template** sent after a completed visit to invite a customer rating using `{{Rating Link}}`.
 
+<Screenshot
+  src="/docs-images/communication-marketing/customize-message-templates/message-templates-booking-confirmation.webp"
+  alt="Booking Confirmation section in Settings Message Templates showing Email Subject, Email Body, SMS Template, Insert variable, and Preview controls"
+  width={1520}
+  height={840}
+  kind="crop"
+/>
+
 ## Edit templates, insert merge tags, and preview output
 
 1. Open **Settings → Message Templates** and scroll to the section you want to update.
@@ -26,6 +34,14 @@ Each section explains when its message is sent:
    - For **Booking Confirmation**, use only the variables offered in that section's picker (such as `{{Visit Date}}`, `{{Arrival Window}}`, and `{{Visit Service Type}}`); CleanQuote strips unsupported tags before customers see the message.
    - Keep SMS templates under 160 characters when possible for single-segment delivery.
 4. Select **Preview** in any email-enabled section to open **Template Preview** and inspect how the subject and body render with sample data before sending to real clients.
+
+   <Screenshot
+     src="/docs-images/communication-marketing/customize-message-templates/message-templates-quotes.webp"
+     alt="Quotes section in Settings Message Templates showing Email Template, SMS Template, Reset to platform defaults, and the highlighted Preview button"
+     width={1408}
+     height={1280}
+     kind="crop"
+   />
 
 To change how your team's names appear whenever `{{Current User}}` is used:
 
@@ -41,6 +57,14 @@ Until A2P registration is approved:
 - SMS template editors, their individual revert controls, and the **Reset to platform defaults** buttons on SMS-only sections (**On My Way** and **Customer Rating**) remain disabled. On sections that include email fields, **Reset to platform defaults** stays available for email and schedule settings.
 - Quotes, invoices, and other texts continue to send using CleanQuote's default SMS wording.
 - Select **Set up the Communications Hub** in the lock notice to check or finish registration in **Settings → SMS & Communications**.
+
+<Screenshot
+  src="/docs-images/communication-marketing/customize-message-templates/message-templates-sms-locked.webp"
+  alt="Locked SMS template notice in Settings Message Templates explaining that approved A2P registration is required, with Set up the Communications Hub highlighted"
+  width={1256}
+  height={230}
+  kind="crop"
+/>
 
 Email templates and **Your Name in Messages** are always editable even without the Communications Hub.
 

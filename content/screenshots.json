@@ -2,6 +2,21 @@
   "version": 1,
   "images": [
     {
+      "src": "/docs-images/communication-marketing/answer-calls-switch-audio-call-waiting-and-routing-logs/call-routing-log-expanded.webp",
+      "guide": "content/docs/communication-marketing/answer-calls-switch-audio-call-waiting-and-routing-logs.mdx",
+      "kind": "crop",
+      "width": 938,
+      "height": 1170,
+      "bytes": 48834,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/communication-marketing/answer-calls-switch-audio-call-waiting-and-routing-logs/messages-calls-history-detail.webp",
       "guide": "content/docs/communication-marketing/answer-calls-switch-audio-call-waiting-and-routing-logs.mdx",
       "kind": "crop",
@@ -13,6 +28,141 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/automated-marketing-campaigns/automated-campaign-more-options.webp",
+      "guide": "content/docs/communication-marketing/automated-marketing-campaigns.mdx",
+      "kind": "crop",
+      "width": 1026,
+      "height": 802,
+      "bytes": 39594,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/automated-marketing-campaigns/automated-campaign-steps.webp",
+      "guide": "content/docs/communication-marketing/automated-marketing-campaigns.mdx",
+      "kind": "crop",
+      "width": 1520,
+      "height": 1188,
+      "bytes": 102610,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/automated-marketing-campaigns/automated-campaign-trigger.webp",
+      "guide": "content/docs/communication-marketing/automated-marketing-campaigns.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 642,
+      "bytes": 34650,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/automations-settings-guide/automations-built-in-templates.webp",
+      "guide": "content/docs/communication-marketing/automations-settings-guide.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1083,
+      "bytes": 65622,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/automations-settings-guide/automations-custom-rules.webp",
+      "guide": "content/docs/communication-marketing/automations-settings-guide.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 579,
+      "bytes": 30260,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/automations-settings-guide/automations-top-switches.webp",
+      "guide": "content/docs/communication-marketing/automations-settings-guide.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 606,
+      "bytes": 36972,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/build-audience-lists-and-campaigns/audiences-saved-lists-overview.webp",
+      "guide": "content/docs/communication-marketing/build-audience-lists-and-campaigns.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 704,
+      "bytes": 26542,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/build-audience-lists-and-campaigns/campaigns-list-overview.webp",
+      "guide": "content/docs/communication-marketing/build-audience-lists-and-campaigns.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 682,
+      "bytes": 36292,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/build-audience-lists-and-campaigns/campaigns-live-batch-progress.webp",
+      "guide": "content/docs/communication-marketing/build-audience-lists-and-campaigns.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 567,
+      "bytes": 42030,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -77,6 +227,81 @@
       }
     },
     {
+      "src": "/docs-images/communication-marketing/build-smart-audiences-with-presets-tags-and-rules/add-group-menu.webp",
+      "guide": "content/docs/communication-marketing/build-smart-audiences-with-presets-tags-and-rules.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 830,
+      "bytes": 43828,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/build-smart-audiences-with-presets-tags-and-rules/common-list-presets.webp",
+      "guide": "content/docs/communication-marketing/build-smart-audiences-with-presets-tags-and-rules.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 880,
+      "bytes": 58826,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/build-smart-audiences-with-presets-tags-and-rules/count-customers-and-preview.webp",
+      "guide": "content/docs/communication-marketing/build-smart-audiences-with-presets-tags-and-rules.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 489,
+      "bytes": 32100,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/build-smart-audiences-with-presets-tags-and-rules/tags-panel-any-all.webp",
+      "guide": "content/docs/communication-marketing/build-smart-audiences-with-presets-tags-and-rules.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1175,
+      "bytes": 53204,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/call-from-your-cell-line/mobile-cell-line-setup-sheet.webp",
+      "guide": "content/docs/communication-marketing/call-from-your-cell-line.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 606,
+      "bytes": 17676,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/communication-marketing/call-from-your-cell-line/mobile-dialer-calling-from.webp",
       "guide": "content/docs/communication-marketing/call-from-your-cell-line.mdx",
       "kind": "crop",
@@ -88,6 +313,21 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/call-from-your-cell-line/mobile-dialer-cell-line-toggle.webp",
+      "guide": "content/docs/communication-marketing/call-from-your-cell-line.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 1012,
+      "bytes": 21048,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -197,6 +437,51 @@
       }
     },
     {
+      "src": "/docs-images/communication-marketing/collect-visit-ratings-and-google-reviews/automations-google-review-rule.webp",
+      "guide": "content/docs/communication-marketing/collect-visit-ratings-and-google-reviews.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 342,
+      "bytes": 25632,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/collect-visit-ratings-and-google-reviews/business-profile-google-review-link.webp",
+      "guide": "content/docs/communication-marketing/collect-visit-ratings-and-google-reviews.mdx",
+      "kind": "crop",
+      "width": 1360,
+      "height": 316,
+      "bytes": 18872,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/collect-visit-ratings-and-google-reviews/reviews-settings-request-summary.webp",
+      "guide": "content/docs/communication-marketing/collect-visit-ratings-and-google-reviews.mdx",
+      "kind": "crop",
+      "width": 1246,
+      "height": 780,
+      "bytes": 47438,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/communication-marketing/communications-hub-plan-and-features/communications-hub-workspace-overview.webp",
       "guide": "content/docs/communication-marketing/communications-hub-plan-and-features.mdx",
       "kind": "full",
@@ -257,6 +542,51 @@
       }
     },
     {
+      "src": "/docs-images/communication-marketing/configure-marketing-sender-and-results/mailing-address-hours-limits.webp",
+      "guide": "content/docs/communication-marketing/configure-marketing-sender-and-results.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 644,
+      "bytes": 48338,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/configure-marketing-sender-and-results/marketing-results-overview.webp",
+      "guide": "content/docs/communication-marketing/configure-marketing-sender-and-results.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 614,
+      "bytes": 28920,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/configure-marketing-sender-and-results/marketing-sender-settings.webp",
+      "guide": "content/docs/communication-marketing/configure-marketing-sender-and-results.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1161,
+      "bytes": 74322,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/communication-marketing/configure-voicemail-greetings-and-access/voicemail-access-and-notifications.webp",
       "guide": "content/docs/communication-marketing/configure-voicemail-greetings-and-access.mdx",
       "kind": "crop",
@@ -287,6 +617,51 @@
       }
     },
     {
+      "src": "/docs-images/communication-marketing/connect-and-reply-to-google-reviews/public-review-page-settings.webp",
+      "guide": "content/docs/communication-marketing/connect-and-reply-to-google-reviews.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 304,
+      "bytes": 16532,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/connect-and-reply-to-google-reviews/reviews-ai-reply-settings.webp",
+      "guide": "content/docs/communication-marketing/connect-and-reply-to-google-reviews.mdx",
+      "kind": "crop",
+      "width": 1246,
+      "height": 1560,
+      "bytes": 92262,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/connect-and-reply-to-google-reviews/reviews-inbox-and-ai-draft.webp",
+      "guide": "content/docs/communication-marketing/connect-and-reply-to-google-reviews.mdx",
+      "kind": "crop",
+      "width": 1246,
+      "height": 1494,
+      "bytes": 89268,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/communication-marketing/connect-sip-desk-phone-or-softphone/sip-connect-phone-form.webp",
       "guide": "content/docs/communication-marketing/connect-sip-desk-phone-or-softphone.mdx",
       "kind": "crop",
@@ -298,6 +673,21 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/connect-sip-desk-phone-or-softphone/sip-connected-phones-list.webp",
+      "guide": "content/docs/communication-marketing/connect-sip-desk-phone-or-softphone.mdx",
+      "kind": "crop",
+      "width": 1324,
+      "height": 476,
+      "bytes": 23000,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -377,6 +767,111 @@
       }
     },
     {
+      "src": "/docs-images/communication-marketing/customer-review-invitations-and-tracked-links/tracked-campaign-link-unavailable.webp",
+      "guide": "content/docs/communication-marketing/customer-review-invitations-and-tracked-links.mdx",
+      "kind": "crop",
+      "width": 728,
+      "height": 286,
+      "bytes": 11950,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/customize-invoice-and-portal-presentations/invoice-blocks-placement.webp",
+      "guide": "content/docs/communication-marketing/customize-invoice-and-portal-presentations.mdx",
+      "kind": "crop",
+      "width": 1122,
+      "height": 1112,
+      "bytes": 53216,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/customize-invoice-and-portal-presentations/template-types-and-defaults.webp",
+      "guide": "content/docs/communication-marketing/customize-invoice-and-portal-presentations.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 329,
+      "bytes": 24590,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/customize-message-templates/message-templates-booking-confirmation.webp",
+      "guide": "content/docs/communication-marketing/customize-message-templates.mdx",
+      "kind": "crop",
+      "width": 1520,
+      "height": 840,
+      "bytes": 47790,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/customize-message-templates/message-templates-quotes.webp",
+      "guide": "content/docs/communication-marketing/customize-message-templates.mdx",
+      "kind": "crop",
+      "width": 1408,
+      "height": 1280,
+      "bytes": 69184,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/customize-message-templates/message-templates-sms-locked.webp",
+      "guide": "content/docs/communication-marketing/customize-message-templates.mdx",
+      "kind": "crop",
+      "width": 1256,
+      "height": 230,
+      "bytes": 22318,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/fix-rejected-or-pending-a2p-registration/a2p-registration-needs-attention.webp",
+      "guide": "content/docs/communication-marketing/fix-rejected-or-pending-a2p-registration.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 948,
+      "bytes": 85038,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/communication-marketing/fix-rejected-or-pending-a2p-registration/campaign-submission-details-card.webp",
       "guide": "content/docs/communication-marketing/fix-rejected-or-pending-a2p-registration.mdx",
       "kind": "crop",
@@ -452,6 +947,96 @@
       }
     },
     {
+      "src": "/docs-images/communication-marketing/manage-customer-referral-links-reviews-and-payouts/client-profile-sharing-link.webp",
+      "guide": "content/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts.mdx",
+      "kind": "crop",
+      "width": 768,
+      "height": 980,
+      "bytes": 40718,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/manage-customer-referral-links-reviews-and-payouts/portal-referrals-and-rewards.webp",
+      "guide": "content/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts.mdx",
+      "kind": "crop",
+      "width": 1344,
+      "height": 1800,
+      "bytes": 121214,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/manage-customer-referral-links-reviews-and-payouts/referral-review-and-actions.webp",
+      "guide": "content/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 285,
+      "bytes": 12056,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/manage-customer-referral-links-reviews-and-payouts/referrals-rewards-balances.webp",
+      "guide": "content/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 493,
+      "bytes": 37704,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/manage-marketing-sending-pauses-unsubscribes-and-email-packs/email-usage-and-more-emails.webp",
+      "guide": "content/docs/communication-marketing/manage-marketing-sending-pauses-unsubscribes-and-email-packs.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 643,
+      "bytes": 30632,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/manage-marketing-sending-pauses-unsubscribes-and-email-packs/text-status-card.webp",
+      "guide": "content/docs/communication-marketing/manage-marketing-sending-pauses-unsubscribes-and-email-packs.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 774,
+      "bytes": 42126,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/communication-marketing/manage-multiple-phone-numbers-and-caller-id/add-a-number-modal.webp",
       "guide": "content/docs/communication-marketing/manage-multiple-phone-numbers-and-caller-id.mdx",
       "kind": "crop",
@@ -508,6 +1093,81 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/marketing-suite-overview/marketing-home-overview.webp",
+      "guide": "content/docs/communication-marketing/marketing-suite-overview.mdx",
+      "kind": "full",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 53478,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/marketing-suite-overview/marketing-home-setup-and-results.webp",
+      "guide": "content/docs/communication-marketing/marketing-suite-overview.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 609,
+      "bytes": 21614,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/marketing-templates-and-photo-library/photo-library-upload.webp",
+      "guide": "content/docs/communication-marketing/marketing-templates-and-photo-library.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 442,
+      "bytes": 22974,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/marketing-templates-and-photo-library/template-editor-and-preview.webp",
+      "guide": "content/docs/communication-marketing/marketing-templates-and-photo-library.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 976,
+      "bytes": 78342,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/marketing-templates-and-photo-library/templates-library-list.webp",
+      "guide": "content/docs/communication-marketing/marketing-templates-and-photo-library.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 324,
+      "bytes": 30596,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -587,6 +1247,21 @@
       }
     },
     {
+      "src": "/docs-images/communication-marketing/record-calls-set-retention-and-use-transcripts/call-transcript-dialog.webp",
+      "guide": "content/docs/communication-marketing/record-calls-set-retention-and-use-transcripts.mdx",
+      "kind": "crop",
+      "width": 1408,
+      "height": 1048,
+      "bytes": 64872,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/communication-marketing/record-calls-set-retention-and-use-transcripts/expanded-call-playback-controls.webp",
       "guide": "content/docs/communication-marketing/record-calls-set-retention-and-use-transcripts.mdx",
       "kind": "crop",
@@ -662,6 +1337,36 @@
       }
     },
     {
+      "src": "/docs-images/communication-marketing/review-held-document-emails-scheduled-automations-and-delivery-alerts/held-document-email-review.webp",
+      "guide": "content/docs/communication-marketing/review-held-document-emails-scheduled-automations-and-delivery-alerts.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 618,
+      "bytes": 43086,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/review-held-document-emails-scheduled-automations-and-delivery-alerts/held-payment-reminder-review.webp",
+      "guide": "content/docs/communication-marketing/review-held-document-emails-scheduled-automations-and-delivery-alerts.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 604,
+      "bytes": 39066,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/communication-marketing/review-held-document-emails-scheduled-automations-and-delivery-alerts/scheduled-message-review-card.webp",
       "guide": "content/docs/communication-marketing/review-held-document-emails-scheduled-automations-and-delivery-alerts.mdx",
       "kind": "crop",
@@ -673,6 +1378,81 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/run-customer-referral-program/referral-asking-for-referrals.webp",
+      "guide": "content/docs/communication-marketing/run-customer-referral-program.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 705,
+      "bytes": 35272,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/run-customer-referral-program/referral-program-settings-rewards.webp",
+      "guide": "content/docs/communication-marketing/run-customer-referral-program.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 564,
+      "bytes": 32412,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/run-customer-referral-program/referrals-tab-tracking-list.webp",
+      "guide": "content/docs/communication-marketing/run-customer-referral-program.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 918,
+      "bytes": 80338,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/send-marketing-campaigns-in-daily-batches/dont-send-to-lists.webp",
+      "guide": "content/docs/communication-marketing/send-marketing-campaigns-in-daily-batches.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 1066,
+      "bytes": 49938,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/send-marketing-campaigns-in-daily-batches/send-in-batches-controls.webp",
+      "guide": "content/docs/communication-marketing/send-marketing-campaigns-in-daily-batches.mdx",
+      "kind": "crop",
+      "width": 1400,
+      "height": 890,
+      "bytes": 38426,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -707,6 +1487,51 @@
       }
     },
     {
+      "src": "/docs-images/communication-marketing/set-up-automated-followups-and-reminders/built-in-rule-reset-default.webp",
+      "guide": "content/docs/communication-marketing/set-up-automated-followups-and-reminders.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 312,
+      "bytes": 18046,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/set-up-automated-followups-and-reminders/new-automation-action-schedule.webp",
+      "guide": "content/docs/communication-marketing/set-up-automated-followups-and-reminders.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 595,
+      "bytes": 34306,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/set-up-automated-followups-and-reminders/new-automation-trigger-delay.webp",
+      "guide": "content/docs/communication-marketing/set-up-automated-followups-and-reminders.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 605,
+      "bytes": 18312,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/communication-marketing/set-up-automated-voicemail-drops/automation-rule-voicemail-audio-upload.webp",
       "guide": "content/docs/communication-marketing/set-up-automated-voicemail-drops.mdx",
       "kind": "crop",
@@ -718,6 +1543,36 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/set-up-automated-voicemail-drops/voicemail-drop-conversation-timeline.webp",
+      "guide": "content/docs/communication-marketing/set-up-automated-voicemail-drops.mdx",
+      "kind": "crop",
+      "width": 874,
+      "height": 364,
+      "bytes": 15900,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/set-up-automated-voicemail-drops/voicemail-history-card.webp",
+      "guide": "content/docs/communication-marketing/set-up-automated-voicemail-drops.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 802,
+      "bytes": 35030,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -812,6 +1667,96 @@
       }
     },
     {
+      "src": "/docs-images/communication-marketing/subscribe-to-marketing-addon-and-billing-errors/get-marketing-subscribe-card.webp",
+      "guide": "content/docs/communication-marketing/subscribe-to-marketing-addon-and-billing-errors.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 730,
+      "bytes": 41372,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/subscribe-to-marketing-addon-and-billing-errors/marketing-billing-row.webp",
+      "guide": "content/docs/communication-marketing/subscribe-to-marketing-addon-and-billing-errors.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 432,
+      "bytes": 29266,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/troubleshoot-google-reviews-and-ai-replies/confirmed-customer-links-remove.webp",
+      "guide": "content/docs/communication-marketing/troubleshoot-google-reviews-and-ai-replies.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 264,
+      "bytes": 14190,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/troubleshoot-google-reviews-and-ai-replies/google-connection-status-and-match.webp",
+      "guide": "content/docs/communication-marketing/troubleshoot-google-reviews-and-ai-replies.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 672,
+      "bytes": 39854,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/troubleshoot-google-reviews-and-ai-replies/request-history-metrics-export.webp",
+      "guide": "content/docs/communication-marketing/troubleshoot-google-reviews-and-ai-replies.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 482,
+      "bytes": 26096,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/troubleshoot-google-reviews-and-ai-replies/reviews-reply-status-filter.webp",
+      "guide": "content/docs/communication-marketing/troubleshoot-google-reviews-and-ai-replies.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 156,
+      "bytes": 6904,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/communication-marketing/two-way-texting-calls-and-voicemail/calls-tab-history-list.webp",
       "guide": "content/docs/communication-marketing/two-way-texting-calls-and-voicemail.mdx",
       "kind": "crop",
@@ -872,6 +1817,21 @@
       }
     },
     {
+      "src": "/docs-images/communication-marketing/understand-marketing-campaign-attribution-and-outcomes/results-how-numbers-work.webp",
+      "guide": "content/docs/communication-marketing/understand-marketing-campaign-attribution-and-outcomes.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 441,
+      "bytes": 45872,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/communication-marketing/use-conversation-timelines-photo-galleries-and-text-allowance/marketing-settings-daily-text-allowance.webp",
       "guide": "content/docs/communication-marketing/use-conversation-timelines-photo-galleries-and-text-allowance.mdx",
       "kind": "crop",
@@ -883,6 +1843,21 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/use-conversation-timelines-photo-galleries-and-text-allowance/photo-lightbox-viewer.webp",
+      "guide": "content/docs/communication-marketing/use-conversation-timelines-photo-galleries-and-text-allowance.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1002,
+      "bytes": 25784,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
