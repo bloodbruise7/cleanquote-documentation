@@ -70,6 +70,14 @@ To track widget leads as conversions, scroll to **Conversion tracking (Google An
 
 1. Enter your **GA4 measurement ID**, **Google Ads conversion ID**, and **Google Ads conversion label**. Leave a field empty to keep that destination off.
 2. Select **Save conversion tracking**.
+
+   <Screenshot
+     src="/docs-images/root/website-quote-widget/widget-conversion-tracking.webp"
+     alt="Conversion tracking section in Settings Website Widget showing GA4 measurement ID, Google Ads conversion fields, Save conversion tracking highlighted in orange, and the tracking script snippet with Copy"
+     width={1600}
+     height={847}
+     kind="crop"
+   />
 3. Select **Copy** on the tracking script and add it once to each website page that embeds a widget.
 
 GA4 records a `generate_lead` event that you can mark as a key event. Do not add this tracking code to pages where your website already logs conversions for widget leads, or each lead will be counted twice.
