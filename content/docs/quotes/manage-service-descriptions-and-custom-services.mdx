@@ -1,0 +1,73 @@
+---
+title: Customize built-in service descriptions and manage custom services
+description: Edit descriptions and merge tags for all 15 built-in services, revert to CleanQuote platform defaults, and create, price, edit, or delete reusable custom services.
+---
+
+## Open Services settings
+
+Business owners manage service names, customer-facing descriptions, and reusable custom services under **Settings → Services**. Whatever name and description you save here appears on new quotes and invoices when that service is selected.
+
+1. Open **Settings** from the navigation menu and select **Services** under **Setup**.
+2. Use the **Select Service** dropdown to switch between CleanQuote's 15 built-in services and your saved **Custom Services**.
+
+## Edit built-in service descriptions
+
+CleanQuote includes **15 built-in services** across all four service categories:
+
+- **Residential Cleaning (6):** **Initial Cleaning**, **Weekly Cleaning**, **Bi-Weekly Cleaning**, **Monthly Cleaning**, **Deep Cleaning**, and **Move In/Out Cleaning**.
+- **Pressure Washing (5):** **Pressure Washing: Surface Cleaning**, **Pressure Washing: House Washing**, **Pressure Washing: Deck Cleaning**, **Pressure Washing: Fence Cleaning**, and **Pressure Washing: Roof Cleaning**.
+- **Carpet Cleaning (2):** **Residential Carpet Cleaning** and **Commercial Carpet Cleaning**.
+- **Window Cleaning (2):** **Interior + Exterior Window Cleaning** and **Exterior Window Cleaning**.
+
+To customize a built-in service:
+
+1. Pick the service from **Select Service**. Built-in **Service Title** values are fixed; **Service Description** is editable.
+2. Edit the text in **Service Description**. Changes autosave automatically—watch the autosave status at the bottom right of the card.
+3. If you switch **Select Service** while an edit is pending, CleanQuote flushes and saves your current edit before switching.
+
+### Revert a built-in description to CleanQuote's platform default
+
+Every built-in service begins with CleanQuote's platform wording and displays a **Platform default** badge. Once you edit it, the badge changes to **Customized** with a **Revert to platform default** link.
+
+To go back to CleanQuote's default wording (and keep following future platform updates), select **Revert to platform default** or clear the description field completely.
+
+## Personalize descriptions with merge tags
+
+Both built-in and custom **Service Description** fields support merge tags that fill in automatically when a quote is created for a client.
+
+- Select **Insert variable** above the description editor to insert placeholders for **Customer** (`{{Customer First Name}}`, `{{Customer Last Name}}`, `{{Customer Full Name}}`, `{{Customer Email}}`, `{{Customer Phone}}`, `{{Customer Address}}`), **Property** (`{{Square Footage}}`), and **Your business** (`{{Business Name}}`, `{{Business Address}}`, `{{Business Phone}}`, `{{Business Email}}`).
+- Scroll down to **Template Variable Reference** on the same page to see the full catalog of CleanQuote placeholders across all screens and what each one outputs. Note that service descriptions resolve only the **Customer**, **Property**, and **Your business** placeholders listed in **Insert variable** (visit, invoice, payment, and link tags belong to message templates and automations).
+
+## Create a reusable custom service
+
+Use custom services for add-ons, specialty packages, or flat fees that you quote repeatedly (for example, inside cabinet cleaning or a trip fee).
+
+1. Select **Create New Service** in the top-right corner of **Services**.
+2. Enter a **Service Title** (required) and **Service Description** (required).
+3. Set **Estimated Time for Service** (hours and minutes of total labor for one visit; required for any service so scheduling and crew sizing stay accurate).
+   - If the item takes no time on site (such as a product, supply fee, or administrative charge), check **This line item is not a service** instead.
+4. Choose how the service is priced:
+   - **Fixed price (or blank):** Leave **Use Target Hourly Rate** unchecked and enter an amount in **Service Price (Optional)**, or leave it blank to enter a price manually each time you add it to a quote.
+   - **Hourly rate pricing:** For services (not non-service items), check **Use Target Hourly Rate**. CleanQuote displays a live preview showing `[Price] = [Rate]/hr × [Time]`.
+5. Select **Create Service**.
+
+### How the Use Target Hourly Rate preview works across branches
+
+The live preview in **Settings → Services** calculates using your currently active location's target hourly rate (or your main location or business rate if no single branch is active). Whenever staff add that custom service to a quote or job at another branch, CleanQuote automatically prices it at **that quote or job's branch rate**—and if you later change the line item's estimated time on a quote or job, the price follows automatically.
+
+## Edit or delete a custom service
+
+Saved custom services appear under the **Custom Services** heading inside **Select Service**, sorted naturally by name and number (case-insensitively, with numbers ordered by value).
+
+- **Edit:** Pick the custom service from **Select Service** and update **Service Title**, **Service Description**, **Estimated Time for Service**, **This line item is not a service**, **Use Target Hourly Rate**, or **Service Price (Optional)**. Edits autosave automatically, and switching **Select Service** flushes any pending changes first.
+- **Delete:** Select **Delete Service** at the bottom of the service panel, then confirm **Delete service** in the confirmation dialog.
+
+Deleting a custom service cannot be undone—it removes the service from future quotes and invoices, while quotes that have already been sent keep their saved wording and pricing.
+
+## Related guides
+
+- [Set service times on line items and custom services](/docs/quotes/set-service-times-on-line-items)
+- [Edit quote line items, custom add-ons, and optional choices](/docs/quotes/edit-quote-line-items-and-options)
+- [Configuring Residential House Cleaning Rates (Initial, Recurring, Deep & Move-Out)](/docs/residential-cleaning-rates)
+- [Enable carpet, window, and pressure washing calculators](/docs/getting-started/enable-specialty-service-categories)
+- [How per-location pricing inheritance works across calculators and branches](/docs/quotes/location-pricing-inheritance-and-defaults)
