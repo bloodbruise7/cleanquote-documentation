@@ -4,7 +4,8 @@ import { runScheduledIndex } from './lib/brain-index-worker.mjs';
 import { decorate, gate, isStaged } from './lib/launch-gate.mjs';
 import { isRetentionSlot, runScheduledRetention } from './lib/ops-retention.mjs';
 import {
-  isInternalAssetPath,
+  guardFetchAssets,
+  isBlockedExternalRequest,
   isStaticOnlyPath,
   staticUnavailableResponse,
   stripCacheBypass,
@@ -14,15 +15,17 @@ export default {
   // The launch gate and security headers live in lib/launch-gate.mjs.
   async fetch(request, env, context) {
     const staged = isStaged(env);
-    const pathname = new URL(request.url).pathname;
+    const url = new URL(request.url);
+    const pathname = url.pathname;
     const admitted = await gate(request, env, manifestMeta.hash, {
       build: manifestMeta.build?.commit,
     });
+    const appEnv = guardFetchAssets(env);
     let response;
     if (admitted instanceof Response) {
       response = admitted;
-    } else if (isInternalAssetPath(pathname)) {
-      response = new Response('Not found.', {
+    } else if (isBlockedExternalRequest(url)) {
+      response = new Response(admitted.method === 'HEAD' ? null : 'Not found.', {
         status: 404,
         headers: {
           'Content-Type': 'text/plain; charset=utf-8',
@@ -40,16 +43,20 @@ export default {
           },
         });
       } else {
-        const result = await app.fetch(stripCacheBypass(admitted), env, context);
-        if (result.status >= 500) {
-          await result.body?.cancel().catch(() => {});
+        try {
+          const result = await app.fetch(stripCacheBypass(admitted), appEnv, context);
+          if (result.status >= 500) {
+            await result.body?.cancel().catch(() => {});
+            response = staticUnavailableResponse(pathname, admitted.method);
+          } else {
+            response = result;
+          }
+        } catch {
           response = staticUnavailableResponse(pathname, admitted.method);
-        } else {
-          response = result;
         }
       }
     } else {
-      response = await app.fetch(admitted, env, context);
+      response = await app.fetch(admitted, appEnv, context);
     }
     return decorate(response, staged, pathname);
   },

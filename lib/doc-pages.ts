@@ -5,6 +5,7 @@ import { cloudflareBinding } from './cloudflare-env';
 export const DOCS_PAGES_ASSET_URL = 'http://assets.local/cdn-cgi/docs-pages.json';
 
 const DOC_PAGE_RE = /^\/docs(?:\/[a-zA-Z0-9._~%-]+)*$/;
+const ASSETS_FETCH_TIMEOUT_MS = 10_000;
 const UNAVAILABLE_MESSAGE = 'Published guide list is temporarily unavailable.';
 
 type AssetFetcher = {
@@ -43,6 +44,7 @@ export async function loadPublishedDocPages(
     try {
       response = await assets.fetch(DOCS_PAGES_ASSET_URL, {
         redirect: 'error',
+        signal: AbortSignal.timeout(ASSETS_FETCH_TIMEOUT_MS),
       });
     } catch {
       throw new Error(UNAVAILABLE_MESSAGE);

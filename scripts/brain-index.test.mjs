@@ -398,6 +398,7 @@ test('drainIndex loads chunks lazily from ASSETS only when needed and skips ASSE
   assert.equal(assetCalls, 1);
   assert.equal(seenUrls[0].url, DOCS_INDEX_ASSET_URL);
   assert.equal(seenUrls[0].init?.redirect, 'error');
+  assert.ok(seenUrls[0].init?.signal instanceof AbortSignal);
 });
 
 test('loadManifestFromAssets fails closed with temporarily unavailable on missing, bad, or tampered assets', async () => {
