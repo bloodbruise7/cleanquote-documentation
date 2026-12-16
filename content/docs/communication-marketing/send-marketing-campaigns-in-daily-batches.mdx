@@ -22,6 +22,14 @@ If a customer belongs to more than one target list—or belongs to an active gro
    - Any list already checked under **Who gets it** is disabled under **Don’t send to**—a list cannot be both included and excluded at the same time.
    - Exclusions always win: customers on any **Don’t send to** list are left out even when they also match a list under **Who gets it**.
 
+<Screenshot
+  src="/docs-images/communication-marketing/send-marketing-campaigns-in-daily-batches/dont-send-to-lists.webp"
+  alt="Campaign editor showing Who gets it target lists above the expanded Don't send to (optional) exclusion section highlighted in orange, with the already-selected list disabled"
+  width={1440}
+  height={1066}
+  kind="crop"
+/>
+
 ## Configure Send in batches on a one-time campaign
 
 1. With **Type** set to **One-time**, choose **Right away** or **Schedule for later** under **When to send**, and add your email or text message step.
@@ -33,6 +41,14 @@ If a customer belongs to more than one target list—or belongs to an active gro
    - **From** and **Until**: choose sending hours (**From** runs **8am** to **8pm**; **Until** runs **9am** to **9pm**), with **Until** later than **From**.
    - **Start on**: choose the first calendar date sending can begin.
 4. Review the plain-English summary line below **Start on** (for example, *Sends up to 500 emails a day, Monday to Friday, 9am to 5pm*). If a campaign includes both an email and a text, CleanQuote paces by the smaller daily limit so each customer receives both messages.
+
+   <Screenshot
+     src="/docs-images/communication-marketing/send-marketing-campaigns-in-daily-batches/send-in-batches-controls.webp"
+     alt="Send in batches controls on a one-time campaign with the Send in batches checkbox checked and highlighted in orange, showing Emails a day, Days it sends checkboxes, From and Until hours, Start on date, and the pacing summary line"
+     width={1400}
+     height={890}
+     kind="crop"
+   />
 5. Optionally expand **More options** to set **Offer ends (optional, [time zone])**—any batched messages that have not gone out by that deadline are not sent.
 
 ## How batch pacing interacts with sending hours and quiet hours

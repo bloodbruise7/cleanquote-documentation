@@ -32,6 +32,14 @@ Three starter templates open with an empty condition ready for your choice:
 - **Customers with a tag**: check one or more tags under **Tags**, then select **Save list**.
 - **Customers in a ZIP code**: enter one or more ZIP codes separated by commas, then select **Save list**.
 
+<Screenshot
+  src="/docs-images/communication-marketing/build-smart-audiences-with-presets-tags-and-rules/common-list-presets.webp"
+  alt="Start from a common list card under Marketing Audiences displaying the six ready-to-save presets and three starter templates; select any row to open a pre-filled smart list"
+  width={1600}
+  height={880}
+  kind="crop"
+/>
+
 To start from scratch instead, select **New list**, enter a **List name** (up to 100 characters), keep **Type** set to **Smart list — follows rules**, and pick a **Location** (**All locations** or a specific branch; staff limited to specific branches see **Choose one of your locations** instead of **All locations**). Type and location lock after the first save.
 
 ## Filter with the Tags panel
@@ -41,6 +49,14 @@ When your business has customer tags, the **Tags** panel appears at the top of a
 1. Under **Include customers with these tags**, check up to **20** tags.
 2. When you check two or more tags, a **Customers need** dropdown appears so you can choose **Any of these tags** (matches if the customer has at least one selected tag) or **All of these tags** (matches only if the customer has every selected tag).
 3. Under **Leave out customers with these tags**, check up to **20** tags to exclude. A tag already selected under include cannot also be selected under leave out, and vice versa.
+
+<Screenshot
+  src="/docs-images/communication-marketing/build-smart-audiences-with-presets-tags-and-rules/tags-panel-any-all.webp"
+  alt="Tags panel inside the smart list editor showing two checked tags under Include customers with these tags, the Customers need dropdown set to Any of these tags and highlighted in orange, and Leave out customers with these tags below"
+  width={1600}
+  height={1175}
+  kind="crop"
+/>
 
 Tags work together with the conditions below them, and leave-out tags always win: a customer with any leave-out tag stays off the list even if they match every other rule. Tags saved on a list remain listed so you can uncheck them later even if no customer currently carries them.
 
@@ -58,6 +74,14 @@ Below **Tags**, use **Customers who match** (shown as **Other conditions** once 
    - **Conditions on one property**: checks **Property city**, **Property state**, and **Property ZIP code** on the same saved property. When viewing or scoping to a single location, properties without a location are left out.
    - **Conditions on one pipeline opportunity**: checks **Pipeline stage**, **Opportunity location**, and **Active opportunity** on the same opportunity.
    - **Conditions on one job**: checks **Service type**, **Job location**, **Job status**, and **Recurring job** on the same job.
+
+   <Screenshot
+     src="/docs-images/communication-marketing/build-smart-audiences-with-presets-tags-and-rules/add-group-menu.webp"
+     alt="Open Add group menu highlighted in orange inside the smart list rule builder, listing Group of conditions (AND / OR), Conditions on one property, Conditions on one pipeline opportunity, and Conditions on one job"
+     width={1440}
+     height={830}
+     kind="crop"
+   />
 4. To add exclusions beyond tags, select **Leave some customers out** to open the **Leave out customers** section and add any condition or group. Exclusions always win: if a customer matches a leave-out rule—or if CleanQuote cannot determine whether a customer should be left out—that customer stays off the list.
 
 Smart lists support up to **50** conditions and groups in total, up to **20** conditions per group, and up to **4** levels deep (**Add group** is available on the first two levels so nested conditions stay within 4 levels).
@@ -71,6 +95,14 @@ After building your rules, select **Save list** and verify who matches before at
   - Expand **Details for [Customer]** on any row to see exactly which rules matched or left them out and why email or text is eligible or ineligible.
   - Select **Show the next 50** to page through results, **Check again** to refresh, or **Download these customers (CSV)** (when your role has export permission; downloads the current preview page of up to 50 rows with names, customer IDs, and status only).
   - Expand **About this check** to see when the preview was evaluated and when it expires.
+
+  <Screenshot
+    src="/docs-images/communication-marketing/build-smart-audiences-with-presets-tags-and-rules/count-customers-and-preview.webp"
+    alt="Preview list summary for a saved smart list showing On the list, Left out, Not on the list, and Can't tell totals, Can get email and Can get texts breakdowns, and a matched customer row with a Details toggle"
+    width={1600}
+    height={489}
+    kind="crop"
+  />
 - **List options**: on a saved list you can edit, open the **List options** menu (three dots) in the top right (hidden when location-restricted staff view an **All locations** list) to:
   - **Duplicate**: create a copy of the list (save edits first).
   - **Change history**: view when the list was created, saved, duplicated, archived, or had manual members changed.

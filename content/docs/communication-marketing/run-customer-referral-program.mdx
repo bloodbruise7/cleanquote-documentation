@@ -19,6 +19,14 @@ CleanQuote's customer referral program lets you reward existing clients with acc
    - **Send them to my gift card connection**: pick a **Reward connection** webhook endpoint subscribed to referral reward readiness (configured in **Settings → API & Webhooks**), select which **Referrer contact details** and **Referred customer contact details** to share, and select **Create callback credentials** to copy the one-time **Callback key** and **Signing secret**. See [Automate referral gift card fulfillment with outbound webhooks and callback credentials](/docs/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks).
 5. Review **Offer preview** and check **Turn on the referral program**. Changes save automatically. Each referral locks in the offer terms active when it was attached, so updating settings later never alters existing referrals.
 
+<Screenshot
+  src="/docs-images/communication-marketing/run-customer-referral-program/referral-program-settings-rewards.webp"
+  alt="Referral settings under Marketing Referrals Program settings with Turn on the referral program checked and highlighted in orange, above the Initial reward checkbox, amount, and Initial reward type selector"
+  width={1600}
+  height={564}
+  kind="crop"
+/>
+
 ## Automate referral asks and send to a customer list
 
 Scroll to **Asking for referrals** inside **Marketing → Referrals → Program settings** (you can also switch individual triggers on or off in **Settings → Automations** once configured):
@@ -29,6 +37,14 @@ Scroll to **Asking for referrals** inside **Marketing → Referrals → Program 
    - **After a completed visit**
 2. Set **Wait before asking** (**Right away** up to **7 days later**) and **Ask the same customer at most once every** to control repeat frequency.
 3. Under **Message**, pick **Email** or **Text message** (up to 480 characters; `"Reply STOP to opt out."` is appended automatically, requires a one-time SMS acknowledgment, and requires an active Communications Hub with approved A2P registration). Use **Insert:** (**First name**, **Business name**, **Referral link**) to compose the message—the referral link is required. Sending hours and contact limits from **Marketing → Marketing settings** apply automatically.
+
+   <Screenshot
+     src="/docs-images/communication-marketing/run-customer-referral-program/referral-asking-for-referrals.webp"
+     alt="Asking for referrals card showing When to ask trigger checkboxes, Wait before asking and Ask the same customer at most once every dropdowns, Email and Text message radio buttons, and Email subject"
+     width={1600}
+     height={705}
+     kind="crop"
+   />
 4. To invite an existing audience right away, use **Ask a list now**: pick a saved **List**, select **Check list** to preview eligible recipients (skipping recently asked customers), and select **Send now** to confirm.
 
 Customers can also find and share their referral link anytime in the Customer Portal, and you can insert **Customer referral link** into **Email**, **Text**, and **Quote blocks** templates.
@@ -38,6 +54,14 @@ Customers can also find and share their referral link anytime in the Customer Po
 On **Marketing → Referrals**, use the **Referrals** and **Rewards** tabs to run day-to-day operations:
 
 - **Referrals**: filter by **From** / **To**, **Dates by** (**Referral attached** or **Referral qualified**), **Status**, and **Location**, or select **Export CSV**. A referral qualifies once the referred friend's first cleaning is completed and fully paid within the qualification window.
+
+  <Screenshot
+    src="/docs-images/communication-marketing/run-customer-referral-program/referrals-tab-tracking-list.webp"
+    alt="Marketing Referrals tab showing From and To date pickers, Dates by, Status, and Location filters, six summary metric cards, and the top of an attached referral row"
+    width={1600}
+    height={918}
+    kind="crop"
+  />
 - **Review and actions**: expand **Review and actions** on any flagged referral to resolve household-identity checks, verify earlier service history, or attach a referrer to an existing lead before qualifying service within its original window.
 - **Rewards**: view **Earnings and credit balances** for each referrer (**Total earned**, **Ongoing earnings awaiting threshold**, **Awaiting reward delivery**, **Rewards issued**, **Service credit issued**, **Service credit used**, **Service credit available**, and **Unused service credit expired**) alongside **Reward delivery records**. Record manual gift card deliveries for rows marked **Awaiting manual delivery**, or reconcile provider outcomes for rows marked **Provider outcome pending** or **Delivery failed — review needed**.
 
