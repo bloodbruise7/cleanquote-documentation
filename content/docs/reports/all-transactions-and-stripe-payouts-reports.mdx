@@ -9,6 +9,14 @@ Use **Reports → All Transactions** when you want one dated ledger of customer 
 
 1. Open **Reports → All Transactions**.
 2. Choose a **Date preset** (**Last 30 days**, **Last 90 days**, **This month**, **Last month**, or **Next 30 days**) or enter a **Start date** and **End date** (up to 367 days).
+
+   <Screenshot
+     src="/docs-images/reports/all-transactions-and-stripe-payouts-reports/all-transactions-summary-tiles.webp"
+     alt="All Transactions report header with the Date preset dropdown highlighted in orange above all ten category summary tiles"
+     width={1600}
+     height={767}
+     kind="crop"
+   />
 3. If you have multiple locations, choose **All Locations** or a single location from **Location**.
 4. Review the summary tiles at the top of the page:
    - **Payments received**: settled customer payments, deposits, and prepayments.
@@ -38,6 +46,14 @@ Use **Reports → Stripe Payouts** to reconcile deposits hitting your bank accou
 2. Choose a date range. Payouts are listed by **Expected arrival** in your business calendar.
 3. Check the summary tiles for **Paid out**, **Payouts pending / in transit**, and **Processing fees** (combining Stripe's processing fees and CleanQuote's payment fee for automatic payouts that are paid, pending, or in transit).
 4. Review columns for **Expected arrival**, **Created**, **Payout**, **Type** (**Automatic** or **Manual**), **Method**, **Status**, **Paid to**, **Failure reason**, **Currency**, **Amount**, and **Processing fees**.
+
+   <Screenshot
+     src="/docs-images/reports/all-transactions-and-stripe-payouts-reports/stripe-payouts-list.webp"
+     alt="Stripe Payouts report showing the Paid out, Payouts pending or in transit, and Processing fees summary tiles above the payout table columns"
+     width={1600}
+     height={928}
+     kind="crop"
+   />
 5. Select **View** on any payout row to open its payout detail view and see the constituent transactions Stripe included in that payout, along with **Gross activity**, **Processing fees**, **Net activity**, and the **Reconciliation difference** (for reconciled automatic payouts). Select **Back to payouts** to return to the payout list.
 
 Keep a few payout rules in mind when reconciling:

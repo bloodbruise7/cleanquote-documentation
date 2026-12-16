@@ -10,6 +10,14 @@ If you capture leads through your own website form, Facebook lead ads, Zapier, o
 1. Open **Settings → API & Webhooks** and select **API Keys**.
 2. Copy your **Inbound endpoint URL** (used as the `POST` target in Zapier, GoHighLevel, or your form server).
 3. Under **Label**, enter a clear name (for example `Zapier` or `Website Quote Form`) and select **Create key**.
+
+   <Screenshot
+     src="/docs-images/ai-and-integrations/inbound-leads-from-zapier-and-forms/api-keys-and-inbound-url.webp"
+     alt="API Keys section in API and Webhooks showing the Inbound endpoint URL, active key list, and Create key button highlighted in orange"
+     width={1520}
+     height={830}
+     kind="crop"
+   />
 4. Copy **Your new API key** right away — CleanQuote stores only a hash and will not show the full key again.
 
 Send the key in the `Authorization: Bearer <your-api-key>` HTTP header (the endpoint also accepts `X-API-Key: <your-api-key>`). Keep the key private on your server or inside Zapier — never place an API key in public browser JavaScript. Pause a key anytime with its **Active** switch, or delete it to revoke access immediately.
@@ -17,6 +25,14 @@ Send the key in the `Authorization: Bearer <your-api-key>` HTTP header (the endp
 ## Map lead fields in Zapier or another tool
 
 Inside **Settings → API & Webhooks** → **API Keys**, expand **How to connect with Zapier — step by step** anytime for the in-app checklist:
+
+<Screenshot
+  src="/docs-images/ai-and-integrations/inbound-leads-from-zapier-and-forms/zapier-step-by-step-guide.webp"
+  alt="Expanded How to connect with Zapier step-by-step checklist showing steps 1 to 4 for creating an API key, adding a Webhooks by Zapier POST action, pasting the inbound URL, and setting Payload Type to Json"
+  width={1440}
+  height={1360}
+  kind="crop"
+/>
 
 1. In Zapier, add a **Webhooks by Zapier** action as the final step and choose the **POST** event.
 2. Paste your **Inbound endpoint URL** into **URL** and set **Payload Type** to **Json**.
@@ -38,6 +54,14 @@ Inside **Settings → API & Webhooks** → **API Keys**, expand **How to connect
 ## Record valid SMS consent from a custom website form
 
 If your custom website form includes an optional unchecked SMS checkbox, send the visitor's answer alongside their contact details from your server or integration service. Under **Custom website form SMS approval**, expand **Show consent fields and example** to review the exact fields:
+
+<Screenshot
+  src="/docs-images/ai-and-integrations/inbound-leads-from-zapier-and-forms/custom-form-sms-consent-fields.webp"
+  alt="Expanded Custom website form SMS approval panel displaying required sms_consent fields and example JSON payload"
+  width={1440}
+  height={1360}
+  kind="crop"
+/>
 
 ```json
 {
