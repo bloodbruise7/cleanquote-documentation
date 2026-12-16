@@ -15,7 +15,7 @@ export default {
       admitted instanceof Response
         ? admitted
         : await app.fetch(admitted, env, context);
-    return decorate(response, staged);
+    return decorate(response, staged, new URL(request.url).pathname);
   },
   async scheduled(event, env, context) {
     context.waitUntil(

@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { extractMdxImages } from './screenshot-check.mjs';
 
 const SKIP_EXACT = new Set(['package-lock.json']);
 
@@ -120,6 +121,65 @@ function hasJwkContext(lines, index) {
   return false;
 }
 
+const NAMED_ENTITIES = new Map([
+  ['amp', '&'],
+  ['lt', '<'],
+  ['gt', '>'],
+  ['quot', '"'],
+  ['apos', "'"],
+]);
+
+function decodeHtmlEntities(value) {
+  return value.replace(/&(#x[0-9a-fA-F]+|#\d+|[a-zA-Z]+);/g, (full, body) => {
+    if (body.startsWith('#x') || body.startsWith('#X')) {
+      const cp = parseInt(body.slice(2), 16);
+      return Number.isFinite(cp) && cp >= 0 && cp <= 0x10ffff
+        ? String.fromCodePoint(cp)
+        : full;
+    }
+    if (body.startsWith('#')) {
+      const cp = parseInt(body.slice(1), 10);
+      return Number.isFinite(cp) && cp >= 0 && cp <= 0x10ffff
+        ? String.fromCodePoint(cp)
+        : full;
+    }
+    return NAMED_ENTITIES.get(body.toLowerCase()) ?? full;
+  });
+}
+
+function hasDisallowedEmail(value) {
+  EMAIL_RE.lastIndex = 0;
+  let match;
+  while ((match = EMAIL_RE.exec(value)) !== null) {
+    if (!isAllowedEmail(match[1])) return true;
+  }
+  return false;
+}
+
+function scanScreenshotAttributes(rel, text, errors) {
+  const { screenshots } = extractMdxImages(text, { includeComments: true });
+  for (const tag of screenshots) {
+    for (const name of ['alt', 'caption']) {
+      const attr = tag.attrs[name];
+      if (!attr || attr.type !== 'string') continue;
+      const decoded = decodeHtmlEntities(attr.value);
+      const candidates = [decoded, decoded.replace(/\s+/g, ' ')];
+      if (candidates.some(hasDisallowedEmail)) {
+        errors.push({ file: rel, line: attr.line, rule: 'screenshot-disallowed-email' });
+      }
+      if (candidates.some((c) => UUID_RE.test(c))) {
+        errors.push({ file: rel, line: attr.line, rule: 'screenshot-uuid' });
+      }
+      if (candidates.some(hasPhoneNumber)) {
+        errors.push({ file: rel, line: attr.line, rule: 'screenshot-phone-number' });
+      }
+      if (candidates.some((c) => SSN_RE.test(c))) {
+        errors.push({ file: rel, line: attr.line, rule: 'screenshot-ssn' });
+      }
+    }
+  }
+}
+
 export function scanText(filePath, text) {
   const rel = normalizeRepoPath(filePath);
   const errors = [];
@@ -182,6 +242,10 @@ export function scanText(filePath, text) {
         errors.push({ file: rel, line: lineNumber, rule: 'mdx-ssn' });
       }
     }
+  }
+
+  if (rel.toLowerCase().endsWith('.mdx')) {
+    scanScreenshotAttributes(rel, text, errors);
   }
 
   return { errors, warnings };

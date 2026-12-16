@@ -188,11 +188,12 @@ All routes sit behind the launch gate while staged. "Member" means a signed-in C
 | Path | What is there |
 | --- | --- |
 | [app/](app) | Next.js App Router pages and route handlers (see the route table). `app/global.css` and `app/portal.css` hold the styles. |
-| [components/](components) | Site header and footer, search UIs, the article ask panel, draft fields and sign-out. |
+| [components/](components) | Site header and footer, search UIs, the article ask panel, the `Screenshot` MDX component, draft fields and sign-out. |
 | [content/docs/](content/docs) | The public guides (MDX) and `meta.json` navigation. |
+| [content/screenshots.json](content/screenshots.json) | Registry of every guide screenshot (dimensions, bytes, app commit SHA and review sign-off). |
 | [lib/](lib) | Server logic. Auth: `auth.ts`, `auth-login.ts`, `auth-membership.ts`, `auth-navigation.ts`, `auth-sso.ts`. Assistant and index: `brain*.ts`, `brain-index-worker.mjs`, `ai-handler.ts`. Tickets: `tickets.ts`, `ticket-view.ts`, `ticket-email.ts`, `staff-settings.ts`, `staff-enrollment.tsx`. Gaps: `doc-gaps.ts`, `gap-access.ts`, `gap-sanitize.ts`. Operations: `launch-gate.mjs`, `ops-retention.mjs`, `ops-status.ts`. Storage: `db.ts`. Bindings: `cloudflare-env.ts`, `client-key.ts`. Plus `search-results.ts`, `site-links.ts`, `source.ts`. |
-| [public/](public) | Favicons. |
-| [scripts/](scripts) | Build and check tools: `brain-sync.mjs` (manifest), `safety-scan.mjs`, `check-bundle-size.mjs`, `ci-scope.mjs`, `db-test.mjs` (PGlite), `ci-db.mjs` (Docker Postgres). Agent and operator tools: `doc-gaps-mcp.mjs`, `brain-gaps.mjs`, `gap-client.mjs`, `brain-eval.mjs`. Their `*.test.mjs` files and SQL fixtures sit alongside. |
+| [public/](public) | Favicons, plus guide screenshots under `public/docs-images/<category>/<guide-slug>/<name>.webp`. |
+| [scripts/](scripts) | Build and check tools: `brain-sync.mjs` (manifest), `screenshot-check.mjs` (WebP, registry and MDX check), `safety-scan.mjs`, `check-bundle-size.mjs`, `ci-scope.mjs`, `db-test.mjs` (PGlite), `ci-db.mjs` (Docker Postgres). Agent and operator tools: `doc-gaps-mcp.mjs`, `brain-gaps.mjs`, `gap-client.mjs`, `brain-eval.mjs`. Their `*.test.mjs` files and SQL fixtures sit alongside. |
 | [sso/](sso) | The separate app-origin SSO Worker (`cleanquote-documentation-sso`): issuer, consent page, build script and its own `wrangler.jsonc`. |
 | [supabase/migrations/](supabase/migrations) | Documentation-project schema, applied in filename order. Never edit an applied file. |
 | [supabase/tests/](supabase/tests) | SQL fixtures that raise on failure. They run after all migrations in `npm run test:db` and CI. |
@@ -246,7 +247,7 @@ npx wrangler dev --test-scheduled
 
 | Command | What it checks | Needs |
 | --- | --- | --- |
-| `npm run verify` | `next typegen` + TypeScript, every `node --test` suite in `tests/` and `scripts/`, the MDX manifest (`brain-sync.mjs --check`) and the public-repository safety scan. **Run before every commit.** | Nothing external |
+| `npm run verify` | `next typegen` + TypeScript, every `node --test` suite in `tests/` and `scripts/`, the MDX manifest (`brain-sync.mjs --check`), the screenshot check (`screenshot-check.mjs`) and the public-repository safety scan. **Run before every commit.** | Nothing external |
 | `npm run test:db` | Applies every migration in order, then every `supabase/tests/*.sql` fixture, in an in-memory PGlite with pgvector | Nothing external (no Docker) |
 | `npm run build` | `next build` | Nothing external |
 | `npm run build:worker` | OpenNext Worker build plus `.open-next/docs-index.json` | Nothing external |
@@ -254,6 +255,7 @@ npx wrangler dev --test-scheduled
 | `node scripts/check-bundle-size.mjs .worker-check/worker.js` | Gzipped bundle budget (2.9 MiB by default; `WORKER_GZIP_BUDGET_MIB` overrides) | A prior dry run |
 | `node sso/build.mjs && npx wrangler deploy --dry-run --config sso/wrangler.jsonc` | Builds and packages the SSO Worker | Nothing external |
 | `node scripts/ci-db.mjs` | The same SQL suite on the pinned Supabase Postgres 17 image that CI uses | Docker |
+| `node scripts/screenshot-check.mjs` | WebP headers (dimensions, size, no EXIF/XMP), `content/screenshots.json` registry parity and `<Screenshot>` MDX usage | Nothing external |
 | `node scripts/safety-scan.mjs` | Secret, email and private-data patterns in tracked files | Nothing external |
 | `node scripts/brain-eval.mjs --offline` | Retrieval evaluation harness without network calls. Without `--offline` and without `GEMINI_API_KEY` it skips; with a key it calls Gemini, which needs owner approval. | Nothing external with `--offline` |
 
@@ -497,4 +499,4 @@ Also tracked, with how to reverse each decision, in [docs/decisions.md](docs/dec
 | [docs/support-email.md](docs/support-email.md) | Sender, outbox, rendering, retries, delivery states |
 | [docs/documentation-gap-workflow.md](docs/documentation-gap-workflow.md) | Gap lifecycle, privacy guard, MCP server, token rotation |
 | [docs/agent-doc-batch.md](docs/agent-doc-batch.md) | Ready-to-paste prompt for a documentation agent |
-| [docs/content-program.md](docs/content-program.md) | Guide inventory and content backlog |
+| [docs/content-program.md](docs/content-program.md) | Guide inventory, screenshot conventions and content backlog |
