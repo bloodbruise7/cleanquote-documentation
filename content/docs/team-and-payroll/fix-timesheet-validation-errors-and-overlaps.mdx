@@ -1,0 +1,75 @@
+---
+title: Fix timesheet validation errors, overlaps, and unusual-hours warnings
+description: Understand blocking errors versus confirmation warnings on Timesheets, resolve AM/PM future-time and overlap rules, carve out breaks and lunches, and handle legacy work locations.
+---
+
+## Understand blocking errors versus confirmation warnings
+
+When you add or edit time on **Timesheets** (from **Add Time**, clicking a timestamp to open **Edit time entry**, or selecting **More options** to open **Edit Time Entry**), CleanQuote checks the entry before turning on the Save button:
+
+- **Fix this before saving** (or **Fix these before saving**): A red alert listing hard errors that cannot be saved until you correct the times (for example, an entry ending in the future, overlapping another entry, or placing a break outside its parent shift).
+- **Double-check before saving**: An amber panel flagging unusual but valid entries (shifts longer than 12 hours or running past midnight). Review the times—especially **AM/PM**—and check **These times are right** to enable saving. If you edit the times again afterward, the checkbox resets so you confirm the updated range.
+- **Missing required fields**: If the Save button is still disabled with no red or amber panel, check the line underneath—CleanQuote tells you what is still required (for example, **To save, enter the start and end times and add a reason.**). Every manual addition or edit requires both complete times and a note under **Reason for adding**, **Reason for change (required)**, or **Reason for Change**.
+
+## Fix future-time errors caused by AM/PM mix-ups
+
+CleanQuote blocks any entry whose end time is more than **1 minute in the future** and displays:
+
+> It ends at [time], which hasn't happened yet. Check AM/PM.
+
+This usually happens when an entry starts in the morning and **PM** is selected instead of **AM** (or vice versa), or when you edit an entry on today's date past the current clock time.
+
+1. Check both **Start Time** and **End Time**—especially the **AM/PM** selector on each field.
+2. Adjust the end time so it is no later than the current time in your work location's time zone.
+3. Once the error clears and your reason note is filled in, select **Save**, **Save Changes**, or **Add Time**.
+
+If a workday falls on a Daylight Saving Time fall-back date where an hour occurs twice, CleanQuote displays a **Start time occurrence** or **End time occurrence** dropdown so you can choose **First** or **Second**.
+
+## Follow CleanQuote's overlap rules
+
+CleanQuote sums work time for payroll, so overlapping work entries would pay the same minutes twice. Overlaps of **1 minute or more** are blocked (less than 1 minute counts as touching because live timers record seconds while the editors take whole minutes):
+
+- **General time**: Cannot overlap **any** other entry (general time, visit time, break, or lunch). Nothing splits a general entry automatically.
+- **Breaks and lunches**: Cannot overlap **any** other entry.
+- **Visit time**: Cannot overlap **another visit entry**—CleanQuote blocks it with a warning that those minutes would be paid twice. However, saving visit time **automatically** splits around existing breaks or lunches and trims any general time that it covers.
+
+When you see an overlap alert (for example, *It overlaps general time (9:00 AM–11:30 AM). Those minutes would be paid twice. Change the times, or edit that entry instead.*):
+
+1. Check the exact conflicting time range shown in the alert.
+2. Either adjust your new start/end time so it touches without overlapping (for example, ending at `11:30 AM` and starting the next block at `11:30 AM`), or cancel and edit the existing entry instead.
+3. If the conflict says **–now** (for example, `1:00 PM–now`), a live timer is still running—stop that running timer first, then add or edit the entry.
+
+## Carve out breaks and lunches inside a general shift
+
+To record a missed break or lunch after the fact, select **More options** on the **General Time** entry to open **Edit Time Entry**, then select **Add Break** or **Add Lunch**. CleanQuote splits the break or lunch out of the parent shift automatically as long as it passes these rules:
+
+- **Complete start time**: Enter both hours and minutes for **Break Started** or **Lunch Started** (or remove the break/lunch if you do not need it).
+- **Duration limits**: Enter a whole number from **1 to 120 minutes** for a break, or **1 to 180 minutes** for a lunch.
+- **Must stay inside the parent shift**: The break or lunch must start on or after the general shift's start time and end on or before the general shift's end time. If you see a message that the break or lunch isn't inside this entry, check **AM/PM** and the duration.
+- **No overlap between break and lunch**: If you add both a break and a lunch to the same general shift, their time ranges cannot overlap—adjust one of their start times.
+
+## Confirm long shifts or entries crossing midnight
+
+CleanQuote allows legitimate long shifts and overnight work, but asks you to confirm them so a mistyped **AM/PM** does not inflate payroll:
+
+- **Over 12 hours**: Displays *This entry is [X] h [Y] min long.*
+- **Crossing midnight**: Displays *It runs past midnight and ends at [time] on [day].*
+
+1. Double-check **AM/PM** on both **Start Time** and **End Time** (for example, confirm `9:00 AM` to `10:00 PM` was not meant to be `9:00 AM` to `10:00 AM`).
+2. If the times are accurate, check **These times are right** inside the **Double-check before saving** panel.
+3. Enter your reason note and save.
+
+## Understand "Earlier history: location not recorded"
+
+In the **Work location** dropdown at the top of **Timesheets**, you may see **Earlier history: location not recorded** (or a branch name labeled **(earlier history)** for an inactive branch):
+
+- **What it means**: Those timesheet rows were logged before work locations were recorded (or at a branch that has since been deactivated). CleanQuote preserves their original dates and totals so past records and payroll stay intact.
+- **Why you cannot start new time there**: CleanQuote displays *This history has no recorded work location. Its original dates and totals are retained. Select a work location to start new time.* Switch the **Work location** dropdown to an active branch before starting a timer or logging new time.
+- **If no active location is listed**: Ask your business owner to select at least one branch under **Available to work at** in **Settings → Team Members**. If a timer is already running, stop it first before changing **Work location**.
+
+## Related guides
+
+- [Review, edit, and audit team timesheets](/docs/team-and-payroll/review-and-edit-team-timesheets)
+- [Log general time, breaks, and lunches on timesheets](/docs/team-and-payroll/track-general-time-breaks-and-lunches)
+- [Configure break, lunch, and pay-period rules](/docs/team-and-payroll/configure-breaks-lunches-and-pay-periods)
+- [Why accurate time tracking matters in CleanQuote](/docs/team-and-payroll/why-accurate-time-tracking-matters)

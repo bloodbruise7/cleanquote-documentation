@@ -1,0 +1,66 @@
+---
+title: Share, text, resend, unlock, or cancel a pending team invitation
+description: Read pending invitation statuses, copy or text an invite link safely, resend to extend or unlock an invitation, cancel to free seats, and recover unconfirmed sends.
+---
+
+## Read pending invitation statuses
+
+Only the **Business Owner** can manage pending invitations. Open **Settings → Team Members** and scroll to **Pending Invitations**.
+
+Each row shows a badge—either **Pending** or **Locked**—along with a status line beneath the person's details:
+
+- **Email accepted for sending; awaiting sign-in.**: CleanQuote handed the invitation email off for delivery and is waiting for the person to accept.
+- **Email acceptance is unconfirmed.**: The invitation was saved, but email delivery could not be confirmed when it was created. Share the link directly or select **Send new link**.
+- **Link expired. Send a new link to continue.**: The 14-day invitation link has expired. Select **Send new link** to issue a fresh link.
+- **Locked after too many wrong emails — send a new link to unlock.**: The invitation shows a **Locked** badge after five incorrect email attempts on a shared invite link. **Copy invite link** and **Text the invite** stay disabled until you select **Send new link**.
+
+## Copy or text an invite link directly
+
+If an invitation email is delayed or your new hire prefers opening links on their phone, you can share the active link directly from **Pending Invitations**:
+
+- **Copy invite link**: Select **Copy invite link** to place the invitation URL on your clipboard. If your browser blocks automatic clipboard access, CleanQuote displays a read-only box labeled **Copy and share this invite link directly**—click inside it to select and copy the URL manually.
+- **Text the invite**: Select **Text the invite**, enter the person's **Mobile phone number**, and select **Send text invite**. CleanQuote texts the invite link from CleanQuote's notification number—this works even if your business does not subscribe to the Communications Hub add-on.
+
+Both buttons are disabled if the invitation is expired or locked.
+
+### Important security rule when you copy or text a link
+
+The moment you select **Copy invite link** or **Text the invite**, CleanQuote adds an email verification step to protect that invitation:
+
+- Whoever opens **any** link for that invitation—including the original emailed link—must type the exact email address you invited before they can set a password.
+- Five wrong email entries lock the invitation (**Locked** badge) so password setup is blocked until you send a new link.
+
+Let your team member know the exact email address you used (for example, `alex@example.invalid`) so they do not lock the link by typing a different personal address.
+
+## Resend or unlock an invitation with Send new link
+
+Use **Send new link** when an invitation email went missing, the link expired, or the invite became **Locked**:
+
+1. Under **Settings → Team Members → Pending Invitations**, select **Send new link** on the person's row.
+2. Review the **Send a new invitation link?** confirmation dialog and select **Send new link**.
+
+CleanQuote invalidates the previous link, unlocks the invitation if it was locked, and emails a fresh link valid for 14 days. Any prepared **Member settings** and the person's reserved seat stay intact. Check with the person first if an earlier email may already have arrived so they do not click the invalidated link.
+
+## Cancel an invitation and free the team seat
+
+Use **Cancel invitation** if someone is no longer joining or you typed the wrong email address:
+
+1. Under **Settings → Team Members → Pending Invitations**, select **Cancel invitation**.
+2. Review the **Cancel this invitation?** dialog and select **Cancel invitation**.
+
+Cancelling revokes the link immediately and frees the reserved seat right away. If you are on an **Enterprise** plan with extra paid seats beyond the 15 included members, CleanQuote reconciles your extra seat count automatically. Cancelling an invitation never affects an active team member, and you can invite that email address again later if needed.
+
+## Recover if sending or updating could not be confirmed
+
+If a network hiccup happens while you send or manage an invitation, CleanQuote tells you what to check before retrying so you do not send duplicate invites:
+
+- **"Invitation saved, but email delivery could not be confirmed. It is listed under Pending Invitations."**: Do not submit the invite form again. Find the person under **Pending Invitations** and use **Copy invite link**, **Text the invite**, or **Send new link**.
+- **"Invitation creation could not be confirmed. Review Pending Invitations before trying again."**: Check **Pending Invitations** (reload the page if needed) to confirm whether the invitation was already created before submitting the form again.
+- **"The result could not be confirmed. Review the refreshed invitation list before taking another action."**: Wait for the list to refresh (or reload the page) to verify whether **Send new link** or **Cancel invitation** completed before clicking again.
+
+## Related guides
+
+- [Pre-configure a new team member's settings before they accept an invite](/docs/team-and-payroll/preconfigure-pending-team-invitation-settings)
+- [Accept a CleanQuote team invitation and troubleshoot sign-in issues](/docs/team-and-payroll/accept-team-invitation-and-sign-in)
+- [Invite office and cleaning staff](/docs/invite-staff)
+- [Manage your CleanQuote plan, extra seats, and add-on billing](/docs/account-and-help/manage-cleanquote-subscription-and-seats)

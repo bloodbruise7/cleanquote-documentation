@@ -9,7 +9,7 @@ CleanQuote uses three roles to control what each person sees in the navigation m
 
 - **Business Owner**: Full access to every part of the business, including **Settings**, billing and subscription seats, **Settings → Payments → Payouts** (plus the **Payouts** card on **Home**, instant payouts, and payout entries in the **Activity Log**), Stripe disputes, deleting recorded payments, setting employee pay rates, marking payroll paid, and reopening confirmed pay periods.
 - **Office Staff**: Runs day-to-day operations. They can open **Home**, **Schedule**, **Clients**, **Calculator**, **Quotes**, **Jobs** (including **% of estimated time** and **Lifetime profit margin**), **Invoices**, **Tasks**, **Pipeline**, **Expenses** (all business expenses), **Timesheets** (their own by default), **Payroll** (reviewing hours, adjusting paid time, fixing unfound visit addresses at their assigned locations for mileage, exporting CSV, and confirming ended periods), and **Account**. They cannot open **Settings** (including **Settings → Payments → Payouts**), see the **Payouts** card or **Calibration recommendation** prompt on **Home**, open **Mileage breakdown** or view/fix home base addresses, see payout entries in the **Activity Log**, delete recorded payments, set pay rates, mark payroll paid, or reopen confirmed payroll periods. If granted **Reports access**, they can still view **Reports → Stripe Payouts**.
-- **Cleaning Staff**: Designed for cleaners in the field. They land directly on **Schedule** (never **Home**) and can open **Schedule**, **Tasks**, **Timesheets** (their own), **Expenses** (only expenses they submit themselves), and **Account**. On visits assigned to them, they can run timers, fill out checklists, and add visit notes.
+- **Cleaning Staff**: Designed for cleaners in the field. They land directly on **Schedule** (never **Home**) and by default can open **Schedule**, **Tasks**, **Timesheets** (their own), **Expenses** (only expenses they submit themselves), and **Account**. If you grant **Marketing** or **Financial reports** under **Marketing & growth access**, **Marketing** and/or **Reports** (for **Business insights**) also appear in their navigation. On visits assigned to them, they can run timers, fill out checklists, and add visit notes. See [Cleaning Staff guide: navigating CleanQuote, viewing visits, and understanding what is hidden](/docs/field-work/cleaning-staff-app-overview).
 
 If your business has more than one location, you can also narrow which branches each staff member sees. See [Set cleaner weekly availability, work locations, and home base](/docs/team-and-payroll/set-cleaner-availability-and-home-base).
 
@@ -27,7 +27,7 @@ Depending on the person's role and which add-ons or features are active for your
   - **Financial reports**: Lets the person see money figures in growth and marketing reports—such as **Business insights** under **Reports**, financial metrics in **Marketing** results, and customer referral balances.
   - **Call transcripts**: Shown only when call transcripts are enabled for your business; also requires **Communications Hub** access and an active Communications Hub subscription.
 
-Switches save automatically. If another session edited a member's growth permissions at the same time, select **Refresh access** to load the latest saved settings before making another change.
+Switches save automatically. If another session edited a member's growth permissions at the same time, select **Refresh access** to load the latest saved settings before making another change. If a staff member still cannot see a page, branch, or schedule slot, see [Why can't my cleaner or office staff see a page, branch, or schedule slot?](/docs/team-and-payroll/troubleshoot-team-access-and-visibility).
 
 ## Change a team member's role or schedule color
 
@@ -46,6 +46,9 @@ Removing a team member deletes their account and sign-in immediately and cannot 
 ## Related guides
 
 - [Invite office and cleaning staff](/docs/invite-staff)
+- [Office Staff workspace guide: what you can see, manage, and when you need an owner](/docs/team-and-payroll/office-staff-workspace-guide)
+- [Cleaning Staff guide: navigating CleanQuote, viewing visits, and understanding what is hidden](/docs/field-work/cleaning-staff-app-overview)
+- [Why can't my cleaner or office staff see a page, branch, or schedule slot?](/docs/team-and-payroll/troubleshoot-team-access-and-visibility)
 - [Set cleaner weekly availability, work locations, and home base](/docs/team-and-payroll/set-cleaner-availability-and-home-base)
 - [Review, edit, and audit team timesheets](/docs/team-and-payroll/review-and-edit-team-timesheets)
 - [Set up the Communications Hub, phone numbers, and A2P SMS registration](/docs/communication-marketing/set-up-communications-hub-and-a2p)
