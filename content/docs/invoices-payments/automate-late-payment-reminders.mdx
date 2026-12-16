@@ -33,6 +33,14 @@ Only older accounts with CleanQuote's legacy late-payment reminder setting enabl
 
 If you have any **Invoice Overdue** automation rule enabled in **Settings → Automations**, CleanQuote automatically switches reminders to your automation rules and stops those legacy emails so customers never receive duplicate reminders. After a trial or billing pause ends, **Invoice Overdue** automation rules catch up with only the latest overdue step each invoice has reached, instead of sending every step it missed.
 
+<Screenshot
+  src="/docs-images/invoices-payments/automate-late-payment-reminders/late-payment-templates-redirect-notice.webp"
+  alt="Legacy Late Payment Reminders screen in Settings Message Templates showing Preview, Reset to platform defaults, the notice banner with the highlighted Settings to Automations link, and the Legacy Email Subject heading."
+  width={1360}
+  height={702}
+  kind="crop"
+/>
+
 When a built-in rule in **Settings → Automations** has been customized, you can revert it back to CleanQuote's current template at any time using **Reset to platform template**.
 
 ## Review payment reminders needing manual attention
@@ -41,6 +49,14 @@ If an overdue reminder email cannot be confirmed as accepted by the email provid
 
 1. Open **Settings → Automations** and scroll to **Delivery review and recovery** → **Payment reminders needing review** (owner/admin access only).
 2. Select **Review outcome** on any held attempt.
+
+   <Screenshot
+     src="/docs-images/invoices-payments/automate-late-payment-reminders/payment-reminders-needing-review.webp"
+     alt="Payment reminders needing review panel in Settings Automations showing Refresh, a held invoice reminder awaiting provider confirmation, and the highlighted Review outcome button."
+     width={1600}
+     height={558}
+     kind="crop"
+   />
 3. Check the provider reference in your email provider record, enter what you found in **Provider record or review note** (at least 8 characters), and check **I checked the provider record and confirmed the outcome.**
 4. Choose **Record accepted** (to close the attempt without resending), **Confirmed not accepted — allow new attempt** (to queue one fresh attempt for that recipient after re-checking the invoice), or **Keep on hold** if the outcome is still uncertain.
 

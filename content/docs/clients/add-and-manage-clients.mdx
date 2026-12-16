@@ -10,6 +10,14 @@ Use **Clients** to keep every customer's contact details, properties, quotes, jo
 CleanQuote automatically creates a client when you save a quote from the **Calculator** or receive a lead from your website quote widget. You can also add a client manually before quoting or booking:
 
 1. Open **Clients** and select **Create New Client**, or select **New → New Client** from the top header bar on any screen.
+
+   <Screenshot
+     src="/docs-images/clients/add-and-manage-clients/create-new-client-dialog.webp"
+     alt="New Client dialog showing First Name, Last Name, Company Name, Lead Source, Location, Email, Phone, and service address fields"
+     width={984}
+     height={1612}
+     kind="crop"
+   />
 2. Enter **First Name** and **Last Name** (both required).
 3. For business accounts, enter **Company Name**. Once a company name is entered, you can check **Commercial Client: Use company name as client name** to display the company name across CleanQuote.
 4. Choose a **Lead Source** and, if your business uses multiple branches, pick the client's **Location** (required when locations are assigned).
@@ -27,11 +35,27 @@ On **Clients**, each row shows **Customer Name**, **Phone**, **Email**, **Proper
 - Use **Sort by** to order clients by **Latest Activity** (default), **First Name (A-Z)**, **First Name (Z-A)**, **Last Name (A-Z)**, **Last Name (Z-A)**, **Newest First**, or **Oldest First**.
 - Open **Filter by Tag** (showing **All Tags** when unfiltered) and check one or more tags to view matching clients.
 
+<Screenshot
+  src="/docs-images/clients/add-and-manage-clients/clients-list-search-filter.webp"
+  alt="Clients list search bar, Sort by dropdown, highlighted All Tags filter control, and client table rows"
+  width={1600}
+  height={741}
+  kind="crop"
+/>
+
 Select any client row to open their full profile.
 
 ## Navigate a client profile and start new work
 
 At the top of a client profile, four summary tiles show **Lifetime Value** (collected invoice payments), **Outstanding Balance** (unpaid, non-draft invoices), **Next Visit** (select it to jump to **Schedule**), and **Last Activity**.
+
+<Screenshot
+  src="/docs-images/clients/add-and-manage-clients/client-profile-summary-tiles.webp"
+  alt="Client profile top summary tiles displaying Lifetime Value, Outstanding Balance, Next Visit, and Last Activity"
+  width={1600}
+  height={164}
+  kind="crop"
+/>
 
 Inside the **Overview** card, switch between four tabs (or use the dropdown on mobile):
 
@@ -50,6 +74,14 @@ Only business owners and admins can archive or delete a client at the bottom of 
 
 - **Archive Client** hides the client from **Clients**, closes their active sales pipeline card, and stops scheduled follow-ups while keeping all quotes, jobs, invoices, and notes intact. Unlike **Quotes**, **Jobs**, and **Invoices**, the **Clients** list has no **Show Archived** toggle. You can check which clients are archived in **Reports → Customer LTV** (change **All Statuses** to **Archived**), though report rows do not open the client profile directly—to select **Unarchive Client** if they return, owners and admins must reopen the client's profile from a linked quote, job, invoice, or **Activity Log** entry.
 - **Danger Zone** → **Delete Customer** permanently deletes the client record. CleanQuote requires you to type the client's display name shown in the prompt and select **Delete customer** to confirm. Their active pipeline card closes and scheduled follow-ups stop; past quotes, jobs, and invoices stay on record but are no longer linked to a client. Use **Archive Client** unless you are sure the record should be removed permanently.
+
+<Screenshot
+  src="/docs-images/clients/add-and-manage-clients/client-archive-and-danger-zone.webp"
+  alt="Bottom of a client profile showing the highlighted Archive Client button above the Danger Zone Delete Customer button"
+  width={1600}
+  height={268}
+  kind="crop"
+/>
 
 ## Related guides
 

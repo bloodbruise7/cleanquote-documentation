@@ -17,6 +17,14 @@ If an evidence submission could not be confirmed, CleanQuote opens a yellow **Ev
    - If Stripe already accepted your response, CleanQuote displays **Stripe acceptance verified. This attempt will not be submitted again.** and updates the dispute. You do not need to do anything else.
    - If Stripe has not confirmed acceptance yet, CleanQuote displays **Acceptance is still unconfirmed. Keep this attempt on hold and review the provider record.**
 2. If acceptance is still unconfirmed, open your Stripe Dashboard (**Settings → Payments → Stripe Account → Open Stripe Dashboard**) and check the dispute and Stripe request record for that **Provider reference**.
+
+   <Screenshot
+     src="/docs-images/invoices-payments/recover-held-dispute-upload-or-submission/open-stripe-dashboard-for-dispute-check.webp"
+     alt="Stripe Account Connected card in Settings Payments showing the Account ID and highlighted Open Stripe Dashboard button for checking Stripe request records."
+     width={1440}
+     height={452}
+     kind="crop"
+   />
 3. Wait **at least 5 minutes** after the original attempt before concluding Stripe did not accept it. If the outcome is still uncertain, leave the submission on hold.
 4. Only after confirming in Stripe that the attempt was **not** accepted:
    - Expand **Provider confirmed no acceptance**.

@@ -10,6 +10,14 @@ Saving a client's card or bank account makes recurring billing faster and cuts d
 1. Open **Clients** and select the client's profile.
 2. Scroll to the **Payments & balance** card and find **Saved payment methods**.
 3. Select **Add payment method**. (You can also select **Add Payment Method** inside an invoice's **Record Payment** card when **Credit/Debit Card** is chosen.)
+
+   <Screenshot
+     src="/docs-images/invoices-payments/save-and-manage-client-payment-methods/client-saved-payment-methods.webp"
+     alt="Saved payment methods section on a client profile showing the highlighted Add payment method button and a stored Visa card ending in 4242 with its Default badge."
+     width={1400}
+     height={356}
+     kind="crop"
+   />
 4. Enter the card or bank details in the Stripe form and select **Add Payment Method**.
 
 If the client adds a bank account that requires micro-deposit verification, the form displays a **Verify bank account with Stripe** link and a **Check setup status** button. The bank account is not saved until Stripe confirms verification.
@@ -31,6 +39,14 @@ Clients can add, switch, or remove their own saved payment methods in the Custom
 1. Open the Customer Portal and go to the **Invoices** tab.
 2. Scroll to **Saved payment methods**.
 3. To add a new method, check **I agree to save my payment method with this business for future payments I choose to make.**, select **Add payment method**, enter the card or bank details, and choose **Save payment method**. Saving a method does not charge the customer immediately or enable automatic billing.
+
+   <Screenshot
+     src="/docs-images/invoices-payments/save-and-manage-client-payment-methods/portal-saved-payment-methods-mobile.webp"
+     alt="Mobile Customer Portal Saved payment methods section showing a saved card, Remove button, agreement checkbox, and the highlighted Add payment method button."
+     width={764}
+     height={922}
+     kind="crop"
+   />
 4. To switch the primary method, select **Make default**.
 5. To delete a method, select **Remove** and then **Confirm removal**. Removing a payment method does not change past payments or open invoices.
 
@@ -61,6 +77,14 @@ CleanQuote checks Stripe first to sync any completed payment method, or clears t
 Open **Reports → Expiring Cards** to find saved cards that need updating. Owners and admins always have access; office assistants can open it if granted report access in **Settings → Team Members**.
 
 The report lists every saved card expiring within the next 60 days, plus already-expired cards belonging to customers with active jobs. Cards work through the last day of their expiration month. Because saved cards belong to the customer rather than a single branch, this report always spans all locations. Only a customer's default card is flagged with a warning badge and active-job alert; non-default cards appear labeled **Not default card**.
+
+<Screenshot
+  src="/docs-images/invoices-payments/save-and-manage-client-payment-methods/report-expiring-cards.webp"
+  alt="Reports Expiring Cards table listing expired and expiring saved customer cards with card details, expiration dates, days left, and active job counts."
+  width={1600}
+  height={401}
+  kind="crop"
+/>
 
 ## Related guides
 
