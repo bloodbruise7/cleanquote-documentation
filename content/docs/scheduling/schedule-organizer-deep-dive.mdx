@@ -36,6 +36,14 @@ When multiple slots satisfy a client's preferences equally, the organizer avoids
 
 Every placed visit reserves cleaning time and outgoing travel rounded up together to the next 15-minute mark, plus a 15-minute buffer. When **Allow for driving time between jobs** is on under **Settings → Team Members**, CleanQuote uses real Google Maps drive times (allowing at least 30 minutes between stops) and runs a route-refinement pass that proposes a bounded single-visit move only when complete map data shows net minutes saved across every affected cleaner-day. Turning that setting off—or hitting a leg Google Maps cannot confirm—uses a 30-minute driving allowance instead.
 
+<Screenshot
+  src="/docs-images/scheduling/schedule-organizer-deep-dive/team-member-driving-time-and-home-base.webp"
+  alt="Settings Team Members section showing the Allow for driving time between jobs label highlighted in orange with its toggle turned on"
+  width={1600}
+  height={536}
+  kind="crop"
+/>
+
 ## Review and apply the proposal safely
 
 Nothing changes until you apply from **Review organizer changes**, and customers are never notified automatically.

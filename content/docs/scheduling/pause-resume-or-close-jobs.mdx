@@ -10,6 +10,14 @@ When a recurring client goes on vacation, finishes their final cleaning, or back
 Open **Jobs** to manage all active and historical jobs in your selected location (or across **All Locations**):
 
 - Check the four KPI summary tiles at the top (**Active**, **Paused**, **Completed**, and **Cancelled**). **Active** and **Paused** show all-time counts of current non-archived jobs, while **Completed** and **Cancelled** show a rolling **Last 30 days** window. Counts respect the branch selected in the top-bar location switcher (or **All Locations**) and remain independent of search text or other filters. Selecting any tile toggles that status filter on the job list in place (unlike **Quotes** and **Invoices**, whose summary tiles navigate to reports; on **Jobs**, business owners can open the visit data report from the **View report** link right above the tiles).
+
+  <Screenshot
+    src="/docs-images/scheduling/pause-resume-or-close-jobs/jobs-kpi-strip-filter-tiles.webp"
+    alt="Jobs page KPI strip with Active, Paused, Completed, and Cancelled filter tiles and the View report link highlighted in orange above them"
+    width={1600}
+    height={278}
+    kind="crop"
+  />
 - Use the filter chips below the search box (**All**, **Active**, **Needs Invoicing**, **No Upcoming Visits**, and **Completed**) to narrow further. To list cancelled jobs, select the **Cancelled** tile.
 - Refine results with **Date Range**, **Job Type** (**All Job Types**, **One-Off**, or **Recurring**), **Sort by**, and the search box.
 - Select **Show Archived** to view archived jobs (and **Show Active** to return to your main list).
@@ -18,11 +26,27 @@ Open **Jobs** to manage all active and historical jobs in your selected location
 
 Pausing puts a job on hold without cancelling the client relationship. You can pause from the job's own page (**More Actions → Pause Job**) or by clicking the job's status badge on **Jobs** and choosing **Paused**.
 
+<Screenshot
+  src="/docs-images/scheduling/pause-resume-or-close-jobs/job-more-actions-status-menu.webp"
+  alt="Job page More Actions dropdown showing Send Booking Confirmation, Create Invoice, Pause Job highlighted in orange, Close Job, and Cancel Job"
+  width={600}
+  height={510}
+  kind="crop"
+/>
+
 1. In **Pause job**, review the exact visit counts CleanQuote previews:
    - Never-started visits dated today or later are deleted. The preview states whether locked or invoiced upcoming visits are also deleted (while keeping their invoices and payments) or kept as cancelled alongside visits with saved records.
    - Upcoming visits that already have recorded work are marked cancelled instead so they come back when you resume.
    - Completed, past, and in-progress visits stay untouched.
 2. Select **Pause job** (or **Keep job active** to cancel). Note that if a pause would affect more than 2,000 upcoming visits, CleanQuote blocks it for review.
+
+<Screenshot
+  src="/docs-images/scheduling/pause-resume-or-close-jobs/pause-job-confirm-dialog.webp"
+  alt="Pause job confirmation dialog summarizing affected upcoming visits with Keep job active and the Pause job button highlighted in orange"
+  width={984}
+  height={704}
+  kind="crop"
+/>
 
 ## Resume a paused job
 
