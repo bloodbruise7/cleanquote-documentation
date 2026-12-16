@@ -2,6 +2,36 @@
   "version": 1,
   "images": [
     {
+      "src": "/docs-images/account-and-help/account-paused-past-due-and-checkout-recovery/customer-business-paused-card.webp",
+      "guide": "content/docs/account-and-help/account-paused-past-due-and-checkout-recovery.mdx",
+      "kind": "crop",
+      "width": 992,
+      "height": 794,
+      "bytes": 23660,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/account-paused-past-due-and-checkout-recovery/past-due-billing-band.webp",
+      "guide": "content/docs/account-and-help/account-paused-past-due-and-checkout-recovery.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 105,
+      "bytes": 7846,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/account-and-help/account-paused-past-due-and-checkout-recovery/pricing-trial-billing-notice.webp",
       "guide": "content/docs/account-and-help/account-paused-past-due-and-checkout-recovery.mdx",
       "kind": "crop",
@@ -17,6 +47,21 @@
       }
     },
     {
+      "src": "/docs-images/account-and-help/account-paused-past-due-and-checkout-recovery/staff-account-paused-screen.webp",
+      "guide": "content/docs/account-and-help/account-paused-past-due-and-checkout-recovery.mdx",
+      "kind": "crop",
+      "width": 992,
+      "height": 1120,
+      "bytes": 44028,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/account-and-help/account-paused-past-due-and-checkout-recovery/trial-countdown-band.webp",
       "guide": "content/docs/account-and-help/account-paused-past-due-and-checkout-recovery.mdx",
       "kind": "crop",
@@ -28,6 +73,21 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/account-paused-past-due-and-checkout-recovery/urgent-trial-countdown-band.webp",
+      "guide": "content/docs/account-and-help/account-paused-past-due-and-checkout-recovery.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 105,
+      "bytes": 6500,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -62,6 +122,21 @@
       }
     },
     {
+      "src": "/docs-images/account-and-help/audit-changes-with-activity-log/client-record-history-card.webp",
+      "guide": "content/docs/account-and-help/audit-changes-with-activity-log.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 856,
+      "bytes": 35580,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/account-and-help/cancel-subscription-or-delete-business/accounting-export-before-cancel.webp",
       "guide": "content/docs/account-and-help/cancel-subscription-or-delete-business.mdx",
       "kind": "crop",
@@ -73,6 +148,21 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/cancel-subscription-or-delete-business/cancel-feedback-survey.webp",
+      "guide": "content/docs/account-and-help/cancel-subscription-or-delete-business.mdx",
+      "kind": "crop",
+      "width": 1120,
+      "height": 1334,
+      "bytes": 43652,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -407,6 +497,21 @@
       }
     },
     {
+      "src": "/docs-images/account-and-help/troubleshoot-timers-and-data-quality/timesheets-timer-overview.webp",
+      "guide": "content/docs/account-and-help/troubleshoot-timers-and-data-quality.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 651,
+      "bytes": 55404,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/ai-and-integrations/ai-tools-overview/ai-booking-link-card.webp",
       "guide": "content/docs/ai-and-integrations/ai-tools-overview.mdx",
       "kind": "crop",
@@ -553,6 +658,21 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/outbound-webhooks/webhook-delivery-log-expanded.webp",
+      "guide": "content/docs/ai-and-integrations/outbound-webhooks.mdx",
+      "kind": "crop",
+      "width": 1560,
+      "height": 1354,
+      "bytes": 54484,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -1123,6 +1243,21 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/clients/set-client-scheduling-preferences/scheduling-preferences-cleaners-days.webp",
+      "guide": "content/docs/clients/set-client-scheduling-preferences.mdx",
+      "kind": "crop",
+      "width": 684,
+      "height": 682,
+      "bytes": 26196,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -1922,6 +2057,21 @@
       }
     },
     {
+      "src": "/docs-images/communication-marketing/customer-review-invitations-and-tracked-links/public-google-review-carousel.webp",
+      "guide": "content/docs/communication-marketing/customer-review-invitations-and-tracked-links.mdx",
+      "kind": "crop",
+      "width": 1388,
+      "height": 938,
+      "bytes": 45396,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/communication-marketing/customer-review-invitations-and-tracked-links/tracked-campaign-link-unavailable.webp",
       "guide": "content/docs/communication-marketing/customer-review-invitations-and-tracked-links.mdx",
       "kind": "crop",
@@ -2098,6 +2248,36 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/manage-customer-referral-links-reviews-and-payouts/client-profile-sharing-link.webp",
+      "guide": "content/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts.mdx",
+      "kind": "crop",
+      "width": 768,
+      "height": 980,
+      "bytes": 40386,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/manage-customer-referral-links-reviews-and-payouts/portal-referrals-and-rewards.webp",
+      "guide": "content/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts.mdx",
+      "kind": "crop",
+      "width": 1344,
+      "height": 1800,
+      "bytes": 124778,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -3272,6 +3452,21 @@
       }
     },
     {
+      "src": "/docs-images/field-work/submit-field-expenses-and-receipts/my-expenses-summary-and-add.webp",
+      "guide": "content/docs/field-work/submit-field-expenses-and-receipts.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 1056,
+      "bytes": 33096,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/getting-started/api-keys-webhooks-zapier/api-keys-endpoint-and-create.webp",
       "guide": "content/docs/getting-started/api-keys-webhooks-zapier.mdx",
       "kind": "crop",
@@ -3373,6 +3568,21 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/business-branding-and-terms/general-portal-review-and-toggles.webp",
+      "guide": "content/docs/getting-started/business-branding-and-terms.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 876,
+      "bytes": 76006,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -6122,6 +6332,21 @@
       }
     },
     {
+      "src": "/docs-images/root/website-quote-widget/widget-conversion-tracking.webp",
+      "guide": "content/docs/website-quote-widget.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 847,
+      "bytes": 91904,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/root/website-quote-widget/widget-starting-rate-warning.webp",
       "guide": "content/docs/website-quote-widget.mdx",
       "kind": "crop",
@@ -6677,6 +6902,21 @@
       }
     },
     {
+      "src": "/docs-images/scheduling/run-schedule-organizer-and-routing/organizer-review-changes-summary.webp",
+      "guide": "content/docs/scheduling/run-schedule-organizer-and-routing.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1345,
+      "bytes": 80814,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/scheduling/run-schedule-organizer-and-routing/schedule-organize-toolbar-button.webp",
       "guide": "content/docs/scheduling/run-schedule-organizer-and-routing.mdx",
       "kind": "crop",
@@ -6688,6 +6928,21 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/schedule-organizer-deep-dive/organizer-by-cleaner-and-day.webp",
+      "guide": "content/docs/scheduling/schedule-organizer-deep-dive.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1345,
+      "bytes": 83858,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -6902,6 +7157,66 @@
       }
     },
     {
+      "src": "/docs-images/team-and-payroll/accept-team-invitation-and-sign-in/account-already-in-business.webp",
+      "guide": "content/docs/team-and-payroll/accept-team-invitation-and-sign-in.mdx",
+      "kind": "crop",
+      "width": 976,
+      "height": 1218,
+      "bytes": 52836,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/accept-team-invitation-and-sign-in/join-team-emailed-invite.webp",
+      "guide": "content/docs/team-and-payroll/accept-team-invitation-and-sign-in.mdx",
+      "kind": "crop",
+      "width": 976,
+      "height": 1800,
+      "bytes": 69184,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/accept-team-invitation-and-sign-in/shared-invite-email-confirm.webp",
+      "guide": "content/docs/team-and-payroll/accept-team-invitation-and-sign-in.mdx",
+      "kind": "crop",
+      "width": 976,
+      "height": 1800,
+      "bytes": 63072,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/accept-team-invitation-and-sign-in/wrong-account-switch.webp",
+      "guide": "content/docs/team-and-payroll/accept-team-invitation-and-sign-in.mdx",
+      "kind": "crop",
+      "width": 976,
+      "height": 1150,
+      "bytes": 49150,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/team-and-payroll/configure-breaks-lunches-and-pay-periods/break-and-lunch-rules.webp",
       "guide": "content/docs/team-and-payroll/configure-breaks-lunches-and-pay-periods.mdx",
       "kind": "crop",
@@ -6928,6 +7243,21 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/configure-overtime-and-double-time-pay/double-time-and-seventh-day-rules.webp",
+      "guide": "content/docs/team-and-payroll/configure-overtime-and-double-time-pay.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 468,
+      "bytes": 30996,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -7078,6 +7408,21 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/manage-business-expenses-and-reimbursements/expense-categories-inline-edit.webp",
+      "guide": "content/docs/team-and-payroll/manage-business-expenses-and-reimbursements.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1094,
+      "bytes": 38116,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -7247,6 +7592,21 @@
       }
     },
     {
+      "src": "/docs-images/team-and-payroll/pay-period-anchor-and-work-week-alignment/work-week-starts-on-dropdown.webp",
+      "guide": "content/docs/team-and-payroll/pay-period-anchor-and-work-week-alignment.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 448,
+      "bytes": 19712,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/team-and-payroll/preconfigure-pending-team-invitation-settings/invite-form-member-settings-toggle.webp",
       "guide": "content/docs/team-and-payroll/preconfigure-pending-team-invitation-settings.mdx",
       "kind": "crop",
@@ -7303,6 +7663,21 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/review-and-edit-team-timesheets/team-running-timer-stop-control.webp",
+      "guide": "content/docs/team-and-payroll/review-and-edit-team-timesheets.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 192,
+      "bytes": 7268,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
@@ -7513,6 +7888,21 @@
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/track-general-time-breaks-and-lunches/running-timer-break-lunch-controls.webp",
+      "guide": "content/docs/team-and-payroll/track-general-time-breaks-and-lunches.mdx",
+      "kind": "crop",
+      "width": 760,
+      "height": 694,
+      "bytes": 25432,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
         "date": "2026-12-16"
       }
     },
