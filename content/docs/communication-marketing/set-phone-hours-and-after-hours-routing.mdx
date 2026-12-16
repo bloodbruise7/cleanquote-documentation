@@ -14,6 +14,14 @@ General and each active location have independent phone hours, keypad menu, and 
 3. Under **Edit profile**, choose **General** or a specific business location.
 4. If you selected a location, turn off **Use General hours** to give that branch its own weekly schedule and time zone. Turning it off keeps the location's keypad menu and voicemail settings independent.
 5. Check **Use a business-hours schedule**.
+
+   <Screenshot
+     src="/docs-images/communication-marketing/set-phone-hours-and-after-hours-routing/hours-tab-profile-schedule.webp"
+     alt="Hours tab showing a location profile with Use General hours unchecked, the Use a business-hours schedule checkbox highlighted, and the Business time zone input above the Day, Opens, and Closes headers"
+     width={1340}
+     height={1310}
+     kind="crop"
+   />
 6. Set **Business time zone** using an IANA time zone (for example, `America/New_York`, `America/Chicago`, `America/Denver`, `America/Los_Angeles`, `America/Phoenix`, `Pacific/Honolulu`, `America/Anchorage`, or `UTC`). When you turn off **Use General hours** for a location, CleanQuote starts from that location's valid time zone if one is set, or falls back to the General time zone.
 7. Add or adjust your weekly open windows (up to **14 weekly windows** per profile):
    - Select **Add opening hours** to add a row (defaults to Monday, 09:00 to 17:00).
@@ -34,6 +42,14 @@ Assigning a location to a phone number in **Phone Numbers** does **not** automat
    - **General business hours**: uses the **General** profile schedule.
    - **\<Location\> hours**: uses that location's schedule (only available once the number is assigned to a location; if the location still has **Use General hours** turned on, the option notes that it inherits General).
 3. Once you choose **General business hours** or **\<Location\> hours**, a **When closed** dropdown appears. Choose the route CleanQuote should use outside open hours (for example, an after-hours route with zero ringing steps that goes straight to voicemail or an AI answering service). Outside open hours—as long as **Use a business-hours schedule** is checked on that profile—callers bypass any keypad menu and go straight to the **When closed** route.
+
+   <Screenshot
+     src="/docs-images/communication-marketing/set-phone-hours-and-after-hours-routing/numbers-tab-phone-hours-closed.webp"
+     alt="Phone line routing card on the Numbers tab highlighting the When closed dropdown beneath Phone hours"
+     width={1188}
+     height={744}
+     kind="crop"
+   />
 
 ## Unassigning a location from a line that uses location hours
 
