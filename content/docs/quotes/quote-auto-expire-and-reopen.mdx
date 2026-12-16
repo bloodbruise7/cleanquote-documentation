@@ -9,6 +9,15 @@ CleanQuote automatically closes unanswered quotes after your validity window so 
 
 1. Open **Settings → Business Profile** as the **Business Owner**.
 2. Under **Quotes & Invoices**, set **Quotes valid for (days)** to any whole number from 1 to 365 (defaults to `30` days if not customized).
+
+   <Screenshot
+     src="/docs-images/quotes/quote-auto-expire-and-reopen/business-profile-quotes-valid-days.webp"
+     alt="Business Profile Quotes and Invoices settings highlighting the Quotes valid for days input"
+     width={1440}
+     height={370}
+     kind="crop"
+   />
+
 3. Wait for the automatic save indicator before leaving.
 
 Each night, CleanQuote checks open quotes that have passed your **Quotes valid for (days)** window:
@@ -20,6 +29,14 @@ Each night, CleanQuote checks open quotes that have passed your **Quotes valid f
 
 If a customer opens the link to a quote that has expired or been archived, they cannot approve or book it. Instead, they see **This quote has expired** along with a message explaining that pricing is only guaranteed for a limited time and displaying your business phone number and email so they can contact you for an updated quote.
 
+<Screenshot
+  src="/docs-images/quotes/quote-auto-expire-and-reopen/customer-expired-quote-view.webp"
+  alt="Customer quote link displaying the This quote has expired message with business contact details instead of approval actions"
+  width={992}
+  height={674}
+  kind="crop"
+/>
+
 ## Reopen, edit, and re-send a declined or expired quote
 
 If a customer reaches back out after a quote expired or was declined, you do not have to rebuild the quote from scratch. **Only declined or expired quotes** can be reopened and re-sent this way; quotes archived in other statuses remain closed.
@@ -29,6 +46,15 @@ If a customer reaches back out after a quote expired or was declined, you do not
 3. If you want to adjust prices, line items, or options before sending, select **Edit**, make your changes, and select **Save**. While you edit, the quote remains **Declined** (and the customer's link still shows declined or expired) until you send it again.
 4. Select **Save & Send**.
 5. In the **Send this quote again?** dialog (*"Send this quote again? It will reopen the quote and clear the decline reason."*), select **Continue to send**.
+
+   <Screenshot
+     src="/docs-images/quotes/quote-auto-expire-and-reopen/reopen-expired-quote-dialog.webp"
+     alt="Send this quote again confirmation dialog noting it will reopen the quote and clear the decline reason, with Continue to send highlighted"
+     width={984}
+     height={414}
+     kind="crop"
+   />
+
 6. Choose email or SMS and send the quote as usual.
 
 Once sent, CleanQuote automatically:

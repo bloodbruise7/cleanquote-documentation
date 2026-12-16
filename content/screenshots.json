@@ -2777,6 +2777,936 @@
       }
     },
     {
+      "src": "/docs-images/quotes/approve-or-decline-quote-for-client/approved-quote-convert-to-job.webp",
+      "guide": "content/docs/quotes/approve-or-decline-quote-for-client.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 146,
+      "bytes": 10000,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/approve-or-decline-quote-for-client/mark-quote-approved-dialog.webp",
+      "guide": "content/docs/quotes/approve-or-decline-quote-for-client.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 482,
+      "bytes": 26584,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/approve-or-decline-quote-for-client/mark-quote-declined-dialog.webp",
+      "guide": "content/docs/quotes/approve-or-decline-quote-for-client.mdx",
+      "kind": "crop",
+      "width": 960,
+      "height": 554,
+      "bytes": 29588,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/calibration-recommendations-and-approval/home-calibration-recommendation-card.webp",
+      "guide": "content/docs/quotes/calibration-recommendations-and-approval.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 344,
+      "bytes": 28218,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/calibration-recommendations-and-approval/settings-pending-recommendation.webp",
+      "guide": "content/docs/quotes/calibration-recommendations-and-approval.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 664,
+      "bytes": 40132,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/carpet-cleaning-calculator/carpet-quoted-price-breakdown.webp",
+      "guide": "content/docs/quotes/carpet-cleaning-calculator.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 910,
+      "bytes": 28476,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/carpet-cleaning-calculator/commercial-carpet-sqft.webp",
+      "guide": "content/docs/quotes/carpet-cleaning-calculator.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 898,
+      "bytes": 29294,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/carpet-cleaning-calculator/residential-rooms-and-pet-stains.webp",
+      "guide": "content/docs/quotes/carpet-cleaning-calculator.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 543,
+      "bytes": 13328,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/carpet-window-pressure-washing-calculators/calculator-service-category-tabs.webp",
+      "guide": "content/docs/quotes/carpet-window-pressure-washing-calculators.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 312,
+      "bytes": 20276,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/carpet-window-pressure-washing-calculators/save-quote-customer-information.webp",
+      "guide": "content/docs/quotes/carpet-window-pressure-washing-calculators.mdx",
+      "kind": "crop",
+      "width": 960,
+      "height": 626,
+      "bytes": 21720,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/collect-quote-deposits/business-profile-default-deposit.webp",
+      "guide": "content/docs/quotes/collect-quote-deposits.mdx",
+      "kind": "crop",
+      "width": 1520,
+      "height": 412,
+      "bytes": 28146,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/collect-quote-deposits/collect-deposit-dialog.webp",
+      "guide": "content/docs/quotes/collect-quote-deposits.mdx",
+      "kind": "crop",
+      "width": 1088,
+      "height": 1018,
+      "bytes": 41238,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/collect-quote-deposits/quote-editor-require-deposit.webp",
+      "guide": "content/docs/quotes/collect-quote-deposits.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 466,
+      "bytes": 18852,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/create-residential-cleaning-quote/calculator-calibrated-pricing-dialog.webp",
+      "guide": "content/docs/quotes/create-residential-cleaning-quote.mdx",
+      "kind": "crop",
+      "width": 960,
+      "height": 670,
+      "bytes": 38282,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/create-residential-cleaning-quote/calculator-flippable-card-whats-included.webp",
+      "guide": "content/docs/quotes/create-residential-cleaning-quote.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 492,
+      "bytes": 35358,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/create-residential-cleaning-quote/calculator-select-location-gate.webp",
+      "guide": "content/docs/quotes/create-residential-cleaning-quote.mdx",
+      "kind": "crop",
+      "width": 992,
+      "height": 686,
+      "bytes": 19814,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/create-residential-cleaning-quote/residential-home-details.webp",
+      "guide": "content/docs/quotes/create-residential-cleaning-quote.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 905,
+      "bytes": 54428,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/customer-portal-request-a-quote/portal-choose-property-and-address.webp",
+      "guide": "content/docs/quotes/customer-portal-request-a-quote.mdx",
+      "kind": "crop",
+      "width": 700,
+      "height": 558,
+      "bytes": 16708,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/customer-portal-request-a-quote/portal-quotes-tab-list.webp",
+      "guide": "content/docs/quotes/customer-portal-request-a-quote.mdx",
+      "kind": "crop",
+      "width": 712,
+      "height": 540,
+      "bytes": 20988,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/customer-portal-request-a-quote/portal-service-details-and-submit.webp",
+      "guide": "content/docs/quotes/customer-portal-request-a-quote.mdx",
+      "kind": "crop",
+      "width": 712,
+      "height": 510,
+      "bytes": 23620,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/customer-quote-approval-and-booking/customer-quote-review-and-total.webp",
+      "guide": "content/docs/quotes/customer-quote-approval-and-booking.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 933,
+      "bytes": 62286,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/customer-quote-approval-and-booking/customer-quote-self-booking-calendar.webp",
+      "guide": "content/docs/quotes/customer-quote-approval-and-booking.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1408,
+      "bytes": 57484,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/customer-quote-approval-and-booking/customer-quote-terms-and-signature.webp",
+      "guide": "content/docs/quotes/customer-quote-approval-and-booking.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1317,
+      "bytes": 60890,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/customize-quote-presentations/marketing-new-quote-blocks-template.webp",
+      "guide": "content/docs/quotes/customize-quote-presentations.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 1022,
+      "bytes": 34480,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/customize-quote-presentations/quote-blocks-locked-on-closed-quote.webp",
+      "guide": "content/docs/quotes/customize-quote-presentations.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 251,
+      "bytes": 10638,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/customize-quote-presentations/quote-editor-quote-blocks-preview.webp",
+      "guide": "content/docs/quotes/customize-quote-presentations.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 394,
+      "bytes": 22586,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/edit-quote-line-items-and-options/edit-approved-quote-dialog.webp",
+      "guide": "content/docs/quotes/edit-quote-line-items-and-options.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 406,
+      "bytes": 20000,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/edit-quote-line-items-and-options/quote-line-item-editor.webp",
+      "guide": "content/docs/quotes/edit-quote-line-items-and-options.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 658,
+      "bytes": 19814,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/edit-quote-line-items-and-options/quote-optional-and-required-selection.webp",
+      "guide": "content/docs/quotes/edit-quote-line-items-and-options.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 660,
+      "bytes": 23568,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/location-pricing-inheritance-and-defaults/add-location-seed-calibration.webp",
+      "guide": "content/docs/quotes/location-pricing-inheritance-and-defaults.mdx",
+      "kind": "crop",
+      "width": 960,
+      "height": 904,
+      "bytes": 27300,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/location-pricing-inheritance-and-defaults/location-pricing-and-calculators-panel.webp",
+      "guide": "content/docs/quotes/location-pricing-inheritance-and-defaults.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1361,
+      "bytes": 67250,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/location-pricing-inheritance-and-defaults/locations-list-rate-inheritance-badge.webp",
+      "guide": "content/docs/quotes/location-pricing-inheritance-and-defaults.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 609,
+      "bytes": 33860,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/manage-service-descriptions-and-custom-services/create-new-service-hourly-rate-preview.webp",
+      "guide": "content/docs/quotes/manage-service-descriptions-and-custom-services.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 1368,
+      "bytes": 46584,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/manage-service-descriptions-and-custom-services/delete-custom-service-confirm.webp",
+      "guide": "content/docs/quotes/manage-service-descriptions-and-custom-services.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 560,
+      "bytes": 25434,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/manage-service-descriptions-and-custom-services/service-description-platform-default-badge.webp",
+      "guide": "content/docs/quotes/manage-service-descriptions-and-custom-services.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 498,
+      "bytes": 31118,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/manage-service-descriptions-and-custom-services/services-select-dropdown.webp",
+      "guide": "content/docs/quotes/manage-service-descriptions-and-custom-services.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 888,
+      "bytes": 29130,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/portal-quote-requests-and-booking-rules/client-properties-and-branch-assignment.webp",
+      "guide": "content/docs/quotes/portal-quote-requests-and-booking-rules.mdx",
+      "kind": "crop",
+      "width": 752,
+      "height": 730,
+      "bytes": 22756,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/portal-quote-requests-and-booking-rules/online-booking-lead-time-setting.webp",
+      "guide": "content/docs/quotes/portal-quote-requests-and-booking-rules.mdx",
+      "kind": "crop",
+      "width": 1408,
+      "height": 676,
+      "bytes": 40020,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/pressure-washing-calculator/pw-deck-and-fence-both.webp",
+      "guide": "content/docs/quotes/pressure-washing-calculator.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 828,
+      "bytes": 32784,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/pressure-washing-calculator/pw-quoted-price-breakdown.webp",
+      "guide": "content/docs/quotes/pressure-washing-calculator.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 869,
+      "bytes": 26126,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/pressure-washing-calculator/pw-service-selector-and-details.webp",
+      "guide": "content/docs/quotes/pressure-washing-calculator.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1231,
+      "bytes": 45880,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/pricing-calibration-and-scope-drift/calibration-notification-and-history.webp",
+      "guide": "content/docs/quotes/pricing-calibration-and-scope-drift.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 931,
+      "bytes": 44704,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/pricing-calibration-and-scope-drift/home-time-accuracy-and-scope-drift.webp",
+      "guide": "content/docs/quotes/pricing-calibration-and-scope-drift.mdx",
+      "kind": "crop",
+      "width": 1110,
+      "height": 1080,
+      "bytes": 47244,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/pricing-calibration-and-scope-drift/pricing-calibration-tabs-and-summary.webp",
+      "guide": "content/docs/quotes/pricing-calibration-and-scope-drift.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 503,
+      "bytes": 29206,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/quote-auto-expire-and-reopen/business-profile-quotes-valid-days.webp",
+      "guide": "content/docs/quotes/quote-auto-expire-and-reopen.mdx",
+      "kind": "crop",
+      "width": 1440,
+      "height": 370,
+      "bytes": 32032,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/quote-auto-expire-and-reopen/customer-expired-quote-view.webp",
+      "guide": "content/docs/quotes/quote-auto-expire-and-reopen.mdx",
+      "kind": "crop",
+      "width": 992,
+      "height": 674,
+      "bytes": 37744,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/quote-auto-expire-and-reopen/reopen-expired-quote-dialog.webp",
+      "guide": "content/docs/quotes/quote-auto-expire-and-reopen.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 414,
+      "bytes": 22280,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/quote-decline-reasons-and-reporting/customer-why-are-you-declining-dialog.webp",
+      "guide": "content/docs/quotes/quote-decline-reasons-and-reporting.mdx",
+      "kind": "crop",
+      "width": 1088,
+      "height": 1234,
+      "bytes": 53188,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/quote-decline-reasons-and-reporting/reports-quotes-decline-reasons.webp",
+      "guide": "content/docs/quotes/quote-decline-reasons-and-reporting.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 168,
+      "bytes": 6982,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/quote-decline-reasons-and-reporting/staff-decline-reason-dropdown.webp",
+      "guide": "content/docs/quotes/quote-decline-reasons-and-reporting.mdx",
+      "kind": "crop",
+      "width": 960,
+      "height": 554,
+      "bytes": 25280,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/residential-calculator-explained/pricing-estimate-cards-and-confidence.webp",
+      "guide": "content/docs/quotes/residential-calculator-explained.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 938,
+      "bytes": 52584,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/residential-calculator-explained/soil-level-and-recurring-toggle.webp",
+      "guide": "content/docs/quotes/residential-calculator-explained.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 552,
+      "bytes": 36986,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/send-and-track-quotes/confirm-email-message-dialog.webp",
+      "guide": "content/docs/quotes/send-and-track-quotes.mdx",
+      "kind": "crop",
+      "width": 1408,
+      "height": 1562,
+      "bytes": 67964,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/send-and-track-quotes/confirm-sms-message-dialog.webp",
+      "guide": "content/docs/quotes/send-and-track-quotes.mdx",
+      "kind": "crop",
+      "width": 1336,
+      "height": 994,
+      "bytes": 42816,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/send-and-track-quotes/quotes-kpi-strip-view-report.webp",
+      "guide": "content/docs/quotes/send-and-track-quotes.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 207,
+      "bytes": 7438,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/send-and-track-quotes/quotes-row-actions-similar-and-delete.webp",
+      "guide": "content/docs/quotes/send-and-track-quotes.mdx",
+      "kind": "crop",
+      "width": 600,
+      "height": 584,
+      "bytes": 14866,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/set-service-times-on-line-items/manual-time-edit-learning-weight.webp",
+      "guide": "content/docs/quotes/set-service-times-on-line-items.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 400,
+      "bytes": 26622,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/set-service-times-on-line-items/new-line-item-not-a-service.webp",
+      "guide": "content/docs/quotes/set-service-times-on-line-items.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 727,
+      "bytes": 29624,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/understand-calibration-outliers-and-exclusions/calibration-history-sample-equivalents-row.webp",
+      "guide": "content/docs/quotes/understand-calibration-outliers-and-exclusions.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 483,
+      "bytes": 31850,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/understand-calibration-outliers-and-exclusions/calibration-summary-sample-equivalents.webp",
+      "guide": "content/docs/quotes/understand-calibration-outliers-and-exclusions.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 249,
+      "bytes": 11236,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/window-cleaning-calculator/window-counts-and-glass-condition.webp",
+      "guide": "content/docs/quotes/window-cleaning-calculator.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 844,
+      "bytes": 29504,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/window-cleaning-calculator/window-quoted-price-breakdown.webp",
+      "guide": "content/docs/quotes/window-cleaning-calculator.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 907,
+      "bytes": 25990,
+      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-self-check",
+        "date": "2026-12-16"
+      }
+    },
+    {
       "src": "/docs-images/root/connect-ai-mcp/active-connections-revoke.webp",
       "guide": "content/docs/connect-ai-mcp.mdx",
       "kind": "crop",

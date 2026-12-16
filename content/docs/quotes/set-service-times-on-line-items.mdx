@@ -34,6 +34,14 @@ Owners and office assistants can edit **Estimated Time for Service** directly on
 
 If you try to save a service line item with zero time without checking **This line item is not a service**, CleanQuote stops the save and prompts you to enter a time (up to 384 hours) or mark it as not a service.
 
+<Screenshot
+  src="/docs-images/quotes/set-service-times-on-line-items/new-line-item-not-a-service.webp"
+  alt="Quote line item editor showing Estimated Time for Service inputs and the highlighted This line item is not a service checkbox"
+  width={1600}
+  height={727}
+  kind="crop"
+/>
+
 ## How service times affect scheduling, crew pay, and calibration
 
 Setting realistic service times connects quoting, routing, margins, and calibration across CleanQuote:
@@ -43,6 +51,15 @@ Setting realistic service times connects quoting, routing, margins, and calibrat
 - Pricing calibration:
   - Unchanged calculator line items count at full weight (100%) when calibrating that branch and service category.
   - Manually editing **Estimated Time for Service** on a calculator-priced line item displays **Manual time edit · 50% learning weight for this service visit**. When that visit completes, calibration counts it at half weight (0.5) and still compares actual clocked time against the calculator's original estimate so manual schedule tweaks do not distort your baseline.
+
+    <Screenshot
+      src="/docs-images/quotes/set-service-times-on-line-items/manual-time-edit-learning-weight.webp"
+      alt="Calculator-priced quote line item displaying the highlighted Manual time edit 50 percent learning weight notice after changing Estimated Time for Service"
+      width={1600}
+      height={400}
+      kind="crop"
+    />
+
   - Purely custom services (not created by a calculator) and non-service fees carry no calculator baseline and do not shift calculator calibration offsets.
 
 ## Related guides

@@ -8,7 +8,23 @@ description: Set deposit rules on quotes, let clients pay online at approval, or
 Requiring a deposit on quotes helps secure first-time bookings and reduce last-minute cancellations. You can let customers pay the deposit online when they approve their quote link, or take their card over the phone right from the quote editor. Collecting deposits requires an active Stripe connection under **Settings → Payments**; without completed Stripe setup, CleanQuote prevents turning on new deposit requirements.
 
 - Default for new quotes (owners only): Open **Settings → Business Profile**, turn on **Deposit on new quotes**, choose **Deposit type** (**Fixed amount ($)** or **Percentage of quote (%)**), and enter **Deposit amount ($)** or **Deposit percentage (%)**. Every new quote inherits this rule, and you can override it on individual quotes.
+
+  <Screenshot
+    src="/docs-images/quotes/collect-quote-deposits/business-profile-default-deposit.webp"
+    alt="Business Profile Quotes and Invoices section showing the Deposit on new quotes switch highlighted alongside Deposit type and percentage fields"
+    width={1520}
+    height={412}
+    kind="crop"
+  />
 - On a single quote (owners and office assistants): Open any unapproved quote in **Quotes**, scroll to **Require a Deposit**, and switch it on. Choose **Deposit type** (**Fixed ($)** or **Percentage (%)**) and enter **Deposit amount ($)** or **Deposit percentage (%)**. CleanQuote calculates **Deposit due at approval** automatically. Select **Save** to keep the change.
+
+  <Screenshot
+    src="/docs-images/quotes/collect-quote-deposits/quote-editor-require-deposit.webp"
+    alt="Quote editor Require a Deposit card switched on with Deposit type, Deposit percentage, and the calculated Deposit due at approval highlighted"
+    width={1600}
+    height={466}
+    kind="crop"
+  />
 
 If Stripe is not active on a quote that already had a saved deposit from earlier, turn **Require a Deposit** off and save the quote if you want to allow approval without payment.
 
@@ -30,6 +46,14 @@ When a client prefers to read their card number over the phone, owners and offic
 2. In the dialog, locate **Enter the card for the customer** and verify the **Deposit amount**.
 3. Check **Save card for future charges** if the client agrees to keep the card on file for future invoices.
 4. Select **Charge** to open the secure Stripe card entry form.
+
+   <Screenshot
+     src="/docs-images/quotes/collect-quote-deposits/collect-deposit-dialog.webp"
+     alt="Collect deposit dialog showing Customer pays online send options and Enter the card for the customer with the Charge button highlighted"
+     width={1088}
+     height={1018}
+     kind="crop"
+   />
 5. Read the card details back to the client, confirm the charge amount, and select **Charge** to submit.
 
 If the deposit amount is zero, set a positive deposit amount on the quote and save it before opening **Collect deposit**.

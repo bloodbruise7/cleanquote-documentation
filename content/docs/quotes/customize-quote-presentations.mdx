@@ -16,6 +16,14 @@ Before applying a layout on individual quotes, create one or more **Quote blocks
 5. Check the **Use as the default for** box if you want new quotes matching that location and service scope to inherit this layout automatically.
 6. Select **Create template**, add your content sections (you can insert merge fields such as customer first name, business name, business phone, location name, or quote number), and save.
 
+   <Screenshot
+     src="/docs-images/quotes/customize-quote-presentations/marketing-new-quote-blocks-template.webp"
+     alt="Marketing New template dialog set to Quote blocks with Location and Service scoping, default checkbox, and Create template highlighted"
+     width={984}
+     height={1022}
+     kind="crop"
+   />
+
 From **Marketing → Templates**, you can also edit, duplicate, archive, or switch which **Quote blocks** template serves as the default. When you edit and save a **Quote blocks** template in **Marketing**, open quotes using that template—either as your default or chosen manually—pick up the updated sections automatically.
 
 ## Select and preview Quote blocks on an open quote
@@ -29,6 +37,14 @@ You can choose or override **Quote blocks** on any open quote (including quotes 
    - **Email**: Shows the rendered quote email preview.
 4. Select **Save** next to the dropdown to apply the selected **Quote blocks** to this quote.
 
+   <Screenshot
+     src="/docs-images/quotes/customize-quote-presentations/quote-editor-quote-blocks-preview.webp"
+     alt="Quote editor Quote blocks selector showing the selected template, Save button, and Online quote preview toggle highlighted beside Email"
+     width={1600}
+     height={394}
+     kind="crop"
+   />
+
 If the **Email** preview reports a formatting or send-eligibility issue, fix the template in **Marketing → Templates** before saving—CleanQuote keeps **Save** disabled until the email layout is valid.
 
 Quotes created from the Customer Portal are normal quotes and use **Quote blocks** the same way as staff or website quotes. (On older quotes created under the legacy portal request workflow, changing **Quote blocks** updates the presentation sections only and leaves the submitted price and deadline unchanged.)
@@ -36,6 +52,14 @@ Quotes created from the Customer Portal are normal quotes and use **Quote blocks
 ## Why accepted, closed, and archived quotes lock their layout
 
 Once a quote is accepted, closed, or archived, CleanQuote locks its **Quote blocks** selector and preserves the exact snapshot the customer saw (or shows no extra blocks if none were attached when it closed). Editing or replacing your default **Quote blocks** in **Marketing** later will never alter previously approved, booked, declined, or archived quotes.
+
+<Screenshot
+  src="/docs-images/quotes/customize-quote-presentations/quote-blocks-locked-on-closed-quote.webp"
+  alt="Quote blocks panel on a closed approved quote displaying the locked message that it keeps the quote blocks the customer saw"
+  width={1600}
+  height={251}
+  kind="crop"
+/>
 
 ## Related guides
 

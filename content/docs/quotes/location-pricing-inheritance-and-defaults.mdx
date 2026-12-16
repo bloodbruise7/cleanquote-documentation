@@ -30,6 +30,14 @@ Residential and Pressure Washing hourly rates follow a clear fallback chain when
 CleanQuote shows which source is currently active so you never have to guess:
 
 - On the **Locations** list card, a branch inheriting the business rate displays **Uses business rate ($XX.XX/hr)**; a branch with neither a branch rate nor a saved business rate displays **$50.00/hr (default)**.
+
+  <Screenshot
+    src="/docs-images/quotes/location-pricing-inheritance-and-defaults/locations-list-rate-inheritance-badge.webp"
+    alt="Settings Locations list showing branch hourly rates, enabled calculators, and the Edit button highlighted on the main branch"
+    width={1600}
+    height={609}
+    kind="crop"
+  />
 - Inside **Hourly rates**, blank fields display the active inherited rate as placeholder text and show a helper line underneath: **Uses business rate ($XX.XX/hr)** or **Uses residential rate ($XX.XX/hr)** (or **(default)** next to the field label when falling back to $50/hr).
 
 ### Clearing a rate vs. entering $0 or a negative number
@@ -50,6 +58,14 @@ When **Pressure Washing** or **Carpet Cleaning** is enabled, expand **Chemical r
 - **PW — surface cleaning**, **PW — house washing**, **PW — deck & fence**, and **PW — roof cleaning**
 - **Carpet — chemical / solution**
 
+<Screenshot
+  src="/docs-images/quotes/location-pricing-inheritance-and-defaults/location-pricing-and-calculators-panel.webp"
+  alt="Location Pricing and calculators panel showing Hourly rates for residential, pressure washing, carpet, and window plus expanded Chemical recovery rates highlighted"
+  width={1600}
+  height={1361}
+  kind="crop"
+/>
+
 For all carpet rates, window rates, minimums, and chemical recovery fields, leaving a field blank inherits CleanQuote's platform default—which is always shown as the field's placeholder value. Clearing a customized field and leaving it reverts that field back to the platform default.
 
 ## How Calculators at this location roll up
@@ -67,6 +83,14 @@ Each branch tracks its own pricing calibration independently once it starts comp
 - **Copy from [Existing Branch]:** Copies an existing branch's current calibration offsets into the new branch so it opens with your established field timing from day one.
 
 After picking **Nickname**, **Hourly rate**, and **Seed calibration from**, select **Create** to save right away, or **Add location & set rate with Wizard** to calculate the new branch's rate with the Profitable Rate Wizard.
+
+<Screenshot
+  src="/docs-images/quotes/location-pricing-inheritance-and-defaults/add-location-seed-calibration.webp"
+  alt="Add Location dialog displaying Nickname, Hourly rate, and the Seed calibration from dropdown highlighted above the Wizard and Create buttons"
+  width={960}
+  height={904}
+  kind="crop"
+/>
 
 ## Related guides
 

@@ -27,6 +27,14 @@ CleanQuote's window calculator is purely time-first—there is no separate chemi
    - **Dirty** (1.5×): Heavy buildup (+50% active cleaning time).
    - **Construction** (2.0×): Post-build paint or stucco overspray (doubles active cleaning time).
 
+<Screenshot
+  src="/docs-images/quotes/window-cleaning-calculator/window-counts-and-glass-condition.webp"
+  alt="Window Cleaning calculator displaying Cleaning type buttons, Small, Medium, and Large window count steppers, and Glass condition options"
+  width={1600}
+  height={844}
+  kind="crop"
+/>
+
 CleanQuote multiplies active cleaning time by the glass-condition factor and any location **Window** calibration offsets (once the branch has 25 completed one-off window visits with tracked time), then adds a built-in 20-minute **Setup buffer** for equipment staging and pack-up. Total hours are multiplied by the branch's hourly rate for **Labor**.
 
 If the calculated labor falls below the branch's job minimum, CleanQuote applies the floor and displays **Minimum job price applied**. When **Round calculator prices to the nearest $5** is enabled in **Settings → Business Profile**, the price rounds to the nearest $5 (never below the rounded minimum) and estimated hours adjust proportionally.
@@ -43,6 +51,14 @@ When a home needs those extras or takes longer due to second- or third-story acc
 ## Review the estimate and save the quote
 
 Under **Quoted price.**, review **Estimated Time** (**Team of 1**, **Team of 2**, **Team of 3**), the **Time** breakdown (**Total windows**, **Active clean time**, **Setup buffer**, **Total time**), **Price** (**Labor** and **Total**), and **Effective hourly rate** (colored green at or above target, amber from 90% up to target, red below 90%).
+
+<Screenshot
+  src="/docs-images/quotes/window-cleaning-calculator/window-quoted-price-breakdown.webp"
+  alt="Window Cleaning Quoted price panel showing Estimated Time by team size, Time breakdown with Setup buffer, Labor Total, Effective hourly rate, and highlighted Save Quote button"
+  width={1600}
+  height={907}
+  kind="crop"
+/>
 
 Select **Save Quote** to attach a new or existing client and service property, then select **Continue to Quote**. CleanQuote saves a draft quote with an **Exterior Window Cleaning** or **Interior + Exterior Window Cleaning** line item using your default description from **Settings → Services**, ready for any add-ons and delivery by email or text.
 
