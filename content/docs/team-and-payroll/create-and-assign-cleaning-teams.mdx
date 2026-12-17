@@ -35,20 +35,33 @@ Once created, your cleaning teams appear under **Teams** alongside **Individuals
 When you change who belongs to a team or delete a team, CleanQuote runs an impact review before applying the change so nothing on your schedule catches you off guard.
 
 1. In **Settings → Team Members** under **Cleaning teams**, select **Edit** to rename the team or add/remove members, or select **Delete team** to retire it.
-   - A team must always have at least two members. If a member is later marked unavailable for cleaning, remove them before saving, or use **Delete team** to disband the crew.
-2. Select **Review changes** (or proceed directly to the impact dialog when deleting).
+   - A team must always have at least two members. If a member is later marked unavailable for cleaning, remove them before saving, or use **Delete team** to retire the crew.
+2. Select **Review changes** when editing (selecting **Delete team** opens the impact dialog directly).
+   - When deleting, the dialog confirms: *"Retire this team. Its current members stay assigned to upcoming work as individuals, and customers who preferred this team will prefer its first member instead. Employee accounts are kept."*
 3. Review the summary of affected records:
    - The before-and-after crew count and totals for affected jobs, visits, customers, shared tasks, and recurring task schedules.
-   - Any visit duration changes caused by a larger or smaller crew, plus any scheduling conflicts.
-   - Use **Previous records** and **Next records** to page through individual affected records.
+   - Any visit duration changes and scheduling conflicts, plus a protected-records notice when locked or protected records are affected (for example, *"1 protected record keeps its saved crew."* or *"N protected records keep their saved crew."*).
+   - Individual affected records and their effect labels—such as **Team members stay assigned**, **Saved crew preserved**, **Preferred cleaner changes**, or **Other assignees remain**. Use **Previous records** and **Next records** to page through the list.
+
+   <Screenshot
+     src="/docs-images/team-and-payroll/create-and-assign-cleaning-teams/delete-team-review-dialog.webp"
+     alt="Delete team review dialog for Team Sparkle explaining that current members stay assigned as individuals, showing 9 protected records keep their saved crew, Team members stay assigned on affected jobs, and the Delete team button highlighted in orange"
+     width={1000}
+     height={1470}
+     kind="crop"
+   />
 4. If the change introduces scheduling conflicts, check **Save these changes. I will resolve the scheduling conflicts.** before confirming.
 5. Select **Save team** (or **Delete team**).
 
 ## What happens when you edit or delete a team
 
-- When you edit members, work already assigned to the team updates to match the new crew, while protected records keep their saved crew. If an edit would push any single record over the 100-person assignment limit, CleanQuote blocks the save until you reassign that record and select **Refresh review**.
-- When you delete a team, the team is removed from upcoming work while any other people or teams assigned alongside it remain, and every employee account and historical record stays intact. Any job left with zero assignees is flagged on **Home** for reassignment. Future shared tasks and recurring task schedules assigned *only* to the deleted team are deleted as well, while past history is preserved.
-- If your connection drops while saving, CleanQuote displays **Retry original save** so you can confirm the previous change before editing teams again.
+- **Editing members:** Work already assigned to the team updates to match the new crew, while protected records keep their saved crew. If an edit would push any single record over the 100-person assignment limit, CleanQuote blocks the save until you reassign that record and select **Refresh review**.
+- **Deleting a team (with eligible members):** Deleting a team retires the team without deleting any employee accounts or historical records. Its current eligible members stay assigned as individuals to the team's upcoming editable work—jobs, visits (including active one-visit exact crew exceptions), shared tasks, and recurring task schedules—alongside any other people or teams already assigned (labeled **Team members stay assigned** in the review).
+  - **Who counts as eligible:** A current member of the team in your business whose account is not disabled, who is available to clean (not marked **Not Available to Clean**), and whose account type can be scheduled (cleaning staff, office assistants, or business admins/owners).
+  - **Client preferences:** Clients whose **Preferred Cleaner** or **Backup Cleaner** was the deleted team switch to the team's first eligible member instead. If that change would make **Backup Cleaner** match **Preferred Cleaner**, CleanQuote clears **Backup Cleaner**.
+  - **Locked and protected records:** Locked upcoming visits and other protected records (such as past, started, completed, archived, or imported records) keep their saved crew, and the review dialog notes how many protected records keep their saved crew.
+- **Deleting a team when no member is eligible:** If none of the team's current members are eligible (for example, every member is disabled or marked **Not Available to Clean**), CleanQuote removes the retired team from upcoming editable work instead. Any other people or teams assigned alongside it remain, while jobs and visits left with zero assignees are marked **Needs reassignment** and unassigned jobs are flagged on **Home** for reassignment. Future shared tasks assigned only to the deleted team are deleted (**Future work deleted**), recurring task schedules assigned only to it are retired (saved history stays intact), and client preferences targeting that team are marked unavailable instead of switching to a person.
+- **Connection recovery:** If your connection drops while saving, CleanQuote displays **Retry original save** so you can confirm the previous change before editing teams again.
 
 ## Related guides
 
