@@ -7427,6 +7427,21 @@
       }
     },
     {
+      "src": "/docs-images/team-and-payroll/create-and-assign-cleaning-teams/delete-team-review-dialog.webp",
+      "guide": "content/docs/team-and-payroll/create-and-assign-cleaning-teams.mdx",
+      "kind": "crop",
+      "width": 1000,
+      "height": 1470,
+      "bytes": 76492,
+      "app_sha": "4b86176ba03511ef8c441d763998d8e4ee3cdb7a",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-17"
+      }
+    },
+    {
       "src": "/docs-images/team-and-payroll/fix-timesheet-validation-errors-and-overlaps/amber-confirm-these-times-are-right.webp",
       "guide": "content/docs/team-and-payroll/fix-timesheet-validation-errors-and-overlaps.mdx",
       "kind": "crop",
