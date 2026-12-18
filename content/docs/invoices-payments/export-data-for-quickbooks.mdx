@@ -37,7 +37,7 @@ Under **Export**, CleanQuote provides four separate files matching QuickBooks On
      height={1059}
      kind="crop"
    />
-2. **Export Invoices** (filtered by issue date): exports one row per billable line item, including the branch **Location** and each visit's service date on monthly invoices. Discounts appear as a separate negative line item so totals match. Draft and cancelled invoices are excluded.
+2. **Export Invoices** (filtered by issue date): exports one row per billable line item, including the branch **Location** and each visit's service date on monthly invoices (invoices without itemized lines fall back to the friendly service name, such as **Carpet Cleaning**, **Window Cleaning**, or **Pressure Washing**). Discounts appear as a separate negative line item so totals match. Draft and cancelled invoices are excluded.
 3. **Export Payments** (filtered by payment date): exports balance payments net of tips and card surcharges, quote deposits (with the quote number in **Memo**), and refunds as separate negative rows. Payment methods map to QuickBooks categories (Credit Card, Bank Transfer, Cash, Check, or Other). Promotional referral service credits are excluded from cash payments—record their accounting treatment separately in QuickBooks.
 4. **Export Expenses** (filtered by expense date): exports date, payee, category, amount, memo, linked job, and which team member to reimburse on reimbursable expenses.
 

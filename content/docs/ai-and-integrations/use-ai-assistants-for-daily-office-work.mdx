@@ -42,8 +42,8 @@ If a customer asks to remove an add-on on an open draft or sent quote, your assi
 With **Create jobs** and **Manage bookings**, your assistant checks crew availability and manages your calendar:
 
 - Find open slots: *"Check open slots next Tuesday or Wednesday between 8:00 AM and 11:00 AM for Jordan's Initial Cleaning."* CleanQuote returns up to five same-week options ranked by drive time with a 15-minute buffer. Slots are suggestions, not reservations, until you confirm a booking.
-- Book one-off or bundled recurring jobs: for recurring clients starting with an initial clean, your assistant can book both the one-off initial visit and the repeating schedule from one approved quote.
-- Move or end work: move a single visit, update instructions across upcoming visits on a recurring job, or end a series after a given date while keeping completed and invoiced visits untouched.
+- Book one-off or bundled recurring jobs: for recurring clients starting with an initial clean, your assistant can book both the one-off initial visit and the repeating schedule from one approved quote. When creating or updating jobs directly, your assistant can also mark individual line items as taxable or non-taxable (when sales tax is enabled for the location), and those per-line tax settings carry over to invoices created from the job; omitting the tax setting on a job update preserves each saved line's existing setting.
+- Move or end work, or update a job's default crew: move a single visit, update instructions across upcoming visits on a recurring job, change a job's default crew, or end a series after a given date while keeping completed and invoiced visits untouched. When your assistant changes a job's default crew without rebuilding the whole schedule, CleanQuote also updates existing eligible upcoming visits (matching the job editor), while past, started, completed, cancelled, archived, locked/protected, one-visit crew exception, and financially linked visits keep their saved crew.
 
 ## Chase invoices, charge saved cards, and handle follow-ups
 
@@ -52,7 +52,7 @@ When you opt into the matching permissions, your assistant can also handle billi
 - **Manage invoices**: list overdue invoices, create draft invoices from completed visits (or monthly invoices for monthly-billed recurring jobs), switch eligible recurring jobs between per-visit and monthly invoicing, and email or text invoices when instructed. Draft invoices are never sent automatically.
 - **Charge saved cards**: list saved payment methods (card brand, last four digits, and expiry) and charge an authorized amount against an invoice balance (also grant **Manage invoices** if your assistant needs to look up invoice balances). Saved bank accounts cannot be charged through MCP, refunds are never included, and a saved card on file is never treated as automatic authorization.
 - **Read customer texts only** or **Read and send customer texts**: read the last 30 texts per phone number without marking them read, or send texts and photos through an active Communications Hub and approved dedicated number (always honoring opt-outs and Do Not Disturb).
-- **Manage tasks**, **Read staff timesheets**, and **Record business expenses**: manage dated office tasks, view clocked hours (never pay rates or payroll dollars), or log business expenses with PDF receipts (without paying bills or reimbursing staff).
+- **Manage tasks**, **Read staff timesheets**, and **Record business expenses**: manage dated office tasks (including updating a recurring task series so changes to crew and task details persist to future occurrences generated later), view clocked hours (never pay rates or payroll dollars), or log business expenses with PDF receipts (without paying bills or reimbursing staff).
 
 ## Preview and confirmation safety steps
 
