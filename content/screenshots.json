@@ -967,13 +967,13 @@
       "kind": "crop",
       "width": 732,
       "height": 524,
-      "bytes": 20910,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "bytes": 21788,
+      "app_sha": "c07f0dda1f6b82077e31c6b4327463e590619729",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "d2-gemini-4-neon",
+        "date": "2026-12-18"
       }
     },
     {
@@ -3862,13 +3862,13 @@
       "kind": "crop",
       "width": 1600,
       "height": 679,
-      "bytes": 43064,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "bytes": 48732,
+      "app_sha": "c07f0dda1f6b82077e31c6b4327463e590619729",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "d2-gemini-4-neon",
+        "date": "2026-12-18"
       }
     },
     {
@@ -4667,6 +4667,81 @@
       }
     },
     {
+      "src": "/docs-images/quotes/build-your-own-calculator/answer-limit-16kb-alert.webp",
+      "guide": "content/docs/quotes/build-your-own-calculator.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 291,
+      "bytes": 16746,
+      "app_sha": "c07f0dda1f6b82077e31c6b4327463e590619729",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "d2-gemini-4-neon",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/build-your-own-calculator/calculators-list-five-limit-and-archived.webp",
+      "guide": "content/docs/quotes/build-your-own-calculator.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 839,
+      "bytes": 83990,
+      "app_sha": "c07f0dda1f6b82077e31c6b4327463e590619729",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "d2-gemini-4-neon",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/build-your-own-calculator/custom-calibration-restarted-notice.webp",
+      "guide": "content/docs/quotes/build-your-own-calculator.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1262,
+      "bytes": 85842,
+      "app_sha": "c07f0dda1f6b82077e31c6b4327463e590619729",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "d2-gemini-4-neon",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/build-your-own-calculator/save-and-restart-calibration-dialog.webp",
+      "guide": "content/docs/quotes/build-your-own-calculator.mdx",
+      "kind": "crop",
+      "width": 1000,
+      "height": 1050,
+      "bytes": 54068,
+      "app_sha": "c07f0dda1f6b82077e31c6b4327463e590619729",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "d2-gemini-4-neon",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/build-your-own-calculator/zero-time-validation-see-in-try-it.webp",
+      "guide": "content/docs/quotes/build-your-own-calculator.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 432,
+      "bytes": 33304,
+      "app_sha": "c07f0dda1f6b82077e31c6b4327463e590619729",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "d2-gemini-4-neon",
+        "date": "2026-12-18"
+      }
+    },
+    {
       "src": "/docs-images/quotes/calibration-recommendations-and-approval/home-calibration-recommendation-card.webp",
       "guide": "content/docs/quotes/calibration-recommendations-and-approval.mdx",
       "kind": "crop",
@@ -4882,13 +4957,13 @@
       "kind": "crop",
       "width": 712,
       "height": 540,
-      "bytes": 20988,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "bytes": 21926,
+      "app_sha": "c07f0dda1f6b82077e31c6b4327463e590619729",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "d2-gemini-4-neon",
+        "date": "2026-12-18"
       }
     },
     {
@@ -5961,14 +6036,14 @@
       "guide": "content/docs/reports/receivables-unbilled-and-invoice-reports.mdx",
       "kind": "crop",
       "width": 1600,
-      "height": 837,
-      "bytes": 60106,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "height": 895,
+      "bytes": 60722,
+      "app_sha": "c07f0dda1f6b82077e31c6b4327463e590619729",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "d2-gemini-4-neon",
+        "date": "2026-12-18"
       }
     },
     {
@@ -6021,14 +6096,14 @@
       "guide": "content/docs/reports/visit-data-capacity-cancellations-and-expiring-cards.mdx",
       "kind": "crop",
       "width": 1600,
-      "height": 612,
-      "bytes": 43466,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "height": 630,
+      "bytes": 42436,
+      "app_sha": "c07f0dda1f6b82077e31c6b4327463e590619729",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "d2-gemini-4-neon",
+        "date": "2026-12-18"
       }
     },
     {
@@ -6239,6 +6314,21 @@
         "matches_step": true,
         "reviewer": "capture-review",
         "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/root/invite-staff/rehire-invitation-sent-toast.webp",
+      "guide": "content/docs/invite-staff.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1500,
+      "bytes": 95016,
+      "app_sha": "c07f0dda1f6b82077e31c6b4327463e590619729",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "d2-gemini-4-neon",
+        "date": "2026-12-18"
       }
     },
     {
@@ -7822,13 +7912,13 @@
       "kind": "full",
       "width": 1600,
       "height": 1000,
-      "bytes": 71214,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "bytes": 71364,
+      "app_sha": "c07f0dda1f6b82077e31c6b4327463e590619729",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "d2-gemini-4-neon",
+        "date": "2026-12-18"
       }
     },
     {
@@ -7934,6 +8024,21 @@
         "matches_step": true,
         "reviewer": "capture-review",
         "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/team-roles-and-permissions/remove-team-member-confirm-dialog.webp",
+      "guide": "content/docs/team-and-payroll/team-roles-and-permissions.mdx",
+      "kind": "crop",
+      "width": 1000,
+      "height": 618,
+      "bytes": 40122,
+      "app_sha": "c07f0dda1f6b82077e31c6b4327463e590619729",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "d2-gemini-4-neon",
+        "date": "2026-12-18"
       }
     },
     {
