@@ -7,7 +7,15 @@ description: Create up to five calculators with your own questions, minutes, per
 
 A custom calculator asks your own questions and turns the answers into cleaning time. CleanQuote prices that time at your hourly rate, the same way the built-in calculators do, so quotes, jobs, the schedule and calibration work the same way for both.
 
-Owners and admins build calculators in **Settings → Calculators**. A business can have up to 5 calculators at a time—active (on or off) and archived calculators all count toward the limit. The **Your calculators** header shows your current count (for example, **3 of 5 calculators (including archived)**). Once you have 5 calculators, **New calculator** and **Duplicate** are blocked (`You have 5 calculators. Delete an archived calculator to add another.`) until you delete an archived calculator.
+Owners and admins build calculators in **Settings → Calculators**. A business can have up to 5 calculators at a time—active (on or off) and archived calculators all count toward the limit. The **Your calculators** header shows your current count (for example, **5 of 5 calculators (including archived)**). Once you have 5 calculators, **New calculator** and **Duplicate** are blocked (`You have 5 calculators, the most a business can have. Delete an archived calculator to make room for a new one.`) until you delete an archived calculator.
+
+<Screenshot
+  src="/docs-images/quotes/build-your-own-calculator/calculators-list-five-limit-and-archived.webp"
+  alt="Settings Calculators page showing 5 of 5 calculators including archived, the highlighted five-calculator limit notice, disabled New calculator button, and an expanded Archived calculator row with Restore and highlighted Delete buttons"
+  width={1600}
+  height={839}
+  kind="crop"
+/>
 
 Each answer can add one of three things:
 
@@ -77,11 +85,27 @@ You can also choose calculators per location in **Settings → Locations**: sele
 
 1. Open **Try it** and answer the questions the way a customer would. The left side shows what the customer sees, at computer or phone width. **What you see** on the right is for your team only: the time and price of each quote line and the hourly rate used.
 2. Select **Save**. If something needs fixing, CleanQuote says how many things to fix and **Show me** takes you to the first one. CleanQuote also checks whether any reachable set of answers could produce no cleaning time (for a first visit or a regular visit). If one can, **Save** is refused and the error names those answers, with **See it in Try it** to inspect them—add setup time or raise the minutes or percentages on those answers before saving. If you try to save, restore, toggle or change locations on a calculator that was deleted moments earlier (for example in another tab or by another admin), CleanQuote stops the action with **This calculator was deleted.**
+
+   <Screenshot
+     src="/docs-images/quotes/build-your-own-calculator/zero-time-validation-see-in-try-it.webp"
+     alt="Calculator builder alert reading Fix 1 thing before you save when a reachable answer has no cleaning time, with the See it in Try it button highlighted"
+     width={1600}
+     height={432}
+     kind="crop"
+   />
 3. Turn the calculator on with the switch next to its name, or with its switch on the **Your calculators** list. The switch waits until your changes are saved.
 
 Learning (calibration) restarts only when a change affects cleaning time or prices—such as minutes, percentages, setup time, first-visit initial clean, product prices, hourly rate override or minimum price. Editing the name, short description, question or answer wording, help text, who can use it or which locations use it does not restart calibration.
 
 If you save a time or price change after calibration has started, CleanQuote opens **Save and restart calibration?** (*"You changed time or price values in this calculator. Saved visits were measured against the old numbers, so calibration has to start fresh from today."*) showing **What changed** (every time- or price-affecting edit—including pricing mode, setup time, first-visit initial clean percentage, number-question time rules, which visits an answer counts on, product prices, hourly rate overrides, minimum price, and reordered questions or answers) and **What restarts** (completed visit counts, any applied adjustments and any waiting recommendations per location). It confirms *"Quotes already sent keep their price. Only new quotes use the new times or prices."* before you select **Save and restart** (or **Keep editing**). If a visit finishes or calibration progress changes while the warning is open, CleanQuote warns again (*"New calibration progress arrived while you were reviewing. Check the updated numbers below and confirm again before restarting."*) and asks you to confirm before clearing that new progress.
+
+<Screenshot
+  src="/docs-images/quotes/build-your-own-calculator/save-and-restart-calibration-dialog.webp"
+  alt="Save and restart calibration confirmation dialog showing What changed, What restarts with per-location visit progress, Keep editing, and the highlighted Save and restart button"
+  width={1000}
+  height={1050}
+  kind="crop"
+/>
 
 ## Quote with your calculator
 
@@ -90,6 +114,14 @@ If you save a time or price change after calibration has started, CleanQuote ope
 3. Answer the questions, review the **Total Estimate**, and select **Save Quote** to attach a client and continue to the quote.
 
 The quote lists each service line with its time and price. Products are charged once, on the first visit. When the customer picked more than one frequency, each one is an optional line. The calculator's answers appear for your team on staff quote, job, visit and invoice pages, and are never shown to customers. If the selected answers exceed the 16 KB save limit, CleanQuote stops the quote from saving with **These calculator answers are too long to save (16 KB limit). Pick fewer options or shorten the calculator labels and try again.**
+
+<Screenshot
+  src="/docs-images/quotes/build-your-own-calculator/answer-limit-16kb-alert.webp"
+  alt="Calculator page alert highlighted in orange warning that selected calculator answers exceed the 16 KB limit above the Total Estimate and disabled Save Quote button"
+  width={1600}
+  height={291}
+  kind="crop"
+/>
 
 Calculators shared with **Team and customers** also quote on your website widget, in the customer portal, on the AI booking link and through the phone AI (CleanQuote omits your internal hourly rate from custom calculator quotes returned to the phone AI). On the AI booking link, a customer's AI assistant can check an address against one custom calculator's own enabled locations rather than every branch that uses custom calculators. On your website, the customer enters their contact details and the price is emailed and texted, never shown on the page.
 
@@ -100,13 +132,21 @@ Calculators shared with **Team and customers** also quote on your website widget
 
 Each calculator learns from its own completed visits, separately for each location and never mixed with the built-in calculators. Open **Settings → Pricing & Calibration** to see a calibration section for each calculator, with its completed visits, the last check and progress by service. After a time or price edit restarts calibration, that section displays **Restarted on [date]** (*"Your time or price values were updated, so calibration is starting fresh from today. Older visits no longer count."*) and records **Calibration restarted after time or price values changed** in its history.
 
+<Screenshot
+  src="/docs-images/quotes/build-your-own-calculator/custom-calibration-restarted-notice.webp"
+  alt="Pricing and Calibration section for a custom calculator showing the highlighted Restarted notice after time or price updates and the matching Calibration History entry"
+  width={1600}
+  height={1262}
+  kind="crop"
+/>
+
 - CleanQuote checks a calculator once 25 completed visits from it are in at that location. Regular kinds of clean also need 15 visits each, and one-time visits are tracked together.
 - It then recommends a time change. An owner or admin applies or dismisses it; nothing changes on its own.
 - Hourly calculators aren't calibrated, because the customer chooses the number of hours.
 
 ## Duplicate, archive, restore and delete
 
-- On the **Your calculators** list, open the **More** menu (three dots) on a calculator to **Duplicate** or **Archive** it. You can also archive from the builder's **Settings** tab once your changes are saved. Because archived calculators count toward the 5-calculator limit, **New calculator** and **Duplicate** stay blocked at 5 (`You have 5 calculators. Delete an archived calculator to add another.`) until you delete an archived calculator.
+- On the **Your calculators** list, open the **More** menu (three dots) on a calculator to **Duplicate** or **Archive** it. You can also archive from the builder's **Settings** tab once your changes are saved. Because archived calculators count toward the 5-calculator limit, **New calculator** and **Duplicate** stay blocked at 5 (`You have 5 calculators, the most a business can have. Delete an archived calculator to make room for a new one.`) until you delete an archived calculator.
 - An archived calculator stops being offered. Quotes, jobs and invoices already made with it keep their own answers and prices.
 - Open **Archived** at the bottom of the list and select **Restore** to bring one back (it starts turned off). Because archived calculators already count toward your 5 calculators, restoring one does not change your count.
 - To remove an archived calculator for good and free a slot, select **Delete** next to it in **Archived** and confirm. A deleted calculator can't be restored, and trying to save, restore or change locations on one deleted moments earlier displays **This calculator was deleted.** Quotes, jobs and invoices made with it keep their own answers and prices. To delete a calculator that is on or off, archive it first.
