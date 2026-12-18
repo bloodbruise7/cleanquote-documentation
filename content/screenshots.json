@@ -6317,6 +6317,21 @@
       }
     },
     {
+      "src": "/docs-images/root/invite-staff/rehire-invitation-sent-toast.webp",
+      "guide": "content/docs/invite-staff.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1500,
+      "bytes": 95016,
+      "app_sha": "c07f0dda1f6b82077e31c6b4327463e590619729",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "d2-gemini-4-neon",
+        "date": "2026-12-18"
+      }
+    },
+    {
       "src": "/docs-images/root/quickstart/business-profile-rate-wizard-button.webp",
       "guide": "content/docs/quickstart.mdx",
       "kind": "crop",
@@ -7897,13 +7912,13 @@
       "kind": "full",
       "width": 1600,
       "height": 1000,
-      "bytes": 71214,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "bytes": 71364,
+      "app_sha": "c07f0dda1f6b82077e31c6b4327463e590619729",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "d2-gemini-4-neon",
+        "date": "2026-12-18"
       }
     },
     {
@@ -8009,6 +8024,21 @@
         "matches_step": true,
         "reviewer": "capture-review",
         "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/team-roles-and-permissions/remove-team-member-confirm-dialog.webp",
+      "guide": "content/docs/team-and-payroll/team-roles-and-permissions.mdx",
+      "kind": "crop",
+      "width": 1000,
+      "height": 618,
+      "bytes": 40122,
+      "app_sha": "c07f0dda1f6b82077e31c6b4327463e590619729",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "d2-gemini-4-neon",
+        "date": "2026-12-18"
       }
     },
     {
