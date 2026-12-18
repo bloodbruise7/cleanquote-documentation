@@ -6037,12 +6037,12 @@
       "kind": "crop",
       "width": 1600,
       "height": 895,
-      "bytes": 60722,
-      "app_sha": "c07f0dda1f6b82077e31c6b4327463e590619729",
+      "bytes": 61002,
+      "app_sha": "d2a332e68426d14d199d416aa4603fb2008f37d4",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "d2-gemini-4-neon",
+        "reviewer": "d3-gemini-4-neon",
         "date": "2026-12-18"
       }
     },
@@ -6097,12 +6097,12 @@
       "kind": "crop",
       "width": 1600,
       "height": 630,
-      "bytes": 42436,
-      "app_sha": "c07f0dda1f6b82077e31c6b4327463e590619729",
+      "bytes": 42458,
+      "app_sha": "d2a332e68426d14d199d416aa4603fb2008f37d4",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "d2-gemini-4-neon",
+        "reviewer": "d3-gemini-4-neon",
         "date": "2026-12-18"
       }
     },
