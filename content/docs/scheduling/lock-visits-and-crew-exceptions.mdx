@@ -30,6 +30,7 @@ Because team membership or schedules may have changed while a visit was locked, 
 
 1. Open the locked visit and select **Unlock visit** (from the visit header on **Schedule** or inside **Edit Visit** on the job page).
 2. In **Unlock this visit?**, compare **Locked crew** against **Current crew** and check the **Visit end** change.
+   - If the locked visit's saved assignment named a cleaning team that was deleted while the visit was locked, CleanQuote replaces the deleted team with the former members on the saved crew who can still work—automatically dropping anyone who has since been disabled, marked **Not Available to Clean**, or moved to a non-schedulable role. That same eligibility check applies to an active one-visit crew exception crediting a deleted team (if no eligible people remain on the exception, the exception ends; if no eligible people remain on the visit, it unlocks unassigned).
 3. Note how the crew will behave once unlocked: if the visit has an approved one-visit crew exception, that exact crew stays fixed; otherwise, the visit follows its current team membership again so future team updates apply to it.
 4. If CleanQuote flags any **Scheduling conflicts**, review them and check **I have reviewed these scheduling conflicts.**.
 5. Select **Unlock with this crew**.

@@ -7,7 +7,7 @@ description: Create up to five calculators with your own questions, minutes, per
 
 A custom calculator asks your own questions and turns the answers into cleaning time. CleanQuote prices that time at your hourly rate, the same way the built-in calculators do, so quotes, jobs, the schedule and calibration work the same way for both.
 
-Owners and admins build calculators in **Settings → Calculators**. A business can have up to 5 calculators at a time. Calculators that are on and off both count; archived ones don't.
+Owners and admins build calculators in **Settings → Calculators**. A business can have up to 5 calculators at a time—active (on or off) and archived calculators all count toward the limit. The **Your calculators** header shows your current count (for example, **3 of 5 calculators (including archived)**). Once you have 5 calculators, **New calculator** and **Duplicate** are blocked (`You have 5 calculators. Delete an archived calculator to add another.`) until you delete an archived calculator.
 
 Each answer can add one of three things:
 
@@ -38,7 +38,7 @@ The **Home cleaning starter** comes with these starting numbers. Change any of t
 
 ## Add steps and questions
 
-The builder has three tabs: **Questions**, **Settings** and **Try it**. Changes go live when you save, and quotes already sent keep their price.
+The builder has three tabs: **Questions**, **Settings** and **Try it**. There are no saved versions or version history for a calculator—whatever you save is what is live. Quotes, jobs and invoices made from a calculator keep their own saved answers and prices; editing, archiving or deleting the calculator never changes them.
 
 On **Questions**, questions are grouped into steps. A calculator can have up to 10 steps and 30 questions; the count under the list shows how many you have.
 
@@ -71,15 +71,17 @@ Open the **Settings** tab:
 - **Price**: the price is cleaning time × hourly rate, and products add their own price. Under **Hourly rate**, choose **Use each location's rate** or **Set a rate for this calculator**. An optional **Minimum price** raises a lower quote to that price; the time stays the same.
 - **More options**: **Setup time** is added once to every visit, for unloading and the walk-through. Prices round to $5 when your other calculators do, and product prices are never rounded. Whether a calculator is hourly is chosen when it is created and can't be changed.
 
-You can also choose calculators per location in **Settings → Locations**: select **Edit** on a location and tick them under **Calculators at this location → Your calculators**. A location can use only your calculators: untick the CleanQuote calculators while at least one of yours stays ticked. Every location needs at least one calculator.
+You can also choose calculators per location in **Settings → Locations**: select **Edit** on a location and tick them under **Calculators at this location → Your calculators**. A location can use only your calculators: untick the CleanQuote calculators while at least one of yours stays ticked. Every location needs at least one calculator. When a location uses only custom calculators, **Home** does not show the built-in calculators' **Pricing Engine** learning progress card—check calibration progress for your calculators in **Settings → Pricing & Calibration** instead.
 
 ## Try it, save and turn it on
 
 1. Open **Try it** and answer the questions the way a customer would. The left side shows what the customer sees, at computer or phone width. **What you see** on the right is for your team only: the time and price of each quote line and the hourly rate used.
-2. Select **Save**. If something needs fixing, CleanQuote says how many things to fix and **Show me** takes you to the first one. If the answers add up to no cleaning time, **Try it** shows **No cleaning time**, because the schedule is built from the time.
+2. Select **Save**. If something needs fixing, CleanQuote says how many things to fix and **Show me** takes you to the first one. CleanQuote also checks whether any reachable set of answers could produce no cleaning time (for a first visit or a regular visit). If one can, **Save** is refused and the error names those answers, with **See it in Try it** to inspect them—add setup time or raise the minutes or percentages on those answers before saving. If you try to save, restore, toggle or change locations on a calculator that was deleted moments earlier (for example in another tab or by another admin), CleanQuote stops the action with **This calculator was deleted.**
 3. Turn the calculator on with the switch next to its name, or with its switch on the **Your calculators** list. The switch waits until your changes are saved.
 
-If you change how long a calculator takes after its calibration has started, CleanQuote asks **Save and restart calibration?** Visits already done were timed against the old numbers, so calibration starts fresh from that day.
+Learning (calibration) restarts only when a change affects cleaning time or prices—such as minutes, percentages, setup time, first-visit initial clean, product prices, hourly rate override or minimum price. Editing the name, short description, question or answer wording, help text, who can use it or which locations use it does not restart calibration.
+
+If you save a time or price change after calibration has started, CleanQuote opens **Save and restart calibration?** showing what changed and the calibration progress per location that will be cleared (completed visit counts, any applied adjustments and any waiting recommendations). Quotes already sent keep their price; only new quotes use the new numbers. If a visit finishes or calibration progress changes while the warning is open, CleanQuote warns again with the updated numbers and asks you to confirm before clearing that new progress.
 
 ## Quote with your calculator
 
@@ -87,9 +89,9 @@ If you change how long a calculator takes after its calibration has started, Cle
 2. Select your calculator's tab. Calculators that are on at that location appear beside the built-in ones.
 3. Answer the questions, review the **Total Estimate**, and select **Save Quote** to attach a client and continue to the quote.
 
-The quote lists each service line with its time and price. Products are charged once, on the first visit. When the customer picked more than one frequency, each one is an optional line. The calculator's answers appear for your team on staff quote, job, visit and invoice pages, and are never shown to customers.
+The quote lists each service line with its time and price. Products are charged once, on the first visit. When the customer picked more than one frequency, each one is an optional line. The calculator's answers appear for your team on staff quote, job, visit and invoice pages, and are never shown to customers. If the selected answers exceed the 16 KB save limit, CleanQuote stops the quote from saving with **These calculator answers are too long to save (16 KB limit). Pick fewer options or shorten the calculator labels and try again.**
 
-Calculators shared with **Team and customers** also quote on your website widget, in the customer portal, on the AI booking link and through the phone AI. On your website, the customer enters their contact details and the price is emailed and texted, never shown on the page.
+Calculators shared with **Team and customers** also quote on your website widget, in the customer portal, on the AI booking link and through the phone AI. On the AI booking link, a customer's AI assistant can check an address against one custom calculator's own enabled locations rather than every branch that uses custom calculators. On your website, the customer enters their contact details and the price is emailed and texted, never shown on the page.
 
 - **Website widget**: open **Settings → Website Widget** to copy the snippet for each calculator. One switch, **Automatically send estimates for custom calculators**, covers all of them. When it's off, CleanQuote saves a draft estimate for you to review, emails you, and shows a new sales lead on **Home** instead of sending the estimate. See [Embedding the Instant Quote & Self-Booking Widget on Your Website](/docs/website-quote-widget).
 - **Quote blocks**: to give quotes from your calculators their own branded sections, create a **Quote blocks** template in **Marketing → Templates** and choose **Custom calculators** as its **Service**. See [Design marketing emails with templates and the photo library](/docs/communication-marketing/marketing-templates-and-photo-library).
@@ -104,10 +106,10 @@ Each calculator learns from its own completed visits, separately for each locati
 
 ## Duplicate, archive, restore and delete
 
-- On the **Your calculators** list, open the **More** menu (three dots) on a calculator to **Duplicate** or **Archive** it. You can also archive from the builder's **Settings** tab once your changes are saved.
-- An archived calculator stops being offered. Quotes already sent keep their price.
-- Open **Archived** at the bottom of the list and select **Restore** to bring one back. If you already have 5 calculators, archive another one first.
-- To remove an archived calculator for good, select **Delete** next to it in **Archived** and confirm. A deleted calculator can't be restored. Quotes, jobs and invoices made with it keep their prices and answers. To delete a calculator that is on or off, archive it first.
+- On the **Your calculators** list, open the **More** menu (three dots) on a calculator to **Duplicate** or **Archive** it. You can also archive from the builder's **Settings** tab once your changes are saved. Because archived calculators count toward the 5-calculator limit, **New calculator** and **Duplicate** stay blocked at 5 (`You have 5 calculators. Delete an archived calculator to add another.`) until you delete an archived calculator.
+- An archived calculator stops being offered. Quotes, jobs and invoices already made with it keep their own answers and prices.
+- Open **Archived** at the bottom of the list and select **Restore** to bring one back (it starts turned off). Because archived calculators already count toward your 5 calculators, restoring one does not change your count.
+- To remove an archived calculator for good and free a slot, select **Delete** next to it in **Archived** and confirm. A deleted calculator can't be restored, and trying to save, restore or change locations on one deleted moments earlier displays **This calculator was deleted.** Quotes, jobs and invoices made with it keep their own answers and prices. To delete a calculator that is on or off, archive it first.
 
 ## Related guides
 

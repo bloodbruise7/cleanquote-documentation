@@ -59,6 +59,7 @@ When you opt into the matching permissions, your assistant can also handle billi
 CleanQuote adds explicit review steps to higher-risk AI actions so a fast prompt does not scramble your schedule or merge the wrong clients:
 
 - Schedule conflicts: if creating a job, moving a visit, editing a recurring series, or scheduling a repeating task hits a crew or calendar conflict, CleanQuote runs a non-committing preview first and lists every conflict reason. Nothing changes until you review those conflicts and confirm.
+- Cleaning teams stay whole: when your assistant creates, books, updates, or reschedules a job or visit, CleanQuote refuses any crew that splits an active cleaning team (listing part of a team without every available member) rather than silently widening or breaking up the team. To send a partial crew for a single visit, create a one-visit crew exception in CleanQuote. Office tasks and members of a deleted team can be assigned individually.
 - **Merge duplicate clients**: scanning for duplicates and previewing a pair makes no changes. Your assistant shows the recommended client to keep, combined contact fields, conflicting values, linked record counts, and any payment or message blockers. A merge runs only after you approve that exact preview.
 - Separate actions and safe retries: saving a quote or invoice never sends it, checking slots never reserves them, and if a timeout leaves a write or send uncertain, your assistant can check the write receipt instead of sending duplicates or double-charging a card.
 
