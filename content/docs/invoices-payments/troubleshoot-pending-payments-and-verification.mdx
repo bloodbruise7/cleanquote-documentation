@@ -5,7 +5,7 @@ description: Understand why CleanQuote holds the payment form while confirming a
 
 ## Why CleanQuote holds the payment form during confirmation
 
-When a customer submits a payment on a hosted quote deposit page or hosted invoice page—or when staff charge a saved card or bank account from an invoice—CleanQuote hides or holds the payment form and displays a payment status card until Stripe confirms the outcome.
+When a customer submits a payment on a hosted quote deposit page or hosted invoice page, CleanQuote hides or holds the payment form and displays a payment status card until Stripe confirms the outcome. When staff charge a card or bank account from an invoice, the payment bar directly under the invoice title turns amber and replaces **Collect Payment** until Stripe confirms the outcome or staff finish any required action.
 
 This prevents accidental double charges if you refresh the page, switch tabs, or return from a bank redirect while Stripe is still confirming or recording the transaction.
 
@@ -52,15 +52,38 @@ Some bank accounts require Stripe micro-deposit verification before an ACH payme
 4. Enter the verification details requested by Stripe and submit.
 5. Return to the quote or invoice page—CleanQuote continues checking automatically and updates the payment status once Stripe verifies the bank account.
 
-## For staff: recover an unconfirmed manual payment on an invoice
+## For staff: payment bar notices, bank approval, and manual payment recovery
 
-Business owners, admins, and office assistants see two payment-safety notices above **Record Payment** on an invoice whenever a payment attempt could not be confirmed:
+When a payment needs attention on an invoice (or quote), the payment bar directly under the title turns amber and replaces **Collect Payment** (or **Collect Deposit**) until the issue clears. After a payment finishes, the page updates its balance and status automatically—no manual refresh is needed.
 
-- **Saved-card or bank charge awaiting confirmation:** The same payment status card appears above **Record Payment** and hides the payment form while CleanQuote confirms the Stripe charge so staff cannot accidentally charge the client twice. If a card charge needs 3D Secure verification, the customer must complete that verification from their hosted invoice link rather than from the staff invoice page.
-- **Unconfirmed offline payment (cash, check, CashApp, Venmo, Zelle, or Other):** If a connection timeout interrupts saving a manual payment, CleanQuote holds the **Record Payment** form and displays a notice showing the pending method and dollar amount (for example, **The saved cash payment of $150.00 still needs confirmation. Retry this same recording before entering another payment.**).
+- **Confirming a card payment:** Appears while CleanQuote confirms a card or bank charge with Stripe (or when a connection error leaves the outcome uncertain), blocking a second charge until the result is verified. If a bank payment needs its small test deposits verified, the bar includes **Verify bank account with Stripe**. If a card needs the customer's approval (3D Secure), staff cannot finish it from the invoice page; the customer completes it from their invoice link.
+
+  <Screenshot
+    src="/docs-images/invoices-payments/troubleshoot-pending-payments-and-verification/confirming-card-payment-bar.webp"
+    alt="Amber invoice payment bar reading Confirming a card payment while Stripe verifies an in-flight charge."
+    width={1600}
+    height={286}
+    kind="crop"
+  />
+- **Finish the last recorded payment:** Appears if a connection timeout interrupts saving a manual offline payment (cash, check, CashApp, Venmo, Zelle, or Other), showing the pending method and dollar amount.
   1. Select **Retry Saved Payment** (shows **Verifying...** while checking).
   2. CleanQuote checks whether the original recording was already saved and completes it without creating a duplicate transaction.
-  3. Once confirmed, the payment appears in **Transaction History** and the **Record Payment** form unlocks if any balance remains.
+  3. Once confirmed, the payment appears in **Transaction History** and **Collect Payment** unlocks if any balance remains.
+- **Save your changes first:** Appears on invoices when unsaved edits change the total or applied deposit (showing **Save invoice**), and on quotes whenever there are any unsaved edits (showing **Save quote**). Save your edits first so CleanQuote collects the saved amount.
+- **Payment received. Updating the balance...:** Appears if a payment succeeded but reloading the latest balance hit a network error. Select **Try again** before taking another payment.
+- **This invoice was updated elsewhere:** Appears if someone else changed the invoice while you still have unsaved edits in the form. Your unsaved edits stay in place; select **Load latest** to load the updated invoice.
+
+### When a customer's bank requires approval during staff checkout
+
+If staff try to charge a card from **Collect payment** (or **Collect deposit**) and the customer's bank requires them to approve the charge (such as 3D Secure), nothing is charged. A message appears inside the checkout explaining that the bank needs the customer's approval and offers **Send link by text** and **Send link by email** so the customer can approve and pay online—or staff can try another card.
+
+<Screenshot
+  src="/docs-images/invoices-payments/troubleshoot-pending-payments-and-verification/bank-approval-needed.webp"
+  alt="Collect payment checkout message explaining that the customer's bank needs approval and nothing was charged, with Send link by text and Send link by email buttons."
+  width={920}
+  height={1456}
+  kind="crop"
+/>
 
 ## Related guides
 
