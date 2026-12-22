@@ -46,8 +46,16 @@ Note that **Card Processing Surcharge** is a customer-facing setting and is sepa
 
 When surcharging is active:
 
-- Online invoice checkout: Under **Pay Now**, customers see **Amount due**, **Card Surcharge**, and **Total to Pay**, plus a notice explaining the percentage applied to card payments. If you also enable **ACH Bank Transfer** in **Settings → Payments**, customers can choose **Bank account (ACH) — no card surcharge** to avoid the fee. Surcharges are calculated on the invoice balance due, not on optional customer tips.
-- Charging a saved card on file: Inside an invoice's **Record Payment** card, selecting **Credit/Debit Card** displays **Balance Due**, **Card Surcharge**, and **Total Charge**. Before the card is charged, CleanQuote opens **Confirm Card Charge** so your team can verify the surcharge amount and select **Charge Card**. Saved bank accounts are never surcharged.
+- Online invoice checkout: Under **Pay Now**, customers see **Amount due**, **Card Surcharge**, and **Total to Pay**, plus a notice explaining the percentage applied to card payments. If you also enable **ACH Bank Transfer** in **Settings → Payments**, once the customer selects a saved bank account or **Bank account (ACH) — no card surcharge**, the card surcharge notice, **Card Surcharge** line, and higher total disappear. Surcharges are calculated on the invoice balance due, not on optional customer tips.
+- Charging a card on an invoice or quote deposit: Inside **Collect payment** (or **Collect deposit**), the **Card** tab displays **Balance due** (or **This payment** on a partial invoice payment, or **Deposit** on a quote), **Card surcharge (X%)**, and **Total**, and the **Charge $…** button shows the exact total with no second confirmation dialog. Picking a saved bank account displays **No card surcharge on bank payments** and never applies a surcharge.
+
+  <Screenshot
+    src="/docs-images/invoices-payments/configure-credit-card-surcharging/checkout-card-surcharge-total.webp"
+    alt="Collect payment checkout totals box displaying Balance due, Card surcharge (3%), and Total above the Charge button."
+    width={892}
+    height={380}
+    kind="crop"
+  />
 - Invoice totals and receipts: Any collected surcharge is displayed on its own **Credit card surcharge** line above the payment entry, and QuickBooks payment exports exclude surcharges from invoice payment revenue amounts.
 
 ## Turn off card surcharging

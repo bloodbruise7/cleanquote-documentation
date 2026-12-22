@@ -215,15 +215,15 @@
       "src": "/docs-images/account-and-help/export-your-data-from-cleanquote/invoice-more-actions-download-pdf.webp",
       "guide": "content/docs/account-and-help/export-your-data-from-cleanquote.mdx",
       "kind": "crop",
-      "width": 600,
-      "height": 430,
-      "bytes": 13088,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 560,
+      "height": 428,
+      "bytes": 14306,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "date": "2026-12-22"
       }
     },
     {
@@ -1311,14 +1311,14 @@
       "guide": "content/docs/communication-marketing/answer-calls-switch-audio-call-waiting-and-routing-logs.mdx",
       "kind": "crop",
       "width": 948,
-      "height": 1100,
-      "bytes": 44490,
+      "height": 988,
+      "bytes": 43086,
       "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "date": "2026-12-22"
       }
     },
     {
@@ -2987,18 +2987,18 @@
       }
     },
     {
-      "src": "/docs-images/communication-marketing/two-way-texting-calls-and-voicemail/calls-tab-history-list.webp",
+      "src": "/docs-images/communication-marketing/two-way-texting-calls-and-voicemail/calls-tab-mark-all-read.webp",
       "guide": "content/docs/communication-marketing/two-way-texting-calls-and-voicemail.mdx",
       "kind": "crop",
-      "width": 958,
-      "height": 654,
-      "bytes": 21732,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 930,
+      "height": 840,
+      "bytes": 31028,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "date": "2026-12-22"
       }
     },
     {
@@ -3014,6 +3014,36 @@
         "matches_step": true,
         "reviewer": "capture-review",
         "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/two-way-texting-calls-and-voicemail/messages-mark-all-read.webp",
+      "guide": "content/docs/communication-marketing/two-way-texting-calls-and-voicemail.mdx",
+      "kind": "crop",
+      "width": 946,
+      "height": 940,
+      "bytes": 41184,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/two-way-texting-calls-and-voicemail/messages-search-suggestions.webp",
+      "guide": "content/docs/communication-marketing/two-way-texting-calls-and-voicemail.mdx",
+      "kind": "crop",
+      "width": 930,
+      "height": 600,
+      "bytes": 28342,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-22"
       }
     },
     {
@@ -4217,48 +4247,93 @@
       }
     },
     {
-      "src": "/docs-images/invoices-payments/charge-card-on-file-and-record-payments/confirm-card-charge-dialog.webp",
+      "src": "/docs-images/invoices-payments/charge-card-on-file-and-record-payments/collect-payment-card-checkout.webp",
       "guide": "content/docs/invoices-payments/charge-card-on-file-and-record-payments.mdx",
       "kind": "crop",
-      "width": 984,
-      "height": 646,
-      "bytes": 22744,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 920,
+      "height": 1236,
+      "bytes": 52678,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "date": "2026-12-22"
       }
     },
     {
-      "src": "/docs-images/invoices-payments/charge-card-on-file-and-record-payments/record-payment-offline-cash-check.webp",
+      "src": "/docs-images/invoices-payments/charge-card-on-file-and-record-payments/invoice-payment-bar.webp",
       "guide": "content/docs/invoices-payments/charge-card-on-file-and-record-payments.mdx",
       "kind": "crop",
       "width": 1600,
-      "height": 705,
-      "bytes": 17614,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "height": 242,
+      "bytes": 18328,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "date": "2026-12-22"
       }
     },
     {
-      "src": "/docs-images/invoices-payments/charge-card-on-file-and-record-payments/record-payment-saved-card.webp",
+      "src": "/docs-images/invoices-payments/charge-card-on-file-and-record-payments/part-payment-on-one-card.webp",
       "guide": "content/docs/invoices-payments/charge-card-on-file-and-record-payments.mdx",
       "kind": "crop",
-      "width": 1600,
-      "height": 793,
-      "bytes": 24226,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 920,
+      "height": 1236,
+      "bytes": 50894,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/charge-card-on-file-and-record-payments/record-check-payment.webp",
+      "guide": "content/docs/invoices-payments/charge-card-on-file-and-record-payments.mdx",
+      "kind": "crop",
+      "width": 920,
+      "height": 908,
+      "bytes": 44138,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/charge-card-on-file-and-record-payments/save-your-changes-first.webp",
+      "guide": "content/docs/invoices-payments/charge-card-on-file-and-record-payments.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 256,
+      "bytes": 21882,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/charge-card-on-file-and-record-payments/take-another-payment.webp",
+      "guide": "content/docs/invoices-payments/charge-card-on-file-and-record-payments.mdx",
+      "kind": "crop",
+      "width": 920,
+      "height": 716,
+      "bytes": 25644,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-22"
       }
     },
     {
@@ -4307,6 +4382,21 @@
       }
     },
     {
+      "src": "/docs-images/invoices-payments/configure-credit-card-surcharging/checkout-card-surcharge-total.webp",
+      "guide": "content/docs/invoices-payments/configure-credit-card-surcharging.mdx",
+      "kind": "crop",
+      "width": 892,
+      "height": 380,
+      "bytes": 12908,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-22"
+      }
+    },
+    {
       "src": "/docs-images/invoices-payments/configure-credit-card-surcharging/surcharge-disclosure-dialog.webp",
       "guide": "content/docs/invoices-payments/configure-credit-card-surcharging.mdx",
       "kind": "crop",
@@ -4341,14 +4431,14 @@
       "guide": "content/docs/invoices-payments/create-and-send-invoices.mdx",
       "kind": "crop",
       "width": 1600,
-      "height": 1640,
-      "bytes": 69124,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "height": 1322,
+      "bytes": 61928,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "date": "2026-12-22"
       }
     },
     {
@@ -4607,6 +4697,21 @@
       }
     },
     {
+      "src": "/docs-images/invoices-payments/save-and-manage-client-payment-methods/save-without-charging.webp",
+      "guide": "content/docs/invoices-payments/save-and-manage-client-payment-methods.mdx",
+      "kind": "crop",
+      "width": 880,
+      "height": 486,
+      "bytes": 23718,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-22"
+      }
+    },
+    {
       "src": "/docs-images/invoices-payments/track-stripe-payouts-and-instant-payouts/stripe-payouts-report-list.webp",
       "guide": "content/docs/invoices-payments/track-stripe-payouts-and-instant-payouts.mdx",
       "kind": "crop",
@@ -4619,6 +4724,36 @@
         "matches_step": true,
         "reviewer": "capture-review",
         "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/troubleshoot-pending-payments-and-verification/bank-approval-needed.webp",
+      "guide": "content/docs/invoices-payments/troubleshoot-pending-payments-and-verification.mdx",
+      "kind": "crop",
+      "width": 920,
+      "height": 1456,
+      "bytes": 72558,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/troubleshoot-pending-payments-and-verification/confirming-card-payment-bar.webp",
+      "guide": "content/docs/invoices-payments/troubleshoot-pending-payments-and-verification.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 286,
+      "bytes": 32554,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-22"
       }
     },
     {
@@ -4862,18 +4997,48 @@
       }
     },
     {
-      "src": "/docs-images/quotes/collect-quote-deposits/collect-deposit-dialog.webp",
+      "src": "/docs-images/quotes/collect-quote-deposits/collect-deposit-card-checkout.webp",
       "guide": "content/docs/quotes/collect-quote-deposits.mdx",
       "kind": "crop",
-      "width": 1088,
-      "height": 1018,
-      "bytes": 41238,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 920,
+      "height": 916,
+      "bytes": 33148,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/collect-quote-deposits/collect-deposit-send-link.webp",
+      "guide": "content/docs/quotes/collect-quote-deposits.mdx",
+      "kind": "crop",
+      "width": 920,
+      "height": 486,
+      "bytes": 26532,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "src": "/docs-images/quotes/collect-quote-deposits/quote-deposit-bar.webp",
+      "guide": "content/docs/quotes/collect-quote-deposits.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 242,
+      "bytes": 19336,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-22"
       }
     },
     {
@@ -8372,18 +8537,18 @@
       }
     },
     {
-      "src": "/docs-images/workflow/get-paid-and-close-the-loop/invoice-record-payment-card.webp",
+      "src": "/docs-images/workflow/get-paid-and-close-the-loop/collect-payment-on-phone.webp",
       "guide": "content/docs/workflow/get-paid-and-close-the-loop.mdx",
       "kind": "crop",
-      "width": 1600,
-      "height": 793,
-      "bytes": 24746,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 780,
+      "height": 940,
+      "bytes": 41968,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "date": "2026-12-22"
       }
     },
     {
@@ -8451,14 +8616,14 @@
       "guide": "content/docs/workflow/invoice-completed-work.mdx",
       "kind": "crop",
       "width": 1600,
-      "height": 825,
-      "bytes": 39672,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "height": 949,
+      "bytes": 47274,
+      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "date": "2026-12-22"
       }
     },
     {

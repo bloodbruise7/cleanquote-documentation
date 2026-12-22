@@ -16,24 +16,26 @@ When you connect Stripe under **Settings → Payments**, every sent invoice link
 />
 
 - Saved card or bank account on file: If the customer already has a saved payment method, it appears pre-selected so they can pay directly with it (or switch to a different card or bank account).
-- New credit/debit card or bank account (ACH): Customers can enter a new card or pay by ACH bank transfer (when enabled). If you turned on credit card surcharging in **Settings → Payments**, CleanQuote displays **Card Surcharge** and **Total to Pay** before checkout; card surcharges do not apply to ACH bank payments.
+- New credit/debit card or bank account (ACH): Customers can enter a new card or pay by ACH bank transfer (when enabled). Online invoice checkout always charges the full remaining balance due. If you turned on credit card surcharging in **Settings → Payments**, CleanQuote displays **Card Surcharge** and **Total to Pay** for card payments; once a customer selects a bank account, the card surcharge note, **Card Surcharge** line, and higher total disappear.
 - Tips and processing: Customers can add an optional tip on online invoice checkout. ACH payments credit the invoice immediately while the bank processes the transfer; if the bank later returns the payment, the credit is reversed automatically.
 
 ## Charge a card on file or record an offline payment
 
-Owners and office assistants can collect or log payment directly from the **Record Payment** card on any unpaid or partially paid invoice:
+Owners, admins, and office assistants can collect or record payment directly from the payment bar under the invoice title on any saved unpaid or partially paid invoice (visible right at the top on both desktop and phone):
 
-1. Open the invoice and choose **Payment Method**: **Cash**, **Credit/Debit Card**, **Check**, **CashApp**, **Venmo**, **Zelle**, or **Other**.
-2. To charge a saved card on file: Pick **Credit/Debit Card**, review **Balance Due** (plus **Card Surcharge** and **Total Charge** if surcharging is active), and select **Charge** next to the saved card. If a surcharge applies, confirm the total in **Confirm Card Charge** and select **Charge Card**. If no card is saved yet, select **Add Payment Method** to save one through Stripe first.
+<Screenshot
+  src="/docs-images/workflow/get-paid-and-close-the-loop/collect-payment-on-phone.webp"
+  alt="Top of an unpaid invoice on a phone showing Balance due and the Collect Payment button highlighted directly under the invoice title"
+  width={780}
+  height={940}
+  kind="crop"
+/>
 
-   <Screenshot
-     src="/docs-images/workflow/get-paid-and-close-the-loop/invoice-record-payment-card.webp"
-     alt="Record Payment card on an unpaid invoice with Credit/Debit Card selected, a saved Visa card listed, and the Charge button highlighted"
-     width={1600}
-     height={793}
-     kind="crop"
-   />
-3. To record an offline payment: Pick **Cash**, **Check**, **CashApp**, **Venmo**, **Zelle**, or **Other**, enter **Amount** (partial payments are supported), enter **Check Number** or **Confirmation Number** when prompted, and select **Save Payment**.
+1. Open the invoice and select **Collect Payment** in the payment bar. (If you have unsaved edits that change the invoice total or deposit, the bar turns amber with **Save your changes first**—select **Save invoice** first.)
+2. To charge a card or saved bank account: Stay on the **Card** tab. The customer's default saved card or bank account is already selected, or pick **New card** to enter a card on the spot (optionally checking **Save card for future charges**). You can lower **Amount to charge** to split the invoice across multiple cards, review the total (including any **Card surcharge**; bank accounts never carry a surcharge), and select **Charge $…**. After a partial card payment is confirmed, select **Take another payment** to charge what is left.
+3. To record an offline payment: Switch to the **Cash, check, other** tab, pick **Cash**, **Check**, **CashApp**, **Venmo**, **Zelle**, or **Other**, enter **Amount received** (partial payments are supported), enter the optional **Check number** or **Confirmation number** when prompted, and select the **Record $…** button at the bottom.
+
+After a payment goes through, the invoice balance and status update automatically—no manual refresh is needed.
 
 ## Send or resend payment receipts
 

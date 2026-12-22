@@ -1,63 +1,99 @@
 ---
 title: Charge a saved card on file or record cash and check payments
-description: Charge a client's saved card through Stripe on an open invoice or record offline cash, check, and transfer payments, including partial payments.
+description: Collect full or partial payments from the top payment bar using a saved card, new card, or saved bank account through Stripe, or record offline cash, check, and transfer payments.
 ---
 
-## Open the Record Payment card
+## Open the payment bar and checkout
 
-When a client pays you in person, mails a check, sends a bank transfer, or authorizes you to charge their card on file, record or collect the payment directly on the invoice so your balance and ledger stay accurate. Business owners, admins, and office assistants can record payments and charge saved cards. Only business owners and admins can delete a manually recorded payment later.
+When a client pays you in person, mails a check, sends a bank transfer, or authorizes you to charge a card or bank account, collect or record the payment directly from the top of the invoice so your balance and ledger stay accurate. Business owners, admins, and office assistants can charge cards and record payments. Only business owners and admins can delete a manually recorded payment later.
 
-1. Open **Invoices** and select an unpaid or partially paid invoice.
-2. On a sent or partially paid invoice, select **Collect Payment** in the top bar to jump straight to payment recording—or on any saved unpaid invoice, scroll down to the **Record Payment** card.
-3. If you made edits to line items, discounts, or totals, select **Save invoice** first. CleanQuote locks payment collection until unsaved amount changes are saved so you never charge or record the wrong balance.
-
-## Charge a saved card or bank account on file
-
-Charging a saved payment method requires an active Stripe connection ([Connect Stripe for card and bank payments](/docs/connect-stripe)).
-
-1. In **Record Payment**, open **Payment Method** and select **Credit/Debit Card**.
-2. Review the **Balance Due**. If credit card surcharging is enabled in **Settings → Payments**, CleanQuote also shows the **Card Surcharge** and **Total Charge**.
-3. Find the client's saved payment method in the list—or select **Add Payment Method** to save a new card or US bank account directly from the open invoice:
-   - Selecting **Add Payment Method** opens the **Add Payment Method** dialog powered by Stripe. Enter the client's card or US bank account details and select **Add Payment Method**.
-   - If the bank or card requires extra verification before saving, the dialog stays open and displays **Verify bank account with Stripe** (for bank micro-deposits) or **Complete verification** (for card authentication) along with **Check setup status** until Stripe confirms the method is saved. Once confirmed, the new method appears in the list ready to charge.
-   - **Saved cards** show the card brand, last four digits, and expiration date, and the **Charge** button includes any applicable card surcharge.
-   - **Saved bank accounts (ACH)** show a bank icon, **Bank account ending in …**, the bank name and account type (for example, Checking), and a note (**ACH bank payment · clears in a few business days**, with **no card surcharge** added when card surcharging is on). Card surcharges never apply to bank accounts, so the **Charge** button shows the exact **Balance Due**.
+1. Open **Invoices** and select any saved unpaid or partially paid invoice.
+2. Right under the invoice title, the payment bar shows **Balance due**, the remaining amount, and **Collect Payment** (on desktop, when Stripe is connected and a payment method is saved, it also shows the card or bank account on file). The bar is hidden on unsaved new invoices and on paid, void, cancelled, written-off, or archived invoices.
 
    <Screenshot
-     src="/docs-images/invoices-payments/charge-card-on-file-and-record-payments/record-payment-saved-card.webp"
-     alt="Invoice Record Payment card set to Credit/Debit Card showing the Balance Due, a saved Visa card ending in 4242 with its Default badge, the highlighted Charge $175.00 button, and the Add Payment Method button."
+     src="/docs-images/invoices-payments/charge-card-on-file-and-record-payments/invoice-payment-bar.webp"
+     alt="Invoice payment bar directly under the invoice title showing Balance due and the highlighted Collect Payment button."
      width={1600}
-     height={793}
+     height={242}
      kind="crop"
    />
-4. Select **Charge** next to the saved method. When a card surcharge applies (card surcharging is enabled with a surcharge amount above `$0`) and you charge a card, CleanQuote opens the **Confirm Card Charge** dialog displaying **Balance Due**, **Card Surcharge** (with your configured percentage), and **Total Charge**—review the breakdown and select **Charge Card** (or **Cancel** to go back). (Bank accounts and cards without a surcharge above `$0` charge directly without the surcharge confirmation dialog.)
+3. If you edit line items, discounts, or applied deposits on the invoice, the payment bar turns amber with **Save your changes first** and replaces **Collect Payment** with **Save invoice**. Select **Save invoice** first so you never charge or record the wrong balance.
 
    <Screenshot
-     src="/docs-images/invoices-payments/charge-card-on-file-and-record-payments/confirm-card-charge-dialog.webp"
-     alt="Confirm Card Charge dialog showing the Balance Due, Card Surcharge percentage, Total Charge, Cancel, and the highlighted Charge Card button."
-     width={984}
-     height={646}
+     src="/docs-images/invoices-payments/charge-card-on-file-and-record-payments/save-your-changes-first.webp"
+     alt="Amber invoice payment bar reading Save your changes first with the Save invoice button highlighted."
+     width={1600}
+     height={256}
      kind="crop"
    />
 
-CleanQuote displays a processing overlay while Stripe confirms the charge—keep the tab open until it finishes. If the client's bank requires extra authentication, CleanQuote alerts you that the customer must finish authenticating online.
+## Charge a saved card, new card, or bank account on file
 
-If a customer's bank refuses a saved bank account—for example, because the customer revoked the bank connection in their bank's security settings or the bank's approval period expired—CleanQuote stops the attempt and displays a clear notice starting with **Nothing was charged.** When relinking can fix it, CleanQuote advises you to ask the customer to reconnect the same bank from their invoice link or Customer Portal (then charge it again), or to charge another payment method. If the bank account is closed or permanently blocked, CleanQuote advises charging a different payment method or asking the customer for another account.
+Charging a card or saved bank account requires an active Stripe connection ([Connect Stripe for card and bank payments](/docs/connect-stripe)).
+
+1. Select **Collect Payment** in the payment bar. **Collect payment** opens on the **Card** tab with the client's default saved card (or saved bank account) already selected.
+2. Check **Amount to charge** (pre-filled with the full balance due; you can lower it to take a part payment) and choose how to pay:
+   - **Saved cards** show the card brand, last four digits, and expiration date, with a **Default** badge on the default method.
+   - **Saved bank accounts (ACH)** show **Bank account •••• …**, the bank name and account type (for example, Checking), and note that bank payments clear in a few business days. Bank accounts never carry a card surcharge. When card surcharging is on, the bank row says **No surcharge**, and picking it shows **No card surcharge on bank payments**.
+   - **New card** opens the Stripe card form right inside the checkout (it opens automatically if the client has no saved payment methods). Type the card details, optionally check **Save card for future charges** (hidden for archived customers), and press **Charge $…** in one step.
+   - To store a client's card or US bank account without charging right now, select **Save a card or bank account without charging** under the saved methods (hidden for archived customers). That opens the Stripe setup dialog; if the bank or card requires extra verification before saving, the dialog stays open and displays **Verify bank account with Stripe** (for bank micro-deposits) or **Complete verification** (for card authentication) along with **Check setup status** until Stripe confirms the method is saved. Once confirmed, the new method appears in the checkout list ready to charge.
+3. Review the totals box. When credit card surcharging is enabled in **Settings → Payments**, card charges display **Balance due** (or **This payment** on a part payment), **Card surcharge (X%)**, and **Total**. There is no second confirmation dialog—the **Charge $…** button shows the exact total that will be charged.
+
+   <Screenshot
+     src="/docs-images/invoices-payments/charge-card-on-file-and-record-payments/collect-payment-card-checkout.webp"
+     alt="Collect payment dialog on the Card tab showing Amount to charge, a saved Visa card, a saved bank account, New card, the surcharge and total breakdown, and the highlighted Charge button."
+     width={920}
+     height={1236}
+     kind="crop"
+   />
+4. Select **Charge $…** and keep the tab open while CleanQuote processes the charge.
+
+When a payment succeeds, the checkout shows **Payment received** (or **Bank payment started** for a saved bank account, which clears in a few business days). The invoice balance, status, and **Transaction History** update automatically—no manual refresh is needed, and any unsaved edits to the invoice's title, notes, or dates are kept.
+
+- **If the total changed while the checkout was open:** Nothing is charged. CleanQuote updates the total in the dialog so you can review it and press **Charge** again.
+- **If a card is declined:** CleanQuote displays the decline reason right inside the checkout. You can try the same card or another card for the same amount straight away.
+- **If the customer's bank requires their approval (for example, 3D Secure):** Nothing is charged. The checkout explains that the bank needs the customer to approve the payment and offers **Send link by text** and **Send link by email** so they can pay from their invoice link, or you can try another card.
+- **If a customer's bank refuses a saved bank account:** For example, when the customer revoked the bank connection in their bank's security settings or the bank's approval period expired, CleanQuote stops the attempt and displays a clear notice starting with **Nothing was charged.** When relinking can fix it, CleanQuote advises you to ask the customer to reconnect the same bank from their invoice link or Customer Portal (then charge it again), or to charge another payment method. If the bank account is closed or permanently blocked, CleanQuote advises charging a different payment method or asking the customer for another account.
+
+## Split an invoice across cards (part payments)
+
+Staff can split an invoice across two or more cards (or combine a partial card payment with cash or check):
+
+1. Open **Collect Payment** and lower **Amount to charge** to the portion you want to charge now (for example, `$100.00` on a `$200.00` invoice). The line under the button shows how much will still be due (for example, `$100.00 will still be due.`), and any credit card surcharge is calculated only on the amount charged.
+
+   <Screenshot
+     src="/docs-images/invoices-payments/charge-card-on-file-and-record-payments/part-payment-on-one-card.webp"
+     alt="Collect payment dialog with Amount to charge lowered to a partial amount on a larger invoice balance and the remaining balance note below the Charge button."
+     width={920}
+     height={1236}
+     kind="crop"
+   />
+2. Select **Charge $…**. Electronic Stripe payments (cards and saved bank accounts) must be at least **$0.50** and cannot exceed the remaining balance due. Only staff can take partial card payments—the customer's online invoice page always charges the full balance due.
+3. Once the first payment is confirmed in your records, **Payment received** shows **Take another payment** (enabled as soon as confirmation finishes). Select **Take another payment** to reopen the checkout pre-filled with the remaining balance due, or select **Done**.
+
+   <Screenshot
+     src="/docs-images/invoices-payments/charge-card-on-file-and-record-payments/take-another-payment.webp"
+     alt="Payment received confirmation screen inside Collect payment with the Take another payment button highlighted above Done."
+     width={920}
+     height={716}
+     kind="crop"
+   />
 
 ## Record a cash, check, or external payment
 
 You can record offline payments in full or as partial payments:
 
-1. In **Record Payment**, choose a **Payment Method**: **Cash**, **Check**, **CashApp**, **Venmo**, **Zelle**, or **Other**.
-2. Enter the **Amount**. CleanQuote pre-fills the remaining balance due, and you can lower it to record a partial payment. CleanQuote refuses any manual payment (cash, check, or other offline method) larger than the remaining **Balance Due**—if a customer pays more than what is owed, record the exact balance on the invoice and add the extra amount as prepaid credit on their client profile. (If you lower an invoice after it was already paid, CleanQuote turns the extra into silent **Prepaid balance** credit automatically—see [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history).)
-3. If prompted, enter the **Check Number** (for checks) or **Confirmation Number** (for CashApp, Venmo, or Zelle).
-4. Select **Save Payment**.
+1. Select **Collect Payment** and switch to the **Cash, check, other** tab. (If Stripe is not connected, **Collect payment** opens straight to this recording view with a link to **Connect Stripe in Settings > Payments**.) This tab only records money you already have—nothing is charged.
+2. Pick a payment type: **Cash**, **Check**, **CashApp**, **Venmo**, **Zelle**, or **Other**.
+3. Check **Amount received**. CleanQuote pre-fills the remaining balance due, and you can lower it to record a partial payment. CleanQuote refuses any manual payment larger than the remaining balance due—if a customer pays more than what is owed, record the exact balance on the invoice and add the extra amount as prepaid credit on their client profile. (If you lower an invoice after it was already paid, CleanQuote turns the extra into silent **Prepaid balance** credit automatically—see [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history).)
+4. If prompted, enter the optional **Check number** (for **Check**) or **Confirmation number** (for **CashApp**, **Venmo**, or **Zelle**).
+5. Select **Record $… [method] payment** (for example, **Record $175.00 check payment**, or **Record $175.00 payment** when you pick **Other**).
 
    <Screenshot
-     src="/docs-images/invoices-payments/charge-card-on-file-and-record-payments/record-payment-offline-cash-check.webp"
-     alt="Invoice Record Payment card configured for a Check payment showing the Amount, Check Number field, and the highlighted Save Payment button."
-     width={1600}
-     height={705}
+     src="/docs-images/invoices-payments/charge-card-on-file-and-record-payments/record-check-payment.webp"
+     alt="Collect payment Cash, check, other tab with Check selected, Amount received, Check number, and the highlighted Record check payment button."
+     width={920}
+     height={908}
      kind="crop"
    />
 
@@ -65,7 +101,7 @@ For a fast full payment from the **Invoices** list, open the row's actions menu,
 
 ## Partial payments, receipts, refunds, and deleting mistakes
 
-When a payment covers only part of the balance, the invoice status changes to **Partially Paid** and the remaining **Balance Due** updates automatically. Every payment appears in the invoice's **Transaction History** section right below **Record Payment**.
+When a payment covers only part of the balance, the invoice status changes to **Partially Paid** and the remaining **Balance due** updates automatically. Every payment appears in the invoice's **Transaction History** section below the invoice details.
 
 Select any transaction in **Transaction History** to open **Transaction Details**, where you can:
 
@@ -73,7 +109,7 @@ Select any transaction in **Transaction History** to open **Transaction Details*
 - **Issue Refund** (full or partial) with a **Refund Reason** (**Duplicate**, **Fraudulent**, **Requested by Customer**, or **Other**).
 - **Delete payment** (owners and admins only) for manually recorded offline payments entered by mistake. Stripe payments cannot be deleted—issue a refund instead.
 
-If a network timeout interrupts a manual payment recording, CleanQuote holds the attempt and shows **Retry Saved Payment** so you can verify it without creating a duplicate entry. See [Troubleshoot pending payments, 3D Secure, and bank verification on quotes and invoices](/docs/invoices-payments/troubleshoot-pending-payments-and-verification) for full pending-payment and recovery steps.
+If a network timeout interrupts a manual payment recording, the payment bar under the invoice title turns amber with **Finish the last recorded payment** and **Retry Saved Payment** so you can verify it without creating a duplicate entry. See [Troubleshoot pending payments, 3D Secure, and bank verification on quotes and invoices](/docs/invoices-payments/troubleshoot-pending-payments-and-verification) for all amber payment bar notices and recovery steps.
 
 ### What happens if a Stripe refund fails or is reversed
 

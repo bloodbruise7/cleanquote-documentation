@@ -32,7 +32,15 @@ If Stripe is not active on a quote that already had a saved deposit from earlier
 
 When a quote has **Require a Deposit** turned on, the customer pays the deposit directly on their hosted quote page before the quote is confirmed. Quotes created in the Customer Portal use this same standard deposit path—unfinished portal and website deposits settle themselves automatically with Stripe, with no separate portal payment recovery queue to manage.
 
-1. Send the quote using **Save & Send**, or select **Collect deposit** on the saved quote and choose **Send by text** or **Send by email** under **Customer pays online** (Customer Portal clients reach the same page directly after selecting **Get my quote** or **Open quote**).
+1. Send the quote using **Save & Send**, or select **Collect Deposit** in the deposit bar under the quote title, open the **Send link** tab, and choose **Send by text** or **Send by email** (Customer Portal clients reach the same page directly after selecting **Get my quote** or **Open quote**).
+
+   <Screenshot
+     src="/docs-images/quotes/collect-quote-deposits/collect-deposit-send-link.webp"
+     alt="Collect deposit dialog on the Send link tab showing Send by text and Send by email buttons."
+     width={920}
+     height={486}
+     kind="crop"
+   />
 2. When the client opens the quote link and completes any required service choices, terms acceptance, and signature, the payment form unlocks automatically.
 3. The client pays with a saved card or bank account on file (saved bank accounts appear with a bank icon, bank name, account type, and no card surcharge), a new card, or an ACH bank transfer (if enabled on your account) by selecting **Approve Quote & Pay**. If a customer's bank turned off a saved bank connection, CleanQuote explains that **Nothing was charged.** and prompts them to reconnect their bank or pay another way.
 
@@ -40,34 +48,47 @@ Once payment succeeds by card, the quote marks the deposit paid, approves the qu
 
 ## Option 2: Collect a deposit over the phone
 
-When a client prefers to read their card number over the phone, owners and office assistants can key it in directly from the saved quote. **Collect deposit** appears on saved quotes where a deposit is required and unpaid, Stripe is active, and the quote is not archived, declined, booked, or cancelled.
+When a client wants to pay their deposit on the phone, owners, admins, and office assistants can charge a saved card or enter a new card directly from the saved quote. A deposit bar appears right under the quote title showing **Deposit due**, the amount, and **Collect Deposit** whenever a deposit is required and unpaid, Stripe is active, and the quote is not archived, declined, expired, booked, void, or cancelled.
 
-1. Open the saved quote from **Quotes** and select **Collect deposit**.
-2. In the dialog, locate **Enter the card for the customer** and verify the **Deposit amount**.
-3. Check **Save card for future charges** if the client agrees to keep the card on file for future invoices.
-4. Select **Charge** to open the secure Stripe card entry form.
+<Screenshot
+  src="/docs-images/quotes/collect-quote-deposits/quote-deposit-bar.webp"
+  alt="Quote deposit bar directly under the quote title showing Deposit due and the highlighted Collect Deposit button."
+  width={1600}
+  height={242}
+  kind="crop"
+/>
+
+If you have unsaved edits on the quote, the deposit bar turns amber with **Save your changes first** and replaces **Collect Deposit** with **Save quote**. Select **Save quote** first so CleanQuote always charges the saved deposit amount.
+
+1. Open the saved quote from **Quotes** and select **Collect Deposit**.
+2. **Collect deposit** opens on the **Card** tab for the full deposit amount (deposits are always collected in full, must be at least **$0.50**, and do not accept cash, check, or saved bank accounts). If the customer already has saved cards on file, the default card is pre-selected.
+3. Keep the selected saved card, pick another saved card, or select **New card** to type a card read over the phone directly into the inline Stripe form (the new-card form opens automatically when no saved card is on file). When entering a new card, you can optionally check **Save card for future charges**. Phone deposits cannot be collected for archived customers.
+4. Review the total—when card surcharging is enabled in **Settings → Payments**, CleanQuote displays **Deposit**, **Card surcharge (X%)**, and **Total**—confirm the exact amount with the client, and select **Charge $…**.
 
    <Screenshot
-     src="/docs-images/quotes/collect-quote-deposits/collect-deposit-dialog.webp"
-     alt="Collect deposit dialog showing Customer pays online send options and Enter the card for the customer with Save card for future charges and the Charge button highlighted in orange"
-     width={1088}
-     height={1018}
+     src="/docs-images/quotes/collect-quote-deposits/collect-deposit-card-checkout.webp"
+     alt="Collect deposit dialog on the Card tab with a saved card selected and the Charge button highlighted."
+     width={920}
+     height={916}
      kind="crop"
    />
-5. Read the card details back to the client, confirm the charge amount, and select **Charge** to submit.
+5. Wait for **Deposit received**. The quote updates automatically to mark the deposit paid—no manual refresh is needed. (If reloading the quote hits a network error after payment, the bar shows **Payment received. Updating the balance...** with **Try again**.)
 
-If the deposit amount is zero, set a positive deposit amount on the quote and save it before opening **Collect deposit**.
+- **Total changed while open:** If the deposit amount or surcharge changed after you opened the checkout, nothing is charged and the button updates to the new total so you can review it and press **Charge** again.
+- **Declined card:** CleanQuote shows the decline reason inside the checkout so you can try the same card or another card straight away.
+- **Bank approval needed:** If the customer's bank requires their approval (for example, 3D Secure), nothing is charged. The checkout explains this and offers **Send link by text** and **Send link by email** so the customer can approve and pay online, or you can try another card.
+- **Zero deposit:** If the deposit amount is zero, set a positive deposit amount (at least **$0.50**) on the quote and select **Save** before opening **Collect Deposit**.
 
 ## How CleanQuote prevents duplicate charges
 
 Online, Customer Portal, and phone deposit attempts can occasionally lose connection or return an unclear status before the screen updates. Unfinished online and portal deposits settle themselves automatically with Stripe, and you do not need to verify unfinished attempts manually in Stripe:
 
-- Before opening a fresh phone payment form, CleanQuote automatically checks any earlier unfinished phone payment attempt for that quote with Stripe.
-- If the earlier form was never completed, CleanQuote cancels it before starting a new one.
-- If the earlier charge actually went through, CleanQuote records it immediately and marks the deposit collected instead of charging again.
+- Before charging a saved card or creating a new phone deposit charge, CleanQuote automatically checks any earlier unfinished phone deposit attempt for that quote with Stripe.
+- If the earlier attempt was never completed, CleanQuote cancels or replaces it before charging.
+- If the earlier charge actually went through, CleanQuote records it immediately and shows **Deposit already collected** instead of charging again.
 - If the earlier payment is still processing, CleanQuote waits rather than creating a second charge.
 
-If a charge message asks you to press **Charge** again to check what happened, it is safe to do so—CleanQuote will not double-charge the customer.
+If a message asks you to press **Charge** again to check what happened, it is safe to do so—CleanQuote will not double-charge the customer.
 
 ## How collected deposits apply to the final invoice
 
