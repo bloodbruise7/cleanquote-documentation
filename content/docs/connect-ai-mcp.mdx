@@ -75,7 +75,7 @@ CleanQuote keeps automated phone agents and customer self-service separate from 
 
 Open **Active Connections** on **Settings → AI Connections** to see each connected client, its connection tier, when it was last used, and, for operator connections, any additional permissions it does not have.
 
-Existing connections keep the permissions they were issued. To add optional permissions later, reconnect your AI client and select them on the approval page, or generate a new token with those permissions, then refresh your AI client's tool list so newly allowed tools appear. Select **Revoke** next to any connection to stop its access immediately, including any older connection you no longer use.
+Existing connections keep the permissions they were issued. To add optional permissions later, disconnect and reconnect your AI client, then under **Additional permissions you can allow** check every extra permission you use (or select **Select all additional permissions**) before selecting **Approve**—a new connection gets only the boxes you check on that page. If your client uses a connection token instead, generate a new token with all needed permissions checked and select **Revoke** on the older connection. Refresh your AI client's tool list afterward so newly allowed tools appear. Select **Revoke** next to any connection to stop its access immediately, including any older connection you no longer use.
 
 <Screenshot src="/docs-images/root/connect-ai-mcp/active-connections-revoke.webp" alt="Settings AI Connections Active Connections list showing Voice and Operator connections with their permissions summary and highlighted Revoke button" width={1520} height={1006} kind="crop" />
 
