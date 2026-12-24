@@ -337,7 +337,7 @@
       "kind": "crop",
       "width": 1600,
       "height": 845,
-      "bytes": 81104,
+      "bytes": 81332,
       "app_sha": "8064d8832cecf0744a787411410e5cd20e720363",
       "review": {
         "fake_data_ok": true,
