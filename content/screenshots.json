@@ -317,6 +317,51 @@
       }
     },
     {
+      "src": "/docs-images/account-and-help/refer-other-cleaning-businesses/refer-a-business-invite-form.webp",
+      "guide": "content/docs/account-and-help/refer-other-cleaning-businesses.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 832,
+      "bytes": 38822,
+      "app_sha": "8064d8832cecf0744a787411410e5cd20e720363",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-24"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/refer-other-cleaning-businesses/refer-a-business-offer-and-link.webp",
+      "guide": "content/docs/account-and-help/refer-other-cleaning-businesses.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 845,
+      "bytes": 81104,
+      "app_sha": "8064d8832cecf0744a787411410e5cd20e720363",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-24"
+      }
+    },
+    {
+      "src": "/docs-images/account-and-help/refer-other-cleaning-businesses/refer-a-business-your-referrals.webp",
+      "guide": "content/docs/account-and-help/refer-other-cleaning-businesses.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1123,
+      "bytes": 71906,
+      "app_sha": "8064d8832cecf0744a787411410e5cd20e720363",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-24"
+      }
+    },
+    {
       "src": "/docs-images/account-and-help/sign-up-and-log-in-to-cleanquote/login-form-card.webp",
       "guide": "content/docs/account-and-help/sign-up-and-log-in-to-cleanquote.mdx",
       "kind": "crop",
