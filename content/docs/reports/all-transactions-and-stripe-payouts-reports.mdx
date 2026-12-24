@@ -20,7 +20,7 @@ Use **Reports → All Transactions** when you want one dated ledger of customer 
 3. If you have multiple locations, choose **All Locations** or a single location from **Location**.
 4. Review the summary tiles at the top of the page:
    - **Payments received**: settled customer payments, deposits, and prepayments.
-   - **Refunds & chargebacks**: settled refunds and chargebacks (dispute wins reverse the chargeback).
+   - **Refunds & chargebacks**: settled Stripe refunds, manually recorded refunds on cash, check, or other non-Stripe payments, and chargebacks (dispute wins reverse the chargeback).
    - **Collected**: **Payments received** minus **Refunds & chargebacks**.
    - **Processing (not yet collected)**: bank (ACH) payments that have not settled yet. They can still fail, so they are never counted in **Collected** until they settle.
    - **Recorded expenses**, **Stripe fees**, **CleanQuote payment fee**, **Payroll marked paid**, **Payouts to bank**, and **CleanQuote subscription**.
@@ -36,6 +36,7 @@ Expand **Report coverage and calculation notes** at the top of **All Transaction
 - Applying prepaid balance or referral service credit to an invoice appears in **All Transactions** as a $0 non-cash activity row so you can audit it without double-counting cash collected.
 - Recorded expenses and payroll are separate from Stripe processor movements and may overlap with the same underlying cost. The summary tiles are category totals, not a bank balance or consolidated cash-flow statement.
 - If a paid payroll period included team members with paid hours but no hourly rate, their pay was frozen at $0, and CleanQuote displays a warning that **Payroll marked paid** is understated.
+- Manually recorded refunds on non-Stripe payments (such as cash or check payments refunded with the **Refund** button) each appear as their own **Refund** row on their refund date—even when Stripe is connected—while payments Stripe knows continue to use Stripe's ledger so nothing is counted twice. Any manually recorded refund without a saved date is noted with its amount in **Report coverage and calculation notes** and excluded from totals.
 - If Stripe is not connected and the period includes Stripe payments, **Stripe fees**, **CleanQuote payment fee**, and **Payouts to bank** are unavailable. Without Stripe's dated ledger, payments with cumulative refunds lacking individual refund dates or disputes without complete dispute records also cause **Refunds & chargebacks** and **Collected** totals to be withheld as unavailable.
 
 ## Match bank deposits in Stripe Payouts
@@ -70,6 +71,7 @@ Select **Export CSV** on either **All Transactions** or **Stripe Payouts** to do
 ## Related guides
 
 - [All Transactions report column reference, filters, and reconciliation guide](/docs/reports/all-transactions-report-reference)
+- [Run CleanQuote reports with your AI assistant](/docs/ai-and-integrations/run-reports-with-your-ai-assistant)
 - [Monitor Stripe payouts and request instant payouts](/docs/invoices-payments/track-stripe-payouts-and-instant-payouts)
 - [Connect Stripe for card and bank payments](/docs/connect-stripe)
 - [Export invoices, customers, payments, and expenses for QuickBooks](/docs/invoices-payments/export-data-for-quickbooks)

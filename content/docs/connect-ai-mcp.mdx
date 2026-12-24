@@ -60,6 +60,7 @@ Additional permissions are never granted by default. A connection receives one o
 - **Manage invoices** — create, edit, archive, delete, and send invoices, and read dashboard balances, collections, payouts, and dispute counts.
 - **Record business expenses** — read expense categories and records and create expenses with PDF receipts. Does not pay bills or reimburse anyone.
 - **Charge saved cards** — charge a customer's saved card against an invoice balance. This moves real money, refunds are never included, and saved bank accounts cannot be charged here.
+- **Read your reports** — run all 21 CleanQuote reports using the same figures as the **Reports** pages (money in and out, balances, expenses, labor cost and payroll totals, customers, and team results). Read-only; never changes anything. On **Settings → AI Connections → Optional permissions**, this checkbox is labeled **Read your reports, including money, labor cost and payroll totals (never changes anything)**. See [Run CleanQuote reports with your AI assistant](/docs/ai-and-integrations/run-reports-with-your-ai-assistant).
 
 Calculating, saving, sending, and scheduling are separate actions: saving a quote does not send it or book work, and open slots are suggestions rather than reservations until booked. CleanQuote also instructs connected AI clients not to infer customer approval or payment authorization from a record. These are instructions to the AI, so grant only the permissions you are comfortable letting it use.
 
@@ -74,7 +75,7 @@ CleanQuote keeps automated phone agents and customer self-service separate from 
 
 Open **Active Connections** on **Settings → AI Connections** to see each connected client, its connection tier, when it was last used, and, for operator connections, any additional permissions it does not have.
 
-Existing connections keep the permissions they were issued. To add optional permissions later, reconnect your AI client and select them on the approval page, or generate a new token with those permissions. Select **Revoke** next to any connection to stop its access immediately, including any older connection you no longer use.
+Existing connections keep the permissions they were issued. To add optional permissions later, disconnect and reconnect your AI client, then under **Additional permissions you can allow** check every extra permission you use (or select **Select all additional permissions**) before selecting **Approve**—a new connection gets only the boxes you check on that page. If your client uses a connection token instead, generate a new token with all needed permissions checked and select **Revoke** on the older connection. Refresh your AI client's tool list afterward so newly allowed tools appear. Select **Revoke** next to any connection to stop its access immediately, including any older connection you no longer use.
 
 <Screenshot src="/docs-images/root/connect-ai-mcp/active-connections-revoke.webp" alt="Settings AI Connections Active Connections list showing Voice and Operator connections with their permissions summary and highlighted Revoke button" width={1520} height={1006} kind="crop" />
 
@@ -82,6 +83,7 @@ Existing connections keep the permissions they were issued. To add optional perm
 
 - [CleanQuote's AI tools and how they fit together](/docs/ai-and-integrations/ai-tools-overview)
 - [Use connected AI assistants for daily office work](/docs/ai-and-integrations/use-ai-assistants-for-daily-office-work)
+- [Run CleanQuote reports with your AI assistant](/docs/ai-and-integrations/run-reports-with-your-ai-assistant)
 - [Set up a Phone Voice Agent for quoting and tentative bookings](/docs/ai-and-integrations/set-up-phone-voice-agent)
 - [Set up and share your AI Booking Link](/docs/scheduling/use-ai-booking-link)
 - [Build and verify outbound webhook integrations](/docs/ai-and-integrations/outbound-webhooks)

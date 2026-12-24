@@ -7,13 +7,13 @@ description: Use Claude, ChatGPT, or Codex with CleanQuote MCP to look up client
 
 Once you [connect ChatGPT, Claude, or Codex via CleanQuote MCP](/docs/connect-ai-mcp), you can handle daily office tasks in plain English against your live CleanQuote workspace. Only the business owner can approve connections or add optional permissions under **Settings → AI Connections**.
 
-Standard connections receive five permissions (**Read your clients**, **Create quotes**, **Send quotes**, **Create jobs**, and **Manage bookings**). Higher-impact actions — reading or sending customer texts, managing invoices, charging saved cards, recording expenses, reading timesheets, managing office tasks, or merging duplicate clients — stay off until you opt into them when connecting.
+Standard connections receive five permissions (**Read your clients**, **Create quotes**, **Send quotes**, **Create jobs**, and **Manage bookings**). Higher-impact actions — reading or sending customer texts, managing invoices, charging saved cards, recording expenses, reading timesheets, managing office tasks, merging duplicate clients, or reading your CleanQuote reports — stay off until you opt into them when connecting.
 
 <Screenshot
   src="/docs-images/ai-and-integrations/use-ai-assistants-for-daily-office-work/mcp-optional-permissions.webp"
   alt="Optional permissions checklist under Connect your AI with Select all additional permissions highlighted in orange above Generate Connection Token"
-  width={1440}
-  height={934}
+  width={1340}
+  height={924}
   kind="crop"
 />
 
@@ -49,10 +49,20 @@ With **Create jobs** and **Manage bookings**, your assistant checks crew availab
 
 When you opt into the matching permissions, your assistant can also handle billing and follow-ups:
 
-- **Manage invoices**: list overdue invoices, create draft invoices from completed visits (or monthly invoices for monthly-billed recurring jobs), switch eligible recurring jobs between per-visit and monthly invoicing, and email or text invoices when instructed. Draft invoices are never sent automatically.
+- **Manage invoices**: list open or overdue invoices (by default, listing unpaid invoices returns only invoices with a balance still owed, leaving out $0 and cancelled invoices), create draft invoices from completed visits (or monthly invoices for monthly-billed recurring jobs), switch eligible recurring jobs between per-visit and monthly invoicing, and email or text invoices when instructed. Draft invoices are never sent automatically. Large lists across invoices, visits, quotes, jobs, clients, tasks, and timesheets return in pages with totals covering every matching record so nothing is quietly cut off.
 - **Charge saved cards**: list saved payment methods (card brand, last four digits, and expiry) and charge an authorized amount against an invoice balance (also grant **Manage invoices** if your assistant needs to look up invoice balances). Saved bank accounts cannot be charged through MCP, refunds are never included, and a saved card on file is never treated as automatic authorization.
 - **Read customer texts only** or **Read and send customer texts**: read the last 30 texts per phone number without marking them read, or send texts and photos through an active Communications Hub and approved dedicated number (always honoring opt-outs and Do Not Disturb).
 - **Manage tasks**, **Read staff timesheets**, and **Record business expenses**: manage dated office tasks (including updating a recurring task series so changes to crew and task details persist to future occurrences generated later), view clocked hours (never pay rates or payroll dollars), or log business expenses with PDF receipts (without paying bills or reimbursing staff).
+
+## Ask for business reports
+
+With **Read your reports** enabled, ask your assistant to run any of CleanQuote's 21 reports in plain English using the same figures as the **Reports** pages—without opening each report screen yourself:
+
+- *"Who owes us money right now, and which balances are over 90 days past due?"*
+- *"How much did we collect last month, and what were our top expense categories?"*
+- *"Compare our cleaner satisfaction scores and hours variance over the last 90 days."*
+
+**Read your reports** is strictly read-only and never changes any record. Existing connections do not gain it automatically—disconnect and reconnect once, checking **Read your reports** along with every other additional permission you already use (or generate a new connection token with those boxes checked). See [Run CleanQuote reports with your AI assistant](/docs/ai-and-integrations/run-reports-with-your-ai-assistant) for the full list of 21 reports, date rules, and troubleshooting.
 
 ## Preview and confirmation safety steps
 
@@ -61,7 +71,7 @@ CleanQuote adds explicit review steps to higher-risk AI actions so a fast prompt
 - Schedule conflicts: if creating a job, moving a visit, editing a recurring series, or scheduling a repeating task hits a crew or calendar conflict, CleanQuote runs a non-committing preview first and lists every conflict reason. Nothing changes until you review those conflicts and confirm.
 - Cleaning teams stay whole: when your assistant creates, books, updates, or reschedules a job or visit, CleanQuote refuses any crew that splits an active cleaning team (listing part of a team without every available member) rather than silently widening or breaking up the team. To send a partial crew for a single visit, create a one-visit crew exception in CleanQuote. Office tasks and members of a deleted team can be assigned individually.
 - **Merge duplicate clients**: scanning for duplicates and previewing a pair makes no changes. Your assistant shows the recommended client to keep, combined contact fields, conflicting values, linked record counts, and any payment or message blockers. A merge runs only after you approve that exact preview.
-- Separate actions and safe retries: saving a quote or invoice never sends it, checking slots never reserves them, and if a timeout leaves a write or send uncertain, your assistant can check the write receipt instead of sending duplicates or double-charging a card.
+- Separate actions and safe retries: saving a quote or invoice never sends it, checking slots never reserves them, and writes use a request ID so retries replay the original outcome instead of saving duplicates, sending a second text, or double-charging a card. Even when an assistant omits a request ID on client, note, quote, pipeline, or invoice-frequency updates, identical retries within 10 minutes do not create duplicate records, and if a timeout leaves a write or send uncertain, your assistant can check the write receipt before acting again.
 
 Because these safeguards work alongside your permission choices, grant only the optional permissions you are comfortable using, and select **Revoke** under **Settings → AI Connections → Active Connections** anytime you stop using an assistant.
 
@@ -77,6 +87,7 @@ Because these safeguards work alongside your permission choices, grant only the 
 
 - [Connect ChatGPT, Claude, or Codex via CleanQuote MCP](/docs/connect-ai-mcp)
 - [CleanQuote's AI tools and how they fit together](/docs/ai-and-integrations/ai-tools-overview)
+- [Run CleanQuote reports with your AI assistant](/docs/ai-and-integrations/run-reports-with-your-ai-assistant)
 - [Create a residential cleaning quote with the pricing calculator](/docs/quotes/create-residential-cleaning-quote)
 - [Create, customize, and send invoices by email or text](/docs/invoices-payments/create-and-send-invoices)
 - [Find and merge duplicate client records](/docs/clients/merge-duplicate-clients)
