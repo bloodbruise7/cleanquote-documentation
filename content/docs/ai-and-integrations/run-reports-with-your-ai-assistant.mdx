@@ -1,0 +1,167 @@
+---
+title: Run CleanQuote reports with your AI assistant
+description: Turn on Read your reports for Claude, ChatGPT, or Codex to ask plain-English questions across all 21 CleanQuote reports using the same figures as the Reports pages.
+---
+
+## One tool for all 21 CleanQuote reports
+
+With **Read your reports** enabled on an operator MCP connection, your connected AI assistant (such as Claude, ChatGPT, or Codex) can run all 21 CleanQuote reports using one tool: `run_report`.
+
+Every figure comes from the same server calculations as the **Reports** pages in CleanQuote, using your business's own time zone, calendar, and work week. The tool is strictly read-only and never changes any record.
+
+{/* CHECK AFTER RELEASE: verify tool discovery wording and whether catalogue/describe/notes labels changed in the final wording release */}
+Your assistant can list every available report, inspect a report's exact settings and columns, or run a report right away. When you do not specify dates or filters, each report opens with the same defaults as its page in CleanQuote.
+
+## Turn on Read your reports
+
+**Read your reports** is an optional permission and is never granted by default.
+
+### For a new connection
+
+- **Browser sign-in (OAuth):** Start the connection from your AI tool. On CleanQuote's approval page, review the requested permissions, then under **Additional permissions you can allow**, check **Read your reports** (*Read every report you can open yourself: money in and out, balances, expenses, labor cost and payroll totals, customers and team results. Never changes anything*) and select **Approve**.
+- **Connection token:** Open **Settings → AI Connections**. Under **Connect your AI → Optional permissions**, check **Read your reports, including money, labor cost and payroll totals (never changes anything)** (or select **Select all additional permissions**), then select **Generate Connection Token**. Copy the token immediately and paste it into your AI client's Authorization header field.
+
+### For an existing connection
+
+Existing connections keep only the permissions they were approved with—CleanQuote never upgrades them silently.
+
+1. For browser sign-in (OAuth), reconnect your AI client once and check **Read your reports** on the approval page before selecting **Approve**.
+2. For a bearer-token client, generate a new token under **Settings → AI Connections** with **Read your reports, including money, labor cost and payroll totals (never changes anything)** checked, paste it into your client, and select **Revoke** on the older connection under **Active Connections**.
+3. Refresh your AI client's tool list so `run_report` appears.
+
+For full setup and revocation steps, see [Connecting ChatGPT, Claude, or Codex to Your Business via CleanQuote MCP](/docs/connect-ai-mcp).
+
+## Who can use AI reports
+
+Only the business owner can approve an operator AI connection, generate a connection token, or enable **Read your reports** under **Settings → AI Connections**.
+
+- **Phone Voice Agent** and customer **AI Booking Link** connections never have access to reports.
+- CleanQuote re-checks the connection, your account status, role, business, and report access on every call. Revoking a connection under **Active Connections** stops report access right away.
+- **Business Insights** and **Customer Referrals** are available through `run_report` only when those features are enabled for your business.
+
+## Plain-English questions to ask by report group
+
+Ask your assistant in plain English—you do not need to memorize technical names. Name a branch when you have multiple locations, or ask for totals only when you do not need every row.
+
+### Growth
+
+- *"How is the business doing this month compared with last month and last year?"* (**Business Insights** — supports `this_month`, `last_month`, `this_year`, `last_year`, matching elapsed days or full calendar periods, location filtering, and drilling into the records behind a single metric.)
+
+### Financial
+
+- *"Who owes us money right now, and who is more than 90 days past due?"* (**Accounts Receivable** — sort by overdue bucket or group by location.)
+- *"How much did we collect last month, what did we refund, and how much did we pay in card fees?"* (**All Transactions** — filter by transaction type, status, payment method, or location, or group by type or customer.)
+- *"When does our next Stripe payout arrive, and which payments were in our last payout?"* (**Stripe Payouts** — check upcoming payouts with next 30 days or inspect a single payout by its payout ID.)
+- *"Which completed cleanings still need an invoice, oldest first?"* (**Unbilled Visits** — filter by billing status, service, or location, or group by customer or service.)
+- *"Show our overdue invoices across all dates, or summarize what we invoiced last month."* (**Invoices** — filter by one or more statuses, or search by customer name or email.)
+- *"How profitable were our jobs last month by service, and which cleaner brought in the most per labor hour?"* (**Job Profitability** — group by service, customer, or location, or read the by-cleaner breakdown.)
+- *"What did we spend by category last month, and who do we still owe reimbursements?"* (**Expenses** — filter by category and compare against the prior period and revenue.)
+- *"Which active customers have a saved card expiring in the next 60 days or already expired?"* (**Expiring Cards** — lists cards soonest to expire first.)
+
+### Customers
+
+- *"What is our quote conversion rate this month, and why are customers declining quotes?"* (**Quotes** — filter by status, one-off or recurring type, or salesperson, or search by customer name or email.)
+- *"Which lead source brought the most paying customers last month, and what did each customer cost?"* (**Lead Source Performance** — sort by leads, conversion, collected revenue, or acquisition cost.)
+- *"How many recurring customers did we gain or lose last month, and which active recurring jobs have no next visit?"* (**Recurring Customer Retention** — filter by change type or group by customer or location.)
+- *"Who are our top 20 lifetime customers, and how do recurring customers compare with one-off customers?"* (**Customer LTV** — filter by customer group or status, or search by customer name, company, email, or phone.)
+- *"How many customer referrals qualified in the last 90 days, and which rewards are still awaiting delivery?"* (**Customer Referrals** — filter by referral status and switch between attached date and qualified date.)
+
+### Operations
+
+- *"Who has open hours next week, and which upcoming visits still need a cleaner assigned?"* (**Team Capacity & Utilization** — filter by day status, search by cleaner name, or group by cleaner.)
+- *"How much did we lose to cancellations last month, and who keeps rescheduling?"* (**Cancellations & Skipped Visits** — filter by event type, how it happened, or service, and group by customer, service, or type.)
+- *"Which complaints are still open, and how do our ratings look by cleaner over the last 90 days?"* (**Service Quality & Recleans** — filter by record type or status, or group by cleaner or customer.)
+- *"How much work is booked over the next 30 days, and which past visits were never marked completed?"* (**Visit Data** — filter by visit status or search by customer name.)
+- *"How many one-off customers from the last 90 days went on to recurring cleaning?"* (**One-Off Jobs** — filter by job status or search by customer name or email.)
+- *"What is our projected MRR by frequency, and which recurring jobs are past their end date?"* (**Recurring Jobs** — filter by job status or search by customer name or email.)
+- *"Rank our cleaners by customer satisfaction and time variance over the last 90 days, and show visits for Dot Duster."* (**Cleaner Performance** — filter by one cleaner to inspect their visit-by-visit table.)
+
+## All 21 reports at a glance
+
+{/* CHECK AFTER RELEASE: verify report titles, total labels, and limit notes after the final tool-wording change ships */}
+| Report | What it answers | Default dates | Longest range | Main filters and grouping |
+| --- | --- | --- | --- | --- |
+| **Business Insights** *(when enabled)* | Revenue, collected, expenses, visits, conversion, new customers, retention, location comparisons, and items needing attention. | This month (complete days through yesterday) | 366 days (one calendar month or year at a time) | Location; filters: metric, record period, comparison mode, month/year period. |
+| **All Transactions** | Customer payments, manual and Stripe refunds, chargebacks, fees, payouts, expenses, paid payroll periods, and CleanQuote billing. | Last 30 days | 367 days | Location; search; filters: type, status, method, location; group by customer, type, or location. |
+| **Accounts Receivable** | Open invoice balances as of today, aging buckets, processing bank payments, and unapplied deposits. | No dates (today) | Always as of today | Location; search; filter: location; group by customer or location. |
+| **Unbilled Visits** | Completed visits with no invoice yet and what they are worth before tax. | All time | Any length | Location; search; filters: status, service, location; group by customer, service, or location. |
+| **Job Profitability** | Completed visit revenue after recorded labor cost and allocated job expenses, plus a by-cleaner breakdown. | Last 30 days | 367 days | Location; search; filters: status, service, location; group by customer, service, or location. |
+| **Stripe Payouts** | Bank payouts from Stripe, arrival dates, processing fees, and the transactions inside a single payout. | Last 30 days (supports next 30 days) | 367 days | Business-wide; search; filters: status, type, method, payout ID; group by type. |
+| **Invoices** | Issued invoices with status, total, amount paid, processing amount, and balance due. | Last 30 days | Any length | Location; search (customer name, email); filter: status (one or more). |
+| **Expiring Cards** | Saved cards expiring within 60 days and expired cards of customers with active jobs. | No dates (today + next 60 days) | Always 60 days ahead | Business-wide; no filters. |
+| **Expenses** | Spending by category and month compared with the prior period and revenue, plus unpaid reimbursements. | This month | 3,660 days (10 years) | Location; filter: category. |
+| **Customer Referrals** *(when enabled)* | Referred customers, qualification status, agreed rewards, delivery status, and referred revenue. | Last 30 days | 367 days | Location; filters: status, date basis (referred date or qualified date). |
+| **Recurring Customer Retention** | Recurring customers added, reactivated, paused, or lost, monthly value changes, and active recurring jobs with no next visit. | Last 30 days | 367 days | Location; search; filters: type, location; group by customer, type, or location. |
+| **Lead Source Performance** | New leads by source, quote conversion, paying and recurring customers, revenue, collections, and acquisition cost. | Last 30 days | 367 days | Location; search; filter: source; group by source. |
+| **Quotes** | Quote conversion rate, won/open/lost values, decline reasons, and matching quotes. | Last 30 days | Any length | Location; search (customer name, email); filters: status (one or more), type, salesperson. |
+| **Customer LTV** | Lifetime settled collections per customer, one-off vs. recurring comparison, and one-year recurring forecast. | All time | Any length | Location; search (name, company, email, phone); filters: customer group, status. |
+| **Team Capacity & Utilization** | Available, assigned, task, and remaining cleaner hours per day, plus overbooked or unassigned days. | Next 30 days | 367 days | Location; search (including cleaner name); filter: status; group by cleaner. |
+| **Cancellations & Skipped Visits** | Cancelled, skipped, and rescheduled visits, lost vs. moved value, late cancellations, and cancellation rate. | Last 30 days (supports next 30 days) | 367 days | Location; search; filters: type, how it happened, service, location; group by customer, service, type, location, or how. |
+| **Service Quality & Recleans** | Customer 1–10 ratings, complaints, recleans, assigned cleaner, resolution time, and correction costs. | Last 30 days | 367 days | Location; search; filters: type, status, location; group by customer, cleaner, type, or location. |
+| **Visit Data** | Past and upcoming visits with estimated, allowed, and actual hours, visit value, invoiced amount, and weekly booked totals. | Last 30 days (supports next 30 days, all time) | Any length | Location; search (customer name); filter: status (one or more). |
+| **One-Off Jobs** | One-time job counts, average price, completed and booked revenue, cancellations, and 90-day conversion to recurring. | Last 30 days (supports next 30 days) | 3,660 days (10 years) | Location; search (customer name, email); filter: status (one or more). |
+| **Recurring Jobs** | Projected MRR and ARR by frequency, active recurring jobs, monthly values, next visits, and ended jobs still marked active. | All time (supports next 30 days) | Any length | Location; search (customer name, email); filter: status (one or more). |
+| **Cleaner Performance** | Cleaner rankings by customer satisfaction, hours variance against estimates, revenue per labor hour, on-time starts, recleans, and complaints. | Last 90 days | Any length (up to 50,000 completed visits and 50,000 ratings) | Location; filter: cleaner (adds that cleaner's visit breakdown). |
+
+## Dates, locations, filters, and paging
+
+### Dates and business calendar
+
+- Every date uses your business's own time zone and work week (configured under **Settings → Timesheets**).
+- Reports with dates accept named ranges such as **today**, **yesterday**, **this week**, **last week**, **this month**, **last month**, **last 30 days**, **last 90 days**, **this quarter**, **last quarter**, **this year**, and **last year** (plus **next 30 days** and **all time** on reports that support them), or exact `YYYY-MM-DD` start and end dates (both days included).
+- **Business Insights** reads one calendar month or one calendar year at a time, counting complete days through yesterday (on the 1st of a month or January 1, it opens on the period that just ended).
+- If you ask for an older consolidated report name—such as **Money In**, **Recurring Revenue**, **Scheduled Visits**, or **Cleaner Efficiency**—CleanQuote routes it to its current report (**All Transactions**, **Recurring Jobs**, **Visit Data**, or **Cleaner Performance**) and explains the match in its notes.
+
+### Locations and filters
+
+- By default, every report covers all locations. Passing a location name or ID scopes the report to that branch.
+- **Expiring Cards** and **Stripe Payouts** are always business-wide and cannot be filtered to a single location.
+- On **All Transactions**, filtering to one location leaves business-wide totals (**Payroll marked paid**, **Payouts to bank**, and **CleanQuote subscription**) blank rather than showing zero.
+- If you only need totals or grouped summaries—not individual rows—ask your assistant for the summary only.
+
+### Long answers, paging, and self-correction
+
+{/* CHECK AFTER RELEASE: verify paging field names, completeness wording, and corrected_request behavior after final wording update */}
+- **Totals always cover every matching row:** Page 1 includes summary totals across all matching rows (not just the rows shown on that page), along with notes, column definitions, and the first page of rows (default 50 rows, up to 500 per page).
+- **Continuation cursors:** When more rows match than fit cleanly in one answer, CleanQuote returns a continuation cursor valid for 24 hours for the same account, business, and settings. Later pages return additional rows without recalculating totals, and verify that the underlying report has not changed mid-read; if records changed while paging, the answer warns your assistant to re-run from page 1 for one consistent set of figures.
+- **Shortened cells and completeness:** If a single cell holds a very long list or note, CleanQuote shortens that cell and returns a separate cursor for the rest of it. An answer is marked complete only when all pages were returned, no cell or table was cut off, no data source was missing, and the report did not change between pages.
+- **Automatic correction of wrong settings:** If your assistant sends an unknown report name, an invalid date format, or a filter value your business does not have, CleanQuote reads nothing, lists every problem at once, and returns a working corrected request so the assistant can fix its own call right away.
+
+## Stripe reports when Stripe is slow or busy
+
+**All Transactions** and **Stripe Payouts** read Stripe live.
+
+{/* CHECK AFTER RELEASE: verify exact missing-data and note wording for Stripe timeouts/caps in All Transactions and Stripe Payouts */}
+- On **All Transactions**, if Stripe does not respond in time or the selected range contains more than 10,000 Stripe entries, CleanQuote still returns CleanQuote's own payment, refund, expense, payroll, and subscription records. The answer lists what only Stripe knows (Stripe fees, CleanQuote payment fees, payouts to bank, Stripe-dated refunds and chargebacks, and Stripe-only movements) as missing and marks the result incomplete so your assistant does not treat partial figures as final.
+- On **Stripe Payouts**, because all payout data comes from Stripe, a timeout or range over 10,000 entries asks your assistant to retry or narrow the date range. CleanQuote looks up itemized processing fees for up to 100 automatic payouts at a time; if Stripe cannot return fees for some payouts in time, those payouts still appear with fees marked unavailable and noted as missing.
+
+## What no report holds and what the tool cannot do
+
+### What no report holds
+
+- **Individual pay rates and per-employee payroll:** Reports never expose a cleaner's hourly pay rate or individual paycheck amounts. (**Job Profitability** shows combined direct visit labor costs; **All Transactions** shows total paid payroll periods.)
+- **Full card numbers or provider secrets:** **Expiring Cards** lists card brand, last four digits, and expiry month only. No payment credentials, connection tokens, or raw Stripe keys appear in any report.
+- **Accounting limits to remember:** **All Transactions** tiles are separate category totals, not a bank balance (payroll and expenses can overlap). **Job Profitability** measures visit contribution before overhead, employer taxes, benefits, and card processing fees. **Team Capacity & Utilization** is an estimate that excludes drive time and one-off time off—use normal scheduling slot checks when booking an appointment.
+
+### What `run_report` cannot do
+
+- **Never changes data:** It cannot create, edit, send, refund, charge, or delete any record.
+- **No direct file exports or emails:** It returns structured data to your AI chat rather than downloading CSV files or emailing reports. Use **Export CSV** on the **Reports** pages when you need spreadsheet files.
+- **Strictly scoped to your business and permissions:** It can never see another business's records, and it cannot bypass feature toggles or disabled account access.
+
+## Troubleshooting
+
+{/* CHECK AFTER RELEASE: verify error, range-limit, and wait-message wording after the final tool-wording change ships */}
+- **My assistant says it does not have report access (or `run_report` is missing):** Open **Settings → AI Connections → Active Connections** and check whether **Read your reports** is missing from the connection. Reconnect your AI client and check **Read your reports** on the approval page (or generate a new connection token with that box checked), then refresh the client's tool list.
+- **The report says the date range is too wide or there are too many records:** Ask for a shorter range (for example, one month instead of a year), filter to a single location, or ask for totals only. Keep in mind report limits such as 367 days on most financial and operations reports, 10 years (3,660 days) on **Expenses** and **One-Off Jobs**, and 50,000 completed visits and 50,000 ratings on **Cleaner Performance**.
+- **My assistant gets a wait message:** AI reports have their own rate limit of **120 requests per minute** and **2,000 requests per hour** per owner and business, and at most **3 reports** can run at the same time for one business. Ask for one report at a time instead of running many in parallel, or wait a moment and try again.
+- **A specific report says it is not turned on or cannot calculate dates:** **Business Insights** and **Customer Referrals** only run when those features are enabled for your business. If CleanQuote reports a missing time zone, check your business time zone in CleanQuote **Settings**.
+
+## Related guides
+
+- [Connecting ChatGPT, Claude, or Codex to Your Business via CleanQuote MCP](/docs/connect-ai-mcp)
+- [CleanQuote's AI tools and how they fit together](/docs/ai-and-integrations/ai-tools-overview)
+- [Use connected AI assistants for daily office work](/docs/ai-and-integrations/use-ai-assistants-for-daily-office-work)
+- [Use Business Insights and filter reports by location](/docs/reports/business-insights-and-reports-hub)
+- [Reconcile payments, refunds, and payouts in financial reports](/docs/reports/all-transactions-and-stripe-payouts-reports)
+- [Find unpaid balances and completed visits that still need invoices](/docs/reports/receivables-unbilled-and-invoice-reports)
