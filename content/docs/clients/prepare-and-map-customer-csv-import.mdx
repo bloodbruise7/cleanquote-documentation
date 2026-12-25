@@ -17,7 +17,7 @@ Before uploading a file, make sure it meets every requirement:
 
 ## Choose a preset and upload your CSV
 
-1. Open **Settings → Import Data**.
+1. Open **Settings → Import Data** (when your **Clients** page is still empty, business owners can also select **Import a list** right there).
 2. In **Import Center**, choose your source under **Importing from:**:
    - **Generic CSV** — for spreadsheets from any software or custom export.
    - **Jobber** — for a customer CSV exported from Jobber. CleanQuote displays **Supports: customers** and automatically pre-maps standard Jobber column headers when you upload the file.
@@ -57,7 +57,16 @@ When you choose the **Jobber** preset, CleanQuote automatically matches these Jo
 
 After uploading, CleanQuote opens **Map Columns to CleanQuote Fields**, showing each **CSV Column**, its mapped **CleanQuote Field**, and a **Sample Value** from your first data row.
 
-1. Select **Auto-detect** to match unmapped CSV headers to CleanQuote fields automatically without overwriting columns you already mapped.
+CleanQuote matches common column names on its own as soon as you upload:
+
+- **Names:** `Name`, `Full Name`, `Client Name`, `Customer Name`, `Contact Name` → **Full Name**; `First Name`, `First`, `FName`, `Given Name` → **First Name**; `Last Name`, `Last`, `LName`, `Surname`, `Family Name` → **Last Name**.
+- **Contact:** `Email`, `Email Address`, `Primary Email`, `Emails` → **Primary Email**; `Phone`, `Phone Number`, `Primary Phone`, `Mobile`, `Mobile Phone`, `Cell`, `Cell Phone`, `Telephone`, `Tel` → **Primary Phone**.
+- **Address:** `Service Address`, `Property Address`, and `Job Address` win over every other address column in any order, mapping to **Address - Full**; otherwise `Address`, `Full Address`, or `Home Address` maps to **Address - Full**; `Mailing Address` or `Billing Address` matches by itself only when your file has no other address column. Separate parts match `Street`, `Street Address`, `Street 1`, `Address 1`, `Address Line 1` → **Address - Street**; `Address 2`, `Address Line 2`, `Street 2`, `Apt`, `Suite`, `Unit` → **Address - Line 2**; `City`, `Town` → **Address - City**; `State`, `Province`, `Region` → **Address - State**; `Zip`, `Zip Code`, `Postal`, `Postal Code` → **Address - Zip Code**; `Country` → **Address - Country**.
+- **Notes and other fields:** `Notes`, `Note`, `Comments`, `Comment` → **Notes**; `Tags`, `Tag` → **Tags**; `Lead Source`, `Source` → **Lead Source**; `Status` → **Status** (plus exact matches to CleanQuote field names).
+
+Any other column stays on **— Skip this column —** until you choose a field yourself or press **Auto-detect**.
+
+1. Select **Auto-detect** if you want CleanQuote to try looser name matches on remaining skipped columns without overwriting columns you already mapped.
 
    <Screenshot
      src="/docs-images/clients/prepare-and-map-customer-csv-import/map-columns-table.webp"
@@ -82,7 +91,7 @@ After uploading, CleanQuote opens **Map Columns to CleanQuote Fields**, showing 
 | **Primary Phone**, **Additional Phone 1** through **Additional Phone 5** | Stored as the client's primary and additional phone numbers. |
 | **Address - Street**, **Address - Line 2**, **Address - City**, **Address - State**, **Address - Zip Code**, **Address - Country**, **Address - Access Code** | Builds the client's primary service property. |
 | **Address 2 - Street**, **Address 2 - Line 2**, **Address 2 - City**, **Address 2 - State**, **Address 2 - Zip Code**, **Address 2 - Country** | Builds a second service property on the client's profile. |
-| **Address - Full (will attempt to parse)** | Parses a single-line address formatted as `Street, City, ST ZIP` (or multiple addresses separated by `\|`, each with street, city, state, and ZIP separated by commas). Do not map both multiple full addresses and separate primary address columns at the same time. |
+| **Address - Full (will attempt to parse)** | Splits a single-line address into street, city, state, optional ZIP or postal code, and optional trailing country (for example, `Street, City, ST ZIP` or `Street, City, ST` without a ZIP). Blank separate address columns do not overwrite parsed parts, while filled separate columns take priority. Multiple addresses separated by `\|` each need street, city, state, and ZIP separated by commas, and cannot be combined with separate primary address columns. |
 | **Addresses JSON (complete property list; replaces other address columns)** | Imports a structured list of up to **50** properties per customer. When a row includes a value here, CleanQuote uses it as the complete property list and ignores separate address columns for that row. (Each address must include a street and text fields of up to 2,000 characters.) |
 | **Tags (comma-separated)** | Splits comma-separated values into individual tags on the client profile. |
 | **Lead Source** | Records where the customer came from. |
