@@ -8870,15 +8870,15 @@
       "src": "/docs-images/ai-and-integrations/run-reports-with-your-ai-assistant/mcp-authorize-read-reports.webp",
       "guide": "content/docs/ai-and-integrations/run-reports-with-your-ai-assistant.mdx",
       "kind": "crop",
-      "width": 936,
-      "height": 690,
-      "bytes": 40118,
-      "app_sha": "7e8595ed367ab3dab538b09cb34c0bc7a2b30e5f",
+      "width": 896,
+      "height": 702,
+      "bytes": 57426,
+      "app_sha": "1d127bf65a5300fa0d34ccc8a43c2e7a1f2f76b3",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "gemini-4-neon",
-        "date": "2026-12-24"
+        "date": "2026-12-25"
       }
     },
     {
