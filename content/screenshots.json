@@ -8895,6 +8895,66 @@
         "reviewer": "gemini-4-neon",
         "date": "2026-12-24"
       }
+    },
+    {
+      "src": "/docs-images/reports/phone-calls-report/figures-and-callbacks.webp",
+      "guide": "content/docs/reports/phone-calls-report.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 994,
+      "bytes": 83282,
+      "app_sha": "6210e35de80a71f508772cb2134d5619cd0be94b",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-24"
+      }
+    },
+    {
+      "src": "/docs-images/reports/phone-calls-report/likely-spam-open.webp",
+      "guide": "content/docs/reports/phone-calls-report.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 480,
+      "bytes": 37542,
+      "app_sha": "6210e35de80a71f508772cb2134d5619cd0be94b",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-24"
+      }
+    },
+    {
+      "src": "/docs-images/reports/phone-calls-report/busy-hours-grid.webp",
+      "guide": "content/docs/reports/phone-calls-report.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 664,
+      "bytes": 48022,
+      "app_sha": "6210e35de80a71f508772cb2134d5619cd0be94b",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-24"
+      }
+    },
+    {
+      "src": "/docs-images/reports/phone-calls-report/all-calls-and-filters.webp",
+      "guide": "content/docs/reports/phone-calls-report.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 701,
+      "bytes": 66658,
+      "app_sha": "6210e35de80a71f508772cb2134d5619cd0be94b",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-24"
+      }
     }
   ]
 }

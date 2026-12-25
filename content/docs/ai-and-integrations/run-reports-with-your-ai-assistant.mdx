@@ -1,11 +1,11 @@
 ---
 title: Run CleanQuote reports with your AI assistant
-description: Turn on Read your reports for Claude, ChatGPT, or Codex to ask plain-English questions across all 21 CleanQuote reports using the same figures as the Reports pages.
+description: Turn on Read your reports for Claude, ChatGPT, or Codex to ask plain-English questions across all 22 CleanQuote reports using the same figures as the Reports pages.
 ---
 
-## One tool for all 21 CleanQuote reports
+## One tool for all 22 CleanQuote reports
 
-Turn on **Read your reports** to ask Claude, ChatGPT, or Codex about your numbers. Your assistant uses one tool, `run_report`, to read all 21 CleanQuote reports.
+Turn on **Read your reports** to ask Claude, ChatGPT, or Codex about your numbers. Your assistant uses one tool, `run_report`, to read all 22 CleanQuote reports.
 
 Every figure matches the **Reports** pages in CleanQuote. Dates follow your business time zone, calendar, and work week. The tool is read-only and never changes any record.
 
@@ -62,6 +62,7 @@ Only the business owner can approve an AI connection or turn on **Read your repo
 - **Phone Voice Agent** and customer **AI Booking Link** connections never see reports.
 - CleanQuote checks your connection and access on every report call. Selecting **Revoke** under **Active Connections** stops report access right away.
 - **Business Insights** and **Customer Referrals** work only when enabled for your business.
+- For **Phone Calls**, **Read your reports** gives your assistant all totals and breakdowns (calls by person, busy hours, lines, answer speed, and what came out of the calls). To list individual calls, caller names, phone numbers, or **People to call back**, your connection also needs **Read customer texts only** (or **Read and send customer texts**), and you must have **Communications Hub** access. Recordings, transcripts, and voicemail messages stay in **Messages → Calls** and are never returned by `run_report`.
 
 ## Plain-English questions to ask by report group
 
@@ -99,8 +100,9 @@ Ask in plain English. You never need to memorize tool names. Name a branch if yo
 - *"How many one-off customers from the last 90 days started recurring cleaning?"* Uses **One-Off Jobs**. Filters by job status and searches by customer name or email.
 - *"What is our monthly recurring revenue by frequency?"* Uses **Recurring Jobs**. Filters by job status and flags ended jobs still marked active.
 - *"Rank our cleaners by satisfaction over 90 days, and show visits for Dot Duster."* Uses **Cleaner Performance**. Filters to one cleaner to show their visit breakdown.
+- *"How many calls did we miss this week, who do I need to call back, and when is our phone busiest?"* Uses **Phone Calls**. Answers missed counts, who answered the most calls, busiest days and hours, answer speed, and quotes or jobs that followed calls. (Listing individual callers or **People to call back** also requires **Read customer texts only** or **Read and send customer texts**.)
 
-## All 21 reports at a glance
+## All 22 reports at a glance
 
 | Report | What it answers | Default dates | Longest range | Main filters and grouping |
 | --- | --- | --- | --- | --- |
@@ -116,7 +118,7 @@ Ask in plain English. You never need to memorize tool names. Name a branch if yo
 | **Customer Referrals** *(when enabled)* | Referred clients, qualification status, rewards, and referred revenue. | Last 30 days | 367 days | Location; status, date basis (referred or qualified). |
 | **Recurring Customer Retention** | Recurring clients gained, paused, or lost, monthly value change, and no-next-visit jobs. | Last 30 days | 367 days | Location; search; type, location; group by customer, type, location. |
 | **Lead Source Performance** | Leads by source, conversion, paying and recurring clients, collections, and cost per customer. | Last 30 days | 367 days | Location; search; source; group by source. |
-| **Quotes** | Quote conversion, accepted share, won, open, and lost values, and decline reasons. | Last 30 days | Any length | Location; search; status (one or more), type, salesperson. |
+| **Quotes** | Quote conversion, accepted share, won, open, and lost values, and decline reasons. | Last 30 days | Any length | Location; search; status (one or more), type, archived (included by default), salesperson. |
 | **Customer LTV** | Lifetime collections per client, one-off vs. recurring averages, and 1-year forecast. | All time | Any length | Location; search; customer group, status. |
 | **Team Capacity & Utilization** | Available, assigned, task, and free cleaner hours per day, plus overbooked days. | Next 30 days | 367 days | Location; search; status; group by cleaner. |
 | **Cancellations & Skipped Visits** | Cancelled, skipped, and moved visits, lost vs. moved value, and cancellation rate. | Last 30 days | 367 days | Location; search; type, how, service, location; group by customer, service, type, location, how. |
@@ -125,6 +127,7 @@ Ask in plain English. You never need to memorize tool names. Name a branch if yo
 | **One-Off Jobs** | One-time jobs, average price, revenue, booked value, cancellations, and 90-day recurring conversion. | Last 30 days | 3,660 days (10 years) | Location; search; status (one or more). |
 | **Recurring Jobs** | Projected monthly and yearly recurring revenue by frequency, active jobs, next visits, and ended jobs. | All time | Any length | Location; search; status (one or more). |
 | **Cleaner Performance** | Cleaner rankings by rating score, time variance, revenue per labor hour, on-time starts, and issues. | Last 90 days | Any length (up to 50,000 visits and 50,000 ratings) | Location; cleaner (adds visit breakdown). |
+| **Phone Calls** | Calls in and out, answered, missed, voicemails, people to call back, busy hours, answer speed, and outcomes. | Last 30 days | Any length | Location; search; view (overview, missed, people, hours, lines, speed, results, calls), result, direction, person, line, minimum minutes, spam. |
 
 ## Dates, locations, and long answers
 
@@ -183,5 +186,6 @@ Ask in plain English. You never need to memorize tool names. Name a branch if yo
 - [CleanQuote's AI tools and how they fit together](/docs/ai-and-integrations/ai-tools-overview)
 - [Use connected AI assistants for daily office work](/docs/ai-and-integrations/use-ai-assistants-for-daily-office-work)
 - [Use Business Insights and filter reports by location](/docs/reports/business-insights-and-reports-hub)
+- [Track calls, missed callers, busy hours, and call outcomes in the Phone Calls report](/docs/reports/phone-calls-report)
 - [Reconcile payments, refunds, and payouts in financial reports](/docs/reports/all-transactions-and-stripe-payouts-reports)
 - [Find unpaid balances and completed visits that still need invoices](/docs/reports/receivables-unbilled-and-invoice-reports)
