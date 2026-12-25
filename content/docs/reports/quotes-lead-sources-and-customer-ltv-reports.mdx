@@ -8,7 +8,7 @@ description: Measure quote win rates in Quotes, compare channel ROI in Lead Sour
 Use **Reports → Quotes** (titled **Quote Report**) to track how effectively sent quotes turn into booked work and how much pipeline value sits in won, open, and lost quotes.
 
 1. Open **Reports → Quotes**.
-2. Filter by location, **Search customers...** (matches the shown customer name or email), date range (**Last 30 Days** through **Custom Range**), **Status**, quote type (**All Types**, **One-Off**, or **Recurring**), and **Salesperson**.
+2. Filter by location, **Search customers...** (matches the shown customer name or email), date range (**Last 30 Days** through **Custom Range**), **Status**, quote type (**All Types**, **One-Off**, or **Recurring**), archived quotes (**Show Archived**, **Hide Archived**, or **Only Archived**—set to **Show Archived** by default), and **Salesperson**.
 3. Review the conversion cards at the top:
    - **Customer conversion (incl. phone bookings)**: with **All Types** selected, counts distinct customers with a quote first sent (or a direct booking without a quote) in the period who approved or booked. Selecting **One-Off** or **Recurring** switches this card to **Quote conversion** using quote counts instead.
    - **One-Off Conversion** and **Recurring Conversion**: share of quotes first sent in the period (archived included) that are now approved or booked.
@@ -21,9 +21,9 @@ Use **Reports → Quotes** (titled **Quote Report**) to track how effectively se
      height={397}
      kind="crop"
    />
-5. Inspect **Decline Reasons in Matching Quotes** and the table of quotes created in the period (**Quote #**, **Customer**, **Email**, **Phone**, **Created**, **Type**, **Status**, **Decline Reason**, **Sent By**, **Value**—including **Expired (auto-closed)** for auto-expired quotes and **Reason not recorded** for older declines), customize fields with **Columns**, and select **Export CSV**.
+5. Inspect **Decline Reasons in Matching Quotes** and the table of quotes created in the period (**Quote #**, **Customer**, **Email**, **Phone**, **Created**, **Type**, **Status**, **Decline Reason**, **Sent By**, **Value**—including **Expired (auto-closed)** for auto-expired quotes and **Reason not recorded** for older declines). Archived quotes created in the period appear alongside active quotes by default with an **Archived** badge next to their status (and an **Archived** column in **Export CSV** unless you pick **Hide Archived**). Customize fields with **Columns** and select **Export CSV**.
 
-Conversion and value cards use location, type, and salesperson filters, not status or customer search. Resending an older quote never moves it into a later conversion period—quotes stay in the cohort of the date they were first sent.
+Conversion and value cards use location, type, and salesperson filters, not status, archived, or customer search. Resending an older quote never moves it into a later conversion period—quotes stay in the cohort of the date they were first sent.
 
 ## Compare channels and ad spend in Lead Source Performance
 

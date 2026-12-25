@@ -1,0 +1,182 @@
+---
+title: Track calls, missed callers, busy hours, and call outcomes in the Phone Calls report
+description: See every real call in and out, who still needs a call back, likely spam, busy hours, answer speed, and quotes or jobs that followed calls.
+---
+
+## Who can open the Phone Calls report
+
+Open **Reports → Phone Calls** (under **Operations**) to see how your business handles incoming and outgoing calls.
+
+- **Plan needed:** The **Phone Calls** report is included in **Reports** on every CleanQuote plan. To make and receive calls on dedicated business phone numbers, your business needs the **Communications Hub** add-on (available on any paid plan). Before your first call, the report shows **No phone calls yet** (and owners with no business number yet see a **Set up your business number** button).
+- **Who can open it:** Business owners always have access. Office assistants can open it when an owner turns on **Reports access** under **Settings → Team Members**. Cleaning staff cannot open **Reports**.
+- **What you see depends on Communications Hub access:**
+  - **Reports access only:** You see the top figures, the **Likely spam** count and breakdown, and the summary sections (**Who took and made the calls**, **Busy hours**, **Lines** / **Lines and locations**, **Missed calls and call-backs** totals, **Answer speed**, and **What came out of the calls**). Individual calls, caller names, phone numbers, the **People to call back** rows, **Mark as spam** / **Not spam**, **All calls**, and **Export CSV** stay hidden.
+  - **Reports access + Communications Hub access:** You see everything above plus individual call rows, caller names and numbers, **People to call back**, spam marking, **All calls** search and filters, and **Export CSV**.
+- **Recordings and transcripts:** Call recordings, transcripts, and voicemail audio stay in **Messages → Calls** and **Messages → Voicemail**, where your recording and voicemail permissions apply.
+
+## Read the figures at the top
+
+Use the pickers at the top to filter by **Location** (multi-location accounts), **Period** (**Last 7 Days**, **Last 30 Days**, **This Month**, **Last Month**, **Last 90 Days**, **This Year**, **Last Year**, **All Time**, or **Custom Dates**), and **Line** (when your business has more than one number).
+
+Six figures sit at the top of the report. Hover or tap any label with an info icon to read its short explanation. When you have **Communications Hub** access, select any call count to jump straight to those calls in **All calls**.
+
+- **Incoming:** Every real call that came in, counted once. Likely spam is left out. When known callers hung up early or older calls lack step details, those counts appear underneath.
+- **Answered:** Incoming calls taken by your team, an answering service, an AI agent, or a forwarded phone. When a service takes calls too, the note splits calls taken by your team and by a service.
+- **Missed:** Calls where the caller chose a menu option or let the phone ring, nobody picked up, and no message was left. The percentage is missed calls out of answered, voicemail, and missed calls together, plus how many were after hours.
+- **Voicemail:** Calls where nobody picked up and the caller left a message of 3 seconds or more. A voicemail with no message (or under 3 seconds) counts as **Missed**.
+- **Outgoing:** Calls your team made, with how many **connected** (the other phone picked up, which can also be a customer's voicemail).
+- **Minutes:** Total time spent talking on answered incoming calls and connected outgoing calls, from pick-up to hang-up. Ringing, the phone menu, and likely spam are not in it. Incoming talking minutes appear underneath.
+
+<Screenshot
+  src="/docs-images/reports/phone-calls-report/figures-and-callbacks.webp"
+  alt="Phone Calls report showing the Location, Period, and Line pickers, the six top figures, the Before comparison note, and the People to call back list"
+  width={1600}
+  height={994}
+  kind="crop"
+  caption="The top figures compare your chosen dates with the same number of days before, followed right away by People to call back."
+/>
+
+Under the figures, **"Before"** compares your chosen period with the same number of days directly before it. When your period includes today, **"Before"** stops at the same time of day on its last day so both spans are equally long. (**All Time** has no **"Before"** figure.)
+
+Select **As known today** to keep one rule in mind: adding a customer, returning a call, or marking a number applies to past calls too, so an older period can shift by a call or two.
+
+## Work through People to call back
+
+**People to call back** sits right below the top figures so you can see who still needs a return call without opening any other section.
+
+- **Who is on the list:** Callers who were missed, left a voicemail, or were passed on to your team by an answering service or AI agent without anyone picking up. Likely spam is never on this list.
+- **One row per person:** If the same caller tried several times before you spoke with them, they appear as one row showing how many times they called and their most recent call.
+- **Order and actions:** People **not called back yet** appear first, followed by people **called, not reached yet**. Select **Call back** to open that customer's conversation or the dialer for an unknown number. It never dials automatically.
+- **When someone leaves the list:** A person leaves **People to call back** as soon as your team calls back and connects, or the caller calls again and gets through. CleanQuote checks follow-ups for 7 days after a call, and keeps checking anyone still open or tried after 7 days up to today so settled callers drop off.
+- **"Passed on to your team, nobody picked up":** When an answering service or AI agent answers a call and transfers it to one of your lines, CleanQuote links the transfer to the original call so it stays one call instead of two. That call counts as **Answered** by the service (not **Missed**). If nobody on your team picks up the transfer, the caller still shows up in **People to call back** as **Passed on to your team, nobody picked up** (or **Passed on to your team, left a voicemail** if they left a message).
+
+## Review Likely spam and mark numbers
+
+Right below **People to call back**, CleanQuote shows one quiet line: **Likely spam: X calls, Y minutes. Show**. Likely spam is left out of **Incoming**, **Missed**, **Minutes**, and every other figure on the page.
+
+Select **Show** to see why those calls were flagged and review the rows:
+
+- **Hung up at the menu:** An unknown caller reached your phone menu, did not press a key, and hung up before any phone rang for at least 2 seconds.
+- **Called several of your lines:** The same unknown number called two or more of your lines within 10 minutes without getting answered, pressing a key, leaving a message, or letting it ring for 20 seconds. These burst calls are grouped into one row.
+- **Without a phone menu (Hung up within seconds):** If a line has no phone menu, an unknown caller who hangs up in under 6 seconds before reaching voicemail counts as likely spam.
+
+<Screenshot
+  src="/docs-images/reports/phone-calls-report/likely-spam-open.webp"
+  alt="Likely spam section expanded to show the reason breakdown note and spam call rows with Not spam buttons"
+  width={1600}
+  height={480}
+  kind="crop"
+  caption="Expand Likely spam to check why calls were flagged or switch any number back with Not spam."
+/>
+
+### Customers you know are never flagged automatically
+
+CleanQuote protects numbers you know so real customers do not land in **Likely spam**. A number is protected if it:
+
+- Is in your customer or lead list (including archived profiles or customers added after the call)
+- Was called or texted by your business before that call
+- Has ever had a conversation of 30 seconds or more with your team (incoming or outgoing)
+- Has ever left a voicemail of 3 seconds or more, or sent your business a message
+- Was marked **Not spam** by your team
+
+If a known customer or lead hangs up at the menu or within seconds, their call counts under **Hung up early** (and appears under **Missed calls and call-backs → Worth a look**), never as likely spam. Calling a suspected robot back *after* the call and reaching nobody (or talking for under 30 seconds) does not protect that number.
+
+### Mark as spam and Not spam
+
+With **Communications Hub** access, you can select **Mark as spam** on an incoming call or **Not spam** on a flagged call.
+
+- **Report only, never blocks calls:** Marking a number changes only how that number is counted in the **Phone Calls** report (for both past and future calls). It **never blocks** the caller from ringing your business.
+- **Easy to reverse:** CleanQuote asks you to confirm before saving, shows how many calls from that number moved, and offers an immediate **Undo** button. You can also flip the mark back anytime.
+- **Hidden numbers:** Callers with a hidden or anonymous number cannot be marked as spam or not spam.
+
+## How open hours and after hours work
+
+When CleanQuote splits **Missed** calls into **Missed in open hours** and **Missed after hours**, it uses:
+
+- **Your business hours** from **Settings → Business Profile** (see [Configure service areas and business hours](/docs/service-area-and-hours))—not the separate phone hours configured inside **Call routing & phones**.
+- **The time zone of the line's location**, falling back to your business time zone if the line has no separate location time zone.
+
+If your business hours are not set yet, missed calls appear together as **Missed** without an open/after-hours split, and business owners see a **Set opening hours** link inside **Busy hours** and **Missed calls and call-backs**.
+
+## Explore the sections below
+
+Each section below stays closed until you open it:
+
+- **Who took and made the calls:** Shows each person's calls taken (including picked-up transfers), outgoing calls made and connected, talking minutes, usual and longest call length, and usual answer speed. Former team members, answering services, and AI agents appear too; select a person to filter **All calls** to them.
+- **Busy hours:** Displays a weekday-by-hour grid on each line's local clock so you can toggle between **Incoming**, **Answered**, **Missed**, **Outgoing**, and **Likely spam** calls alongside your open hours. Point at or tap any hour to read its exact counts underneath.
+
+<Screenshot
+  src="/docs-images/reports/phone-calls-report/busy-hours-grid.webp"
+  alt="Busy hours weekday-by-hour call grid with measure tabs, open hours beside each weekday, selected Monday noon cell readout, and intensity legend"
+  width={1600}
+  height={664}
+  kind="crop"
+  caption="Busy hours shows when calls peak alongside your open hours so you can spot staffing gaps."
+/>
+
+- **Lines** / **Lines and locations** *(shown when you have more than one line or location)*: Compares incoming, answered, missed, missed %, voicemail, outgoing, minutes, and likely spam for every phone number and branch. Select any line to filter the entire report to that number.
+- **Missed calls and call-backs:** Shows how many missed callers your team reached (plus the median and 9-in-10 callback times), how many got through on their own or on a second try within 10 minutes, hidden-number missed calls, **Passed on to your team** transfer outcomes, **Worth a look** (known people who hung up early), and **Already settled**.
+- **Answer speed:** Measures how long callers waited from first ring to "hello" (usual wait, nine in ten within, and longest wait, excluding calls taken by a service) alongside how long missed callers waited before hanging up, **Where calls are missed most**, and **Usual wait by hour of the day**.
+- **What came out of the calls:** Counts conversations (30 seconds or more of talking) followed within 30 days by a new customer, quote, or booked job, or within 24 hours by a payment, broken down by person and by line. Each result is counted once and means *followed* in time rather than proving the call caused it; recent calls can keep adding results for up to 30 days.
+
+## Filter, inspect, and export All calls
+
+Open **All calls** (requires **Communications Hub** access) to search, filter, and download individual calls.
+
+<Screenshot
+  src="/docs-images/reports/phone-calls-report/all-calls-and-filters.webp"
+  alt="All calls section with search box, Which calls filter, Order picker, expanded More filters row, Export CSV button, summary line, and call rows"
+  width={1600}
+  height={701}
+  kind="crop"
+  caption="Search by name or number, combine filters under More filters, expand any row for full call details, or export the filtered list to CSV."
+/>
+
+1. Search by **Name or number**, choose **Which calls** (such as **Incoming**, **Answered**, **Missed**, **Missed in open hours**, **Missed after hours**, **Voicemail**, **Hung up early**, **Likely spam**, **Outgoing**, **Outgoing, connected**, or **Outgoing, no answer**), and pick an **Order** (**Newest first**, **Oldest first**, **Longest first**, or **Shortest first**).
+2. Select **More filters** to narrow by **Team member**, **Who is on the other side** (**Everybody**, **People you know**, or **Unknown numbers**), **Length** (**Up to 10 seconds**, **Up to 1 minute**, **1 to 5 minutes**, or **5 minutes or more**), and—when your team uses cell-line calling—**How it was called**.
+3. Likely spam is left out of **All calls** by default. Select **Show them too** in the summary line (or pick **Likely spam** under **Which calls**) to include it.
+4. Select any call row to expand its details: your line, location, full length, talking time, ringing time, menu time, voicemail length, transfer details, follow-up status, what followed the call, and **Call back** or spam mark actions.
+5. Select **Export CSV** to download all matching rows for your current dates and filters.
+
+## How "Call my number first" is counted
+
+Outgoing calls placed with [Call from my cell line](/docs/communication-marketing/call-from-your-cell-line) ring your own phone first and then dial the customer from your business number.
+
+- In **Phone Calls**, each customer call counts as **one outgoing call, not two**.
+- In **All calls**, these calls show **Rang your own phone first**, and **Who took and made the calls** includes an **Own phone first** column when your team uses the feature.
+- Tries that ended before the customer was dialed (for example, you missed the ring on your cell or did not press **1**) are not counted as outgoing calls to customers; a short note under **Who took and made the calls** mentions them separately.
+
+## Common questions
+
+### Why is a caller not in Missed?
+
+A caller who did not speak with your team may appear in another group instead of **Missed**:
+
+- **Voicemail:** They left a message of 3 seconds or more.
+- **Answered (passed on):** An answering service or AI agent picked up and passed the call on to your team. Even if nobody on your team picked up the transfer, the call stays in **Answered** and the caller goes straight to **People to call back**.
+- **Hung up early:** A known customer or lead hung up at the phone menu or within seconds before anyone could answer.
+- **Likely spam:** An unknown number hung up at the menu without pressing a key, hung up within seconds on a line without a menu, or called several lines in a quick burst.
+- **Own lines:** Calls between your own business numbers are left out of incoming and missed counts.
+
+### Why can the red number on the Calls tab be higher than Missed here?
+
+When an incoming call rings in your browser, the **Calls** tab in the Communications Hub can list that incoming call more than once and count extra missed browser entries in its red badge. The **Phone Calls** report always counts each real incoming call once, keeps likely spam out of **Missed**, and checks whether outgoing calls actually connected—so its **Missed** and **Connected** totals can be lower and cleaner than the raw **Calls** list.
+
+### How soon does a new call appear?
+
+Finished calls appear in the report shortly after they hang up. A call that is still in progress does not show up until it ends. If your business has not published call routing yet under **Settings → SMS & Communications → Call routing & phones**, unanswered incoming calls can take up to 2 hours to appear.
+
+### Why do older calls say "not known"?
+
+Before CleanQuote started saving step-by-step call routing details (late September 2026) and whether outgoing calls connected (late October 2026), older call records do not show whether a caller hung up in the menu or whether an outgoing call was picked up. The report labels those older records **Not known** instead of guessing **Missed** or **Connected**.
+
+## Related guides
+
+- [Use Business Insights and filter reports by location](/docs/reports/business-insights-and-reports-hub)
+- [Run CleanQuote reports with your AI assistant](/docs/ai-and-integrations/run-reports-with-your-ai-assistant)
+- [Text, call, and check voicemail in the Communications Hub](/docs/communication-marketing/two-way-texting-calls-and-voicemail)
+- [Configure inbound call routing, call recording, and transcripts](/docs/communication-marketing/configure-call-routing-and-recordings)
+- [Call customers from your cell line](/docs/communication-marketing/call-from-your-cell-line)
+- [Configure voicemail greetings, location mailboxes, and staff access](/docs/communication-marketing/configure-voicemail-greetings-and-access)
+- [Configure service areas and business hours](/docs/service-area-and-hours)
+- [Understand team roles and feature permissions](/docs/team-and-payroll/team-roles-and-permissions)
