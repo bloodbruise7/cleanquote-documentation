@@ -28,7 +28,7 @@ Scroll to the **What** section to turn individual event emails on or off. Change
 - **Quotes:** **Quote approved**, **Quote changes requested**, and **Quote declined**.
 - **Customer messages:** **Customer replied** (by text or email).
 - **Customer portal:** **Customer asked for a call**, **Customer rescheduled a visit**, and **Customer cancelled a visit**. When a customer selects **Request a change** on a booked visit in the Customer Portal, CleanQuote emails your **Notifications** list (falling back to your business email, then the owner's login email) whenever either **Customer rescheduled a visit** or **Customer asked for a call** is turned on.
-- **Phone:** **New voicemail**.
+- **Phone:** **New voicemail**. Sends an email when a caller leaves a voicemail on your CleanQuote number. It also sends one email when an answering service, AI agent, or another phone passes a customer on to your team and nobody picks up, with or without a message. That email arrives 2 to 13 minutes after the calls end, at your same notification addresses. It lists who called, when, on which line, who passed the call on, and how long any message was. It never says what the message said; open **Communications** to listen. No email goes out if your team already reached the caller in the meantime. The caller also stands under **People to call back** in [Reports → Phone Calls](/docs/reports/phone-calls-report).
 - **Pricing engine:** **Calibration recommendation or report**.
 
   <Screenshot src="/docs-images/getting-started/configure-email-notifications/pricing-engine-and-delivery-switches.webp" alt="Notifications What section showing Pricing engine Calibration recommendation or report with its Platform default badge and highlighted switch" width={1600} height={303} kind="crop" />
@@ -51,7 +51,7 @@ These switches only control email delivery. Turning an email off never hides the
 
 ## Troubleshoot missing notification emails
 
-If an expected notification email did not arrive—or went to the wrong inbox—check these six rules:
+If an expected notification email did not arrive—or went to the wrong inbox—check these seven rules:
 
 1. **Check the recipient fallback chain:** Notifications go to every address saved in **Send notifications to** (up to 10 addresses separated by semicolons, commas, or new lines). If that box is blank (or contains only your business email), CleanQuote sends to the **Email** saved in **Settings → Business Profile**. If neither is set, CleanQuote falls back to the business owner's login email.
 2. **Check emails that bypass the custom list:** **Payout failed**, **Stripe account restricted**, CleanQuote billing, account, team invitation, and password emails always go to your **Business Profile** email (or the invited user) rather than the custom **Send notifications to** list.
@@ -59,6 +59,7 @@ If an expected notification email did not arrive—or went to the wrong inbox—
 4. **Check Platform default versus Customized switches:** Confirm the event switch under **What** is turned on. Any customized switch shows a **Customized** badge with a **Revert to platform default** button to restore CleanQuote's default setting.
 5. **Check delivery alert throttling and visibility:** **Customer message not delivered** groups issues into at most **one email every 15 minutes** and reports the same customer address **at most once per week**, so repeated failures within that window will not send another email. If delivery tracking is turned off for your account, this switch is hidden.
 6. **Expect manual-pricing quote alerts even with New lead off:** Website quote requests and custom-schedule Customer Portal drafts that require manual pricing always email your notifications list even when **New lead** is switched off.
+7. **Wait a few minutes for passed-on call notices:** When an answering service, AI agent, or another phone passes a caller on and nobody picks up, one email goes out 2 to 13 minutes after the calls end. Check that **New voicemail** is on. No email goes out if your team already reached the caller in the meantime.
 
 ## Related guides
 
