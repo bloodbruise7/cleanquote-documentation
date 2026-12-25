@@ -55,11 +55,13 @@ You can send a quote from the quote editor or directly from a row's actions menu
 
 - SMS (**Confirm SMS Message**): Check one or more phone numbers under **Send To (Select one or more)**. Review the message and **Text Preview**—CleanQuote automatically appends the quote link and a reply footer based on the sending number (`Reply to this number to reach us directly.` from your own approved business number, or `This number is not monitored, please DO NOT reply.` from CleanQuote's shared number). Customizing SMS text requires an active Communications Hub with approved A2P registration; otherwise, the message body uses your locked default text. Select **Save & Send SMS** (or **Send SMS** when sending from the **Quotes** list) to send.
 
+  If a number cannot get texts (for example, a landline), the window stays open and shows **"This number can't get texts. It may be a landline."** (or **"This phone number isn't valid for texts. Check the number and try again."** for an invalid number). Nothing was sent, and any edits you made stay saved. Select the **customer's page** link inside the alert to open their profile in a new tab, update the phone number, then come back here and send again.
+
   <Screenshot
     src="/docs-images/quotes/send-and-track-quotes/confirm-sms-message-dialog.webp"
     alt="Confirm SMS Message dialog showing Your Message, Text Preview with the quote link placeholder and reply footer, and the Save & Send SMS button highlighted in orange"
-    width={1336}
-    height={994}
+    width={1376}
+    height={974}
     kind="crop"
   />
 

@@ -231,14 +231,14 @@
       "guide": "content/docs/account-and-help/manage-cleanquote-subscription-and-seats.mdx",
       "kind": "crop",
       "width": 1600,
-      "height": 760,
-      "bytes": 84720,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "height": 775,
+      "bytes": 119126,
+      "app_sha": "fe98e9336178852172acde785d3bf911ca40b541",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-25"
       }
     },
     {
@@ -3140,15 +3140,15 @@
       "src": "/docs-images/communication-marketing/use-conversation-timelines-photo-galleries-and-text-allowance/sms-segment-estimate-line.webp",
       "guide": "content/docs/communication-marketing/use-conversation-timelines-photo-galleries-and-text-allowance.mdx",
       "kind": "crop",
-      "width": 1424,
-      "height": 1574,
-      "bytes": 74990,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 1408,
+      "height": 1558,
+      "bytes": 89830,
+      "app_sha": "fe98e9336178852172acde785d3bf911ca40b541",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-25"
       }
     },
     {
@@ -5645,15 +5645,15 @@
       "src": "/docs-images/quotes/send-and-track-quotes/confirm-sms-message-dialog.webp",
       "guide": "content/docs/quotes/send-and-track-quotes.mdx",
       "kind": "crop",
-      "width": 1336,
-      "height": 994,
-      "bytes": 42816,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 1376,
+      "height": 974,
+      "bytes": 52774,
+      "app_sha": "fe98e9336178852172acde785d3bf911ca40b541",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-25"
       }
     },
     {
@@ -7356,14 +7356,14 @@
       "guide": "content/docs/scheduling/troubleshoot-missing-visits-and-cleaner-assignments.mdx",
       "kind": "crop",
       "width": 832,
-      "height": 738,
-      "bytes": 27206,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "height": 906,
+      "bytes": 42028,
+      "app_sha": "fe98e9336178852172acde785d3bf911ca40b541",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-25"
       }
     },
     {
@@ -7655,15 +7655,15 @@
       "src": "/docs-images/team-and-payroll/create-and-assign-cleaning-teams/assignment-picker-teams-vs-individuals.webp",
       "guide": "content/docs/team-and-payroll/create-and-assign-cleaning-teams.mdx",
       "kind": "crop",
-      "width": 1040,
-      "height": 938,
-      "bytes": 37508,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 832,
+      "height": 942,
+      "bytes": 40538,
+      "app_sha": "fe98e9336178852172acde785d3bf911ca40b541",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-25"
       }
     },
     {
