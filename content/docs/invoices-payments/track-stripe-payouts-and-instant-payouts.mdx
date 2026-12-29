@@ -36,14 +36,12 @@ Under **Instant Payout**, CleanQuote shows one of three states when your Stripe 
 When **Request Instant Payout** is available:
 
 1. Under **Instant Payout**, select **Request Instant Payout**.
-2. In the **Instant payout** dialog, enter **Amount you’ll receive** (between `$0.50` and your ready amount for that destination, up to `$9,999` per request).
+2. In the **Instant payout** dialog, enter **Amount you’ll receive**. You can enter any amount from `$0.50` up to **Most you can take out, after the fee**, shown under the box, and up to `$9,999` per request.
 3. Under **Pay out to**, select your linked debit card or instant-eligible bank account.
-4. Review the fee breakdown before confirming:
-   - **Instant payout fee**: Shows the exact dollar fee from Stripe's live balance figures when paying out your full ready amount, **about $X** at the same effective rate for a smaller amount, or **No fee** if none applies.
-   - **Total deducted from Stripe balance**: Your payout amount plus the instant payout fee. Because Stripe deducts the fee from your Stripe balance in addition to the payout amount, your destination receives the full **You’ll receive** amount.
+4. Review the amounts before confirming: **Balance before the fee**, **Instant payout fee**, **You’ll receive**, and **Left after this payout**. The fee is already counted in the most you can take out, so the payout won't take your Stripe balance below $0. See [what each amount means](/docs/invoices-payments/home-payout-card-and-instant-payout-fees#preview-the-instant-payout-fee-before-confirming).
 5. Select **Pay out $X (fee $Y)** (or **Pay out $X (no fee)** / **Pay out $X (fee about $Y)**). CleanQuote re-checks your live balance and fee on the server before submitting and shows **Actual Stripe fee: $X** (or **Stripe fee: pending**) on the confirmation receipt.
 
-Funds typically arrive within 30 minutes, though exact timing depends on your bank. If a connection error interrupts confirmation, CleanQuote saves the pending request so reopening the dialog offers **Retry same request**—use it to check or complete the payout without creating a duplicate. If an unconfirmed request is older than 23 hours, check your payout history and contact support before starting a new payout.
+Funds typically arrive within 30 minutes, though exact timing depends on your bank. If a connection error interrupts confirmation, CleanQuote saves the pending request so reopening the dialog offers **Retry payout $X (fee $Y)**. Use it to check or complete the payout without creating a duplicate. If an unconfirmed request is older than 23 hours, check your payout history and contact support before starting a new payout.
 
 ## Reconcile deposits with the Stripe Payouts report
 

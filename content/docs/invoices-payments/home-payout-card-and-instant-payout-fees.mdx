@@ -13,21 +13,32 @@ When your Stripe account is connected and active, the **Business Owner** sees th
   - `pending` for recent charges still settling in Stripe (no arrival date yet).
   - `manual payouts — not scheduled` when your Stripe account uses manual payouts.
   - If more than three items exist, a caption notes `+N more scheduled` (or `+N more`).
-- **Available for instant payout**: Displays the current funds eligible for an instant transfer.
+- **Available for instant payout**: The most you can take out right now, with the instant payout fee already taken out. When a fee applies, **After the $X fee** appears below the amount.
 
 At the bottom of the card, select the instant payout button to open the **Instant payout** dialog—or, if neither your bank account nor a linked debit card supports instant payouts yet, CleanQuote prompts you to add a debit card under **Settings → Payments → Payouts**.
 
 ## Preview the instant payout fee before confirming
 
-Whether you open **Instant payout** from the **Home** card or from **Settings → Payments → Payouts**, CleanQuote shows the exact dollar fee and total balance deduction before you confirm:
+Whether you open **Instant payout** from the **Home** card or from **Settings → Payments → Payouts**, CleanQuote shows the fee and what will be left before you confirm:
 
-1. Enter **Amount you’ll receive** (between `$0.50` and your ready amount for that destination, up to `$9,999` per request).
+1. Enter **Amount you’ll receive**. It starts at the most you can take out, which is shown under the box as **Most you can take out, after the fee**. You can enter any amount from `$0.50` up to that, and up to `$9,999` per request.
 2. Under **Pay out to**, pick your instant-eligible bank account or linked debit card.
-3. Review the three summary rows before confirming:
-   - **Instant payout fee**: Derived directly from Stripe's live balance figures for your connected account. Paying out your full ready amount shows the exact dollar fee; entering a smaller amount shows **about $X** at the same effective rate; if no fee applies to your account, it displays **No fee**.
-   - **Total deducted from Stripe balance**: Your payout amount plus the instant payout fee. Because Stripe deducts the fee from your Stripe balance in addition to the payout amount, your bank or debit card receives the full **You’ll receive** amount.
+3. Review the amounts before confirming:
+   - **Balance before the fee**: The money in Stripe that can be paid out instantly.
+   - **Instant payout fee**: What the instant payout costs. Taking out the full amount shows the exact dollar fee, a smaller amount shows **about** the fee at the same rate, and **No fee** appears if none applies to your account.
    - **You’ll receive**: The exact amount headed to your bank or debit card.
+   - **Left after this payout**: What you can still pay out afterward. This is `$0.00` when you take out the full amount.
 4. Select **Pay out $X (fee $Y)** (or **Pay out $X (no fee)** / **Pay out $X (fee about $Y)**) to confirm.
+
+<Screenshot
+  src="/docs-images/invoices-payments/home-payout-card-and-instant-payout-fees/instant-payout-window.webp"
+  alt="Instant payout window showing the amount you'll receive, the linked bank account, the balance before the fee, the instant payout fee, the amount you'll receive, and what is left after the payout."
+  width={950}
+  height={1387}
+  kind="crop"
+/>
+
+The fee is already counted in the most you can take out, so an instant payout won't take your Stripe balance below $0. A refund or dispute that comes in later is still taken from your Stripe balance.
 
 Before submitting, CleanQuote re-checks your available balance and fee on the server so a stale browser tab cannot pay out at the wrong fee. If your available balance or fee changed, CleanQuote refreshes the dialog so you can review the updated figures first. Submitting is also protected against double-clicks so one click can never trigger two payouts.
 
