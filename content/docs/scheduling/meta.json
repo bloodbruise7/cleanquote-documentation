@@ -3,6 +3,7 @@
   "pages": [
     "create-one-off-and-recurring-jobs",
     "edit-active-job-services-and-schedule",
+    "split-a-job-over-several-visits",
     "job-view-property-and-metrics-card",
     "navigate-the-schedule-calendar",
     "horizontal-and-colored-day-views",
