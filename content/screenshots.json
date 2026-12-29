@@ -7357,7 +7357,7 @@
       "kind": "crop",
       "width": 984,
       "height": 702,
-      "bytes": 32564,
+      "bytes": 32184,
       "app_sha": "bd0402df76698a639c288c020ae3a3777b906d79",
       "review": {
         "fake_data_ok": true,
@@ -7372,7 +7372,7 @@
       "kind": "crop",
       "width": 1536,
       "height": 1180,
-      "bytes": 77494,
+      "bytes": 77448,
       "app_sha": "bd0402df76698a639c288c020ae3a3777b906d79",
       "review": {
         "fake_data_ok": true,
@@ -7387,7 +7387,7 @@
       "kind": "crop",
       "width": 1536,
       "height": 1164,
-      "bytes": 80292,
+      "bytes": 79794,
       "app_sha": "bd0402df76698a639c288c020ae3a3777b906d79",
       "review": {
         "fake_data_ok": true,
@@ -7402,7 +7402,7 @@
       "kind": "crop",
       "width": 984,
       "height": 882,
-      "bytes": 41524,
+      "bytes": 41118,
       "app_sha": "bd0402df76698a639c288c020ae3a3777b906d79",
       "review": {
         "fake_data_ok": true,
