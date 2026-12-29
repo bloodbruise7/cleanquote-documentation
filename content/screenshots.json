@@ -7352,6 +7352,66 @@
       }
     },
     {
+      "src": "/docs-images/scheduling/split-a-job-over-several-visits/add-visit-purpose.webp",
+      "guide": "content/docs/scheduling/split-a-job-over-several-visits.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 702,
+      "bytes": 32564,
+      "app_sha": "bd0402df76698a639c288c020ae3a3777b906d79",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-29"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/split-a-job-over-several-visits/scheduled-visits-after-split.webp",
+      "guide": "content/docs/scheduling/split-a-job-over-several-visits.mdx",
+      "kind": "crop",
+      "width": 1536,
+      "height": 1180,
+      "bytes": 77494,
+      "app_sha": "bd0402df76698a639c288c020ae3a3777b906d79",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-29"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/split-a-job-over-several-visits/scheduled-visits-split-offer.webp",
+      "guide": "content/docs/scheduling/split-a-job-over-several-visits.mdx",
+      "kind": "crop",
+      "width": 1536,
+      "height": 1164,
+      "bytes": 80292,
+      "app_sha": "bd0402df76698a639c288c020ae3a3777b906d79",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-29"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/split-a-job-over-several-visits/split-job-dialog.webp",
+      "guide": "content/docs/scheduling/split-a-job-over-several-visits.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 882,
+      "bytes": 41524,
+      "app_sha": "bd0402df76698a639c288c020ae3a3777b906d79",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-29"
+      }
+    },
+    {
       "src": "/docs-images/scheduling/troubleshoot-missing-visits-and-cleaner-assignments/assignment-picker-teams-and-individuals.webp",
       "guide": "content/docs/scheduling/troubleshoot-missing-visits-and-cleaner-assignments.mdx",
       "kind": "crop",

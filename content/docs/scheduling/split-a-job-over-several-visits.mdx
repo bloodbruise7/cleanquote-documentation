@@ -1,0 +1,115 @@
+---
+title: Split one job over several visits
+description: Split a multi-day one-off job across its visits so each visit gets its own hours and share of the price, with one invoice at the end.
+---
+
+## When to split a job
+
+Some one-off jobs—like a heavy deep clean or a big move-out—take more than one day to finish. Without splitting, every visit on that job counts the full job price and hours, so an $800, 16-hour job done over 2 days would show up as $1,600 and 32 hours in timers, reports, and invoicing.
+
+Splitting shares one job total across the visits that finish it. You enter the hours for each visit, and CleanQuote calculates each visit's share of the price automatically. The job's own total price and hours never change because of a split.
+
+Business owners and office staff who manage both jobs and invoices can split a job. Cleaners cannot set up or change a split, though they still see their visit's own hours (without prices).
+
+## Split a job that already has its visits
+
+If a one-off job already has two or more visits scheduled (or completed):
+
+1. Open the job from **Jobs** and scroll to the **Scheduled Visits** card.
+2. In the amber panel at the top of the list (**Is this one job done over 2 visits?**), select **Split the job**.
+
+   <Screenshot
+     src="/docs-images/scheduling/split-a-job-over-several-visits/scheduled-visits-split-offer.webp"
+     alt="Scheduled Visits card showing the amber panel asking whether the job is done over 2 visits with the Split the job button highlighted in orange"
+     width={1536}
+     height={1164}
+     kind="crop"
+   />
+3. In the **Split the job** window (**How many hours go to each visit?**), type the hours for each visit.
+   - Completed visits start filled in with the time worked (rounded to the nearest quarter hour), and open visits share what is left.
+   - Typing hours in one box automatically moves the difference to the last open visit (or the last other visit if all visits are already completed).
+   - For example, on an **$800, 16-hour** job, typing **6** hours for Visit #1 puts **10** hours on Visit #2—so Visit #1 counts as **$300** and Visit #2 counts as **$500**, while **Job total** stays **16 hours · $800**.
+
+   <Screenshot
+     src="/docs-images/scheduling/split-a-job-over-several-visits/split-job-dialog.webp"
+     alt="Split the job dialog showing Visit 1 at 6 hours for $300, Visit 2 at 10 hours for $500, Job total of 16 hours and $800, and the Save button highlighted in orange"
+     width={984}
+     height={882}
+     kind="crop"
+   />
+4. Select **Save**.
+
+After saving, the amber panel turns into a navy summary (**Split over 2 visits** — **$800 and 16 hours total. One invoice at the end.**), and each visit row shows its own hours and price (for example, **6 hours · $300** and **10 hours · $500**). Automatic end times on open visits adjust to each visit's hours; end times you typed by hand stay as you set them.
+
+<Screenshot
+  src="/docs-images/scheduling/split-a-job-over-several-visits/scheduled-visits-after-split.webp"
+  alt="Scheduled Visits card after saving a split, showing the navy Split over 2 visits panel with the Change button highlighted in orange and each visit showing its share of hours and price"
+  width={1536}
+  height={1180}
+  kind="crop"
+/>
+
+## Add another visit to finish the same job
+
+When your crew finishes day 1 and needs to come back to finish the rest of the job:
+
+1. Open the job, go to **Scheduled Visits**, and select **Add Visit**.
+2. Under **What is this visit for?**, leave **Finish the same job** selected (it is picked by default and keeps the job total the same).
+3. Check **Hours for this visit**. CleanQuote fills in the remaining hours (for example, **10 of 16 hours**) and shows underneath what the other visit keeps or gets (**Visit #1 keeps 6 hours.**). Adjust the hours if needed.
+
+   <Screenshot
+     src="/docs-images/scheduling/split-a-job-over-several-visits/add-visit-purpose.webp"
+     alt="Add New Visit dialog showing What is this visit for with Finish the same job highlighted in orange, Do the whole job again below it, and Hours for this visit set to 10 of 16 hours"
+     width={984}
+     height={702}
+     kind="crop"
+   />
+4. Pick the **Visit Date**, check **Start Time**, **End Time**, and crew, then select **Add Visit**.
+
+### When to pick Do the whole job again
+
+Pick **Do the whole job again** only when the customer wants the entire job done a second time as separate billable work (for example, booking the same full clean again on another day). That visit stays outside the split, adds another full job price and set of hours, and gets its own invoice.
+
+## Change the hours or stop splitting
+
+Until the job is invoiced, you can adjust the split or undo it anytime:
+
+- **Change the hours:** In the navy **Split over 2 visits** panel, select **Change**, update the hours in the **Split the job** window, and select **Save**.
+- **Stop splitting:** Select **Change**, choose **Stop splitting**, and confirm **Stop splitting** in **Stop splitting this job?** (or choose **Keep the split**). Every visit goes back to the full job price and hours.
+- **Delete or cancel a split visit:** If you remove one visit before the job is invoiced, its hours and price move to the remaining visits. If only one live visit is left, the split ends automatically and that visit goes back to the full job total.
+- **Edit job price or hours:** Before invoicing, updating the job's price or service hours updates the split visits automatically. When total hours change, started and completed visits keep their hours and open visits take the difference.
+
+## One invoice for the whole job
+
+A split job gets one invoice for the full job, linked to all of its split visits, with the job's full line items, discount, and any deposit applied once:
+
+- **Earlier visits:** Completing an earlier visit does not offer **Invoice Now**—the **Complete Visit** window shows **Complete Visit** only, and the visit row displays **Invoiced with the last visit.**
+- **Last visit:** When you complete the final open visit, the **Complete Visit** window asks **All visits are done. Create one invoice for the whole job now or later?** Choose **Invoice Now** or **Invoice Later**. You can also select **Create Invoice** on that last visit from the job page or calendar afterward.
+- **Invoicing early:** If you need to bill the whole job before the last visit is completed, open **More Actions → Create Invoice** on the job page and choose **Invoice the whole job now**.
+- **Changing the split after invoicing:** Once the job invoice exists, **Change** disappears and the split is locked. Delete the invoice first if you need to change the hours or stop splitting.
+
+## How visit timers, reports, and calibration work
+
+- **Visit timers and time accuracy:** Each visit's timer and time comparison use that visit's own hours (6 hours on day 1 and 10 hours on day 2), rather than comparing a single day against the whole 16-hour estimate. Opening a split visit also shows a line under **Services** (for example, **Part of a split job: 6 of 16 hours · $300**; cleaners see hours without the price).
+- **Reports:** In **One-Off Jobs**, **Visit Data**, **Cleaner Performance**, and **Business Insights**, each split visit counts only its own share on its service date, so the $800 and 16 hours count once. If you later edit the final invoice—such as approving extra time or adding a discount—each split visit's reported revenue and allowed hours follow its share of the final invoice and add up to the exact invoice total.
+- **Automatic calibration:** Pricing calibration counts a split job once, only after every live visit in the split is completed, comparing all logged time together against the whole job estimate. A half-finished split job does not calibrate yet.
+
+## When splitting is not available
+
+You will not see the split panel or option when any of these apply:
+
+- **Recurring jobs:** Splitting is for one-off jobs only.
+- **Monthly-invoiced jobs:** Jobs billed monthly cannot be split.
+- **Cancelled or archived jobs:** Only active, paused, or completed one-off jobs can be split.
+- **Fewer than 2 live visits:** Splitting existing visits requires at least 2 visits that are not cancelled or archived. (Adding a visit with **Add Visit** shows **What is this visit for?** once the job has at least 1 live visit.)
+- **No price and no hours:** The job needs a price or estimated hours before it can be split.
+- **Already invoiced:** Once the job or any visit in the split has an invoice, the split cannot be created, edited, or removed unless you delete that invoice first.
+- **Permissions:** Only business owners and office staff with both job and invoice access can split a job.
+
+## Related guides
+
+- [Create one-off and recurring cleaning jobs](/docs/scheduling/create-one-off-and-recurring-jobs)
+- [Edit an active job's services, pricing, instructions, and recurring schedule](/docs/scheduling/edit-active-job-services-and-schedule)
+- [Mark a cleaning visit complete and leave visit notes](/docs/field-work/complete-a-visit-in-the-field)
+- [Create, customize, and send invoices by email or text](/docs/invoices-payments/create-and-send-invoices)
+- [Track one-time cleaning volume and repeat conversion in the One-Off Jobs report](/docs/reports/one-off-jobs-report)

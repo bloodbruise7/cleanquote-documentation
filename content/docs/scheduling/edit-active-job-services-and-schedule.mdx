@@ -46,7 +46,7 @@ Keep two rules in mind as you edit:
 
 - **Changing estimated service time keeps the price unchanged** for calculator-generated and fixed-price line items. If you want to adjust both duration and price on those items, update each field separately. (The exception is a custom service line item configured with **Use Target Hourly Rate**, whose price recalculates automatically from the job's branch hourly rate when you edit its time.)
 - **Changing estimated service time triggers a schedule review.** When you select **Save Job**, CleanQuote displays **Checking service time & schedule…** (with a **Cancel** button) and checks your updated visit length against the calendar. If any conflicts or advisories apply, review **Book with these schedule conflicts?** and select **Book this schedule** to confirm (or **Cancel** to adjust first).
-- **Only eligible future visits update.** Price changes apply to future billing, and service-time changes update eligible future visits automatically while keeping your first-visit discount and schedule details intact. Completed visits and existing invoices keep their saved details.
+- **Only eligible future visits update.** Price changes apply to future billing, and service-time changes update eligible future visits automatically while keeping your first-visit discount and schedule details intact. Completed visits and existing invoices keep their saved details. On an uninvoiced [split one-off job](/docs/scheduling/split-a-job-over-several-visits), price and hour changes recalculate the split visits automatically (started and completed visits keep their hours while open visits absorb any hour difference).
 
 ## Change crew, recurrence, times, or duration with Edit Schedule
 
@@ -98,6 +98,7 @@ If your connection drops while saving a job or schedule, CleanQuote locks the ed
 ## Related guides
 
 - [Create one-off and recurring cleaning jobs](/docs/scheduling/create-one-off-and-recurring-jobs)
+- [Split one job over several visits](/docs/scheduling/split-a-job-over-several-visits)
 - [Reschedule, skip, or cancel a single visit](/docs/scheduling/reschedule-skip-or-cancel-visit)
 - [Review and resolve scheduling conflicts when booking or moving visits](/docs/scheduling/review-and-resolve-scheduling-conflicts)
 - [Lock a visit time or change the crew for one visit](/docs/scheduling/lock-visits-and-crew-exceptions)
