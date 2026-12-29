@@ -8955,6 +8955,21 @@
         "reviewer": "gemini-4-neon",
         "date": "2026-12-24"
       }
+    },
+    {
+      "src": "/docs-images/invoices-payments/home-payout-card-and-instant-payout-fees/instant-payout-window.webp",
+      "guide": "content/docs/invoices-payments/home-payout-card-and-instant-payout-fees.mdx",
+      "kind": "crop",
+      "width": 950,
+      "height": 1387,
+      "bytes": 61122,
+      "app_sha": "f9a3dd02392b24731d405179d30a4fffdb3ee110",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-28"
+      }
     }
   ]
 }
