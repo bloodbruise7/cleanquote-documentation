@@ -91,8 +91,8 @@ See [How customers view and pay invoices online](/docs/invoices-payments/how-cus
 
 ### Save a card or bank account
 
-1. Under **Saved payment methods**, check **I agree to save my payment method with this business for future payments I choose to make.**
-2. Select **Add payment method**.
+1. Under **Saved payment methods**, choose **Card** or **Bank account** below **Add a payment method**. If the business accepts cards only, there is no choice.
+2. Check **I agree to save my payment method with this business for future payments I choose to make.** Then select **Add a card** or **Add a bank account** (or **Add payment method** if there is no choice).
 
    <Screenshot
      src="/docs-images/clients/customer-portal-account-profile-and-cards/portal-invoices-and-saved-methods.webp"
@@ -101,13 +101,18 @@ See [How customers view and pay invoices online](/docs/invoices-payments/how-cus
      height={890}
      kind="crop"
    />
-3. Enter your card or bank account details in the secure Stripe form and select **Save payment method**.
-4. If your bank requires micro-deposit verification, select **Verify bank account with Stripe** once the small deposit arrives in your bank account, then return here and select **Check request status**.
+3. For a card, enter the details in the secure Stripe form and select **Save payment method**.
+4. For a bank account, type the routing number, the account number twice, and the name on the account. Choose **Checking** or **Savings**, and **Personal** or **Business**. Read the permission, then select **Save bank account**. Your bank numbers go straight to Stripe and are never saved in CleanQuote.
+5. A bank account is normally saved at once. If Stripe checks it with a small test deposit first, select **Verify bank account with Stripe** once the small deposit arrives in your bank account, then return here and select **Check request status**.
+
+### Methods saved when you pay
+
+When you pay an invoice or a deposit online with a new card, or an invoice from a new bank account, it is saved here for your next payment. If you do not want to keep it, remove it here afterwards.
 
 ### Set a default or remove a saved method
 
 - **Change your default:** Select **Make default** on any non-default card or bank account. Your current default shows **Default**.
-- **Remove a method:** Select **Remove**, review the confirmation message (existing payments and invoices stay unchanged), and select **Confirm removal** (or **Keep method** to cancel).
+- **Remove a method:** Select **Remove**, review the confirmation message (existing payments and invoices stay unchanged), and select **Confirm removal** (or **Keep method** to cancel). You can remove every method, also your default and your last one. If you remove your default, another saved method becomes the default. If you remove the last one, you enter a card or bank account again the next time you pay. Removing a bank account also ends your permission to charge it. A payment that is already on its way still goes through.
 
 ### If you leave during a payment-method setup
 

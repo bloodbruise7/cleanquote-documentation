@@ -32,24 +32,41 @@ Below the summary, check:
 - Each cleaning service line item and description.
 - The totals breakdown, including any discount, tax, **Deposit Applied**, previous payments, and the current **Balance Due**.
 
-If the business passes credit card fees to customers, the payment section displays the **Card Surcharge** percentage, surcharge amount, and higher **Total to Pay** when paying by card. Once you pick a saved bank account or switch to **Bank account (ACH) — no card surcharge**, the card surcharge note, **Card Surcharge** line, and higher total disappear.
+If the business passes credit card fees to customers, **Card** shows the fee percentage and **Bank account** shows **No fee**. When you pay by card, a line above the pay button says how much of the total is the card fee. When you pick a bank account, the fee disappears from the total.
 
 ## Pay with a saved card, new card, or bank transfer
 
 Online payments are processed through Stripe and require your cleaning company to have an active Stripe connection. Online invoice checkout always charges the full remaining **Balance Due** (contact your cleaning company if you need to split a payment across multiple cards).
 
-1. Scroll to **Pay Now**.
+1. Select **Pay this invoice**, or scroll down to the payment section.
 2. If you already have a card or bank account saved with this business, it appears pre-selected. Saved cards show the card brand, last four digits, and expiration date; saved bank accounts show a bank icon, **Bank account ending in …**, and your bank name and account type (with no card surcharge). Keep it selected, or choose **Use a different card / bank account** to enter new details.
-3. If you are entering a new payment method and the business accepts bank transfers, choose **Card** or **Bank account (ACH) — no card surcharge** under **Payment method**. Switching to a bank account removes the card surcharge note, **Card Surcharge** line, and higher total immediately.
-4. Optionally select a tip under **Add a Tip (optional)**: choose **None**, **10%**, **15%**, **20%**, or **Custom** to enter your own dollar amount. Wait a moment for the total on the pay button to update after changing a tip.
-5. Enter your card or bank details if paying with a new method, then select **Pay Now** (or the **Pay** button showing your saved card or **bank account ···** and total).
+3. If you are entering a new payment method and the business accepts bank transfers, choose **Card** or **Bank account** under **Pay with**.
+4. Optionally select a tip under **Add a tip (optional)**: choose **None**, **10%**, **15%**, **20%**, or **Custom** to enter your own dollar amount. Wait a moment for the total on the pay button to update after changing a tip.
+5. Enter your card or bank details if paying with a new method. For a bank account, see [Pay from your bank account](#pay-from-your-bank-account). The new card or bank account is saved for your next payment. You can [remove it in the Customer Portal](/docs/clients/customer-portal-account-profile-and-cards#set-a-default-or-remove-a-saved-method) at any time.
+6. Select the **Pay** button, which shows the total (and your saved card or **bank account ···** if you use one).
 
 If your card issuer requires extra verification (such as 3D Secure), follow the prompt in your browser to finish confirming the payment. See [Troubleshoot pending payments, 3D Secure, and bank verification on quotes and invoices](/docs/invoices-payments/troubleshoot-pending-payments-and-verification) if your payment stays pending or requires bank verification.
+
+### Pay from your bank account
+
+If the business accepts bank payments, you can pay an invoice from your bank account. (Quote deposits are paid by card.) You type your bank details on the page. Normally you do not sign in to your bank, and there is no test deposit to wait for.
+
+1. Under **Pay with**, choose **Bank account**.
+2. Enter the **Routing number** (9 digits) and the **Account number**, then the **Account number again**. You find both on a check or in your bank's app.
+3. Enter the **Name on the account** as your bank has it.
+4. Choose **Checking** or **Savings**.
+5. Under **Account owner**, choose **Personal** or **Business**. Choose **Business** only when the account belongs to a company. A company account marked as personal can be refused.
+6. If the page asks for your email, you can enter it so Stripe can send you a copy of the permission.
+7. Read the permission above the button. By pressing **Pay**, you allow the business to take the payment from this account. The text also covers later payments and says how to cancel the permission.
+
+Your bank numbers go straight to Stripe. CleanQuote and the cleaning company never see or save the full numbers. The account is saved for next time with only the last four digits and the bank's name. Normally you pay from a saved account without a new check.
+
+If the numbers are not accepted, nothing is charged. Check **Personal** or **Business** and both numbers, or pay by card. Sometimes the page asks you to sign in to your bank instead.
 
 ### Duplicate-payment protection and declined bank connections
 
 - **Short payment hold:** When you press Pay on the card or bank form, CleanQuote places a short hold (up to 2 minutes) on the invoice so two payments cannot run at the same time—for example, if the invoice is open in two tabs, if you just changed a tip, or if a saved-method charge started simultaneously. If another payment is already in progress, CleanQuote pauses the second click and asks you to wait a moment and check the invoice before trying again. If a card is declined, the hold releases immediately so you can retry right away.
-- **If your bank turns off a saved bank connection:** Some banks expire or let you revoke a saved bank connection in your bank's security settings. If that happens, CleanQuote shows a message starting with **Nothing was charged.** Select **Use a different card / bank account** to reconnect your bank or pay by card instead.
+- **If your bank turns off a saved bank connection:** Some banks expire or let you revoke a saved bank connection in your bank's security settings. If that happens, CleanQuote shows a message starting with **Nothing was charged.** Select **Use a different card / bank account** to enter your bank account again or pay by card instead.
 
 ## What happens after you pay
 
@@ -62,7 +79,7 @@ If your card issuer requires extra verification (such as 3D Secure), follow the 
     height={1073}
     kind="crop"
   />
-- Bank transfer (ACH) payments credit your invoice right away while the bank finishes settlement, with a note that bank processing is underway. If a bank returns the payment later, the payment credit is reversed and the balance reopens.
+- Bank payments show **Your bank payment is on its way**. The invoice counts the payment right away, so do not pay again. It can take up to 4 business days to clear. If the bank sends the payment back, the invoice says so and the amount is due again. Pay another way, or check your bank details and try again.
 - If your cleaning company lowers an invoice after it was paid (or a Stripe payment overpays an invoice), the extra amount automatically becomes account credit toward your future invoices (contact your cleaning company if you prefer a refund instead).
 
 You can check all open, paid, and cancelled invoices anytime in the Customer Portal under **Invoices**. Use the **Invoice status** dropdown to filter between **All invoices**, **Outstanding**, **Paid**, and **Cancelled**, or select **Refresh invoices** to load the latest balance.
@@ -72,6 +89,7 @@ You can check all open, paid, and cancelled invoices anytime in the Customer Por
 - [Troubleshoot pending payments, 3D Secure, and bank verification on quotes and invoices](/docs/invoices-payments/troubleshoot-pending-payments-and-verification)
 - [Customer Portal guide: sign in, update your contact info, view properties, and manage saved cards](/docs/clients/customer-portal-account-profile-and-cards)
 - [Share and manage the self-service Customer Portal](/docs/clients/client-portal-setup-and-experience)
+- [Take a customer's bank account by phone, on paper, or online](/docs/invoices-payments/take-bank-account-payments)
 - [Save and manage client cards and bank accounts on file](/docs/invoices-payments/save-and-manage-client-payment-methods)
 - [Pass credit card fees to clients with card surcharging](/docs/invoices-payments/configure-credit-card-surcharging)
 - [Connect Stripe for card and bank payments](/docs/connect-stripe)
