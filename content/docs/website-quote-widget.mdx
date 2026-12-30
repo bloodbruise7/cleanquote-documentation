@@ -60,7 +60,8 @@ CleanQuote protects every website estimate form (residential, pressure washing, 
   - Per email inbox (ignoring Gmail dots and `+` tags) or phone number: 3 per minute, 8 per hour, 15 per day.
   - Per business: 25 per hour, 150 per day.
   - Notification and lookup caps: up to 20 new-lead notification emails per hour and 60 per day (leads still save after that), up to 25 estimate texts per hour per business, and up to 2,000 address lookups per day per business.
-  - If the same submission is sent twice from the same browser tab (for example, a double tap or a retry after a slow connection), CleanQuote returns the estimate it already saved without counting it again.
+  - If the same submission is sent twice from the same browser tab (for example, a double tap or a retry after a slow connection), CleanQuote returns the estimate it already saved without counting it again. Once an earlier submission is confirmed saved, a second form on the same page gets its own fresh request.
+  - If a submission's save is interrupted or uncertain, the widget shows a notice (*An estimate request is saved in this tab. Check its result before starting another request.*) with **Check saved estimate**. That saved-request box only appears when there is an earlier request in the tab to check (**Start a new estimate** appears once that earlier request is confirmed saved).
 
 If your business reaches its hourly or daily submission cap, visitors keep their typed details and see a friendly message (*"We're getting a lot of requests right now. Please try again in a few minutes, or call us at [your phone number]."*), and your business receives at most one alert email per day noting that the form paused and when it reopens automatically. Make sure your business or location phone number is filled in under **Settings → Business Profile** or **Settings → Locations** so visitors can call you if a cap is ever hit.
 
@@ -80,10 +81,20 @@ To track widget leads as conversions, scroll to **Conversion tracking (Google An
    />
 3. Select **Copy** on the tracking script and add it once to each website page that embeds a widget.
 
-GA4 records a `generate_lead` event that you can mark as a key event. Do not add this tracking code to pages where your website already logs conversions for widget leads, or each lead will be counted twice.
+GA4 records a `generate_lead` event that you can mark as a key event. The same tracking script also keeps the widget's next step in view on iPhones when a visitor moves between steps.
+
+Do not add this tracking code as-is to pages where your website already logs conversions for widget leads, or each lead will be counted twice. If you already count conversions yourself on your quote page, add `data-only="view"` to the script tag on that page:
+
+```html
+<script src="https://app.thecleanquote.com/widget-tracking.js" data-only="view" async></script>
+```
+
+With `data-only="view"`, the script only keeps the next step in view on iPhones—it counts nothing, loads no Google tags, and stores nothing in the visitor's browser.
 
 ## Related guides
 
+- [Build your website](/docs/communication-marketing/build-your-website)
+- [The quote form on your website](/docs/communication-marketing/website-quote-form)
 - [How customers review, sign, and book from a quote](/docs/quotes/customer-quote-approval-and-booking)
 - [Manage Customer Portal quotes, coverage, and booking rules](/docs/quotes/portal-quote-requests-and-booking-rules)
 - [Share and manage the self-service Customer Portal](/docs/clients/client-portal-setup-and-experience)

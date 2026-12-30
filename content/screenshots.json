@@ -677,6 +677,51 @@
       }
     },
     {
+      "src": "/docs-images/ai-and-integrations/run-reports-with-your-ai-assistant/ai-connections-read-reports.webp",
+      "guide": "content/docs/ai-and-integrations/run-reports-with-your-ai-assistant.mdx",
+      "kind": "crop",
+      "width": 1340,
+      "height": 924,
+      "bytes": 91062,
+      "app_sha": "7e8595ed367ab3dab538b09cb34c0bc7a2b30e5f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-24"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/run-reports-with-your-ai-assistant/mcp-authorize-read-reports.webp",
+      "guide": "content/docs/ai-and-integrations/run-reports-with-your-ai-assistant.mdx",
+      "kind": "crop",
+      "width": 896,
+      "height": 702,
+      "bytes": 57426,
+      "app_sha": "1d127bf65a5300fa0d34ccc8a43c2e7a1f2f76b3",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "src": "/docs-images/ai-and-integrations/run-reports-with-your-ai-assistant/report-all-transactions-overview.webp",
+      "guide": "content/docs/ai-and-integrations/run-reports-with-your-ai-assistant.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 934,
+      "bytes": 62218,
+      "app_sha": "7e8595ed367ab3dab538b09cb34c0bc7a2b30e5f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-24"
+      }
+    },
+    {
       "src": "/docs-images/ai-and-integrations/set-up-phone-voice-agent/ai-phone-agent-booking-notification.webp",
       "guide": "content/docs/ai-and-integrations/set-up-phone-voice-agent.mdx",
       "kind": "crop",
@@ -1574,6 +1619,81 @@
         "matches_step": true,
         "reviewer": "capture-review",
         "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/build-your-website/details-claims-and-rates.webp",
+      "guide": "content/docs/communication-marketing/build-your-website.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1040,
+      "bytes": 80640,
+      "app_sha": "ef1bbe12edde0776d538e18ed6de530d65da67cb",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-30"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/build-your-website/editor-toolbar-and-sections.webp",
+      "guide": "content/docs/communication-marketing/build-your-website.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1150,
+      "bytes": 73522,
+      "app_sha": "c490bc6d09ac368cdca1637464a3a96f27b9c743",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-30"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/build-your-website/photo-picker-free-photos.webp",
+      "guide": "content/docs/communication-marketing/build-your-website.mdx",
+      "kind": "crop",
+      "width": 656,
+      "height": 1744,
+      "bytes": 95634,
+      "app_sha": "ef1bbe12edde0776d538e18ed6de530d65da67cb",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-30"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/build-your-website/pick-your-look.webp",
+      "guide": "content/docs/communication-marketing/build-your-website.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1425,
+      "bytes": 142166,
+      "app_sha": "ef1bbe12edde0776d538e18ed6de530d65da67cb",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-30"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/build-your-website/start-build-website.webp",
+      "guide": "content/docs/communication-marketing/build-your-website.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 609,
+      "bytes": 49246,
+      "app_sha": "ef1bbe12edde0776d538e18ed6de530d65da67cb",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-30"
       }
     },
     {
@@ -2522,6 +2642,51 @@
       }
     },
     {
+      "src": "/docs-images/communication-marketing/put-your-website-online/go-live-agreement-card.webp",
+      "guide": "content/docs/communication-marketing/put-your-website-online.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1391,
+      "bytes": 124880,
+      "app_sha": "ef1bbe12edde0776d538e18ed6de530d65da67cb",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-30"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/put-your-website-online/google-preview-and-hide.webp",
+      "guide": "content/docs/communication-marketing/put-your-website-online.mdx",
+      "kind": "crop",
+      "width": 656,
+      "height": 1744,
+      "bytes": 77914,
+      "app_sha": "ef1bbe12edde0776d538e18ed6de530d65da67cb",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-30"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/put-your-website-online/live-dashboard-controls.webp",
+      "guide": "content/docs/communication-marketing/put-your-website-online.mdx",
+      "kind": "crop",
+      "width": 796,
+      "height": 210,
+      "bytes": 8758,
+      "app_sha": "ef1bbe12edde0776d538e18ed6de530d65da67cb",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-30"
+      }
+    },
+    {
       "src": "/docs-images/communication-marketing/record-calls-set-retention-and-use-transcripts/call-recording-settings-card.webp",
       "guide": "content/docs/communication-marketing/record-calls-set-retention-and-use-transcripts.mdx",
       "kind": "crop",
@@ -2699,6 +2864,21 @@
         "matches_step": true,
         "reviewer": "capture-review",
         "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/see-website-results/website-results-card.webp",
+      "guide": "content/docs/communication-marketing/see-website-results.mdx",
+      "kind": "crop",
+      "width": 1062,
+      "height": 992,
+      "bytes": 57744,
+      "app_sha": "ef1bbe12edde0776d538e18ed6de530d65da67cb",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-30"
       }
     },
     {
@@ -3164,6 +3344,36 @@
         "matches_step": true,
         "reviewer": "capture-review",
         "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/website-quote-form/website-quote-form-done.webp",
+      "guide": "content/docs/communication-marketing/website-quote-form.mdx",
+      "kind": "crop",
+      "width": 1144,
+      "height": 788,
+      "bytes": 41616,
+      "app_sha": "ef1bbe12edde0776d538e18ed6de530d65da67cb",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-30"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/website-quote-form/website-quote-form-step.webp",
+      "guide": "content/docs/communication-marketing/website-quote-form.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 485,
+      "bytes": 38030,
+      "app_sha": "ef1bbe12edde0776d538e18ed6de530d65da67cb",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-30"
       }
     },
     {
@@ -4529,6 +4739,21 @@
         "matches_step": true,
         "reviewer": "capture-review",
         "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/home-payout-card-and-instant-payout-fees/instant-payout-window.webp",
+      "guide": "content/docs/invoices-payments/home-payout-card-and-instant-payout-fees.mdx",
+      "kind": "crop",
+      "width": 950,
+      "height": 1387,
+      "bytes": 61122,
+      "app_sha": "f9a3dd02392b24731d405179d30a4fffdb3ee110",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-28"
       }
     },
     {
@@ -6134,6 +6359,66 @@
         "matches_step": true,
         "reviewer": "capture-review",
         "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/reports/phone-calls-report/all-calls-and-filters.webp",
+      "guide": "content/docs/reports/phone-calls-report.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 701,
+      "bytes": 66658,
+      "app_sha": "6210e35de80a71f508772cb2134d5619cd0be94b",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-24"
+      }
+    },
+    {
+      "src": "/docs-images/reports/phone-calls-report/busy-hours-grid.webp",
+      "guide": "content/docs/reports/phone-calls-report.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 664,
+      "bytes": 48022,
+      "app_sha": "6210e35de80a71f508772cb2134d5619cd0be94b",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-24"
+      }
+    },
+    {
+      "src": "/docs-images/reports/phone-calls-report/figures-and-callbacks.webp",
+      "guide": "content/docs/reports/phone-calls-report.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 994,
+      "bytes": 83282,
+      "app_sha": "6210e35de80a71f508772cb2134d5619cd0be94b",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-24"
+      }
+    },
+    {
+      "src": "/docs-images/reports/phone-calls-report/likely-spam-open.webp",
+      "guide": "content/docs/reports/phone-calls-report.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 480,
+      "bytes": 37542,
+      "app_sha": "6210e35de80a71f508772cb2134d5619cd0be94b",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-24"
       }
     },
     {
@@ -8909,126 +9194,6 @@
         "matches_step": true,
         "reviewer": "capture-review",
         "date": "2026-12-16"
-      }
-    },
-    {
-      "src": "/docs-images/ai-and-integrations/run-reports-with-your-ai-assistant/report-all-transactions-overview.webp",
-      "guide": "content/docs/ai-and-integrations/run-reports-with-your-ai-assistant.mdx",
-      "kind": "crop",
-      "width": 1600,
-      "height": 934,
-      "bytes": 62218,
-      "app_sha": "7e8595ed367ab3dab538b09cb34c0bc7a2b30e5f",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "gemini-4-neon",
-        "date": "2026-12-24"
-      }
-    },
-    {
-      "src": "/docs-images/ai-and-integrations/run-reports-with-your-ai-assistant/mcp-authorize-read-reports.webp",
-      "guide": "content/docs/ai-and-integrations/run-reports-with-your-ai-assistant.mdx",
-      "kind": "crop",
-      "width": 896,
-      "height": 702,
-      "bytes": 57426,
-      "app_sha": "1d127bf65a5300fa0d34ccc8a43c2e7a1f2f76b3",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "gemini-4-neon",
-        "date": "2026-12-25"
-      }
-    },
-    {
-      "src": "/docs-images/ai-and-integrations/run-reports-with-your-ai-assistant/ai-connections-read-reports.webp",
-      "guide": "content/docs/ai-and-integrations/run-reports-with-your-ai-assistant.mdx",
-      "kind": "crop",
-      "width": 1340,
-      "height": 924,
-      "bytes": 91062,
-      "app_sha": "7e8595ed367ab3dab538b09cb34c0bc7a2b30e5f",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "gemini-4-neon",
-        "date": "2026-12-24"
-      }
-    },
-    {
-      "src": "/docs-images/reports/phone-calls-report/figures-and-callbacks.webp",
-      "guide": "content/docs/reports/phone-calls-report.mdx",
-      "kind": "crop",
-      "width": 1600,
-      "height": 994,
-      "bytes": 83282,
-      "app_sha": "6210e35de80a71f508772cb2134d5619cd0be94b",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "gemini-4-neon",
-        "date": "2026-12-24"
-      }
-    },
-    {
-      "src": "/docs-images/reports/phone-calls-report/likely-spam-open.webp",
-      "guide": "content/docs/reports/phone-calls-report.mdx",
-      "kind": "crop",
-      "width": 1600,
-      "height": 480,
-      "bytes": 37542,
-      "app_sha": "6210e35de80a71f508772cb2134d5619cd0be94b",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "gemini-4-neon",
-        "date": "2026-12-24"
-      }
-    },
-    {
-      "src": "/docs-images/reports/phone-calls-report/busy-hours-grid.webp",
-      "guide": "content/docs/reports/phone-calls-report.mdx",
-      "kind": "crop",
-      "width": 1600,
-      "height": 664,
-      "bytes": 48022,
-      "app_sha": "6210e35de80a71f508772cb2134d5619cd0be94b",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "gemini-4-neon",
-        "date": "2026-12-24"
-      }
-    },
-    {
-      "src": "/docs-images/reports/phone-calls-report/all-calls-and-filters.webp",
-      "guide": "content/docs/reports/phone-calls-report.mdx",
-      "kind": "crop",
-      "width": 1600,
-      "height": 701,
-      "bytes": 66658,
-      "app_sha": "6210e35de80a71f508772cb2134d5619cd0be94b",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "gemini-4-neon",
-        "date": "2026-12-24"
-      }
-    },
-    {
-      "src": "/docs-images/invoices-payments/home-payout-card-and-instant-payout-fees/instant-payout-window.webp",
-      "guide": "content/docs/invoices-payments/home-payout-card-and-instant-payout-fees.mdx",
-      "kind": "crop",
-      "width": 950,
-      "height": 1387,
-      "bytes": 61122,
-      "app_sha": "f9a3dd02392b24731d405179d30a4fffdb3ee110",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-28"
       }
     }
   ]

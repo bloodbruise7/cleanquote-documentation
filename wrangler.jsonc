@@ -25,6 +25,10 @@
       "pattern": "documentation.thecleanquote.com",
       "custom_domain": true,
     },
+    {
+      "pattern": "documentation.thecleanquote.com/*",
+      "zone_name": "thecleanquote.com",
+    },
   ],
   "observability": {
     "enabled": true,
