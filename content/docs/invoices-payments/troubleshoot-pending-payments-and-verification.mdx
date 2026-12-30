@@ -44,13 +44,13 @@ If the verification window fails to complete, CleanQuote displays an alert letti
 
 ## Complete Stripe ACH bank micro-deposit verification
 
-Most bank payments now start right away, without a test deposit. In some cases Stripe still checks an account with a small deposit first. You then see **Your bank account still needs verification**:
+Most bank payments now start right away, without a test deposit. In some cases Stripe still checks an account with a small deposit first. You then see this on your invoice: **Your bank account still needs verification**.
 
 1. Watch your bank account for Stripe's small verification deposit (or descriptor code, depending on your bank).
-2. Return to the hosted quote or invoice link—do **not** submit a new payment.
+2. Return to the invoice link—do **not** submit a new payment.
 3. Inside the payment status card, select **Verify bank account with Stripe** (opens Stripe's hosted verification page in a new tab).
 4. Enter the verification details requested by Stripe and submit.
-5. Return to the quote or invoice page—CleanQuote continues checking automatically and updates the payment status once Stripe verifies the bank account.
+5. Return to the invoice page—CleanQuote continues checking automatically and updates the payment status once Stripe verifies the bank account.
 
 ## When typed bank numbers are refused or a payment bounces
 
@@ -60,7 +60,7 @@ Most bank payments now start right away, without a test deposit. In some cases S
 2. Check the routing number, the account number, and the name on the account.
 3. Try again, or pay by card. If the page asks you to sign in to your bank, you can do that instead.
 
-**The bank sends the payment back later.** The invoice opens again and the customer sees that the payment was sent back. The business gets an email. A bank's return is final, so the customer has to pay again or pay another way. Staff find the details in [Take a customer's bank account by phone, on paper, or online](/docs/invoices-payments/take-bank-account-payments#if-the-bank-sends-the-payment-back).
+**The bank sends the payment back later.** The invoice opens again and the customer sees that the payment was sent back. If staff took a quote deposit from a bank account, the deposit is due again. The business gets an email. A bank's return is final, so the customer has to pay again or pay another way. Staff find the details in [Take a customer's bank account by phone, on paper, or online](/docs/invoices-payments/take-bank-account-payments#if-the-bank-sends-the-payment-back).
 
 ## For staff: payment bar notices, bank approval, and manual payment recovery
 
@@ -75,7 +75,7 @@ When a payment needs attention on an invoice (or quote), the payment bar directl
     height={286}
     kind="crop"
   />
-- **Bank payment of $… on its way:** A bank payment has started and has not cleared yet. An invoice already counts it. A quote deposit shows as paid once it clears. There is nothing to press.
+- **Bank payment of $… on its way:** A bank payment has started and has not cleared yet. An invoice already counts it. A quote deposit shows as paid once it clears, and **Collect Deposit** stays away until then so nobody charges it twice. There is nothing to press.
 - **The bank sent back a payment of $…:** The money did not arrive and the amount is due again. Ask the customer to check the account or pay another way.
 - **Finish the last recorded payment:** Appears if a connection timeout interrupts saving a manual offline payment (cash, check, CashApp, Venmo, Zelle, or Other), showing the pending method and dollar amount.
   1. Select **Retry Saved Payment** (shows **Verifying...** while checking).

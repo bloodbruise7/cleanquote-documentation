@@ -1,6 +1,6 @@
 ---
 title: Save and manage client cards and bank accounts on file
-description: Securely store client cards or bank accounts through Stripe, set a default method, let customers manage cards in the portal, and spot expiring cards.
+description: Securely store client cards or bank accounts through Stripe, set a default method, let customers manage them in the portal, and spot expiring cards.
 ---
 
 ## Save a payment method from a client profile
@@ -9,7 +9,7 @@ Saving a client's card or bank account makes recurring billing faster and cuts d
 
 1. Open **Clients** and select the client's profile.
 2. Scroll to the **Payments & balance** card and find **Saved payment methods**.
-3. Select **Add payment method**. (You can also save a card or bank account directly from any open invoice: select **Collect Payment**, then select **Save a card or bank account without charging** under the saved methods, check **Save card for future charges** when entering a **New card**, or check **Save bank account for future payments** when entering a **New bank account**. Saving a method from an invoice is unavailable for archived customers.)
+3. Select **Add payment method**. (You can also save a card or bank account from any open invoice: select **Collect Payment**, then select **Save a card or bank account without charging** under the saved methods. Saving a method from an invoice is unavailable for archived customers.)
 
    <Screenshot
      src="/docs-images/invoices-payments/save-and-manage-client-payment-methods/client-saved-payment-methods.webp"
@@ -31,18 +31,25 @@ Saving a client's card or bank account makes recurring billing faster and cuts d
 
 A bank account is normally saved at once, without a test deposit. Stripe can still ask to check an account first. It then sends one small deposit, and the form displays a **Verify bank account with Stripe** link and a **Check setup status** button. In that case the bank account is not saved until Stripe confirms verification.
 
+### Methods saved during a payment
+
+- **You type it in:** When you enter a **New card** or **New bank account** for an invoice or a deposit, the save box is already checked. It says **Save card for future charges** or **Save bank account for future payments**. Uncheck it to use the method for this payment only.
+- **The customer pays online:** A new card or bank account a customer pays with is always saved. For a card, the page says so above the pay button. For a bank account, the permission above the button covers later payments. The customer or your team can remove it afterwards.
+
+Nothing is saved for archived customers. Saving a method does not turn on automatic payments.
+
 ## Set a default or remove an old payment method
 
 On the client's **Payments & balance** card, each saved card shows its card brand, last four digits, and expiration date, and each saved bank account shows a bank icon, **ACH**, the bank name, the last four digits, and **Bank account**. The active default carries a **Default** badge.
 
 - To change the default, select **Set Default** on any non-default card or bank account.
-- To remove a method, select **Delete**, then confirm **Remove payment method**. You can delete a bank account even when it is the default.
+- To remove a method, select **Delete**, then confirm **Remove payment method**. You can delete every saved card and bank account, also the default and the last one.
+- If you delete the default, the oldest saved method that is left becomes the default. The confirmation names it. To use another one, select **Set Default** on it.
+- If you delete the last one, nothing stays on file. To charge the customer again, a card or bank account has to be entered again.
 - Removing a bank account ends the customer's permission to charge it. A payment that is already on its way still goes through.
 - A bank account marked **Permission ended** can no longer be charged. Delete it and enter it again with a new permission.
 - Select **Bank account permissions** to see when and how the customer allowed bank payments, and what they agreed to.
 - Some saved bank accounts were connected by signing in to the bank. If the customer's bank later turns off such a connection (for example, the customer revoked it in their bank's security settings or their bank's consent period lapsed), charging it shows **Nothing was charged.** Ask the customer to enter the bank account again from an invoice link or the Customer Portal, or type it yourself with their permission.
-
-On the staff client profile, **Delete** is hidden on a card that is the current **Default** so you do not accidentally leave a client without a fallback. To remove the default card, save the replacement method first, select **Set Default** on the new one, and then delete the old card.
 
 ## How customers manage saved methods in the Customer Portal
 
@@ -60,7 +67,7 @@ Clients can add, switch, or remove their own saved payment methods in the Custom
      kind="crop"
    />
 4. To switch the primary method, select **Make default**.
-5. To delete a method, select **Remove** and then **Confirm removal**. Removing a payment method does not change past payments or open invoices.
+5. To delete a method, select **Remove** and then **Confirm removal**. This works for every method, also the default and the last one. If the default is removed, another saved method becomes the default. Removing a payment method does not change past payments or open invoices.
 
 If a bank verification or save request is still pending in the portal, customers can select **Check request status** or **Cancel save request**.
 

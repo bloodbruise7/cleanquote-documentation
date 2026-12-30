@@ -1,11 +1,11 @@
 ---
 title: Collect a quote deposit online or over the phone
-description: Set deposit rules on quotes, let clients pay online at approval, or take a card or bank account over the phone with duplicate-charge protection and invoice credit.
+description: Set deposit rules on quotes, let clients pay online by card at approval, or take a card or bank account over the phone with duplicate-charge protection and invoice credit.
 ---
 
 ## Set default or per-quote deposit rules
 
-Requiring a deposit on quotes helps secure first-time bookings and reduce last-minute cancellations. You can let customers pay the deposit online when they approve their quote link, or take their card or bank account over the phone right from the quote editor. Collecting deposits requires an active Stripe connection under **Settings → Payments**; without completed Stripe setup, CleanQuote prevents turning on new deposit requirements.
+Requiring a deposit on quotes helps secure first-time bookings and reduce last-minute cancellations. Customers pay the deposit online by card when they approve their quote link. You can also take their card or bank account over the phone, right from the quote editor. Collecting deposits requires an active Stripe connection under **Settings → Payments**; without completed Stripe setup, CleanQuote prevents turning on new deposit requirements.
 
 - Default for new quotes (owners only): Open **Settings → Business Profile**, turn on **Deposit on new quotes**, choose **Deposit type** (**Fixed amount ($)** or **Percentage of quote (%)**), and enter **Deposit amount ($)** or **Deposit percentage (%)**. Every new quote inherits this rule, and you can override it on individual quotes.
 
@@ -42,13 +42,15 @@ When a quote has **Require a Deposit** turned on, the customer pays the deposit 
      kind="crop"
    />
 2. When the client opens the quote link and completes any required service choices, terms acceptance, and signature, the payment form unlocks automatically.
-3. The client pays with a saved card or bank account on file (saved bank accounts appear with a bank icon, bank name, account type, and no card surcharge), a new card, or a bank account (if **ACH Bank Transfer** is on) by selecting **Approve Quote & Pay**. To pay from a bank account, they type the routing and account number and read the permission above the button. Normally they do not sign in to their bank or wait for a test deposit. If a customer's bank turned off a saved bank connection, CleanQuote explains that **Nothing was charged.** and prompts them to enter a bank account again or pay another way.
+3. The client enters a card and selects **Approve Quote & Pay**. If they have a saved card, they can select it and press **Pay $… with** that card instead, or choose **Use a different card**. A new card is always saved for future payments, and the page says so above the button.
 
-Once payment succeeds by card, the quote marks the deposit paid, approves the quote, displays the remaining balance due, and lets the client pick an appointment right away. If the client pays a required deposit from a bank account, the quote page says up front that they pick the appointment once the payment clears. That can take up to 4 business days.
+Once payment succeeds, the quote marks the deposit paid, approves the quote, displays the remaining balance due, and lets the client pick an appointment right away.
+
+Customers pay deposits by card only, on the quote page, from the Customer Portal, and through your AI Booking Link. This is the same when **ACH Bank Transfer** is on. If a customer wants to pay the deposit from a bank account, take it yourself with [Option 2](#option-2-collect-a-deposit-over-the-phone). Customers can still pay invoices from a bank account.
 
 ## Option 2: Collect a deposit over the phone
 
-When a client wants to pay their deposit on the phone, owners, admins, and office assistants can charge a saved card or bank account, or enter a new one, directly from the saved quote. A deposit bar appears right under the quote title showing **Deposit due**, the amount, and **Collect Deposit** whenever a deposit is required and unpaid, Stripe is active, and the quote is not archived, declined, expired, booked, void, or cancelled.
+When a client wants to pay their deposit on the phone, owners, admins, and office assistants can charge a saved card or bank account, or enter a new one, directly from the saved quote. A deposit bar appears right under the quote title showing **Deposit due**, the amount, and **Collect Deposit** whenever a deposit is required and unpaid, no bank payment for it is on its way, Stripe is active, and the quote is not archived, declined, expired, booked, void, or cancelled.
 
 <Screenshot
   src="/docs-images/quotes/collect-quote-deposits/quote-deposit-bar.webp"
@@ -62,8 +64,8 @@ If you have unsaved edits on the quote, the deposit bar turns amber with **Save 
 
 1. Open the saved quote from **Quotes** and select **Collect Deposit**.
 2. **Collect deposit** opens on the **Card or bank** tab (**Card** when **ACH Bank Transfer** is off) for the full deposit amount. Deposits are always collected in full, must be at least **$0.50**, and do not accept cash or check. If the customer already has saved cards on file, one is pre-selected. A bank account is never pre-selected, because it takes days to clear.
-3. Keep the selected saved card, pick another saved card, or select **New card** to type a card read over the phone directly into the inline Stripe form (the new-card form opens automatically when no saved card is on file). When entering a new card, you can optionally check **Save card for future charges**. Phone deposits cannot be collected for archived customers.
-4. To use a bank account, pick a saved one, or select **New bank account** and type the customer's routing and account number. You need the customer's permission. Follow the steps in [Take a customer's bank account by phone, on paper, or online](/docs/invoices-payments/take-bank-account-payments).
+3. Keep the selected saved card, pick another saved card, or select **New card** to type a card read over the phone directly into the inline Stripe form (the new-card form opens automatically when no saved card is on file). For a new card, **Save card for future charges** is already checked. Uncheck it if the customer does not want the card saved. Phone deposits cannot be collected for archived customers.
+4. To use a bank account, pick a saved one, or select **New bank account** and type the customer's routing and account number. **Save bank account for future payments** is already checked, and you can uncheck it. You need the customer's permission. Follow the steps in [Take a customer's bank account by phone, on paper, or online](/docs/invoices-payments/take-bank-account-payments).
 5. Review the total—when card surcharging is enabled in **Settings → Payments**, CleanQuote displays **Deposit**, **Card surcharge (X%)**, and **Total**—confirm the exact amount with the client, and select **Charge $…**.
 
    <Screenshot
@@ -73,12 +75,21 @@ If you have unsaved edits on the quote, the deposit bar turns amber with **Save 
      height={916}
      kind="crop"
    />
-6. For a card, wait for **Deposit received**. The quote updates automatically to mark the deposit paid, with no manual refresh. For a bank account, you see **Bank payment started**. The deposit shows as paid once the payment clears, which can take up to 4 business days. If the payment bounces, the deposit is open again. (If reloading the quote hits a network error after payment, the bar shows **Payment received. Updating the balance...** with **Try again**.)
+6. For a card, wait for **Deposit received**. The quote updates automatically to mark the deposit paid, with no manual refresh. For a bank account, you see **Bank payment started**. See [While a bank deposit is on its way](#while-a-bank-deposit-is-on-its-way). (If reloading the quote hits a network error after payment, the bar shows **Payment received. Updating the balance...** with **Try again**.)
 
 - **Total changed while open:** If the deposit amount or surcharge changed after you opened the checkout, nothing is charged and the button updates to the new total so you can review it and press **Charge** again.
 - **Declined card:** CleanQuote shows the decline reason inside the checkout so you can try the same card or another card straight away.
 - **Bank approval needed:** If the customer's bank requires their approval (for example, 3D Secure), nothing is charged. The checkout explains this and offers **Send link by text** and **Send link by email** so the customer can approve and pay online, or you can try another card.
 - **Zero deposit:** If the deposit amount is zero, set a positive deposit amount (at least **$0.50**) on the quote and select **Save** before opening **Collect Deposit**.
+
+### While a bank deposit is on its way
+
+A bank payment can take up to 4 business days to clear.
+
+- The quote shows **Bank payment of $… on its way** in place of **Collect Deposit**. You cannot collect the deposit a second time while it is on its way.
+- The customer's quote page says the payment is on its way and does not take another payment. In the Customer Portal, the quote shows **Deposit on its way**.
+- Once the payment clears, the deposit shows as paid.
+- If the payment bounces, the deposit is due again and **Collect Deposit** comes back.
 
 ## How CleanQuote prevents duplicate charges
 

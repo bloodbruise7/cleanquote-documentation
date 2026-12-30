@@ -7,8 +7,10 @@ description: Type a customer's routing and account number for them, or let them 
 
 A customer can pay you from a bank account in two ways:
 
-- **The customer types it.** They enter their routing and account number on the invoice page, the quote page, or in the Customer Portal.
-- **You type it for them.** The customer gives you the numbers by phone, in person, or on signed paper.
+- **The customer types it.** They enter their routing and account number on the invoice page, or save the account in the Customer Portal.
+- **You type it for them.** The customer gives you the numbers by phone, in person, or on signed paper. You can use it for an invoice or a quote deposit.
+
+Customers pay quote deposits by card only. Only your team can take a deposit from a bank account.
 
 Normally nobody signs in to a bank and nobody waits for a small test deposit. The payment starts right away.
 
@@ -27,8 +29,8 @@ You need the customer's permission before you take money from their bank account
 
 The words depend on what you do:
 
-- **You charge once and do not save the account.** The permission is for that one payment and that amount.
-- **You save the account.** The permission covers later payments too, until the customer ends it.
+- **You save the account.** The permission covers later payments too, until the customer ends it. This is what the form starts with.
+- **You uncheck the save box.** The permission is for that one payment and that amount.
 
 Keep the signed paper, or your other proof of the permission, for two years after the permission ends.
 
@@ -45,20 +47,20 @@ This guide is information, not legal advice.
 5. Check **Name on the account**. For a personal account, use the first and last name as the bank has them.
 6. Choose the **Account type**: **Checking** or **Savings**.
 7. Choose the **Account owner**: **Personal** or **Business**. See [Choose Personal or Business correctly](#choose-personal-or-business-correctly).
-8. To keep the account for later, check **Save bank account for future payments**. This option is hidden for archived customers.
+8. **Save bank account for future payments** is already checked. Uncheck it if the customer allows only this one payment. The words to read out change with it. This option is hidden for archived customers, and nothing is saved for them.
 9. Read the permission to the customer, or check that the signed paper says the same.
 10. Under **How did the customer give the permission?**, choose **By phone**, **In person**, or **Signed paper**.
 11. Enter the **Customer's email**. Only **Signed paper** works without one.
 12. Check **The customer said yes to this**. For paper, the box says **I have the customer's signed permission**.
 13. Select **Charge $…**.
 
-If you change the numbers, the amount, or the way the permission was given, the box is cleared. Ask the customer again before you check it.
+If you change the numbers, the amount, the save box, or the way the permission was given, the box from step 12 is cleared. Ask the customer again before you check it.
 
 When it works, you see **Bank payment started**.
 
 ### On a quote deposit
 
-Open the saved quote and select **Collect Deposit**. Choose **New bank account** and follow the same steps. The deposit shows as paid once the bank payment clears, not when you charge it. See [Collect a quote deposit online or over the phone](/docs/quotes/collect-quote-deposits).
+Open the saved quote and select **Collect Deposit**. Choose **New bank account** and follow the same steps. The deposit shows as paid once the bank payment clears, not when you charge it. Until then nobody can collect it a second time. See [Collect a quote deposit online or over the phone](/docs/quotes/collect-quote-deposits).
 
 ### Save it now and charge it later
 
@@ -72,7 +74,9 @@ To charge it later, open an invoice, select **Collect Payment**, and pick the sa
 
 ## Let the customer type it
 
-The customer opens the invoice or quote link, chooses **Bank account**, and enters the numbers. The permission is shown in full above the pay button. By pressing the button, the customer agrees to it. You have nothing to read out and no paper to keep, because CleanQuote records it.
+The customer opens the invoice link, chooses **Bank account**, and enters the numbers. The permission is shown in full above the pay button. By pressing the button, the customer agrees to it. You have nothing to read out and no paper to keep, because CleanQuote records it. The account is saved for their next payment.
+
+A quote link takes cards only. To take a deposit from a bank account, type it yourself.
 
 Customers can also save a bank account in the Customer Portal. See [How customers view and pay invoices online](/docs/invoices-payments/how-customers-pay-invoices-online).
 
@@ -94,13 +98,13 @@ Stripe's check shows that the account exists. It does not show who owns it. For 
 A bank payment can take up to 4 business days. It can still bounce after that.
 
 - **Invoice:** the payment counts right away, so nobody pays twice. The invoice shows **Bank payment of $… on its way**.
-- **Quote deposit:** right after you charge it, the quote shows **Bank payment of $… on its way**. The deposit is marked paid once the payment clears. Do not charge it again in the meantime.
+- **Quote deposit:** right after you charge it, the quote shows **Bank payment of $… on its way**. **Collect Deposit** is gone until then, and the customer cannot pay it online either. The deposit is marked paid once the payment clears.
 
 ### If the bank sends the payment back
 
 A payment can bounce because there is not enough money in the account, the account is closed, or the customer told their bank they did not allow it. CleanQuote then does this:
 
-- The payment no longer counts. The invoice balance is open again, or the deposit is no longer paid.
+- The payment no longer counts. The invoice balance is open again, or the deposit is due again.
 - The invoice shows you **The bank sent back a payment of $…**. The customer sees on their invoice page that the payment was sent back and the amount is still due.
 - CleanQuote emails the addresses in **Settings → Notifications**. If the payment fails before it clears, the **Payment failed** switch controls the email. If the bank takes the money back later, the **Payment disputed** switch does. Keep both on.
 - If the bank says the account cannot be used, CleanQuote takes it off the saved payment methods.
@@ -129,7 +133,7 @@ These records stay after a permission ends. CleanQuote does not store your signe
 The customer can take the permission back at any time. Stop as soon as they tell you.
 
 1. Go to **Payments & balance → Saved payment methods**.
-2. Select **Delete** on the bank account. This also works when it is the default.
+2. Select **Delete** on the bank account. This also works for the default and for the last one on file.
 3. Confirm with **Remove payment method**.
 
 The permission ends right away and the account can no longer be charged. A payment that is already on its way still goes through.
@@ -150,7 +154,7 @@ The bank numbers go straight from the form to Stripe. CleanQuote never sees or s
 | What you see | What to do |
 | --- | --- |
 | **Stripe did not accept this bank account** | Nothing was charged. Check **Personal** or **Business**, then check both numbers with the customer. |
-| **Stripe has to check this bank account before it can be used** | Nothing was charged. Save the bank account for the customer instead, or send them the link to pay online. When you save it, Stripe can send one small deposit first. The account is ready once that is confirmed. |
+| **Stripe has to check this bank account before it can be used** | Nothing was charged. Save the bank account for the customer instead, or send them the link to pay online (a deposit link takes cards only). When you save it, Stripe can send one small deposit first. The account is ready once that is confirmed. |
 | **Typing bank numbers is off right now** | Send the customer the link, or use a card. |
 | **New bank account** is missing | Turn on **ACH Bank Transfer** in **Settings → Payments**. |
 | **The customer's permission for this bank account has ended** | Nothing was charged. Remove the account and enter it again with a new permission, or use another payment method. |
