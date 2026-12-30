@@ -2675,9 +2675,9 @@
       "src": "/docs-images/communication-marketing/put-your-website-online/live-dashboard-controls.webp",
       "guide": "content/docs/communication-marketing/put-your-website-online.mdx",
       "kind": "crop",
-      "width": 1600,
-      "height": 1068,
-      "bytes": 88336,
+      "width": 796,
+      "height": 210,
+      "bytes": 8758,
       "app_sha": "ef1bbe12edde0776d538e18ed6de530d65da67cb",
       "review": {
         "fake_data_ok": true,
@@ -3344,21 +3344,6 @@
         "matches_step": true,
         "reviewer": "capture-review",
         "date": "2026-12-16"
-      }
-    },
-    {
-      "src": "/docs-images/communication-marketing/use-your-own-website-domain/domain-dns-records.webp",
-      "guide": "content/docs/communication-marketing/use-your-own-website-domain.mdx",
-      "kind": "crop",
-      "width": 1600,
-      "height": 1273,
-      "bytes": 82264,
-      "app_sha": "ef1bbe12edde0776d538e18ed6de530d65da67cb",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-30"
       }
     },
     {
