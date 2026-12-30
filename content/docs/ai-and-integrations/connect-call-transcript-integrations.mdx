@@ -48,6 +48,8 @@ Transcript connections deliver webhook events published after the connection was
 
 Ready transcripts up to 64 KB are included inline (`content_delivery: "inline"`). Larger transcripts send metadata with `content_delivery: "authenticated_fetch"` so your receiver can fetch the full transcript using its **Retrieval token**.
 
+Card numbers, security codes, and bank account numbers said on a call show as `*` in the transcripts CleanQuote sends.
+
 Transcript webhooks use CleanQuote's Version 2 signature format and send five headers:
 
 - `X-CleanQuote-Event` and `X-CleanQuote-Event-Id`

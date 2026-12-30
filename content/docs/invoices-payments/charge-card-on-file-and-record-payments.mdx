@@ -1,6 +1,6 @@
 ---
 title: Charge a saved card on file or record cash and check payments
-description: Collect full or partial payments from the top payment bar using a saved card, new card, or saved bank account through Stripe, or record offline cash, check, and transfer payments.
+description: Collect full or partial payments from the top payment bar using a saved or new card or bank account through Stripe, or record offline cash, check, and transfer payments.
 ---
 
 ## Open the payment bar and checkout
@@ -27,16 +27,17 @@ When a client pays you in person, mails a check, sends a bank transfer, or autho
      kind="crop"
    />
 
-## Charge a saved card, new card, or bank account on file
+## Charge a card or bank account
 
-Charging a card or saved bank account requires an active Stripe connection ([Connect Stripe for card and bank payments](/docs/connect-stripe)).
+Charging a card or bank account requires an active Stripe connection ([Connect Stripe for card and bank payments](/docs/connect-stripe)).
 
-1. Select **Collect Payment** in the payment bar. **Collect payment** opens on the **Card** tab with the client's default saved card (or saved bank account) already selected.
+1. Select **Collect Payment** in the payment bar. **Collect payment** opens on the first tab with the client's default saved card (or saved bank account) already selected. The tab is called **Card or bank** when **ACH Bank Transfer** is on in **Settings → Payments**, and **Card** when it is off.
 2. Check **Amount to charge** (pre-filled with the full balance due; you can lower it to take a part payment) and choose how to pay:
    - **Saved cards** show the card brand, last four digits, and expiration date, with a **Default** badge on the default method.
-   - **Saved bank accounts (ACH)** show **Bank account •••• …**, the bank name and account type (for example, Checking), and note that bank payments clear in a few business days. Bank accounts never carry a card surcharge. When card surcharging is on, the bank row says **No surcharge**, and picking it shows **No card surcharge on bank payments**.
+   - **Saved bank accounts (ACH)** show **Bank account •••• …**, the bank name and account type (for example, Checking), and note that bank payments clear in a few business days. Normally there is no new check before you charge a saved bank account. Bank accounts never carry a card surcharge. When card surcharging is on, the bank row says **No surcharge**, and picking it shows **No card surcharge on bank payments**.
    - **New card** opens the Stripe card form right inside the checkout (it opens automatically if the client has no saved payment methods). Type the card details, optionally check **Save card for future charges** (hidden for archived customers), and press **Charge $…** in one step.
-   - To store a client's card or US bank account without charging right now, select **Save a card or bank account without charging** under the saved methods (hidden for archived customers). That opens the Stripe setup dialog; if the bank or card requires extra verification before saving, the dialog stays open and displays **Verify bank account with Stripe** (for bank micro-deposits) or **Complete verification** (for card authentication) along with **Check setup status** until Stripe confirms the method is saved. Once confirmed, the new method appears in the checkout list ready to charge.
+   - **New bank account** (shown when **ACH Bank Transfer** is on) lets you type the customer's routing and account number and charge it right away. You need the customer's permission first. Follow the steps in [Take a customer's bank account by phone, on paper, or online](/docs/invoices-payments/take-bank-account-payments).
+   - To store a client's card or US bank account without charging right now, select **Save a card or bank account without charging** under the saved methods (hidden for archived customers). That opens the Stripe setup dialog; a bank account you type is normally saved at once. If the bank or card requires extra verification before saving, the dialog stays open and displays **Verify bank account with Stripe** (when Stripe sends a small test deposit first) or **Complete verification** (for card authentication) along with **Check setup status** until Stripe confirms the method is saved. Once confirmed, the new method appears in the checkout list ready to charge.
 3. Review the totals box. When credit card surcharging is enabled in **Settings → Payments**, card charges display **Balance due** (or **This payment** on a part payment), **Card surcharge (X%)**, and **Total**. There is no second confirmation dialog—the **Charge $…** button shows the exact total that will be charged.
 
    <Screenshot
@@ -48,12 +49,13 @@ Charging a card or saved bank account requires an active Stripe connection ([Con
    />
 4. Select **Charge $…** and keep the tab open while CleanQuote processes the charge.
 
-When a payment succeeds, the checkout shows **Payment received** (or **Bank payment started** for a saved bank account, which clears in a few business days). The invoice balance, status, and **Transaction History** update automatically—no manual refresh is needed, and any unsaved edits to the invoice's title, notes, or dates are kept.
+When a payment succeeds, the checkout shows **Payment received** (or **Bank payment started** for a bank account). A bank payment can take up to 4 business days and can still bounce. The invoice counts it right away and opens again if it bounces. The invoice balance, status, and **Transaction History** update automatically—no manual refresh is needed, and any unsaved edits to the invoice's title, notes, or dates are kept.
 
+- **If a bank payment is on its way or bounced:** The invoice shows **Bank payment of $… on its way**, or **The bank sent back a payment of $…** when the money did not arrive and the amount is due again.
 - **If the total changed while the checkout was open:** Nothing is charged. CleanQuote updates the total in the dialog so you can review it and press **Charge** again.
 - **If a card is declined:** CleanQuote displays the decline reason right inside the checkout. You can try the same card or another card for the same amount straight away.
 - **If the customer's bank requires their approval (for example, 3D Secure):** Nothing is charged. The checkout explains that the bank needs the customer to approve the payment and offers **Send link by text** and **Send link by email** so they can pay from their invoice link, or you can try another card.
-- **If a customer's bank refuses a saved bank account:** For example, when the customer revoked the bank connection in their bank's security settings or the bank's approval period expired, CleanQuote stops the attempt and displays a clear notice starting with **Nothing was charged.** When relinking can fix it, CleanQuote advises you to ask the customer to reconnect the same bank from their invoice link or Customer Portal (then charge it again), or to charge another payment method. If the bank account is closed or permanently blocked, CleanQuote advises charging a different payment method or asking the customer for another account.
+- **If a customer's bank refuses a saved bank account:** For example, when the customer revoked the bank connection in their bank's security settings or the bank's approval period expired, CleanQuote stops the attempt and displays a clear notice starting with **Nothing was charged.** Ask the customer to enter the bank account again from their invoice link or the Customer Portal, type it yourself with their permission, or charge another payment method. If the bank account is closed or permanently blocked, CleanQuote advises charging a different payment method or asking the customer for another account.
 
 ## Split an invoice across cards (part payments)
 
@@ -68,7 +70,7 @@ Staff can split an invoice across two or more cards (or combine a partial card p
      height={1236}
      kind="crop"
    />
-2. Select **Charge $…**. Electronic Stripe payments (cards and saved bank accounts) must be at least **$0.50** and cannot exceed the remaining balance due. Only staff can take partial card payments—the customer's online invoice page always charges the full balance due.
+2. Select **Charge $…**. Electronic Stripe payments (cards and bank accounts) must be at least **$0.50** and cannot exceed the remaining balance due. Only staff can take partial card payments—the customer's online invoice page always charges the full balance due.
 3. Once the first payment is confirmed in your records, **Payment received** shows **Take another payment** (enabled as soon as confirmation finishes). Select **Take another payment** to reopen the checkout pre-filled with the remaining balance due, or select **Done**.
 
    <Screenshot
@@ -123,6 +125,7 @@ For an ordinary payment refund that failed, open the invoice or client **Transac
 ## Related guides
 
 - [Troubleshoot pending payments, 3D Secure, and bank verification on quotes and invoices](/docs/invoices-payments/troubleshoot-pending-payments-and-verification)
+- [Take a customer's bank account by phone, on paper, or online](/docs/invoices-payments/take-bank-account-payments)
 - [Save and manage client cards and bank accounts on file](/docs/invoices-payments/save-and-manage-client-payment-methods)
 - [Pass credit card fees to clients with card surcharging](/docs/invoices-payments/configure-credit-card-surcharging)
 - [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history)

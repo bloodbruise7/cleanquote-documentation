@@ -18,6 +18,10 @@ Dispute status badges tell you where each case stands:
 - **Won** / **Lost**: The card issuer issued a final decision.
 - **Charge Refunded** / **Closed**: The charge was refunded or an inquiry warning closed without a chargeback.
 
+### Bank payments that were sent back
+
+When a bank sends back a bank payment after it cleared, Stripe usually lists it as a dispute that is already **Lost**. A bank's return is final, so there is no deadline and no evidence to send. The invoice opens again, or the deposit no longer counts as paid. Ask the customer to pay another way. See [Take a customer's bank account by phone, on paper, or online](/docs/invoices-payments/take-bank-account-payments#if-the-bank-sends-the-payment-back).
+
 ## Prepare evidence and upload supporting documents
 
 While a dispute is in **Needs Response**, fill in the **Evidence** section. Your text entries autosave as a draft while you work.

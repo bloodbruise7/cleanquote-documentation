@@ -24,11 +24,11 @@ You do not need to look for a manual refresh button—the page checks Stripe aut
 | --- | --- | --- |
 | **Checking your payment. Please wait before trying to pay again.** | CleanQuote is verifying the payment result right now. | Wait a few seconds for the page to update on its own. Do not pay again. |
 | **Your payment is awaiting confirmation in our records. Please do not pay again. This page updates by itself.** | Stripe confirmed the charge and CleanQuote is recording it on the quote or invoice. | Keep the page open for a moment—the confirmation banner appears automatically. Do not pay again. |
-| **Your payment is still processing. Please do not pay again. Bank payments can take several business days; this page updates by itself.** | Your bank (ACH) or card payment is still clearing with Stripe. | Do not start another payment. Bank transfers typically take several business days to settle. |
+| **Your payment is on its way. Please do not pay again. Bank payments can take up to 4 business days; this page updates by itself.** | Your bank (ACH) or card payment is still clearing with Stripe. | Do not start another payment. Wait for the bank to finish. |
 | **We could not verify this payment yet. This page keeps checking. Please do not pay again; contact the business if this does not clear.** | A temporary connection or lookup error prevented confirming the payment status. | Wait while the page keeps rechecking. Do not pay again—contact the cleaning business if the message stays on screen. |
 | **This payment has not completed. You can try the payment form again.** | The earlier attempt did not go through (for example, a declined card or cancelled verification). | It is safe to enter your payment details and submit again. |
 | **This payment needs additional verification. Complete verification for this payment; this page updates by itself. If you cannot continue, contact the business before trying another payment.** | Your card issuer requires 3D Secure authentication to approve the charge. | Select **Complete payment verification** to finish verifying the exact same payment. |
-| **Your bank account still needs verification. Use Stripe's verification link after the small deposit appears in your bank account; this page updates by itself. Continue this payment; do not start another one.** | Stripe sent a small micro-deposit to verify your bank account before completing the ACH payment. | Select **Verify bank account with Stripe** once the deposit appears in your bank statement. |
+| **Your bank account still needs verification. Use Stripe's verification link after the small deposit appears in your bank account; this page updates by itself. Continue this payment; do not start another one.** | Stripe sent a small test deposit to check your bank account first. This is rare, because most bank payments start without one. | Select **Verify bank account with Stripe** once the deposit appears in your bank statement. |
 | **This payment has been refunded or disputed. Contact the business to confirm your balance before making another payment.** | The payment was refunded, partially refunded, or disputed. | Contact the cleaning business to verify what is still owed before paying again. |
 
 ## Finish a 3D Secure card verification challenge
@@ -44,13 +44,23 @@ If the verification window fails to complete, CleanQuote displays an alert letti
 
 ## Complete Stripe ACH bank micro-deposit verification
 
-Some bank accounts require Stripe micro-deposit verification before an ACH payment can finish:
+Most bank payments now start right away, without a test deposit. In some cases Stripe still checks an account with a small deposit first. You then see **Your bank account still needs verification**:
 
 1. Watch your bank account for Stripe's small verification deposit (or descriptor code, depending on your bank).
 2. Return to the hosted quote or invoice link—do **not** submit a new payment.
 3. Inside the payment status card, select **Verify bank account with Stripe** (opens Stripe's hosted verification page in a new tab).
 4. Enter the verification details requested by Stripe and submit.
 5. Return to the quote or invoice page—CleanQuote continues checking automatically and updates the payment status once Stripe verifies the bank account.
+
+## When typed bank numbers are refused or a payment bounces
+
+**The numbers are refused right away.** Nothing was charged. The message stands next to the numbers.
+
+1. Check **Personal** or **Business** under **Account owner**. A company account marked as **Personal** can be refused.
+2. Check the routing number, the account number, and the name on the account.
+3. Try again, or pay by card. If the page asks you to sign in to your bank, you can do that instead.
+
+**The bank sends the payment back later.** The invoice opens again and the customer sees that the payment was sent back. The business gets an email. A bank's return is final, so the customer has to pay again or pay another way. Staff find the details in [Take a customer's bank account by phone, on paper, or online](/docs/invoices-payments/take-bank-account-payments#if-the-bank-sends-the-payment-back).
 
 ## For staff: payment bar notices, bank approval, and manual payment recovery
 
@@ -65,6 +75,8 @@ When a payment needs attention on an invoice (or quote), the payment bar directl
     height={286}
     kind="crop"
   />
+- **Bank payment of $… on its way:** A bank payment has started and has not cleared yet. An invoice already counts it. A quote deposit shows as paid once it clears. There is nothing to press.
+- **The bank sent back a payment of $…:** The money did not arrive and the amount is due again. Ask the customer to check the account or pay another way.
 - **Finish the last recorded payment:** Appears if a connection timeout interrupts saving a manual offline payment (cash, check, CashApp, Venmo, Zelle, or Other), showing the pending method and dollar amount.
   1. Select **Retry Saved Payment** (shows **Verifying...** while checking).
   2. CleanQuote checks whether the original recording was already saved and completes it without creating a duplicate transaction.
@@ -89,5 +101,6 @@ If staff try to charge a card from **Collect payment** (or **Collect deposit**) 
 
 - [How customers view and pay invoices online](/docs/invoices-payments/how-customers-pay-invoices-online)
 - [Charge a saved card on file or record cash and check payments](/docs/invoices-payments/charge-card-on-file-and-record-payments)
+- [Take a customer's bank account by phone, on paper, or online](/docs/invoices-payments/take-bank-account-payments)
 - [Collect a quote deposit online or over the phone](/docs/quotes/collect-quote-deposits)
 - [Customer Portal guide: sign in, update your contact info, view properties, and manage saved cards](/docs/clients/customer-portal-account-profile-and-cards)
