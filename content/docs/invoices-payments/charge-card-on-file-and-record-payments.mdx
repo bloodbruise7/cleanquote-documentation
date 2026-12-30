@@ -83,7 +83,7 @@ Staff can split an invoice across two or more cards (or combine a partial card p
 
 ## Record a cash, check, or external payment
 
-You can record offline payments in full or as partial payments:
+You can record offline payments in full or as partial payments. To record a deposit on a quote that has no invoice yet, see [Record a deposit you already have](/docs/quotes/collect-quote-deposits#option-3-record-a-deposit-you-already-have).
 
 1. Select **Collect Payment** and switch to the **Cash, check, other** tab. (If Stripe is not connected, **Collect payment** opens straight to this recording view with a link to **Connect Stripe in Settings > Payments**.) This tab only records money you already have—nothing is charged.
 2. Pick a payment type: **Cash**, **Check**, **CashApp**, **Venmo**, **Zelle**, or **Other**.
@@ -109,7 +109,7 @@ Select any transaction in **Transaction History** to open **Transaction Details*
 
 - **Resend receipt** to any email address saved on the client's profile.
 - **Issue Refund** (full or partial) with a **Refund Reason** (**Duplicate**, **Fraudulent**, **Requested by Customer**, or **Other**).
-- **Delete payment** (owners and admins only) for manually recorded offline payments entered by mistake. Stripe payments cannot be deleted—issue a refund instead.
+- **Delete payment** (owners and admins only) for manually recorded offline payments entered by mistake, also a quote deposit your team recorded. The invoice balance goes up again by that amount. If you delete a deposit, the quote also shows it as unpaid, and the quote stays approved or booked. See [Delete a deposit you recorded by mistake](/docs/quotes/collect-quote-deposits#delete-a-deposit-you-recorded-by-mistake). Stripe payments cannot be deleted—issue a refund instead.
 
 If a network timeout interrupts a manual payment recording, the payment bar under the invoice title turns amber with **Finish the last recorded payment** and **Retry Saved Payment** so you can verify it without creating a duplicate entry. See [Troubleshoot pending payments, 3D Secure, and bank verification on quotes and invoices](/docs/invoices-payments/troubleshoot-pending-payments-and-verification) for all amber payment bar notices and recovery steps.
 
@@ -124,6 +124,7 @@ For an ordinary payment refund that failed, open the invoice or client **Transac
 
 ## Related guides
 
+- [Collect a quote deposit online, over the phone, or by cash or check](/docs/quotes/collect-quote-deposits)
 - [Troubleshoot pending payments, 3D Secure, and bank verification on quotes and invoices](/docs/invoices-payments/troubleshoot-pending-payments-and-verification)
 - [Take a customer's bank account by phone, on paper, or online](/docs/invoices-payments/take-bank-account-payments)
 - [Save and manage client cards and bank accounts on file](/docs/invoices-payments/save-and-manage-client-payment-methods)
