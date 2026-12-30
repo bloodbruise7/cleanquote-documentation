@@ -381,14 +381,14 @@
       "guide": "content/docs/account-and-help/sign-up-and-log-in-to-cleanquote.mdx",
       "kind": "crop",
       "width": 976,
-      "height": 1764,
-      "bytes": 48820,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "height": 1720,
+      "bytes": 59704,
+      "app_sha": "9cae50bb5fe92150aae8aaf951ff1994b5203a7c",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "date": "2026-12-30"
       }
     },
     {
@@ -4027,13 +4027,13 @@
       "kind": "crop",
       "width": 1308,
       "height": 568,
-      "bytes": 24138,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "bytes": 29176,
+      "app_sha": "9cae50bb5fe92150aae8aaf951ff1994b5203a7c",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "date": "2026-12-30"
       }
     },
     {
@@ -7882,13 +7882,13 @@
       "kind": "crop",
       "width": 976,
       "height": 1800,
-      "bytes": 69184,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "bytes": 87074,
+      "app_sha": "9cae50bb5fe92150aae8aaf951ff1994b5203a7c",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "date": "2026-12-30"
       }
     },
     {
@@ -7897,13 +7897,13 @@
       "kind": "crop",
       "width": 976,
       "height": 1800,
-      "bytes": 63072,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "bytes": 79146,
+      "app_sha": "9cae50bb5fe92150aae8aaf951ff1994b5203a7c",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "date": "2026-12-30"
       }
     },
     {
