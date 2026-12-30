@@ -106,6 +106,8 @@ Did the customer pay the deposit by cash, check, CashApp, Venmo, Zelle, or anoth
 
 You see **Deposit recorded**. The deposit is paid and the quote is approved, the same as after a card deposit. If the customer has an email on file, they get a receipt.
 
+- **The quote is already booked:** **Collect Deposit** is not shown on a booked quote. [Record the payment on the invoice](/docs/invoices-payments/charge-card-on-file-and-record-payments#record-a-cash-check-or-external-payment) instead.
+- **The deposit amount changed:** This can happen with a percentage deposit while the window is open. The first press records nothing and shows the new amount. Check it with what the customer paid, then press **Record** again to record it.
 - **A bank deposit is on its way:** You cannot record a deposit until the bank payment clears or bounces.
 - **The customer already paid online:** CleanQuote records nothing and shows **Deposit already collected**.
 - **Archived customers:** You cannot record a deposit for an archived customer.
@@ -120,11 +122,14 @@ Only owners and admins can do this.
 This cannot be undone. This is what changes:
 
 - The quote shows the deposit as unpaid. The quote stays **Approved** or **Booked**.
-- If the deposit was already taken off an invoice, that invoice goes up by the same amount.
+- If the deposit was already taken off an invoice, that amount is due again on the invoice.
+- If the deposit was larger than its invoice, the extra became **Prepaid balance**. Deleting the deposit takes that prepaid balance back too.
 - On an approved quote, **Collect Deposit** comes back, so you can record or charge the deposit again.
-- On a booked quote, **Collect Deposit** does not come back. Collect the money on the invoice instead.
+- On a booked quote, **Collect Deposit** does not come back. Record the payment on the invoice instead.
 
-If a payment for that invoice is still running, wait until it finishes and try again. Card and bank deposits taken through Stripe cannot be deleted. Refund them instead. If you gave a cash deposit back to the customer, use **Issue Refund** so your records show it.
+If the extra prepaid balance already paid another invoice, CleanQuote refuses to delete the deposit and nothing changes. If a payment for the deposit's invoice is still running, wait until it finishes and try again.
+
+**Delete payment** is not offered on deposits imported from another system. Card and bank deposits taken through Stripe cannot be deleted. Refund them instead. If you gave a cash deposit back to the customer, use **Issue Refund** so your records show it.
 
 ## How CleanQuote prevents duplicate charges
 
