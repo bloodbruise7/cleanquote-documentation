@@ -7,7 +7,7 @@ description: Compare archiving versus deleting, follow the two-step Archive and 
 
 CleanQuote separates **archiving** from **deleting** so you can clean up active lists without losing financial records or customer history:
 
-- **Archive:** Hides a record from your active list while keeping its data intact. Quotes, jobs, and clients can be restored later (invoices cannot be un-archived from the list—see below).
+- **Archive:** Hides a record from your active list while keeping its data intact. You can restore quotes, jobs, invoices, and clients later.
 - **Delete:** Permanently removes the record and **cannot be undone**.
 
 Whenever you are unsure, archive the record first rather than deleting it.
@@ -17,7 +17,7 @@ Whenever you are unsure, archive the record first rather than deleting it.
 On **Quotes**, **Jobs**, and **Invoices**, CleanQuote requires archiving a record before permanent deletion is even offered in the row menu. Business owners, admins, and office staff with access to those pages follow the same two-step flow:
 
 1. Open **Quotes**, **Jobs**, or **Invoices** and open the three-dot actions menu on the row you want to remove.
-2. Select **Archive Quote**, **Archive Job**, or **Archive Invoice** and confirm in the dialog.
+2. Select **Archive Quote** or **Archive Job** and confirm in the dialog. For an invoice, select **Close Invoice**, choose **Archive only**, and select **Archive invoice**.
 3. To review archived records or delete one permanently, select **Show Archived** in the filter bar (select **Show Active** to return to your active list).
 4. Open the three-dot actions menu on the archived row and select **Delete Quote**, **Delete Job**, or **Delete Invoice**, then complete the confirmation dialog.
 
@@ -39,7 +39,9 @@ On **Quotes**, **Jobs**, and **Invoices**, CleanQuote requires archiving a recor
 
 ## Invoice archive and delete rules
 
-- **No Un-archive option for invoices:** Once an invoice is archived from **Invoices**, clicking the row still opens the invoice, but the row menu under **Show Archived** offers **only** **Delete Invoice**—it does **not** include an **Un-archive** action. Double-check before archiving an invoice.
+- **Archiving an invoice:** Select **Close Invoice** in the row menu and choose **Archive only**. Nothing else changes. The same window can also close the invoice as **Paid** or **Bad debt**. See [Close an invoice](/docs/invoices-payments/close-an-invoice).
+- **Reopening an invoice:** Switch to **Show Archived** and select **Reopen Invoice** from the row menu. The invoice goes back to your active list. If it was closed as bad debt, the balance is owed again.
+- **Keep bad debts:** Do not delete an invoice that you closed as bad debt. Your reports need it to show the loss.
 - **Payment history and disputes block deletion:** Invoices that have recorded payment history or payment disputes can **never** be deleted, even after archiving.
 
   <Screenshot src="/docs-images/getting-started/archive-or-delete-records-safely/delete-invoice-dialog.webp" alt="Delete invoice confirmation dialog warning that invoices with payment history or disputes cannot be deleted, with Delete invoice highlighted" width={1000} height={536} kind="crop" />
@@ -80,6 +82,7 @@ Deleting a customer cannot be undone. Their active Sales Pipeline card closes an
 - [How quotes auto-expire and how to reopen them](/docs/quotes/quote-auto-expire-and-reopen)
 - [Pause, resume, or close jobs](/docs/scheduling/pause-resume-or-close-jobs)
 - [Create and send invoices](/docs/invoices-payments/create-and-send-invoices)
+- [Close an invoice: paid for less, bad debt, or archive](/docs/invoices-payments/close-an-invoice)
 - [Monthly invoicing for recurring jobs](/docs/invoices-payments/monthly-invoicing-for-recurring-jobs)
 - [Add, search, and manage client profiles](/docs/clients/add-and-manage-clients)
 - [Quotes, lead sources, and customer lifetime value reports](/docs/reports/quotes-lead-sources-and-customer-ltv-reports)

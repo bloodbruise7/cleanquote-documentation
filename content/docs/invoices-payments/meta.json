@@ -10,6 +10,7 @@
     "save-and-manage-client-payment-methods",
     "monthly-invoicing-for-recurring-jobs",
     "automate-late-payment-reminders",
+    "close-an-invoice",
     "prepaid-balances-and-transaction-history",
     "configure-credit-card-surcharging",
     "track-stripe-payouts-and-instant-payouts",
