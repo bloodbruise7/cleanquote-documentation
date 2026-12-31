@@ -71,6 +71,7 @@ Scroll to **Export history** at the bottom of **Settings → Accounting export**
 - **Exports over 50,000 records fail without a partial file:** CleanQuote refuses to download a silently truncated file when a date range exceeds **50,000** records. Instead, the export fails with an error message, downloads no file, and writes no **Export history** entry so you can narrow the **Date range** and export in smaller batches.
 - **Intentionally excluded items:**
   - **Invoices** exclude draft and cancelled invoices.
+  - **Forgiven amounts and bad debts** have no line in the export files. See the figures in **Reports → Invoices**, and ask your accountant how to record them in QuickBooks. See [Close an invoice](/docs/invoices-payments/close-an-invoice).
   - **Payments** exclude tips, credit card surcharges, and promotional referral service credits (when referral service credits are skipped, CleanQuote displays an on-screen notice with the exact count excluded so you can record their accounting treatment separately in QuickBooks).
 
 ## Related guides
