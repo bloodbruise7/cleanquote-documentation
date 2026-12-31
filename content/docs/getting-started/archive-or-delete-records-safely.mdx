@@ -39,10 +39,10 @@ On **Quotes**, **Jobs**, and **Invoices**, CleanQuote requires archiving a recor
 
 ## Invoice archive and delete rules
 
-- **Archiving an invoice:** Select **Close Invoice** in the row menu and choose **Archive only**. The invoice leaves your active list, and nothing is deleted. The same window can also close the invoice as **Paid** or **Bad debt**. See [Close an invoice](/docs/invoices-payments/close-an-invoice).
+- **Archiving an invoice:** Select **Close Invoice** in the row menu and choose **Archive only**. The invoice leaves your active list, and nothing is deleted. Its visits still count as invoiced, so to bill them again you must delete the archived invoice first. The same window can also close the invoice as **Paid** or **Bad debt**. See [Close an invoice](/docs/invoices-payments/close-an-invoice).
 - **Reopening an invoice:** Switch to **Show Archived** and select **Reopen Invoice** from the row menu. The invoice goes back to your active list. If it was closed as bad debt, the balance is owed again.
 - **Keep bad debts:** Do not delete an invoice that you closed as bad debt. Your reports need it to show the loss.
-- **Payment history and disputes block deletion:** Invoices that have recorded payment history or payment disputes can **never** be deleted, even after archiving.
+- **Payment history and disputes block deletion:** Invoices that have recorded payment history, a deposit, or payment disputes can **never** be deleted, even after archiving.
 
   <Screenshot src="/docs-images/getting-started/archive-or-delete-records-safely/delete-invoice-dialog.webp" alt="Delete invoice confirmation dialog warning that invoices with payment history or disputes cannot be deleted, with Delete invoice highlighted" width={1000} height={536} kind="crop" />
 - **Deleting a monthly invoice:** Deleting a monthly invoice permanently removes the invoice and unlinks its visits from that billing period so those visits show as **not invoiced** again. CleanQuote's automatic month-end monthly invoicing will **not** recreate a deleted monthly invoice—if those visits still need billing, create the monthly invoice manually from the job.

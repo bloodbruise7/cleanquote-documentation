@@ -76,8 +76,10 @@ The invoice moves to **Show Archived**. Nothing is deleted, and nothing is sent 
 
 Know this before you archive:
 
-- **Invoice with a forgiven amount:** Archiving takes it out of the **Invoices** report, so the report no longer shows the forgiven amount.
-- **Job split over several visits:** The visits go back to **Reports → Unbilled Visits**, because they need an invoice again. This does not happen with **Bad debt** or with ordinary visits.
+- **Invoice with a forgiven amount:** Archiving takes it out of the table in the **Invoices** report. The box above the table still counts the forgiven amount. **Job Profitability**, **Visit Data**, **One-Off Jobs**, and **Cleaner Performance** keep the lower amount.
+- **The visits still count as invoiced:** They do not go back to **Reports → Unbilled Visits**, and you cannot make a second invoice for them. This is the same for ordinary visits, for a job split over several visits, and for **Bad debt**.
+- **To bill the visits again:** [Delete the archived invoice](/docs/getting-started/archive-or-delete-records-safely#invoice-archive-and-delete-rules) first. You cannot delete an invoice that has payments, a deposit, or disputes.
+- **Split job with a new price:** If you changed the price of a split job after you billed it, archiving divides the new price over the visits. This does not happen if you forgave part of the invoice, or with **Bad debt**.
 
 ## Reopen an invoice
 
