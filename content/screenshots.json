@@ -7487,18 +7487,18 @@
       }
     },
     {
-      "src": "/docs-images/scheduling/reschedule-skip-or-cancel-visit/visit-edit-date-time-form.webp",
+      "src": "/docs-images/scheduling/reschedule-skip-or-cancel-visit/visit-edit-find-best-slots-button.webp",
       "guide": "content/docs/scheduling/reschedule-skip-or-cancel-visit.mdx",
       "kind": "crop",
-      "width": 1384,
-      "height": 1276,
-      "bytes": 57048,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 1368,
+      "height": 1292,
+      "bytes": 71740,
+      "app_sha": "4fd2d243c830d794dfd01ac5ac66b1e8a7540ac4",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-30"
       }
     },
     {
@@ -7829,6 +7829,96 @@
         "matches_step": true,
         "reviewer": "capture-review",
         "date": "2026-12-16"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/use-the-schedule-map/schedule-map-everyone-overview.webp",
+      "guide": "content/docs/scheduling/use-the-schedule-map.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 815,
+      "bytes": 152706,
+      "app_sha": "4fd2d243c830d794dfd01ac5ac66b1e8a7540ac4",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-30"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/use-the-schedule-map/schedule-map-fix-address-dialog.webp",
+      "guide": "content/docs/scheduling/use-the-schedule-map.mdx",
+      "kind": "crop",
+      "width": 1072,
+      "height": 974,
+      "bytes": 57136,
+      "app_sha": "4fd2d243c830d794dfd01ac5ac66b1e8a7540ac4",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-30"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/use-the-schedule-map/schedule-map-hover-card.webp",
+      "guide": "content/docs/scheduling/use-the-schedule-map.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 1103,
+      "bytes": 184274,
+      "app_sha": "4fd2d243c830d794dfd01ac5ac66b1e8a7540ac4",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-30"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/use-the-schedule-map/schedule-map-person-route.webp",
+      "guide": "content/docs/scheduling/use-the-schedule-map.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 815,
+      "bytes": 157716,
+      "app_sha": "4fd2d243c830d794dfd01ac5ac66b1e8a7540ac4",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-30"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/use-the-schedule-map/schedule-map-side-attention-open.webp",
+      "guide": "content/docs/scheduling/use-the-schedule-map.mdx",
+      "kind": "crop",
+      "width": 616,
+      "height": 1194,
+      "bytes": 51848,
+      "app_sha": "4fd2d243c830d794dfd01ac5ac66b1e8a7540ac4",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-30"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/use-the-schedule-map/schedule-map-toolbar-button.webp",
+      "guide": "content/docs/scheduling/use-the-schedule-map.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 136,
+      "bytes": 10410,
+      "app_sha": "4fd2d243c830d794dfd01ac5ac66b1e8a7540ac4",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-30"
       }
     },
     {

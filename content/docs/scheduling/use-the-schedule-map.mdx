@@ -1,0 +1,134 @@
+---
+title: View visits and daily routes on the Schedule map
+description: See one location's visits, tasks, and cleaner routes on a desktop map, check drive times, spot late drives or unfound addresses, and open any visit or task.
+---
+
+## Open the Schedule map
+
+The **Schedule** map shows one day of visits, tasks, and cleaner routes for a single location on a map, next to a side list of your team. **Business Owners** and **Office Staff** can open it on desktop screens; **Cleaning Staff** do not see the **Map** button.
+
+1. Open **Schedule** on a desktop screen (768 px wide or wider).
+2. Choose one branch in the location switcher at the top. If **All Locations** is selected, **Map** is disabled and shows *Choose one location to see the map.*
+3. Select **Map** in the top-left view switcher, beside **Day**, **Week**, and **Month**.
+
+<Screenshot
+  src="/docs-images/scheduling/use-the-schedule-map/schedule-map-toolbar-button.webp"
+  alt="Desktop Schedule toolbar showing Day, Week, Month, and the Map button highlighted in orange beside Today, Organize, Hide Weekends, and Assigned"
+  width={1600}
+  height={136}
+  kind="crop"
+/>
+
+Opening **Map** from **Day** view stays on that day. Opening **Map** from **Week** or **Month** view opens on today if today is in that range, or on the first visible day otherwise.
+
+You can still use the toolbar's **Assigned** filter to hide specific cleaners from the map (unassigned and unscheduled visits always stay visible), **+ New Task**, and **Organize**.
+
+## Read the pins on the map
+
+Every visit or task with a mapped address appears as a pin. The color key at the bottom left of the map summarizes the main pin styles:
+
+- **Time label:** Scheduled visits show their start time (for example, `8:30a` or `1p`). Tasks show their start time, `All day`, or `Any` when untimed.
+- **One or two colors:** Pins use the assigned cleaner's staff color (or an automatic color if none is set). When two people are assigned, the pin is split into two colors (**Two people**).
+- **Square pin:** Rounded pins are visits; square pins are tasks with an address (**Task**).
+- **Light gray with a checkmark:** Completed visits and completed tasks appear light gray with a checkmark before the time.
+- **Dark gray:** Scheduled visits or tasks with no one assigned appear in dark gray (**Not assigned**).
+- **Hollow dashed outline:** Unscheduled visits appear as white pins with a dark gray dashed outline and a calendar-off icon (**Unscheduled**).
+
+When pins sit too close together at the current zoom, overlapping pins shrink into small colored dots (or small squares for tasks) so nothing is covered. Zoom in or hover over a dot to read it. Use **+**, **−**, and **Show all pins** at the bottom right to zoom or refit the map.
+
+<Screenshot
+  src="/docs-images/scheduling/use-the-schedule-map/schedule-map-everyone-overview.webp"
+  alt="Schedule map Everyone view with team members listed on the left and color-coded visit, two-person, task, completed, unassigned, and unscheduled pins across the map above the color key"
+  width={1600}
+  height={815}
+  kind="crop"
+/>
+
+## Hover and click any pin
+
+- **Hover** over a pin (or focus it with the keyboard) to see a quick card with the customer's name or task title, a **Completed** or **In progress** badge when applicable, the scheduled time range, the arrival window shared with the customer (*Customer told ...*), and the assigned crew (or *Nobody assigned yet*; unscheduled visits show *Not scheduled yet*).
+- **Click** any pin to open the visit or task window right on top of the map. From a visit window, select **Edit** to change the date, time, or crew—or select **Find best slots this week** to pick an open slot and then **Save Changes**—and the map refreshes as soon as you save.
+
+<Screenshot
+  src="/docs-images/scheduling/use-the-schedule-map/schedule-map-hover-card.webp"
+  alt="Hover card above a two-person visit pin displaying customer name, In progress badge, scheduled time range, customer arrival window, and both assigned cleaners"
+  width={1600}
+  height={1103}
+  kind="crop"
+/>
+
+## View one person's route and drive times
+
+The left side list shows everyone who has stops or tasks that day in A-to-Z order, along with their stop count (and a small task icon when they also have a no-address task, or *Also at [Location]* if they are also booked at another branch). If a person only has a no-address task such as time off, clicking their name opens that task directly.
+
+Click any person with mapped stops to view their route:
+
+1. Everyone else's pins fade back (unscheduled pins stay clear so you can spot nearby openings).
+2. The chosen person's stops are numbered **1**, **2**, **3** in time order on both the map and the side list, connected by a route line with arrows and drive-minute chips.
+3. At the top of the side list, review their hours for the day, a **Double-booked** label if two stops overlap, and a day bar showing cleaning time (solid), time-off or no-address tasks (gray stripes), and overlaps (orange stripes).
+4. Between each pair of numbered stops, check the drive time (for example, `14 min drive`). When a drive does not fit before the next stop starts, the route line turns **orange**, the map chip shows a warning icon, and the side list highlights the leg in orange with how late it is (for example, `29 min drive, 14 min late`).
+5. Hover a stop in the side list to highlight its pin on the map, or click any stop to open its visit or task window.
+
+The summary chip at the top left of the map shows the person's name, stop count, and total driving time (hover the driving total for the reminder that rush hour is not counted). To return to the full team view, select **Show everyone** on the chip, select **Everyone** at the top of the side list, click empty space on the map, or press `Escape`.
+
+<Screenshot
+  src="/docs-images/scheduling/use-the-schedule-map/schedule-map-person-route.webp"
+  alt="Single-person Schedule map route showing numbered stops 1, 2, and 3, day bar, Show everyone summary chip, drive-time labels, and an orange late-drive leg"
+  width={1600}
+  height={815}
+  kind="crop"
+/>
+
+## Check "need attention" and "with no visits here"
+
+At the bottom of the side list in the Everyone view, two collapsed rows let you spot problems and open capacity without cluttering the list:
+
+- **`N need attention`:** Expand to review issues for that day:
+  - **Address not found**, **No address**, or **Not looked up yet** — stops without a map pin.
+  - **Far from the rest** — stops far outside the rest of the day's area (left out of the automatic zoom so the main area stays readable).
+  - **Not assigned** — scheduled visits or tasks with no cleaner assigned.
+  - **Unscheduled** — unscheduled visits for this location (when more exist than the map displays at once, the list shows `Unscheduled: X of Y`).
+  - **Double-booked** — a cleaner with overlapping stops (click to open that person's route view).
+- **`N with no visits here`:** Expand to see staff scheduled to work that day who have no visits or tasks at this branch. Anyone working at another branch shows *At [Location]*.
+
+<Screenshot
+  src="/docs-images/scheduling/use-the-schedule-map/schedule-map-side-attention-open.webp"
+  alt="Schedule map side list with the need attention section expanded for Address not found, Not assigned, and Unscheduled items above the expanded with no visits here section"
+  width={616}
+  height={1194}
+  kind="crop"
+/>
+
+## Fix an unfound or missing address
+
+1. Open **`N need attention`** (or a person's stop list) and click an **Address not found** item to open **Fix this address**.
+2. Search for the right place in the suggestions, pick it, and select **Save place**. CleanQuote places the pin on the map and refreshes the day—without changing the customer's saved address text.
+3. For a visit with **No address**, select **Add the address on the client's page** in the dialog. For a task or a completed visit, select **Open task** or **Open visit** instead (task addresses are edited on the task itself, and completed visits cannot be moved from the map).
+
+<Screenshot
+  src="/docs-images/scheduling/use-the-schedule-map/schedule-map-fix-address-dialog.webp"
+  alt="Fix this address dialog displaying the address search field, two suggested places, Save place, Open visit, and Close buttons"
+  width={1072}
+  height={974}
+  kind="crop"
+/>
+
+## Move between days
+
+Use the **Previous** (`<`) and **Next** (`>`) arrows in the toolbar to step one day at a time, select **Today** to jump back to today, or click the month heading above **Schedule** to pick any date on the calendar. Changing days returns the map to the Everyone view.
+
+## Limits worth knowing
+
+- **Desktop only:** The **Map** view is available on desktop screens (768 px wide or wider). On phones, **Schedule** shows **Day**, **List**, **Week**, and **Month** tabs.
+- **Office staff and admins only:** **Business Owners** and **Office Staff** can view the map; **Cleaning Staff** do not see the **Map** button.
+- **One location and one day at a time:** Choose a single branch in the top location switcher (not **All Locations**). The map shows one day per view.
+- **Rush hour is not counted:** Drive-time chips, route totals, and late-drive warnings do not account for rush-hour traffic.
+- **Daily road-line and map limits:** Road routes draw up to 12 stops per person. If road-line lookups run out for the day, CleanQuote draws straight lines between stops and notes *Road lines are used up for today. Straight lines are shown.* (or *Road lines could not load.* if routes are temporarily unavailable). If the map itself reaches today's limit or cannot load, the side list stays active so you can still view and open visits and tasks.
+
+## Related guides
+
+- [View, filter, and drag visits on the Schedule calendar](/docs/scheduling/navigate-the-schedule-calendar)
+- [Reschedule, skip, or cancel a single visit](/docs/scheduling/reschedule-skip-or-cancel-visit)
+- [Find the best open slot with Smart Schedule](/docs/scheduling/find-open-slots-with-smart-schedule)
+- [Optimize routes and assignments with the Schedule Organizer](/docs/scheduling/run-schedule-organizer-and-routing)
+- [Create one-time and repeating tasks for office or field work](/docs/scheduling/create-and-schedule-tasks)
