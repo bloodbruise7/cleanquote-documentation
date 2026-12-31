@@ -65,7 +65,7 @@ CleanQuote never silently shifts a booked end time on its own when displaying th
 
 When a visit's booked end time crosses midnight, CleanQuote shows **Ends the following day.** beneath the end-time field in the visit editor, in the read-only visit details window (when the displayed end time crosses midnight), in the job schedule editor, and in the **Scheduled Visits** list (and appends `next day` to the timing breakdown summary line).
 
-Whenever you have manually typed a custom **Reserved through** or **End Time**, CleanQuote preserves that manual end time until you reset it. To return to automatic duration calculation (available when the visit or job has estimated labor hours greater than 0, and at least one person assigned in the job schedule editor):
+Whenever you have manually typed a custom **Reserved through** or **End Time** on a visit, CleanQuote keeps that typed length—moving **Start time** shifts the end time by the same amount, and typing a new end after moving the start keeps the typed end when it is long enough. If the end is too early for cleaning, travel and buffer, CleanQuote lengthens it to fit and shows *Moved to the shortest time that fits cleaning, travel and buffer.* (or *Changed to match how this visit will be saved.* if it changes for another reason), so what the form shows is what is saved. To return to automatic duration calculation (available when the visit or job has estimated labor hours greater than 0, and at least one person assigned in the job schedule editor):
 
 1. Open the visit editor (from **Schedule → Edit** or **Jobs → [Job] → Scheduled Visits → Edit Visit**) or the job schedule editor.
 2. Select **Reset to auto-calculated** below **Reserved through** (or **End Time**).

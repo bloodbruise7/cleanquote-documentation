@@ -7145,15 +7145,15 @@
       "src": "/docs-images/scheduling/find-open-slots-with-smart-schedule/smart-schedule-enter-availability.webp",
       "guide": "content/docs/scheduling/find-open-slots-with-smart-schedule.mdx",
       "kind": "crop",
-      "width": 1088,
-      "height": 1176,
-      "bytes": 67764,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 1072,
+      "height": 1316,
+      "bytes": 95258,
+      "app_sha": "b6370d4076d6faf8e5a1d2c59f1caedd9e7d8f56",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-31"
       }
     },
     {
