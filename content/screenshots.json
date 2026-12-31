@@ -7145,15 +7145,15 @@
       "src": "/docs-images/scheduling/find-open-slots-with-smart-schedule/smart-schedule-enter-availability.webp",
       "guide": "content/docs/scheduling/find-open-slots-with-smart-schedule.mdx",
       "kind": "crop",
-      "width": 1088,
-      "height": 1176,
-      "bytes": 67764,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 1072,
+      "height": 1316,
+      "bytes": 95258,
+      "app_sha": "b6370d4076d6faf8e5a1d2c59f1caedd9e7d8f56",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-31"
       }
     },
     {
@@ -7536,14 +7536,29 @@
       "guide": "content/docs/scheduling/run-schedule-organizer-and-routing.mdx",
       "kind": "crop",
       "width": 1088,
-      "height": 1612,
-      "bytes": 123836,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "height": 994,
+      "bytes": 54052,
+      "app_sha": "09cc1844e8738bdb3bc47e93f165a2c851baea84",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/run-schedule-organizer-and-routing/organizer-approve-new-day.webp",
+      "guide": "content/docs/scheduling/run-schedule-organizer-and-routing.mdx",
+      "kind": "crop",
+      "width": 1600,
+      "height": 357,
+      "bytes": 30274,
+      "app_sha": "09cc1844e8738bdb3bc47e93f165a2c851baea84",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-31"
       }
     },
     {
@@ -7551,14 +7566,14 @@
       "guide": "content/docs/scheduling/run-schedule-organizer-and-routing.mdx",
       "kind": "crop",
       "width": 1600,
-      "height": 1345,
-      "bytes": 80814,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "height": 1390,
+      "bytes": 77326,
+      "app_sha": "09cc1844e8738bdb3bc47e93f165a2c851baea84",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-31"
       }
     },
     {
@@ -7581,14 +7596,14 @@
       "guide": "content/docs/scheduling/schedule-organizer-deep-dive.mdx",
       "kind": "crop",
       "width": 1600,
-      "height": 1345,
-      "bytes": 83858,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "height": 1390,
+      "bytes": 91908,
+      "app_sha": "09cc1844e8738bdb3bc47e93f165a2c851baea84",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "gemini-4-neon",
+        "date": "2026-12-31"
       }
     },
     {

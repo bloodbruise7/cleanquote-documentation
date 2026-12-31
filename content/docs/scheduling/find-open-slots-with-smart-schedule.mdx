@@ -21,7 +21,7 @@ Smart Schedule opens through the **Find Best Slot** button (or **Find best slots
 - **When editing a visit on Schedule:** Open any unlocked active visit (scheduled, unscheduled, or in progress) from the **Schedule** calendar or [Schedule map](/docs/scheduling/use-the-schedule-map), select **Edit**, and select **Find best slots this week** below **Reserved through** (available when the visit has an address and estimated labor hours greater than zero).
 - **On an unscheduled visit on a job page:** Open the job page, scroll to **Scheduled Visits**, and select **Find Best Slot** on any unlocked visit whose status is **Unscheduled**.
 
-Smart Schedule requires a positive labor hour estimate and a service property address. If a visit is missing a labor estimate, add an estimate first or enter the date and time manually.
+Smart Schedule requires a positive labor hour estimate and a service property address. If a visit has no address, the dialog shows *This visit has no address. Add one to find a time.* If a visit is missing a labor estimate, add an estimate first or enter the date and time manually.
 
 ## Enter the client's availability
 
@@ -29,13 +29,17 @@ Smart Schedule requires a positive labor hour estimate and a service property ad
 2. Choose the **Customer's preferred day** (the picker allows today or a future date to select the week, though Smart Schedule only returns open slots starting tomorrow onward—same-day bookings must be entered manually).
 3. Under **Customer's arrival window**, enter **Earliest arrival** and **Latest arrival** (in 15-minute steps). The cleaning can finish after the arrival window as long as the full cleaning time, 15-minute buffer, and driving time fit the assigned crew's schedule.
 4. Under **Other acceptable days this week**, check any backup days in the same week that also work for the client. These choices are temporary for this search and never overwrite the client's saved scheduling preferences.
-5. Select **Find Slots**.
+5. When a crew is already assigned to the visit or job, check or uncheck **Keep the same crew**:
+   - **On by default** when two or more people are assigned; **off by default** for one person.
+   - When checked, every suggested time uses that exact crew. When unchecked, CleanQuote may suggest other available cleaners.
+   - On a visit with a saved one-visit crew exception, **Keep the same crew** stays checked and cannot be turned off (*This visit has an exact crew.*).
+6. Select **Find Slots**.
 
 <Screenshot
   src="/docs-images/scheduling/find-open-slots-with-smart-schedule/smart-schedule-enter-availability.webp"
-  alt="Find Best Slot dialog with estimated labor summary, preferred day picker, arrival window inputs, backup weekday checkboxes, and the Find Slots button highlighted in orange"
-  width={1088}
-  height={1176}
+  alt="Find Best Slot dialog with estimated labor summary, preferred day picker, arrival window inputs, backup weekday checkboxes, Keep the same crew checked for two cleaners, and the Find Slots button highlighted in orange"
+  width={1072}
+  height={1316}
   kind="crop"
 />
 
@@ -66,9 +70,9 @@ On **Best Slots This Week**, CleanQuote lists open options ranked by driving tim
 - To try a different day or arrival window, select **Change availability** to go back to step 1.
 - Click the slot you want and select **Use This Slot**.
 
-On a job form—or inside a visit's **Edit** window on **Schedule**—selecting **Use This Slot** fills in **Date**, **Start time**, **Reserved through** (or **End Time**), and assigned crew without saving yet, so you can review or adjust before selecting **Save Changes** (see [Reschedule, skip, or cancel a single visit](/docs/scheduling/reschedule-skip-or-cancel-visit)). On an unscheduled visit from **Scheduled Visits** on a job page, selecting a slot immediately runs the conflict check and schedules that visit. (If a visit has a saved one-visit crew exception, you must choose a slot for that exact crew or update the crew manually.)
+On a job form—or inside a visit's **Edit** window on **Schedule**—selecting **Use This Slot** fills in **Date**, **Start time**, **Reserved through** (or **End Time**), and assigned crew without saving yet, so you can review or adjust before selecting **Save Changes** (see [Reschedule, skip, or cancel a single visit](/docs/scheduling/reschedule-skip-or-cancel-visit)). On an unscheduled visit from **Scheduled Visits** on a job page, selecting a slot immediately runs the conflict check and schedules that visit. On a visit with a saved one-visit crew exception, **Keep the same crew** stays locked on so only times for that exact crew are searched and returned; to pick another crew, update or clear the crew exception manually first.
 
-If no slots fit the chosen week and arrival window—or if you need a same-day override—close the dialog and enter the date and time manually on the job or visit form.
+If no slots fit with **Keep the same crew** checked (and the visit does not have an exact-crew exception), select **Search any crew** to search the same days and window without limiting to that crew. If no slots fit at all—or if you need a same-day override—close the dialog and enter the date and time manually on the job or visit form.
 
 ## Related guides
 
