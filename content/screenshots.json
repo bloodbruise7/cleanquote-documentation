@@ -3212,33 +3212,48 @@
       }
     },
     {
-      "src": "/docs-images/communication-marketing/two-way-texting-calls-and-voicemail/messages-mark-all-read.webp",
+      "src": "/docs-images/communication-marketing/two-way-texting-calls-and-voicemail/messages-mark-all-read-checks.webp",
       "guide": "content/docs/communication-marketing/two-way-texting-calls-and-voicemail.mdx",
       "kind": "crop",
-      "width": 946,
+      "width": 920,
       "height": 940,
-      "bytes": 41184,
-      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
+      "bytes": 47164,
+      "app_sha": "4c966db2fbcaf5b942b62162ea7ea083ec737373",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
-        "date": "2026-12-22"
+        "date": "2026-12-31"
       }
     },
     {
-      "src": "/docs-images/communication-marketing/two-way-texting-calls-and-voicemail/messages-search-suggestions.webp",
+      "src": "/docs-images/communication-marketing/two-way-texting-calls-and-voicemail/messages-search-team-and-customers.webp",
       "guide": "content/docs/communication-marketing/two-way-texting-calls-and-voicemail.mdx",
       "kind": "crop",
-      "width": 930,
-      "height": 600,
-      "bytes": 28342,
-      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
+      "width": 920,
+      "height": 292,
+      "bytes": 17014,
+      "app_sha": "4c966db2fbcaf5b942b62162ea7ea083ec737373",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
-        "date": "2026-12-22"
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/two-way-texting-calls-and-voicemail/messages-team-list.webp",
+      "guide": "content/docs/communication-marketing/two-way-texting-calls-and-voicemail.mdx",
+      "kind": "crop",
+      "width": 920,
+      "height": 880,
+      "bytes": 43794,
+      "app_sha": "4c966db2fbcaf5b942b62162ea7ea083ec737373",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-31"
       }
     },
     {
@@ -3512,18 +3527,18 @@
       }
     },
     {
-      "src": "/docs-images/field-work/cleaner-work-text-notifications/work-texts-enrollment-card.webp",
+      "src": "/docs-images/field-work/cleaner-work-text-notifications/work-texts-on-card.webp",
       "guide": "content/docs/field-work/cleaner-work-text-notifications.mdx",
       "kind": "crop",
       "width": 720,
-      "height": 836,
-      "bytes": 49642,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "height": 572,
+      "bytes": 37320,
+      "app_sha": "4c966db2fbcaf5b942b62162ea7ea083ec737373",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "date": "2026-12-31"
       }
     },
     {
@@ -8684,6 +8699,21 @@
         "matches_step": true,
         "reviewer": "d2-gemini-4-neon",
         "date": "2026-12-18"
+      }
+    },
+    {
+      "src": "/docs-images/team-and-payroll/team-roles-and-permissions/team-member-cell-phone.webp",
+      "guide": "content/docs/team-and-payroll/team-roles-and-permissions.mdx",
+      "kind": "crop",
+      "width": 1592,
+      "height": 446,
+      "bytes": 22586,
+      "app_sha": "4c966db2fbcaf5b942b62162ea7ea083ec737373",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-31"
       }
     },
     {

@@ -19,7 +19,7 @@ Only the **Business Owner** can change team permissions. Open **Settings → Tea
 
 Depending on the person's role and which add-ons or features are active for your business, you can toggle these controls:
 
-- **Communications Hub**: On by default for **Office Staff**, off by default for **Cleaning Staff**, and **Always on** for the **Business Owner**. Turning it on for a cleaner lets them read and send texts and place outbound calls in **Messages**, but cleaners never receive incoming calls. Changes take effect once the Communications Hub add-on is active and the person reloads CleanQuote.
+- **Communications Hub**: On by default for **Office Staff**, off by default for **Cleaning Staff**, and **Always on** for the **Business Owner**. Turning it on for a cleaner lets them read and send texts and place outbound calls in **Messages**, but cleaners never receive incoming calls. They see customer conversations only, never a coworker's number, texts, calls, or voicemails. Changes take effect once the Communications Hub add-on is active and the person reloads CleanQuote.
 - **Manage team timesheets** (**Office Staff** only, off by default): Lets the office staff member view, add, and edit other team members' time entries on **Timesheets**. Pay rates and owner-only payroll actions remain restricted.
 - **Reports access** (**Office Staff** only, off by default): Lets the person open **Reports** and view every standard report (except **Business insights**, which requires **Financial reports**, and **Customer Referrals**, which also requires **Marketing** under **Marketing & growth access**), including **Reports → Stripe Payouts** as well as financial, payroll cost, and pay-rate figures. Summary reports cover all locations, while list reports remain limited to the person's assigned locations. They see the change after reloading.
 
@@ -30,6 +30,26 @@ Depending on the person's role and which add-ons or features are active for your
   - **Call transcripts**: Shown only when call transcripts are enabled for your business; also requires **Communications Hub** access and an active Communications Hub subscription.
 
 Switches save automatically. If another session edited a member's growth permissions at the same time, select **Refresh access** to load the latest saved settings before making another change. If a staff member still cannot see a page, branch, or schedule slot, see [Why can't my cleaner or office staff see a page, branch, or schedule slot?](/docs/team-and-payroll/troubleshoot-team-access-and-visibility).
+
+## Add or change a team member's cell phone
+
+Each person's cell phone shows under their email in **Settings → Team Members**. Only the **Business Owner** can change it there. The person can also change their own number in their profile.
+
+1. Open **Settings → Team Members** and expand the person under **Active Team Members**.
+2. Under **Cell phone**, select **Add number** or **Change**.
+3. Enter the number with its area code and select **Save**. To remove a number, clear the box and save.
+
+   <Screenshot src="/docs-images/team-and-payroll/team-roles-and-permissions/team-member-cell-phone.webp" alt="Expanded team member card showing the cell phone under the email, and the Cell phone section with a Text button and the Change button highlighted in orange" width={1592} height={446} kind="crop" />
+
+With the Communications Hub you can text the person right away: select **Text** next to the number. They do not have to confirm anything first. Automatic work texts, such as schedule changes, also go to every saved number. Without the Communications Hub you can still save numbers, but texting is not available.
+
+A short note under the number tells you when something is different:
+
+- **Confirmed for work texts**: the person confirmed the number with a code. This is optional.
+- **Replied STOP**: nobody can text this number until the person texts **START** to your business number.
+- **Turned off automatic work texts**: the person did this in their profile. You can still text them yourself.
+
+A new number starts fresh. An earlier STOP or confirmation belongs to the old number and does not carry over. To find these conversations, see [Text your team](/docs/communication-marketing/two-way-texting-calls-and-voicemail#text-your-team).
 
 ## Change a team member's role or schedule color
 
@@ -56,6 +76,7 @@ Switches save automatically. If another session edited a member's growth permiss
 Removing a team member revokes all access immediately:
 
 - **Access and seat removed:** Their sign-in (and password reset), billable seat (automatically reducing extra paid seats on **Enterprise**), role and feature permissions (**Reports access**, **Manage team timesheets**, **Communications Hub**, **Marketing & growth access**, and AI tokens), cell-line calling, SIP desk phones and softphones, voicemail access and unread alerts, call routing steps, and ring group memberships are all revoked or cleared right away. They also disappear from active team lists and assignment pickers.
+- **Texting stops:** Their old text conversation stays in **Messages** with a **Former team** tag, but you can no longer text them from there.
 - **History preserved under their name:** All of their historical records stay intact under their name with no extra label—including timesheets, payroll, visits, mileage, calls, expenses and reimbursements, pay-rate history, and home base.
 - **Re-inviting the same email in the same business:** If they return to your business, inviting the same email address brings back the **same account** with all of its preserved history once they accept (*"Invitation sent. [Name]'s account will be re-enabled with their history once accepted."*). Re-inviting does **not** restore their old permissions, branch locations, or call routing—set those again as the business owner (or prepare supported settings under **Member settings** before they accept).
 

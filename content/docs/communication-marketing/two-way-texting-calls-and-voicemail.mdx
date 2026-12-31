@@ -14,30 +14,30 @@ Access depends on each team member's role and per-person permissions in **Settin
 
 - **Owners** always have access.
 - **Office assistants** have access by default unless an owner turns it off.
-- **Cleaners** have access only when an owner enables it for them. Cleaners granted access can send texts and place outbound calls, but they never receive incoming business calls.
+- **Cleaners** have access only when an owner enables it for them. Cleaners granted access can text customers and place outbound calls, but they never receive incoming business calls, and they never see a coworker's number, texts, calls, or voicemails.
 
 The hub has four tabs at the top: **Messages**, **Calls**, **Dialer**, and **Voicemail**. Red badges show unread texts, unread missed calls, and unheard voicemails.
 
 ## Send and reply to two-way SMS and view email replies
 
 1. Open the **Messages** tab. Unread conversations stay pinned above read conversations, sorted newest first.
-   - Select **Mark all read** right beside the search box to clear every unread conversation across all of your business lines—not only the rows currently visible. The button is disabled while a search is typed and when nothing is unread, and any text that arrives after the list loaded stays unread so new replies are not cleared by mistake.
+   - Select the **Mark all read** button (two check marks) at the right end of the search row to clear every unread conversation across all of your business lines—not only the rows currently visible. The button is disabled while a search is typed and when nothing is unread, and any text that arrives after the list loaded stays unread so new replies are not cleared by mistake.
    - **Who it affects:** Owners, admins, and office staff share one read status, so marking messages read clears them for all owners, admins, and office staff. Each cleaner with Communications Hub access has their own separate read status—a cleaner selecting **Mark all read** (or reading threads) changes nothing for the office or for other cleaners.
 
    <Screenshot
-     src="/docs-images/communication-marketing/two-way-texting-calls-and-voicemail/messages-mark-all-read.webp"
-     alt="Messages tab search box with the Mark all read button highlighted right beside it"
-     width={946}
+     src="/docs-images/communication-marketing/two-way-texting-calls-and-voicemail/messages-mark-all-read-checks.webp"
+     alt="Messages tab with the Mark all read button, two check marks, highlighted at the right end of the search row, and team members tagged Team in the list"
+     width={920}
      height={940}
      kind="crop"
    />
-2. Type a customer name, email address, or phone number in **Search name or number** to filter existing threads or start a new conversation with a saved customer or a 10-digit U.S. number. Under **Start a conversation**, CleanQuote suggests at most **four** saved customers who do not already appear in the thread list above and displays **Type more to narrow** when more customers match.
+2. Type a customer name, email address, or phone number in **Search name or number** to filter existing threads or start a new conversation with a saved customer, a team member, or a 10-digit U.S. number. Under **Start a conversation**, CleanQuote suggests at most **four** saved customers who do not already appear in the thread list above and displays **Type more to narrow** when more customers match. Team members who match show above them with a **Team** tag.
 
    <Screenshot
-     src="/docs-images/communication-marketing/two-way-texting-calls-and-voicemail/messages-search-suggestions.webp"
-     alt="Messages search results showing up to four suggested customers under Start a conversation with the Type more to narrow hint"
-     width={930}
-     height={600}
+     src="/docs-images/communication-marketing/two-way-texting-calls-and-voicemail/messages-search-team-and-customers.webp"
+     alt="Messages search results under Start a conversation, with a team member tagged Team above a matching customer"
+     width={920}
+     height={292}
      kind="crop"
    />
 3. Select a conversation to open the thread. Customer replies to your CleanQuote emails also appear in the same conversation timeline; email-only threads are read-only in the hub and note that you should reply from your email provider.
@@ -61,6 +61,30 @@ Do not send card or bank numbers by text. If your message holds one, a warning s
 
 You cannot text a number that has opted out (for example, by replying `STOP`) or a customer with Do Not Disturb turned on. Opted-out numbers must withdraw their opt-out before you can text them again.
 
+## Text your team
+
+Owners and office staff can text team members from the same place as customers. Team members show by name with a **Team** tag in **Messages** and in search, so you can follow the whole conversation.
+
+1. In **Messages**, select **Team** beside the search box. The list now shows only your team. People you have not texted yet are under **No texts yet**.
+2. Select a person, or select **Text** next to their name.
+3. Type your message and send it. The person does not have to confirm their number first.
+
+   <Screenshot
+     src="/docs-images/communication-marketing/two-way-texting-calls-and-voicemail/messages-team-list.webp"
+     alt="Messages with the Team button switched on and highlighted, listing only team members and the people with no texts yet"
+     width={920}
+     height={880}
+     kind="crop"
+   />
+
+Good to know:
+
+- **No number yet?** Only an owner can add one, in **Settings → Team Members** (see [Add or change a team member's cell phone](/docs/team-and-payroll/team-roles-and-permissions#add-or-change-a-team-members-cell-phone)).
+- **STOP always wins.** If a team member replied **STOP**, the conversation says so and you cannot text that number until they text **START** to your business number.
+- **People who left** keep their conversation with a **Former team** tag, but you can no longer text them.
+- **Team members are not customers.** Texting them does not add them to **Clients**, **Pipeline**, or **Marketing**. Someone who is both an employee and a customer stays a customer too, and their Do Not Disturb setting still counts.
+- **Cleaners** with Communications Hub access do not see these conversations or the **Team** button.
+
 ## Place calls and review call history
 
 To dial out from your browser:
@@ -82,7 +106,7 @@ On a smartphone, you can also switch on **Call from my cell line** in the **Dial
 To manage recent and missed calls, open the **Calls** tab:
 
 - **One entry per call:** Normally, each call shows and counts once across **Calls**, **Dialer**, customer conversations, and the inbox. Two exceptions apply: until an owner completes **Preview & publish** → **Publish call routing** under **Settings → SMS & Communications → Call routing & phones** (see [Configure inbound call routing, call recording, and transcripts](/docs/communication-marketing/configure-call-routing-and-recordings)), an incoming call can still be listed more than once; and in the rare case that a browser shows a call as answered while the phone system recorded it as missed, both entries stay so a missed call is never hidden.
-- **Unread missed calls** stay grouped at the top until someone on your team reviews them. Select **Mark all read** (matching the button on **Messages**) to clear all missed-call alerts, or open a call and choose **Mark read** or **Mark unread**. Missed-call read status follows the same rule: owners, admins, and office staff share one status, while each cleaner has their own.
+- **Unread missed calls** stay grouped at the top until someone on your team reviews them. Select **Mark all read** to clear all missed-call alerts, or open a call and choose **Mark read** or **Mark unread**. Missed-call read status follows the same rule: owners, admins, and office staff share one status, while each cleaner has their own.
 
   <Screenshot
     src="/docs-images/communication-marketing/two-way-texting-calls-and-voicemail/calls-tab-mark-all-read.webp"
