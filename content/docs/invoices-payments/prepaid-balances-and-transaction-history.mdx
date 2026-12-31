@@ -7,7 +7,7 @@ description: Record client prepayments, understand automatic overpayment credits
 
 When a client pays ahead for future cleanings—such as a check for a month of service or an advance deposit held on account—recording a prepaid balance keeps their credit tracked cleanly against upcoming invoices. Business owners and admins can record prepayments, issue credit refunds, and apply prepaid balances. Owners, admins, and office assistants can review client transaction history, resend receipts, and issue payment refunds.
 
-Recording a prepayment logs money you have already received without charging a card or bank account. (If a client's offline payment is larger than an open invoice's balance, CleanQuote refuses the over-balance amount on the invoice—record the exact balance on the invoice and add the extra amount here as prepaid credit.)
+Recording a prepayment logs money you have already received without charging a card or bank account. If the money is the deposit on a quote that is not booked yet, [record it on the quote](/docs/quotes/collect-quote-deposits#option-3-record-a-deposit-you-already-have) instead. (If a client's offline payment is larger than an open invoice's balance, CleanQuote refuses the over-balance amount on the invoice—record the exact balance on the invoice and add the extra amount here as prepaid credit.)
 
 1. Open **Clients** and select the client's profile.
 2. Scroll to the **Payments & balance** card and select **Record pre-payment**.
@@ -93,7 +93,7 @@ From **Transaction Details**, you can also:
 
 - **Resend receipt** to any email saved on the client's profile.
 - **Issue Refund** (full or partial, up to the remaining non-refunded amount) by entering **Refund Amount** and selecting a **Refund Reason** (**Duplicate**, **Fraudulent**, **Requested by Customer**, or **Other**).
-- **Delete payment** (owners and admins only) for offline manual payments recorded in error. Stripe payments cannot be deleted—issue a refund instead.
+- **Delete payment** (owners and admins only) for offline manual payments recorded in error, also a quote deposit your team recorded. If you delete a deposit, the quote shows it as unpaid, and the amount is due again on an invoice that used it. Prepaid balance the deposit created is taken back too. If that money already paid another invoice, the delete is refused and nothing changes. The quote stays approved or booked. **Delete payment** is not offered on deposits imported from another system. See [Delete a deposit you recorded by mistake](/docs/quotes/collect-quote-deposits#delete-a-deposit-you-recorded-by-mistake). Stripe payments cannot be deleted—issue a refund instead.
 
 <Screenshot
   src="/docs-images/invoices-payments/prepaid-balances-and-transaction-history/transaction-details-dialog.webp"
@@ -108,6 +108,6 @@ Prepaid balance transactions and referral service credits cannot be refunded or 
 ## Related guides
 
 - [Charge a saved card on file or record cash and check payments](/docs/invoices-payments/charge-card-on-file-and-record-payments)
-- [Collect a quote deposit online or over the phone](/docs/quotes/collect-quote-deposits)
+- [Collect a quote deposit online, over the phone, or by cash or check](/docs/quotes/collect-quote-deposits)
 - [Launch a customer referral program and track rewards](/docs/communication-marketing/run-customer-referral-program)
 - [Reconcile payments, refunds, and payouts in financial reports](/docs/reports/all-transactions-and-stripe-payouts-reports)
