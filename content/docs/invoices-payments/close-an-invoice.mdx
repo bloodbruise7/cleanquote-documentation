@@ -19,14 +19,14 @@ You do not see every choice on every invoice:
 
 - **Bad debt** is only for a sent invoice with a balance.
 - An unsent invoice offers **Paid** and **Archive only**.
-- A paid or cancelled invoice offers **Archive only**.
+- A paid or cancelled invoice offers only **Archive only**.
 
 ## Open the Close Invoice window
 
 - **From the list:** Open **Invoices**. Open the three-dot menu on the invoice's row and select **Close Invoice**.
 - **From the invoice:** Open the invoice and select **More Actions → Close Invoice**. If you changed something, select **Save invoice** first.
 
-**Mark as Paid** in the row's three-dot menu opens the same window with **Paid** already chosen.
+**Mark as Paid** in the row's three-dot menu opens the same window with **Paid** already chosen. Paid and cancelled invoices do not show **Mark as Paid**.
 
 ## Close as Paid, also for less than the balance
 
@@ -45,6 +45,7 @@ After you close it:
 - The invoice is **Paid**. It leaves your outstanding invoices and past-due alerts.
 - Only the money you received counts as income.
 - Your client sees the invoice as **Paid**. The forgiven part shows as one line, **Adjustment**.
+- If your business sends payment receipts, your client gets the usual receipt for the money you received. With $0.00 received, there is no payment and no receipt.
 
 If the invoice total is already $0.00, choose **Paid** and select **Mark as paid**. No payment is recorded.
 
@@ -71,7 +72,12 @@ Use this to hide an old invoice.
 1. Open the **Close Invoice** window and choose **Archive only**.
 2. Select **Archive invoice**.
 
-The invoice moves to **Show Archived**. No payment, forgiven amount, or bad debt is recorded.
+The invoice moves to **Show Archived**. Nothing is deleted, and nothing is sent to your client. No payment, forgiven amount, or bad debt is recorded.
+
+Know this before you archive:
+
+- **Invoice with a forgiven amount:** Archiving takes it out of the **Invoices** report, so the report no longer shows the forgiven amount.
+- **Job split over several visits:** The visits go back to **Reports → Unbilled Visits**, because they need an invoice again. This does not happen with **Bad debt** or with ordinary visits.
 
 ## Reopen an invoice
 
@@ -83,15 +89,17 @@ Use **Reopen Invoice** if you made a mistake or the client decides to pay.
 
 What changes depends on how you closed it:
 
-- **Forgiven amount:** The amount you forgave is owed again, and your client sees that balance. Payments you recorded stay.
-- **Bad debt:** The invoice goes back to the active list. The balance is owed again and no longer counts as bad debt.
-- **Archive only:** The invoice goes back to the active list. Nothing else changes.
+- **Forgiven amount:** The amount you forgave is owed again, and your client sees that balance. Payments you recorded stay. An unsent invoice that you closed as **Paid** for $0.00 is unsent again.
+- **Bad debt:** The invoice goes back to the active list. The balance is owed again, and the loss leaves your reports.
+- **Archive only:** The invoice goes back to the active list. If you forgave part of it before, that part stays forgiven. To undo that too, select **Reopen Invoice** again.
+
+Nothing is sent to your client when you reopen an invoice.
 
 A paid invoice with no forgiven amount does not show **Reopen Invoice**. If you recorded a payment by mistake, an owner or admin can [delete that payment](/docs/invoices-payments/charge-card-on-file-and-record-payments#partial-payments-receipts-refunds-and-deleting-mistakes).
 
 ## If CleanQuote does not close the invoice
 
-- **The invoice changed while the window was open.** For example, the client just paid. CleanQuote saves nothing and asks you to check the balance. Look at the new balance, then try again.
+- **The balance changed while the window was open.** For example, the client just paid a part. CleanQuote stops and saves nothing. The window shows the new balance, so you can choose again.
 - **A payment is still going through.** CleanQuote does not forgive a balance or record a bad debt during that time. Wait for the payment to finish, then try again.
 
 ## See forgiven amounts and bad debt in your reports
@@ -103,9 +111,15 @@ The report shows them in two places:
 - **The table** goes by the invoice's date.
 - **The box above the table** goes by the day you closed the invoice.
 
-**Use one or the other. Do not add them together,** because the same invoice can be in both.
+**Use one or the other for your books. Do not add them together,** or the same loss counts twice.
 
-The job reports, such as **Job Profitability**, also lower the job's income. Reports of money received, such as **All Transactions**, do not change.
+**Job Profitability**, **Visit Data**, **One-Off Jobs**, and **Cleaner Performance** also lower the job's income. On a monthly invoice, the forgiven amount or bad debt is shared over the visits on that invoice. Reports of money received, such as **All Transactions**, do not change.
+
+## Use a connected AI assistant
+
+An AI assistant with the **Manage invoices** permission can archive an invoice or bring it back. It cannot close an invoice as **Paid** or **Bad debt**. Do that in CleanQuote.
+
+If your assistant brings back a bad debt invoice, the balance is owed again and the loss leaves your reports, the same as with **Reopen Invoice**.
 
 ## Ask your accountant about taxes
 
