@@ -166,6 +166,7 @@ All routes sit behind the launch gate while staged. "Member" means a signed-in C
 | `/support` | GET | Members (own tickets for their business) | Ticket list, `?ticket=` thread, `?conversation=` new-ticket composer | [app/support](app/support) |
 | `/support/new` | GET | Anyone | Redirect to `/support` (keeps `conversationId`) | [page](app/support/new/page.tsx) |
 | `/api/tickets` | POST (form) | Members: `create`, `reply`, `close`, `reopen`. Staff (`view=staff`): `reply`, `status`, `assign`, `flag`, `priority`. Owners: staff settings actions | Every ticket and settings write | [route](app/api/tickets/route.ts), [settings](lib/staff-settings.ts) |
+| `/api/app-support` | GET, POST (JSON) | Members via `Authorization: Bearer` (verified with `lib/auth-membership.ts`, never revoking the app session) | In-app ticket list/read/create/reply/close/reopen and sanitized documentation gap recording | [route](app/api/app-support/route.ts), [handler](lib/app-support.ts) |
 | `/admin` | GET | Staff; others get 404, signed-out users get sign-in | Ticket queue, `?ticket=` detail | [app/admin](app/admin/page.tsx) |
 | `/admin/tickets/<id>` | GET | Anyone | Redirect to `/admin?ticket=<id>` (staff email deep link) | [page](app/admin/tickets/[id]/page.tsx) |
 | `/admin/settings` | GET | Owners; a signed-in non-staff user sees their CleanQuote user ID for enrollment | Staff directory, alert recipients, recent sign-ins, delivery reconcile | [page](app/admin/settings/page.tsx) |

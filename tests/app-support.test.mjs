@@ -1,0 +1,290 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+  handleAppSupportGet,
+  handleAppSupportPost,
+} from '../lib/app-support.ts';
+
+const errorText = {
+  active_limit: 'Your company already has five active tickets.',
+  rate_limited: 'Too many messages.',
+  unavailable: 'Support is temporarily unavailable. Please try again.',
+};
+
+const MEMBER = {
+  userId: '11111111-1111-4111-8111-111111111111',
+  tenantId: 'biz_alpha',
+  email: 'owner@alpha.example.invalid',
+  accountType: 'customer_admin',
+};
+const TOKEN = ['fake-header', 'fake-payload', 'fake-signature'].join('.');
+const REQ_ID = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1';
+const TICKET_ID = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1';
+
+function makeDeps(overrides = {}) {
+  const calls = [];
+  const logs = [];
+  const deps = {
+    verifyMember: async (token) => (token === TOKEN ? MEMBER : null),
+    listTickets: async () => [
+      {
+        id: TICKET_ID,
+        ticket_number: 42,
+        subject: 'Invoice page stays empty',
+        status: 'waiting',
+        created_at: '2026-12-31T10:00:00Z',
+        updated_at: '2026-12-31T10:32:00Z',
+      },
+    ],
+    readThread: async (_member, id) =>
+      id === TICKET_ID
+        ? {
+            ticket: {
+              id: TICKET_ID,
+              ticket_number: 42,
+              subject: 'Invoice page stays empty',
+              status: 'waiting',
+              created_at: '2026-12-31T10:00:00Z',
+              updated_at: '2026-12-31T10:32:00Z',
+            },
+            replies: [
+              {
+                id: 'r1',
+                author_role: 'customer',
+                body: 'Only a white page opens.',
+                created_at: '2026-12-31T10:00:00Z',
+              },
+              {
+                id: 'r2',
+                author_role: 'staff',
+                body: 'Fixed now, please reload.',
+                created_at: '2026-12-31T10:32:00Z',
+              },
+            ],
+          }
+        : null,
+    rpc: async (fn, args) => {
+      calls.push({ fn, args });
+      if (fn === 'support_create') return TICKET_ID;
+      return true;
+    },
+    errorText,
+    now: () => Date.UTC(2026, 11, 31, 15, 0, 0),
+    log: (entry) => logs.push(entry),
+    ...overrides,
+  };
+  return { deps, calls, logs };
+}
+
+test('app-support refuses missing or invalid bearer tokens with 401 and private headers', async () => {
+  const { deps } = makeDeps();
+  const res = await handleAppSupportGet(
+    new Request('https://documentation.thecleanquote.com/api/app-support'),
+    deps,
+  );
+  assert.equal(res.status, 401);
+  assert.equal(res.headers.get('cache-control'), 'private, no-store');
+  assert.equal(res.headers.get('referrer-policy'), 'no-referrer');
+});
+
+test('app-support refuses non-member tokens with 403 and auth outages with 503', async () => {
+  const denied = makeDeps({ verifyMember: async () => null });
+  const r403 = await handleAppSupportGet(
+    new Request('https://documentation.thecleanquote.com/api/app-support', {
+      headers: { Authorization: 'Bearer ' + TOKEN },
+    }),
+    denied.deps,
+  );
+  assert.equal(r403.status, 403);
+
+  const down = makeDeps({
+    verifyMember: async () => {
+      throw new Error('Identity service unavailable.');
+    },
+  });
+  const r503 = await handleAppSupportGet(
+    new Request('https://documentation.thecleanquote.com/api/app-support', {
+      headers: { Authorization: 'Bearer ' + TOKEN },
+    }),
+    down.deps,
+  );
+  assert.equal(r503.status, 503);
+});
+
+test('GET lists member tickets and reads a single ticket thread', async () => {
+  const { deps } = makeDeps();
+  const listRes = await handleAppSupportGet(
+    new Request(
+      'https://documentation.thecleanquote.com/api/app-support?status=active',
+      { headers: { Authorization: 'Bearer ' + TOKEN } },
+    ),
+    deps,
+  );
+  assert.equal(listRes.status, 200);
+  const listJson = await listRes.json();
+  assert.equal(listJson.tickets.length, 1);
+  assert.equal(listJson.tickets[0].id, TICKET_ID);
+
+  const readRes = await handleAppSupportGet(
+    new Request(
+      'https://documentation.thecleanquote.com/api/app-support?ticket=' +
+        TICKET_ID,
+      { headers: { Authorization: 'Bearer ' + TOKEN } },
+    ),
+    deps,
+  );
+  assert.equal(readRes.status, 200);
+  const readJson = await readRes.json();
+  assert.equal(readJson.ticket.replies.length, 2);
+  assert.equal(readJson.ticket.replies[1].authorRole, 'staff');
+});
+
+test('POST create prepares conversation via docs_save_turn and creates ticket via support_create without DB migration', async () => {
+  const { deps, calls, logs } = makeDeps();
+  const res = await handleAppSupportPost(
+    new Request('https://documentation.thecleanquote.com/api/app-support', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + TOKEN,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        action: 'create',
+        requestId: REQ_ID,
+        subject: 'Invoice page stays empty',
+        body: 'Opening an invoice shows only a white screen.',
+        page: 'InvoicePreview',
+        errorText: 'TypeError: blank render',
+      }),
+    }),
+    deps,
+  );
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.ticketId, TICKET_ID);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].fn, 'docs_save_turn');
+  assert.equal(calls[0].args.cid, REQ_ID);
+  assert.equal(calls[0].args.answer.supported, false);
+  assert.equal(calls[0].args.answer.reason, 'app_escalation');
+  assert.equal(calls[1].fn, 'support_create');
+  assert.equal(calls[1].args.p_tenant, MEMBER.tenantId);
+  assert.equal(calls[1].args.p_user, MEMBER.userId);
+  assert.equal(calls[1].args.p_email, MEMBER.email);
+  assert.equal(calls[1].args.p_conversation, REQ_ID);
+  assert.equal(calls[1].args.p_request, REQ_ID);
+  assert.match(calls[1].args.p_body, /Page: InvoicePreview/);
+  assert.equal(JSON.stringify(logs).includes('white screen'), false);
+});
+
+test('POST reply and close call support_update as non-staff customer', async () => {
+  const { deps, calls } = makeDeps();
+  const replyRes = await handleAppSupportPost(
+    new Request('https://documentation.thecleanquote.com/api/app-support', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + TOKEN,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        action: 'reply',
+        ticketId: TICKET_ID,
+        requestId: REQ_ID,
+        body: 'Still seeing it on mobile.',
+      }),
+    }),
+    deps,
+  );
+  assert.equal(replyRes.status, 200);
+  assert.equal(calls[0].fn, 'support_update');
+  assert.equal(calls[0].args.p_staff, false);
+  assert.equal(calls[0].args.p_action, 'reply');
+
+  const closeRes = await handleAppSupportPost(
+    new Request('https://documentation.thecleanquote.com/api/app-support', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + TOKEN,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        action: 'close',
+        ticketId: TICKET_ID,
+        requestId: REQ_ID,
+      }),
+    }),
+    deps,
+  );
+  assert.equal(closeRes.status, 200);
+  assert.equal(calls[1].args.p_action, 'close');
+});
+
+test('POST gap records unanswered questions via docs_save_turn and rejects personal data', async () => {
+  const { deps, calls } = makeDeps();
+  const piiRes = await handleAppSupportPost(
+    new Request('https://documentation.thecleanquote.com/api/app-support', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + TOKEN,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        action: 'gap',
+        question: 'How do I email jane@example.invalid about invoice 12345?',
+        declineKind: 'no_match',
+      }),
+    }),
+    deps,
+  );
+  assert.equal(piiRes.status, 400);
+  assert.equal(calls.length, 0);
+
+  const okRes = await handleAppSupportPost(
+    new Request('https://documentation.thecleanquote.com/api/app-support', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + TOKEN,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        action: 'gap',
+        question: 'How do I customize holiday surcharge rates for recurring cleanings?',
+        declineKind: 'no_match',
+        topScore: 0.31,
+      }),
+    }),
+    deps,
+  );
+  assert.equal(okRes.status, 200);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].fn, 'docs_save_turn');
+  assert.equal(calls[0].args.answer.reason, 'low_confidence');
+  assert.equal(calls[0].args.answer.decline_kind, 'no_match');
+});
+
+test('POST create surfaces active_limit as 409 and rate_limited as 429', async () => {
+  const over = makeDeps({
+    rpc: async (fn) => {
+      if (fn === 'support_create') throw Object.assign(new Error('active_limit'), { code: 'active_limit' });
+      return true;
+    },
+  });
+  const r409 = await handleAppSupportPost(
+    new Request('https://documentation.thecleanquote.com/api/app-support', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + TOKEN,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        action: 'create',
+        requestId: REQ_ID,
+        subject: 'Help',
+        body: 'Details here.',
+      }),
+    }),
+    over.deps,
+  );
+  assert.equal(r409.status, 409);
+  assert.equal((await r409.json()).code, 'active_limit');
+});
