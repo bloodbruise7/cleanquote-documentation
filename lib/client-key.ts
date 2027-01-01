@@ -34,17 +34,20 @@ export function clientNetwork(address: string | null | undefined): string {
 
 /**
  * A 32-hex-character key for one client and one purpose. Requests without a
- * usable CF-Connecting-IP share a single 'unknown' bucket.
+ * usable CF-Connecting-IP share a single 'unknown' bucket. A `person` whose
+ * sign-in was verified is one client, whatever network they come from.
  */
 export async function clientKey(
   request: Request,
   purpose: string,
+  person?: string | null,
 ): Promise<string> {
-  const network =
-    clientNetwork(request.headers.get('cf-connecting-ip')) || 'unknown';
+  const client = person
+    ? 'person:' + person
+    : clientNetwork(request.headers.get('cf-connecting-ip')) || 'unknown';
   const digest = await crypto.subtle.digest(
     'SHA-256',
-    new TextEncoder().encode('cq-docs-rate:' + purpose + ':' + network),
+    new TextEncoder().encode('cq-docs-rate:' + purpose + ':' + client),
   );
   return Array.from(new Uint8Array(digest).slice(0, 16), (b) =>
     b.toString(16).padStart(2, '0'),
@@ -73,12 +76,13 @@ export async function takeClientSlot(
   request: Request,
   purpose: string,
   limiter: unknown,
+  person?: string | null,
 ): Promise<'ok' | 'limited' | 'error'> {
   if (limiter === undefined || limiter === null) return 'ok';
   if (!isRateLimiter(limiter)) return 'error';
   try {
     const { success } = await limiter.limit({
-      key: await clientKey(request, purpose),
+      key: await clientKey(request, purpose, person),
     });
     return success === true ? 'ok' : 'limited';
   } catch {
