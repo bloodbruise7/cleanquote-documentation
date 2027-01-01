@@ -9332,6 +9332,21 @@
       }
     },
     {
+      "src": "/docs-images/team-and-payroll/team-roles-and-permissions/office-refund-permission-and-limit.webp",
+      "guide": "content/docs/team-and-payroll/team-roles-and-permissions.mdx",
+      "kind": "crop",
+      "width": 806,
+      "height": 248,
+      "bytes": 18216,
+      "app_sha": "63f98b2114295f7646fec681063f0c3cc39d826f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-31"
+      }
+    },
+    {
       "src": "/docs-images/workflow/turn-an-approved-quote-into-a-job/quote-approved-convert-to-job.webp",
       "guide": "content/docs/workflow/turn-an-approved-quote-into-a-job.mdx",
       "kind": "crop",
