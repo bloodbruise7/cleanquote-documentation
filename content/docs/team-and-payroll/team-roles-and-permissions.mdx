@@ -1,6 +1,6 @@
 ---
 title: Understand team roles and feature permissions
-description: Compare Business Owner, Office Staff, and Cleaning Staff roles, and grant or revoke access to reports, timesheets, communications, and marketing.
+description: Compare Business Owner, Office Staff, and Cleaning Staff roles, and grant or revoke access to refunds, reports, timesheets, communications, and marketing.
 ---
 
 ## Compare the three team roles
@@ -8,7 +8,7 @@ description: Compare Business Owner, Office Staff, and Cleaning Staff roles, and
 CleanQuote uses three roles to control what each person sees in the navigation menu and what actions they can take. You assign a role when you invite someone and can adjust it later from **Settings → Team Members**.
 
 - **Business Owner**: Full access to every part of the business, including **Settings**, billing and subscription seats, **Settings → Payments → Payouts** (plus the **Payouts** card on **Home**, instant payouts, and payout entries in the **Activity Log**), Stripe disputes, deleting recorded payments, setting employee pay rates, marking payroll paid, and reopening confirmed pay periods.
-- **Office Staff**: Runs day-to-day operations. They can open **Home**, **Schedule**, **Clients**, **Calculator**, **Quotes**, **Jobs** (including **% of estimated time** and **Lifetime profit margin**), **Invoices**, **Tasks**, **Pipeline**, **Expenses** (all business expenses), **Timesheets** (their own by default), **Payroll** (reviewing hours, adjusting paid time, fixing unfound visit addresses at their assigned locations for mileage, exporting CSV, and confirming ended periods), and **Account**. They cannot open **Settings** (including **Settings → Payments → Payouts**), see the **Payouts** card or **Calibration recommendation** prompt on **Home**, open **Mileage breakdown** or view/fix home base addresses, see payout entries in the **Activity Log**, delete recorded payments, set pay rates, mark payroll paid, or reopen confirmed payroll periods. If granted **Reports access**, they can still view **Reports → Stripe Payouts**.
+- **Office Staff**: Runs day-to-day operations. They can open **Home**, **Schedule**, **Clients**, **Calculator**, **Quotes**, **Jobs** (including **% of estimated time** and **Lifetime profit margin**), **Invoices**, **Tasks**, **Pipeline**, **Expenses** (all business expenses), **Timesheets** (their own by default), **Payroll** (reviewing hours, adjusting paid time, fixing unfound visit addresses at their assigned locations for mileage, exporting CSV, and confirming ended periods), and **Account**. They cannot open **Settings** (including **Settings → Payments → Payouts**), see the **Payouts** card or **Calibration recommendation** prompt on **Home**, open **Mileage breakdown** or view/fix home base addresses, see payout entries in the **Activity Log**, give refunds unless **Can give refunds** is turned on for them, return prepaid credit (**Record credit refund**), delete recorded payments, set pay rates, mark payroll paid, or reopen confirmed payroll periods. If granted **Reports access**, they can still view **Reports → Stripe Payouts**.
 - **Cleaning Staff**: Designed for cleaners in the field. They land directly on **Schedule** (never **Home**) and by default can open **Schedule**, **Tasks**, **Timesheets** (their own), **Expenses** (only expenses they submit themselves), and **Account**. If you grant **Marketing** or **Financial reports** under **Marketing & growth access**, **Marketing** and/or **Reports** (for **Business insights**) also appear in their navigation. On visits assigned to them, they can run timers, fill out checklists, and add visit notes. See [Cleaning Staff guide: navigating CleanQuote, viewing visits, and understanding what is hidden](/docs/field-work/cleaning-staff-app-overview).
 
 If your business has more than one location, you can also narrow which branches each staff member sees. See [Set cleaner weekly availability, work locations, and home base](/docs/team-and-payroll/set-cleaner-availability-and-home-base).
@@ -21,6 +21,21 @@ Depending on the person's role and which add-ons or features are active for your
 
 - **Communications Hub**: On by default for **Office Staff**, off by default for **Cleaning Staff**, and **Always on** for the **Business Owner**. Turning it on for a cleaner lets them read and send texts and place outbound calls in **Messages**, but cleaners never receive incoming calls. They see customer conversations only, never a coworker's number, texts, calls, or voicemails. Changes take effect once the Communications Hub add-on is active and the person reloads CleanQuote.
 - **Manage team timesheets** (**Office Staff** only, off by default): Lets the office staff member view, add, and edit other team members' time entries on **Timesheets**. Pay rates and owner-only payroll actions remain restricted.
+- **Can give refunds** (**Office Staff** only, off by default): Office staff cannot give refunds until you turn this on.
+  1. Open **Settings → Team Members**, expand the office staff member under **Active Team Members**, and turn on **Can give refunds**.
+  2. Optionally fill in **Largest refund office staff can give** below the switch and select **Save**. Leave it empty for **No limit** (clear the amount and select **Save** to remove a limit).
+
+  <Screenshot
+    src="/docs-images/team-and-payroll/team-roles-and-permissions/office-refund-permission-and-limit.webp"
+    alt="Expanded Office Staff card highlighting the Can give refunds switch turned on and the Largest refund office staff can give field with Save button"
+    width={806}
+    height={248}
+    kind="crop"
+  />
+
+  - **One limit for all office staff:** The limit applies to every office staff member with **Can give refunds** on. It is the most each office person can refund on one invoice or payment, counting all of their refunds on that invoice together—across every payment on the invoice, its quote deposit, and any overpayment credit (**Refund instead**). Failed refunds do not count; refunds still in progress do.
+  - **What office staff see:** When **Can give refunds** is off, refund buttons are hidden and they see *Ask the owner to turn on refunds for you.* When it is on with a limit, CleanQuote shows how much they can still refund there; entering more disables **Issue Refund** (or **Refund $…**) and tells them to ask the owner.
+  - **Owners and cleaners:** Business owners can always give refunds with no limit. **Cleaning Staff** cannot give refunds and do not have this switch. Returning unused prepaid credit (**Record credit refund**) and deleting recorded payments remain owner-only.
 - **Reports access** (**Office Staff** only, off by default): Lets the person open **Reports** and view every standard report (except **Business insights**, which requires **Financial reports**, and **Customer Referrals**, which also requires **Marketing** under **Marketing & growth access**), including **Reports → Stripe Payouts** as well as financial, payroll cost, and pay-rate figures. Summary reports cover all locations, while list reports remain limited to the person's assigned locations. They see the change after reloading.
 
   <Screenshot src="/docs-images/team-and-payroll/team-roles-and-permissions/active-member-feature-permissions.webp" alt="Expanded Office Staff card showing Communications Hub, highlighting the Manage team timesheets and Reports access labels beside their toggle switches, above the Marketing & growth access heading" width={1600} height={498} kind="crop" />
@@ -55,7 +70,7 @@ A new number starts fresh. An earlier STOP or confirmation belongs to the old nu
 
 1. Open **Settings → Team Members** and expand the person under **Active Team Members**.
 2. To change their role, pick **Office Staff** or **Cleaning Staff** from the role dropdown next to their details.
-   - Moving someone from **Office Staff** down to **Cleaning Staff** asks you to confirm with **Change role**. Their access to clients, quotes, jobs, and invoices is removed immediately, while any records they already created stay in CleanQuote.
+   - Moving someone from **Office Staff** down to **Cleaning Staff** asks you to confirm with **Change role**. Their access to clients, quotes, jobs, and invoices is removed immediately—and **Can give refunds** is turned off—while any records they already created stay in CleanQuote.
 3. To change how their assigned visits appear on the calendar, pick a color under **Schedule Color**.
 
    <Screenshot src="/docs-images/team-and-payroll/team-roles-and-permissions/active-member-role-color-and-remove.webp" alt="Expanded active team member header showing the role selector and highlighting the Remove button and the Custom color button under Schedule Color" width={1600} height={417} kind="crop" />
@@ -75,7 +90,7 @@ A new number starts fresh. An earlier STOP or confirmation belongs to the old nu
 
 Removing a team member revokes all access immediately:
 
-- **Access and seat removed:** Their sign-in (and password reset), billable seat (automatically reducing extra paid seats on **Enterprise**), role and feature permissions (**Reports access**, **Manage team timesheets**, **Communications Hub**, **Marketing & growth access**, and AI tokens), cell-line calling, SIP desk phones and softphones, voicemail access and unread alerts, call routing steps, and ring group memberships are all revoked or cleared right away. They also disappear from active team lists and assignment pickers.
+- **Access and seat removed:** Their sign-in (and password reset), billable seat (automatically reducing extra paid seats on **Enterprise**), role and feature permissions (**Reports access**, **Manage team timesheets**, **Can give refunds**, **Communications Hub**, **Marketing & growth access**, and AI tokens), cell-line calling, SIP desk phones and softphones, voicemail access and unread alerts, call routing steps, and ring group memberships are all revoked or cleared right away. They also disappear from active team lists and assignment pickers.
 - **Texting stops:** Their old text conversation stays in **Messages** with a **Former team** tag, but you can no longer text them from there.
 - **History preserved under their name:** All of their historical records stay intact under their name with no extra label—including timesheets, payroll, visits, mileage, calls, expenses and reimbursements, pay-rate history, and home base.
 - **Re-inviting the same email in the same business:** If they return to your business, inviting the same email address brings back the **same account** with all of its preserved history once they accept (*"Invitation sent. [Name]'s account will be re-enabled with their history once accepted."*). Re-inviting does **not** restore their old permissions, branch locations, or call routing—set those again as the business owner (or prepare supported settings under **Member settings** before they accept).
