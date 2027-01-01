@@ -19,7 +19,7 @@ The Schedule Organizer plans one location at a time. It puts as many visits as i
    />
 3. Pick **Day**, **Week**, or **Month** at the top, or change **Start date** and **End date** (up to 31 days, from today onward). In **Month** view, it covers the month on screen, or what is left of it. Longer runs plan and save one Sunday–Saturday week at a time.
 4. This week and the next 5 days stay untouched unless you tick **Include visits before [date]** (those customers may already have reminders). If your dates go past them and the box stays unticked, the run starts after them.
-5. Leave **Keep one-off jobs locked** ticked so scheduled one-off jobs keep their day, time, and cleaner (unscheduled one-offs are still placed). Unticking it asks you to confirm **Unlock one-offs**.
+5. Leave **Keep one-off jobs and times customers picked locked** ticked so scheduled one-off jobs and visits at a time a customer picked online or by phone keep their day, time, and cleaner (unscheduled one-offs are still placed; staff can still move customer-picked visits by hand). Unticking it asks you to confirm **Unlock one-off jobs and picked times?** and select **Unlock them**.
 6. Select **Run Organizer**. Longer runs show progress week by week. Select **Cancel** at any time without changing your schedule.
 
 <Screenshot
@@ -34,8 +34,8 @@ The Schedule Organizer plans one location at a time. It puts as many visits as i
 
 The organizer plans each Sunday–Saturday week as a whole rather than working around every existing booking:
 
-- **Top two preferences, then less driving:** It fits as many visits as possible onto each customer's top two priorities first, then cuts driving (including the drive from a cleaner's saved home base).
-- **What stays put:** Locked visits, invoiced or archived visits, tasks, locked one-off jobs, and visits outside saved business hours never move. Visits with a one-visit crew exception keep their exact crew. Scheduled visits never leave their own Sunday–Saturday week.
+- **Top two preferences, then less driving:** It fits as many visits as possible onto each customer's top two priorities first, then cuts driving. The drive from a cleaner's saved home base to their first visit counts only when **Auto-calculate mileage** and **Include trips to and from home base** are both turned on under **Settings → Timesheets → Mileage**; when off (the default), only drives between visits count and home addresses are not used.
+- **What stays put:** Locked visits, invoiced or archived visits, tasks, locked one-off jobs, times customers picked online or by phone (while **Keep one-off jobs and times customers picked locked** is ticked), and visits outside saved business hours never move. Visits with a one-visit crew exception keep their exact crew. Scheduled visits never leave their own Sunday–Saturday week.
 - **Multiple visits in one week:** When a customer has more than one visit in a week (including done visits), each keeps its day. Only the time or cleaner may change, only to ones they asked for, and only to make room for another visit.
 - **No saved preferences and backup cleaners:** With no saved preferences, the usual day counts as Priority 1 and the usual time as Priority 2. Another day is only recommended for office approval when it saves more than 30 minutes of driving. A **Backup cleaner** is used only when it saves about 30 minutes of driving or the first choice can't come. When **Priority 1** is **Preferred Cleaner**, the visit always has the preferred or backup cleaner or team (helpers may join when the hours need more people).
 - **Teams and crew size:** An official team travels together, so its drive counts once. Cleaners who are not a team travel from different places, so each drive counts. The organizer prefers the smallest crew that fits (over 7 labor hours needs more than one cleaner).
@@ -47,7 +47,7 @@ See [How the Schedule Organizer decides who goes where](/docs/scheduling/schedul
 When the run finishes, **Review organizer changes** shows counts of changes ready, items needing review, day changes to approve, visits that can't be placed, and visits kept as scheduled:
 
 - **Top two preferences met:** Shows how many of the visits in this review match their customer's top two preferences, before and after the changes. A visit whose booked cleaner can't come counts as not matching.
-- **Drive time:** Shows total driving before and after, plus time saved, added, or unchanged. Driving can go up in some weeks, because customers' top two preferences come first; compare it with the line above. Expand **By cleaner and day** to compare stops and minutes per cleaner or team. Missing a home base no longer hides drive time—driving between stops still shows, with a note to save a home base for every cleaner to include the drive from home.
+- **Drive time:** Shows total driving before and after, plus time saved, added, or unchanged. Driving can go up in some weeks, because customers' top two preferences come first; compare it with the line above. Expand **By cleaner and day** to compare stops and minutes per cleaner or team. When **Include trips to and from home base** is on and a cleaner has no saved home base, driving between stops still shows with a note to save a home base for every cleaner to include the drive from home. When that setting is off (the default), only drives between visits are counted.
 - **Addresses to check:** If an address wasn't found, couldn't be read, or matched loosely, pick the right place and select **Run again**. This never changes the customer's saved address text.
 
 <Screenshot
@@ -79,7 +79,7 @@ Review sections from top to bottom: **Needs review**, **Approve a new day?**, **
 
 ## Resolve unscheduled visits
 
-Unscheduled visits sit in the **Unscheduled** panel below **Schedule** and as hollow pins on the desktop [Schedule map](/docs/scheduling/use-the-schedule-map). Drag a card onto **Day** or **Week** view, open it and select **Edit** (or **Find best slots this week**), or open the job and select **Find Best Slot**.
+Unscheduled visits sit in the **Unscheduled** panel below **Schedule** and as hollow pins on the desktop [Schedule map](/docs/scheduling/use-the-schedule-map). Drag a card onto **Day** or **Week** view, select **Find best slot** directly on the unscheduled card (or open the visit and select **Edit**), or open the job and select **Find best slot** on the visit under **Scheduled Visits**.
 
 ## Related guides
 

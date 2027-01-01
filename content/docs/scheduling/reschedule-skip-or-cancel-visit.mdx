@@ -10,13 +10,13 @@ When a recurring client needs to move next Tuesday's cleaning, skip a single wee
 You can edit an individual visit from two places:
 
 - **From Schedule:** Click a visit card on the calendar—or a pin on the desktop [Schedule map](/docs/scheduling/use-the-schedule-map)—to open the visit window, then select **Edit**.
-- **From the job page:** Open **Jobs**, select the job, scroll to **Scheduled Visits**, and select **Edit Visit** on the visit you want to change.
+- **From the job page:** Open **Jobs**, select the job, scroll to **Scheduled Visits**, and select **Edit Visit** (or **Find best slot** on any movable visit) on the visit you want to change.
 
 If the visit is locked, unlock it first: on **Schedule**, the **Edit** button stays disabled until you select **Unlock visit** in the visit header; on the job page inside **Edit Visit**, the fields stay disabled until you select **Unlock visit** at the top of the dialog.
 
 ## Reschedule the date, time, or duration for one visit
 
-1. In the visit editor, pick a new **Date** (or **Visit Date** on the job page), or—when editing an unlocked active visit from **Schedule** that has an address and estimated labor hours—select **Find best slots this week** to compare open times with [Smart Schedule](/docs/scheduling/find-open-slots-with-smart-schedule). Picking a slot (**Use This Slot**) fills **Date**, **Start time**, **Reserved through**, and **Assigned to** without saving yet so you can review or adjust the form before selecting **Save Changes**.
+1. In the visit editor, pick a new **Date** (or **Visit Date** on the job page), or—on any movable visit with an address and estimated labor hours—select **Find best slot** at the top of the form (or directly on the visit row under **Scheduled Visits**) to compare open times with [Find best slot](/docs/scheduling/find-open-slots-with-smart-schedule). Picking a time fills **Date**, **Start time**, **Reserved through** (or **End Time**), and **Assigned to** without saving yet so you can review or adjust the form before saving.
 2. If you are editing manually, update **Start time** (or **Start Time**). For an automatic end time, CleanQuote recalculates **Reserved through** (or **End Time**) based on the visit's estimated labor hours, crew size, travel time, and buffer. For a visit whose end time was typed by hand, moving the start time shifts the end time by the same amount so the visit keeps its length. See [Understand Visit Timing Breakdown: cleaning time, drive time, and 15-minute buffers](/docs/scheduling/understand-visit-timing-breakdown-and-buffers).
 3. If you want a custom end time instead (including after moving the start time), type it directly—CleanQuote keeps your typed end when it is long enough. If the end time is too early for cleaning, travel and buffer, the form updates to the new end and shows *Moved to the shortest time that fits cleaning, travel and buffer.* If the end changes for another reason, it shows *Changed to match how this visit will be saved.* What the form shows is what is saved. You can select **Reset to auto-calculated** anytime to go back to the calculated length.
 4. Optionally update **Special instructions** for this visit. Note that visit-level instructions are replaced if you later change the parent job's instructions.
@@ -34,6 +34,13 @@ If the new date or time creates a conflict with another visit, task, or team ava
 
 Changing a single visit affects only that visit. To rebuild all future visits on a recurring series instead, open the job and select **Edit Schedule** above **Scheduled Visits** (see [Edit an active job's services, pricing, instructions, and recurring schedule](/docs/scheduling/edit-active-job-services-and-schedule)).
 
+## Move a missed visit
+
+If a scheduled or unscheduled visit's day has already passed, owners and office assistants can move it to a new day as long as no work time is recorded on it and it is not invoiced, completed, cancelled, archived, or locked:
+
+- Open the visit from **Schedule** (select **Edit**) or from the job's **Scheduled Visits** list (select **Edit Visit** or **Find best slot**). The editor notes *This visit's day is over. Pick today or a later day to move it.*
+- Pick today or a later day by hand, or use **Find best slot** to choose an open time starting tomorrow, then save.
+
 ## Skip or remove one visit from a recurring series
 
 In CleanQuote, office staff skip an individual upcoming visit by deleting that single occurrence rather than editing the entire recurring job:
@@ -49,7 +56,7 @@ Customers who cancel an upcoming appointment through the self-service Customer P
 
 ## Add an extra single visit to a job
 
-If a client asks for a bonus cleaning outside their normal pattern, open the job and select **Add Visit** under **Scheduled Visits**. Pick a **Visit Date** (today or later), **Start Time**, **End Time**, and assigned team, then select **Add Visit**. Changing the crew recalculates **End Time** automatically unless you typed an end time in that window; if a typed end time is too short, the window warns you and saving lengthens it to fit when needed. CleanQuote creates that single visit with the job's matching checklists without altering the recurring rule. A job cannot have two visits added on the same date—if a visit already exists on that date, CleanQuote alerts you instead of creating a duplicate.
+If a client asks for a bonus cleaning outside their normal pattern, open the job and select **Add Visit** under **Scheduled Visits**. Use **Find best slot** at the top of **Add New Visit** to fill in an open slot, or pick a **Visit Date** (today or later), **Start Time**, **End Time**, and assigned team by hand, then select **Add Visit**. Changing the crew recalculates **End Time** automatically unless you typed an end time in that window; if a typed end time is too short, the window warns you and saving lengthens it to fit when needed. CleanQuote creates that single visit with the job's matching checklists without altering the recurring rule. A job cannot have two visits added on the same date—if a visit already exists on that date, CleanQuote alerts you instead of creating a duplicate.
 
 <Screenshot
   src="/docs-images/scheduling/reschedule-skip-or-cancel-visit/scheduled-visits-add-and-delete.webp"

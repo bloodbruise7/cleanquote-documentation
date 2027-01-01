@@ -1,15 +1,15 @@
 ---
 title: Find the best open slot with Smart Schedule
-description: Use Smart Schedule (Find Best Slot) to match a client's preferred days and arrival window against crew availability and driving routes.
+description: Use Find best slot to pick a cleaner or team, choose up to 14 days within 35 days, and compare open times ranked by added driving.
 ---
 
-## Where to open Smart Schedule
+## Where to open Find best slot
 
-When you are booking a new job or placing an unscheduled visit on the phone with a client, Smart Schedule searches the week for open times that match the client's arrival window and add the least driving time—without moving any existing appointments on your calendar. Owners and office assistants can use Smart Schedule.
+When you are booking a new job, moving a visit, or placing an unscheduled or missed visit, **Find best slot** searches across your chosen days for open times that fit the arrival window and add the least driving—without moving any existing appointments on your calendar. Owners and office assistants can use **Find best slot**.
 
-Smart Schedule opens through the **Find Best Slot** button (or **Find best slots this week** inside the live availability check):
+You can open **Find best slot** from every scheduling screen in CleanQuote:
 
-- **When creating or editing a job:** On **Create New Job** (or **Edit Job**), once you have selected a customer, a property with an address, and services with an estimated labor time greater than zero, select **Find Best Slot** at the top of the **Scheduling** card—or select **Find best slots this week** inside the availability banner below the time fields.
+- **Creating or editing a job:** On **Create New Job** (including both halves of a dual initial + recurring job) or **Edit Schedule**, select **Find best slot** above the date and time fields once you have a service address and a positive labor hour estimate.
 
   <Screenshot
     src="/docs-images/scheduling/find-open-slots-with-smart-schedule/scheduling-find-best-slot-button.webp"
@@ -18,61 +18,61 @@ Smart Schedule opens through the **Find Best Slot** button (or **Find best slots
     height={490}
     kind="crop"
   />
-- **When editing a visit on Schedule:** Open any unlocked active visit (scheduled, unscheduled, or in progress) from the **Schedule** calendar or [Schedule map](/docs/scheduling/use-the-schedule-map), select **Edit**, and select **Find best slots this week** below **Reserved through** (available when the visit has an address and estimated labor hours greater than zero).
-- **On an unscheduled visit on a job page:** Open the job page, scroll to **Scheduled Visits**, and select **Find Best Slot** on any unlocked visit whose status is **Unscheduled**.
+- **Adding or editing a visit on a job page:** Under **Scheduled Visits**, select **Find best slot** directly on any movable visit row (scheduled, unscheduled, or missed), or open **Add Visit** or **Edit Visit** and select **Find best slot** at the top of the form.
+- **Editing a visit from Schedule or the Schedule map:** Click any movable visit (including a missed visit) on **Schedule** or the [Schedule map](/docs/scheduling/use-the-schedule-map), select **Edit**, and select **Find best slot** at the top of the form.
+- **Unscheduled visits on Schedule:** In the **Unscheduled** panel below **Schedule**, select **Find best slot** directly on any movable visit card.
+- **Resuming a paused one-time job:** In **Resume job** for a paused one-off or "As needed" job that asks for a **Visit date**, select **Find best slot** below **Visit date** (available when the visit is unlocked, has an assigned crew, a quarter-hour start time, labor hours, and an address). It keeps the existing crew and start time and changes only the day.
 
-Smart Schedule requires a positive labor hour estimate and a service property address. If a visit has no address, the dialog shows *This visit has no address. Add one to find a time.* If a visit is missing a labor estimate, add an estimate first or enter the date and time manually.
+**Find best slot** requires a positive labor hour estimate and a service property address. On a job or new-visit form, CleanQuote notes *Add the cleaning time and the address first.* (or whichever is missing); on a saved visit, it notes *This visit has no cleaning time and no address, so times can't be suggested. Pick a day and time by hand.* If a visit cannot be moved (completed, cancelled, archived, invoiced, locked, or already has recorded work time), CleanQuote explains why in place of the button.
 
-## Enter the client's availability
+## Choose who, which days, and when
 
-1. In **Find Best Slot**, review the top summary line showing the required crew size (when more than one person is needed), estimated labor hours, and the 15-minute buffer.
-2. Choose the **Customer's preferred day** (the picker allows today or a future date to select the week, though Smart Schedule only returns open slots starting tomorrow onward—same-day bookings must be entered manually).
-3. Under **Customer's arrival window**, enter **Earliest arrival** and **Latest arrival** (in 15-minute steps). The cleaning can finish after the arrival window as long as the full cleaning time, 15-minute buffer, and driving time fit the assigned crew's schedule.
-4. Under **Other acceptable days this week**, check any backup days in the same week that also work for the client. These choices are temporary for this search and never overwrite the client's saved scheduling preferences.
-5. When a crew is already assigned to the visit or job, check or uncheck **Keep the same crew**:
-   - **On by default** when two or more people are assigned; **off by default** for one person.
-   - When checked, every suggested time uses that exact crew. When unchecked, CleanQuote may suggest other available cleaners.
-   - On a visit with a saved one-visit crew exception, **Keep the same crew** stays checked and cannot be turned off (*This visit has an exact crew.*).
-6. Select **Find Slots**.
+1. Review the top summary line showing estimated labor hours, required people, and the service address.
+2. Under **Cleaner or team**, leave **Any cleaner** selected to search everyone eligible at that location, pick **Same crew: [names]** (selected by default when two or more people are already filled in), or choose a specific **Team** or **Cleaner**.
+   - On a visit with a saved one-visit crew exception (or when resuming a paused one-time job), **Cleaner or team** stays locked to that exact crew (*This visit has an exact crew, so they stay.*).
+3. Under **Days**, tap one or more dates on the calendar—or use the quick-pick buttons (**This week**, **Next week**, **Next 2 weeks**, or the visit's week).
+   - You can pick **1 to 14 days**, all within **35 days** of each other, across weeks.
+   - Open times start **tomorrow**—nothing is offered for today (enter same-day bookings by hand).
+   - Days on which the same job already has a visit cannot be picked.
+4. Under **Arrive between**, enter an earliest and latest arrival time, or leave both empty for any time in your opening hours. (When resuming a paused one-time job, the start time stays fixed and only the day changes.)
+5. Select **Find times**.
 
 <Screenshot
   src="/docs-images/scheduling/find-open-slots-with-smart-schedule/smart-schedule-enter-availability.webp"
-  alt="Find Best Slot dialog with estimated labor summary, preferred day picker, arrival window inputs, backup weekday checkboxes, Keep the same crew checked for two cleaners, and the Find Slots button highlighted in orange"
-  width={1072}
-  height={1316}
+  alt="Find best slot dialog showing Cleaner or team selector, quick-pick day buttons, multi-day calendar with January 12 selected, Arrive between time fields, Cancel, and Find times"
+  width={1116}
+  height={1812}
   kind="crop"
 />
 
-## How Smart Schedule scores open slots
+## How Find best slot ranks open times
 
-CleanQuote checks business hours, cleaner availability, existing visits and scheduled tasks, and driving time from neighboring stops:
+**Find best slot** uses the same shared search as online quote booking, Customer Portal rescheduling, connected AI assistants, the Phone Voice Agent, and the AI Booking Link:
 
-- **Crew size:** Jobs up to 7 estimated labor hours can be staffed by one cleaner; jobs over 7 labor hours automatically require multiple cleaners (for example, 7.5 hours requires a 2-person crew).
-- **Buffers and travel:** Every candidate slot includes a 15-minute buffer plus real driving time between nearby jobs. If driving time cannot be confirmed for an address, CleanQuote includes a 30-minute driving allowance and labels the slot accordingly.
-- **Saved cleaner preferences:** When a client is selected, Smart Schedule respects their saved **Preferred Cleaner**, **Backup Cleaner**, and cleaner-first priority in the background while using your temporary day and arrival window inputs for that search.
-- **Existing schedule stays intact:** Smart Schedule never rearranges or bumps other clients' appointments.
+- **Crew size and teams:** Jobs up to 7 estimated labor hours can be staffed by one cleaner; jobs over 7 labor hours need more than one cleaner. Official cleaning teams always stay together as a unit, and CleanQuote prefers the smallest crew that fits.
+- **Buffers, driving, and home bases:** Every open time fits business hours, cleaner availability, existing visits and tasks, a 15-minute buffer, and driving time (using an estimate or 30-minute allowance if driving data is unavailable). Whether the drive from a cleaner's saved **Home base** to their first visit counts is controlled by **Settings → Timesheets → Mileage → Include trips to and from home base** (when **Auto-calculate mileage** is also on). When that setting is off—the default—only drives between visits count and home addresses are not used.
+- **Saved client preferences are not used:** **Find best slot** does not use the client's saved **Scheduling Preferences** (preferred cleaner, days, or arrival windows). Pick the cleaner, days, and arrival window the customer wants right now.
+- **Existing schedule stays intact:** **Find best slot** never moves or bumps other clients' appointments.
 
 ## Compare slots and pick a time
 
-On **Best Slots This Week**, CleanQuote lists open options ranked by driving time:
+Results appear best first by the driving they add across all chosen days:
 
-- The top option on the first page is marked **Best fit** and starts selected.
-- Each slot card shows the date, start and end time, assigned cleaner or crew names, drive context (such as minutes to the next job or whether a 30-minute allowance was used), and the 15-minute buffer note.
+- The top option on the first page is marked **Best fit**.
+- Each card shows the day, start and end time, assigned cleaner or team names, added driving (such as `+4 min driving`, `N min less driving`, or `No extra driving`, along with leg minutes and `(estimated)` when estimated), and a note if the crew has more people than the job needs.
+- Times for the same crew on the same day are spaced at least two hours apart so you see distinct openings.
 
   <Screenshot
     src="/docs-images/scheduling/find-open-slots-with-smart-schedule/smart-schedule-best-slots-results.webp"
-    alt="Best Slots This Week results listing ranked open arrival windows with the top option marked Best fit, assigned crew, drive context, and 15-minute buffer note"
-    width={1088}
-    height={1612}
+    alt="Find best slot results listing five open times ranked best first with the top option marked Best fit, cleaner names, added driving minutes and leg details, Show more, and Change days or cleaner"
+    width={1116}
+    height={1818}
     kind="crop"
   />
-- If none of the displayed options fit the client's schedule, select **None of these work — show 5 more** (when additional slots exist) to see the next batch without repeating earlier ones.
-- To try a different day or arrival window, select **Change availability** to go back to step 1.
-- Click the slot you want and select **Use This Slot**.
+- Select **Show more** to load the next five times in the same order without repeats, or select **Change days or cleaner** to adjust your search.
+- Select any time card to fill in the form. Nothing is saved yet—CleanQuote confirms the filled-in date and time so you can review or adjust the job or visit form before saving.
 
-On a job form—or inside a visit's **Edit** window on **Schedule**—selecting **Use This Slot** fills in **Date**, **Start time**, **Reserved through** (or **End Time**), and assigned crew without saving yet, so you can review or adjust before selecting **Save Changes** (see [Reschedule, skip, or cancel a single visit](/docs/scheduling/reschedule-skip-or-cancel-visit)). On an unscheduled visit from **Scheduled Visits** on a job page, selecting a slot immediately runs the conflict check and schedules that visit. On a visit with a saved one-visit crew exception, **Keep the same crew** stays locked on so only times for that exact crew are searched and returned; to pick another crew, update or clear the crew exception manually first.
-
-If no slots fit with **Keep the same crew** checked (and the visit does not have an exact-crew exception), select **Search any crew** to search the same days and window without limiting to that crew. If no slots fit at all—or if you need a same-day override—close the dialog and enter the date and time manually on the job or visit form.
+When nothing fits, **Find best slot** tells you why—for example, everyone is booked, the cleaner or team has no opening, your business is closed, the job already has a visit on those days, or not enough cleaners work those days. When available, select **See times on [day]** to jump to the first open day, or select **Search any cleaner** (when you picked a cleaner or team and the visit is not locked to an exact crew). For a same-day booking or manual override, close the window and type the date and time in the form.
 
 ## Related guides
 
@@ -80,6 +80,7 @@ If no slots fit with **Keep the same crew** checked (and the visit does not have
 - [Reschedule, skip, or cancel a single visit](/docs/scheduling/reschedule-skip-or-cancel-visit)
 - [View visits and daily routes on the Schedule map](/docs/scheduling/use-the-schedule-map)
 - [Optimize routes and assignments with the Schedule Organizer](/docs/scheduling/run-schedule-organizer-and-routing)
+- [Track and reimburse driving mileage on Payroll](/docs/team-and-payroll/track-and-reimburse-mileage-on-payroll)
 - [Save a client's preferred cleaner, days, and arrival window](/docs/clients/set-client-scheduling-preferences)
 - [Set cleaner weekly availability, work locations, and home base](/docs/team-and-payroll/set-cleaner-availability-and-home-base)
 - [Configure service areas and business hours](/docs/service-area-and-hours)

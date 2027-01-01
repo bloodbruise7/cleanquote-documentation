@@ -32,7 +32,7 @@ Scroll to the **Scheduling** card to choose how the job repeats:
 
 1. Under **Job Type**, choose **One-Off Job** or **Recurring Job**. For a multi-day one-off job, you can [split it over several visits](/docs/scheduling/split-a-job-over-several-visits) from the job page.
 2. Under **Assigned (required)**, select one or more individuals or a cleaning team. When you select a cleaner who belongs to an active cleaning team, CleanQuote selects the whole team. Only active staff who are marked available to clean can be assigned to jobs. For owners, anyone with a pending invitation appears below the list as **[Name] is invited, not accepted yet** and cannot be selected until they accept. You can also select **Invite a cleaner** below the list—it opens **Settings → Team Members** in a new tab so you do not lose your unfinished job form.
-3. Choose the **Start Date** and **Start Time**. If you have a customer, property, and estimated labor hours filled in, you can select **Find Best Slot** to search open arrival windows before filling in the slot manually.
+3. Choose the **Start Date** and **Start Time**. Once you have a service address and estimated labor hours filled in, you can select **Find best slot** above the date and time fields to search open arrival windows before filling in the slot manually.
 4. Review **End Time**. CleanQuote automatically calculates the end time from estimated labor hours, crew size, and travel time (using a 30-minute allowance if driving data is unavailable), rounding cleaning plus travel time up to the next 15-minute mark and adding a 15-minute buffer. When **End Time** is not auto-calculated, moving **Start Time** shifts a carried-over end time so the job keeps its length, while an end time you just typed stays put until **Start Time** reaches it (and picking an end time after moving **Start Time** saves as shown). Select **Reset to auto-calculated** anytime to return to automatic calculation. See [Understand Visit Timing Breakdown: cleaning time, drive time, and 15-minute buffers](/docs/scheduling/understand-visit-timing-breakdown-and-buffers).
 5. For a **Recurring Job**, choose a **Recurrence Pattern**:
    - **Daily**, **Weekly**, or **Bi-Weekly** — choose the weekdays under **Select Days**.
@@ -54,7 +54,7 @@ Scroll to the **Scheduling** card to choose how the job repeats:
 
 When an approved quote includes both a one-off service (such as an initial clean) and a recurring service (such as bi-weekly maintenance), CleanQuote displays two separate cards: **One-Off Job Scheduling** and **Recurring Job Scheduling**.
 
-- Fill out the crew, date, times, and **Special Instructions** for each card independently.
+- Fill out the crew, date, times, and **Special Instructions** for each card independently (each half has its own **Find best slot** button).
 - If the customer only wants to book one half right now, check **Skip Scheduling One-Off** or **Skip Scheduling Recurring**. You cannot skip both.
 - Saving with both sections active creates two linked jobs at once (**Create Jobs**). Any quote discount and collected deposit apply to the one-off initial job first, with any remaining discount carried to the recurring job's first visit.
 
@@ -63,7 +63,7 @@ When an approved quote includes both a one-off service (such as an initial clean
 As soon as a date and start time are entered, CleanQuote runs a live availability check below the schedule:
 
 - Available slots show a green confirmation (and note same-day bookings in case the crew is already en route).
-- Unavailable slots list overlapping bookings or closed business days. Select **Find best slots this week** to pick an open alternative, or select **Review and schedule anyway** if you intend to override the conflict.
+- Unavailable slots list overlapping bookings or closed business days. Use **Find best slot** above the date and time fields to pick an open alternative, or select **Review and schedule anyway** if you intend to override the conflict.
 - For recurring jobs, the live check inspects the first visit.
 - If you schedule a one-off job on a past date, CleanQuote asks **Schedule this job in the past?** so you can choose **No, Reset to Today** or **Schedule Anyway**.
 

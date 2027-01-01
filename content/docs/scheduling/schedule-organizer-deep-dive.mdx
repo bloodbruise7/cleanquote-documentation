@@ -10,7 +10,7 @@ The Schedule Organizer plans each Sunday–Saturday week all at once rather than
 These items never move:
 
 - Locked visits (padlock icon), invoiced or archived visits, and tasks.
-- Scheduled one-off jobs while **Keep one-off jobs locked** is ticked (default). Unscheduled one-offs are still placed.
+- Scheduled one-off jobs and visits still at a time the customer picked online or by phone while **Keep one-off jobs and times customers picked locked** is ticked (default). Unscheduled one-offs are still placed, and staff can still move a customer-picked visit by hand (which clears that protection).
 - Visits in this week or the next 5 days unless **Include visits before [date]** is ticked (longer runs simply start after them).
 - Visits booked outside saved business hours—or whose hours or time zone cannot be checked—under **Kept as scheduled**.
 - Visits at another branch (shared cleaners' time there stays blocked).
@@ -24,7 +24,7 @@ Hard rules never bend: no double-booking, no two visits of one job on the same d
 2. **Read each customer's wishes:** CleanQuote follows **Priority 1**, **Priority 2**, and **Priority 3** (defaulting to day, time, then cleaner). A recurring job's regular day, time, and crew count beside saved preferences. With no saved preferences, the usual day is Priority 1 and the usual time is Priority 2.
 3. **Plan the whole week together:** The organizer clears the week, places the hardest visits first, and improves the full week for two goals in order:
    - First, place as many visits as possible that meet at least each customer's **top two priorities**.
-   - Second, cut total **driving time**, including the drive from each cleaner's saved home base.
+   - Second, cut total **driving time**—counting only drives between visits by default, or also including the drive from each cleaner's saved home base to their first visit when **Auto-calculate mileage** and **Include trips to and from home base** are both on under **Settings → Timesheets → Mileage**.
 4. **Follow customer and crew rules:**
    - **Multiple visits in one week:** If a customer has more than one visit in a Sunday–Saturday week (including done visits), each keeps its **day**. Only the time or cleaner may change, only to ones they asked for, and only to make room for another visit.
    - **Preferred Cleaner as Priority 1:** When Priority 1 is **Preferred Cleaner** (with a saved cleaner or team), nobody else may take the job. Helpers may join when hours need more people. If neither fits, the visit stays put under **Needs review**.
@@ -35,7 +35,12 @@ Hard rules never bend: no double-booking, no two visits of one job on the same d
 
 ## Drive time, home bases, and the driving toggle
 
-Under **Settings → Team Members**, leave **Allow for driving time between jobs** on (default) for real Google Maps drive times (at least 30 minutes between stops), or turn it off for a fixed 30-minute gap. Saving a cleaner's **Home base** includes their drive from home; if someone has no home base saved, drive time between stops still shows with a note to save one for every cleaner.
+Under **Settings → Team Members**, leave **Allow for driving time between jobs** on (default) for real Google Maps drive times (at least 30 minutes between stops), or turn it off for a fixed 30-minute gap.
+
+Whether a cleaner's saved **Home base** counts in the Schedule Organizer (and **Find best slot**) is controlled by **Settings → Timesheets → Mileage → Include trips to and from home base** (available when **Auto-calculate mileage** is on):
+
+- **Off (default):** Only drives between visits count, and home base addresses are not used.
+- **On:** The drive from each cleaner's saved home base to their first visit counts. If someone has no home base saved, drive time between stops still shows with a note to save a home base for every cleaner.
 
 <Screenshot
   src="/docs-images/scheduling/schedule-organizer-deep-dive/team-member-driving-time-and-home-base.webp"

@@ -10,7 +10,7 @@ Automatic mileage reimbursement starts **off** for every business. Only the **Bu
 1. Open **Settings → Timesheets** (or select **Pay schedule** at the top right of **Payroll**).
 2. Scroll to the **Mileage** section and turn on **Auto-calculate mileage**.
 3. Enter **Price per mile** (required when auto-calculate mileage is on; accepts values above `$0` up to `$25` with up to 4 decimal places, such as `0.725` for 72.5¢ per mile). Check the rate your local reimbursement law requires.
-4. Optionally turn on **Include trips to and from home base** to count the drive from each team member's saved **Home base** address (under **Settings → Team Members**) to their first visit of the day and from their last visit back home.
+4. Optionally turn on **Include trips to and from home base** to count the drive from each team member's saved **Home base** address (under **Settings → Team Members**) to their first visit of the day and from their last visit back home as paid mileage. The Schedule Organizer and **Find best slot** follow this setting too: when it is on, they count the drive from home to the first visit; when it is off (the default), they count only the drives between visits and do not use home base addresses.
 
    <Screenshot src="/docs-images/team-and-payroll/track-and-reimburse-mileage-on-payroll/settings-mileage-configuration.webp" alt="Mileage section in Settings → Timesheets highlighting the Auto-calculate mileage label beside its toggle and the Price per mile input, alongside Include trips to and from home base" width={1600} height={791} kind="crop" />
 5. Wait for the automatic save confirmation at the top right before leaving.
@@ -22,7 +22,7 @@ Changes to mileage settings or **Price per mile** update **Open** (unpaid) pay p
 CleanQuote computes driving distance per person, per working day using the visits that person actually clocked into:
 
 - **Clock-in order**: Stops are ordered chronologically by clock-in time. Consecutive entries on the same visit collapse into one stop so restarting a timer at the same house does not add extra legs.
-- **Home base off vs. on**: With **Include trips to and from home base** turned off, CleanQuote counts only the drives *between* visits—so working a single visit in a day counts `0.00 mi`. With it turned on, CleanQuote adds the morning trip from home base to the first visit and the return trip from the last visit back home.
+- **Home base off vs. on**: With **Include trips to and from home base** turned off (the default), CleanQuote counts only the drives *between* visits—so working a single visit in a day counts `0.00 mi`, and neither **Find best slot** nor the Schedule Organizer uses home base addresses. With it turned on (while **Auto-calculate mileage** is on), paid mileage adds the morning trip from home base to the first visit and the return trip from the last visit back home, and **Find best slot** and the Schedule Organizer count the drive from home to the first visit.
 - **Background updates**: Miles are calculated quietly in the background within seconds whenever a visit is completed, someone clocks into a visit, a time entry is added, edited, or deleted, a visit is reopened, a team member's home base changes, or mileage settings change. **Payroll** reads the stored miles immediately without making you wait.
 - **Today's return trip**: When **Include trips to and from home base** is on, the leg from a cleaner's last visit back to their home base on the current day updates automatically if they clock into another visit later that day.
 
