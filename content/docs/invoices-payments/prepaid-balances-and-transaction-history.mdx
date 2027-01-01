@@ -5,7 +5,7 @@ description: Record client prepayments, understand automatic overpayment credits
 
 ## Record a client prepayment
 
-When a client pays ahead for future cleanings—such as a check for a month of service or an advance deposit held on account—recording a prepaid balance keeps their credit tracked cleanly against upcoming invoices. Business owners and admins can record prepayments, issue credit refunds, and apply prepaid balances. Owners, admins, and office assistants can review client transaction history, resend receipts, and issue payment refunds.
+When a client pays ahead for future cleanings—such as a check for a month of service or an advance deposit held on account—recording a prepaid balance keeps their credit tracked cleanly against upcoming invoices. Business owners and admins can record prepayments, issue credit refunds, and apply prepaid balances. Owners, admins, and office assistants can review client transaction history and resend receipts. Owners can always issue payment and overpayment refunds; office staff can issue them only when an owner turns on **Can give refunds** under **Settings → Team Members** (up to any business-wide refund limit).
 
 Recording a prepayment logs money you have already received without charging a card or bank account. If the money is the deposit on a quote that is not booked yet, [record it on the quote](/docs/quotes/collect-quote-deposits#option-3-record-a-deposit-you-already-have) instead. (If a client's offline payment is larger than an open invoice's balance, CleanQuote refuses the over-balance amount on the invoice—record the exact balance on the invoice and add the extra amount here as prepaid credit.)
 
@@ -67,12 +67,14 @@ When you lower an invoice's total after it has already been paid (for example, b
 
 ### Return an overpayment credit with Refund instead
 
-If the customer asks for their money back instead of keeping the credit on account, business owners, admins, and office assistants can refund it quietly from the client's **Payments & balance** card or from the invoice's payment lines:
+If the customer asks for their money back instead of keeping the credit on account, business owners (and office staff with **Can give refunds** turned on, within any business refund limit) can refund it quietly from the client's **Payments & balance** card or from the invoice's payment lines:
 
 1. Select **Refund instead** next to the overpayment credit line to open **Refund overpayment credit instead?**.
 2. Review **Refund amount**, **Original payment**, and **Invoice**, and adjust **Reason** if needed (pre-filled with **Requested by customer**).
 3. If the original payment was a manual offline payment (such as cash or check), return the funds outside CleanQuote first and check **I have returned $X.XX to the customer outside CleanQuote.**.
 4. Select **Refund $X.XX** (or **Keep as credit** to leave the credit in **Prepaid balance**).
+
+Without **Can give refunds** turned on, office staff do not see **Refund instead** (or **Check refund status** for a pending refund) and see *Ask the owner to turn on refunds for you.* If the overpayment amount is above their remaining per-invoice refund limit, **Refund $X.XX** stays disabled and prompts them to ask the owner.
 
 CleanQuote removes the amount from **Prepaid balance** and refunds the original payment (through Stripe for card or bank payments, or as a recorded refund for manual payments). On the invoice, completed overpayment refunds remain listed as **overpayment refunded**.
 
@@ -92,7 +94,7 @@ At the bottom of the **Payments & balance** card (and on each individual invoice
 From **Transaction Details**, you can also:
 
 - **Resend receipt** to any email saved on the client's profile.
-- **Issue Refund** (full or partial, up to the remaining non-refunded amount) by entering **Refund Amount** and selecting a **Refund Reason** (**Duplicate**, **Fraudulent**, **Requested by Customer**, or **Other**).
+- **Issue Refund** (full or partial, up to the remaining non-refunded amount) by entering **Refund Amount** and selecting a **Refund Reason** (**Duplicate**, **Fraudulent**, **Requested by Customer**, or **Other**). Owners can always refund with no limit. Office staff need **Can give refunds** turned on under **Settings → Team Members**—otherwise they see *Ask the owner to turn on refunds for you.* When the owner sets **Largest refund office staff can give**, the limit counts all refunds that person gave on the same invoice together (including its quote deposit and overpayments; failed refunds do not count, while pending refunds do). Above the limit, CleanQuote shows how much they can still refund there and keeps **Issue Refund** disabled. See [Understand team roles and feature permissions](/docs/team-and-payroll/team-roles-and-permissions).
 - **Delete payment** (owners and admins only) for offline manual payments recorded in error, also a quote deposit your team recorded. If you delete a deposit, the quote shows it as unpaid, and the amount is due again on an invoice that used it. Prepaid balance the deposit created is taken back too. If that money already paid another invoice, the delete is refused and nothing changes. The quote stays approved or booked. **Delete payment** is not offered on deposits imported from another system. See [Delete a deposit you recorded by mistake](/docs/quotes/collect-quote-deposits#delete-a-deposit-you-recorded-by-mistake). Stripe payments cannot be deleted—issue a refund instead.
 
 <Screenshot
