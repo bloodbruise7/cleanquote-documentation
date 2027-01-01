@@ -66,6 +66,13 @@ function json(value: unknown, status = 200): Response {
   return Response.json(value, { status, headers: appSupportHeaders });
 }
 
+// `made: false` tells the app that this request stored no ticket and no reply,
+// so it may send the message another way. It is left out whenever that is not
+// certain: an answer of the database can get lost after it stored the ticket.
+function refused(error: string, code: string, status: number): Response {
+  return json({ error, code, made: false }, status);
+}
+
 // Each missing-article question and each new message stores a conversation, and
 // this endpoint has no captcha. Questions stop first, so that a person who
 // asked a lot can still write to us.
@@ -73,7 +80,7 @@ export const MAX_GAPS_A_DAY = 40;
 export const MAX_STORED_A_DAY = 60;
 
 /** A token that is over, or that is nobody's session, never reaches the sign-in service of the app. Everything else is verified there. */
-function worthAsking(token: string, now: number): boolean {
+export function worthAsking(token: string, now: number): boolean {
   try {
     const claims = JSON.parse(
       Buffer.from(token.split('.')[1], 'base64url').toString(),
@@ -88,7 +95,7 @@ function worthAsking(token: string, now: number): boolean {
   }
 }
 
-function bearerFrom(request: Request): string | null {
+export function bearerFrom(request: Request): string | null {
   const header = request.headers.get('authorization') ?? '';
   if (!header.startsWith('Bearer ')) return null;
   const token = header.slice(7).trim();
@@ -155,29 +162,22 @@ async function authenticate(
 ): Promise<AppSupportMember | Response> {
   const bearer = bearerFrom(request);
   if (!bearer || !worthAsking(bearer, (deps.now ?? Date.now)())) {
-    return json(
-      { error: 'CleanQuote sign-in is required.', code: 'unauthorized' },
-      401,
-    );
+    return refused('CleanQuote sign-in is required.', 'unauthorized', 401);
   }
   try {
     const member = await deps.verifyMember(bearer);
     if (!member || !member.tenantId) {
-      return json(
-        {
-          error: 'An active CleanQuote business membership is required.',
-          code: 'forbidden',
-        },
+      return refused(
+        'An active CleanQuote business membership is required.',
+        'forbidden',
         403,
       );
     }
     return member;
   } catch {
-    return json(
-      {
-        error: 'Support is temporarily unavailable. Please try again.',
-        code: 'unavailable',
-      },
+    return refused(
+      'Support is temporarily unavailable. Please try again.',
+      'unavailable',
       503,
     );
   }
@@ -245,19 +245,16 @@ export async function handleAppSupportPost(
   try {
     input = await readBoundedJson(request, 16_384);
   } catch (err) {
-    return json(
-      {
-        error:
-          err instanceof RangeError
-            ? 'Request is too large.'
-            : 'Invalid request.',
-        code: 'invalid',
-      },
+    return refused(
+      err instanceof RangeError
+        ? 'Request is too large.'
+        : 'Invalid request.',
+      'invalid',
       err instanceof RangeError ? 413 : 400,
     );
   }
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
-    return json({ error: 'Invalid request.', code: 'invalid' }, 400);
+    return refused('Invalid request.', 'invalid', 400);
   }
 
   const data = input as Record<string, unknown>;
@@ -266,7 +263,7 @@ export async function handleAppSupportPost(
   const tooMany = async (most: number) => {
     if ((await deps.storedToday(auth, most)) < most) return null;
     deps.log?.({ event: 'app_support', action, status: 429, reason: 'day' });
-    return json({ error: deps.errorText.rate_limited, code: 'rate_limited' }, 429);
+    return refused(deps.errorText.rate_limited, 'rate_limited', 429);
   };
 
   try {
@@ -281,10 +278,17 @@ export async function handleAppSupportPost(
           : '';
       const errorText = normalizeText(data.errorText, 400, 1);
       if (!UUID.test(requestId) || !subject || !body) {
-        return json(
-          { error: 'Check the form and try again.', code: 'invalid' },
-          400,
-        );
+        return refused('Check the form and try again.', 'invalid', 400);
+      }
+      // The app gives each message one id, and the ticket carries it. Sent
+      // again after a lost answer, it is the same ticket, before any limit.
+      const there = await deps.readThread(auth, requestId);
+      if (there) {
+        deps.log?.({ event: 'app_support', action: 'create', status: 200, again: true });
+        return json({
+          ticketId: there.ticket.id,
+          ticket: formatThread(there.ticket, there.replies),
+        });
       }
       const full = await tooMany(MAX_STORED_A_DAY);
       if (full) return full;
@@ -339,10 +343,7 @@ export async function handleAppSupportPost(
         typeof data.requestId === 'string' ? data.requestId.trim() : '';
       const body = action === 'reply' ? normalizeText(data.body, 8000, 1) : '';
       if (!UUID.test(ticketId) || !UUID.test(requestId) || body === null) {
-        return json(
-          { error: 'Check the form and try again.', code: 'invalid' },
-          400,
-        );
+        return refused('Check the form and try again.', 'invalid', 400);
       }
       await deps.rpc('support_update', {
         p_ticket: ticketId,
@@ -383,10 +384,7 @@ export async function handleAppSupportPost(
           ? data.topicUrl
           : null;
       if (!question || !declineKind) {
-        return json(
-          { error: 'Check the form and try again.', code: 'invalid' },
-          400,
-        );
+        return refused('Check the form and try again.', 'invalid', 400);
       }
       // Defense-in-depth: never store personal data in the documentation gap queue.
       const privacyIssues = findPrivateContent(question, [], []);
@@ -397,11 +395,9 @@ export async function handleAppSupportPost(
           status: 400,
           reason: 'private_content',
         });
-        return json(
-          {
-            error: 'Remove private customer details before recording a gap.',
-            code: 'private_content',
-          },
+        return refused(
+          'Remove private customer details before recording a gap.',
+          'private_content',
           400,
         );
       }
@@ -437,7 +433,7 @@ export async function handleAppSupportPost(
       return json({ ok: true });
     }
 
-    return json({ error: 'Invalid action.', code: 'invalid' }, 400);
+    return refused('Invalid action.', 'invalid', 400);
   } catch (err) {
     const code =
       err && typeof err === 'object' && 'code' in err && typeof err.code === 'string'
@@ -451,6 +447,10 @@ export async function handleAppSupportPost(
           deps.errorText[code] ??
           'Support is temporarily unavailable. Please try again.',
         code,
+        // One of our own reasons: the database refused, and stored nothing.
+        ...(code !== 'unavailable' && Object.hasOwn(deps.errorText, code)
+          ? { made: false }
+          : {}),
       },
       status,
     );

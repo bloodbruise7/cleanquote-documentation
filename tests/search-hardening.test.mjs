@@ -26,7 +26,7 @@ const hooks = registerHooks({
         ),
         shortCircuit: true,
       };
-    if (specifier.startsWith('@/lib/'))
+    if (specifier.startsWith('@/lib/') && !specifier.endsWith('.ts'))
       return { url: new URL(specifier.slice(6) + '.ts', lib).href, shortCircuit: true };
     return next(specifier, context);
   },
@@ -117,6 +117,83 @@ test('/api/semantic: a failing limiter fails closed; no binding leaves only the 
   response = await ask('invoice reminders', '203.0.113.9');
   assert.equal(response.status, 200);
   assert.equal(globalThis.__semanticTest.matches.length, 1);
+});
+
+// The CleanQuote app's servers share a few networks. Somebody who is signed in
+// there counts as one person, after the same check as /api/app-support.
+const person = (n) => `${n}1111111-1111-4111-8111-111111111111`;
+const bearer = (sub, more = {}) =>
+  [
+    'fake-header',
+    Buffer.from(
+      JSON.stringify({ role: 'authenticated', sub, exp: Date.now() / 1000 + 600, ...more }),
+    ).toString('base64url'),
+    'fake-signature',
+  ].join('.');
+function signIn(answer) {
+  const asked = [];
+  process.env.CLEANQUOTE_PUBLISHABLE_KEY = 'sb_publishable_test';
+  globalThis.fetch = async (input, init) => {
+    const url = new URL(input);
+    asked.push({ url, authorization: new Headers(init.headers).get('authorization') });
+    const { sub } = JSON.parse(
+      Buffer.from(asked.at(-1).authorization.split('.')[1], 'base64url').toString(),
+    );
+    return answer(url, sub);
+  };
+  return asked;
+}
+const member = (url, sub) =>
+  url.pathname === '/auth/v1/user'
+    ? Response.json({ id: sub, email: 'owner@alpha.example.invalid', email_confirmed_at: '2026-01-01' })
+    : Response.json([{ id: sub, business_id: 'biz_alpha', account_type: 'customer_admin' }]);
+const askAs = (q, token, ip = '203.0.113.50') =>
+  GET(
+    new Request('https://docs.example/api/semantic?q=' + encodeURIComponent(q), {
+      headers: { 'cf-connecting-ip': ip, authorization: 'Bearer ' + token },
+    }),
+  );
+
+test('/api/semantic: people of the app count one by one, also from one shared network', async () => {
+  const limiter = fakeLimiter(2);
+  globalThis.__semanticTest.cloudflare = { env: { SEMANTIC_RATE_LIMITER: limiter } };
+  const asked = signIn(member);
+  for (const n of ['1', '2'])
+    for (let i = 0; i < 2; i++)
+      assert.equal((await askAs('move a visit ' + i, bearer(person(n)))).status, 200);
+  assert.equal((await askAs('move a visit', bearer(person('1')))).status, 429);
+  // Another network does not give the same person a fresh budget.
+  assert.equal((await askAs('move a visit', bearer(person('1')), '198.51.100.9')).status, 429);
+  // Nobody signed in: the network still has its own, untouched budget.
+  assert.equal((await ask('move a visit', '203.0.113.50')).status, 200);
+
+  // The token goes to the sign-in service of CleanQuote and nowhere else.
+  assert.deepEqual(
+    [...new Set(asked.map((a) => a.url.origin + a.url.pathname))].sort(),
+    [
+      'https://jdkwdtpcodpycloktvyy.supabase.co/auth/v1/user',
+      'https://jdkwdtpcodpycloktvyy.supabase.co/rest/v1/profiles',
+    ],
+  );
+  for (const key of limiter.keys) assert.match(key, /^[a-f0-9]{32}$/);
+  assert.equal(new Set(limiter.keys).size, 3);
+});
+
+test('/api/semantic: a token that is not proven counts for its network, as if there were none', async () => {
+  const cases = [
+    ['over', bearer(person('3'), { exp: 1 }), member, 0],
+    ['nobody', 'a.b.c', member, 0],
+    ['refused', bearer(person('3')), () => new Response('{}', { status: 401 }), 1],
+    ['sign-in down', bearer(person('3')), () => new Response('', { status: 500 }), 1],
+  ];
+  for (const [name, token, answer, calls] of cases) {
+    const limiter = fakeLimiter(1);
+    globalThis.__semanticTest.cloudflare = { env: { SEMANTIC_RATE_LIMITER: limiter } };
+    const asked = signIn(answer);
+    assert.equal((await askAs('move a visit', token)).status, 200, name);
+    assert.equal((await ask('move a visit', '203.0.113.50')).status, 429, name);
+    assert.equal(asked.length, calls, name);
+  }
 });
 
 test('the search route is a static export and both search UIs use the static client', () => {

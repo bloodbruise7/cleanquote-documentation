@@ -401,3 +401,77 @@ test('what somebody typed stays words: one line as the subject, nothing unseen, 
     assert.doesNotMatch(mail.subject, /[\r\n]/);
   }
 });
+
+// One message of a person, one ticket: the ticket carries the id the app gave
+// the message (support_create stores p_request as the ticket id).
+const SAVED = {
+  ticket: {
+    id: REQ_ID,
+    ticket_number: 43,
+    subject: 'Invoice page',
+    status: 'open',
+    created_at: '2026-12-31T14:59:00Z',
+    updated_at: '2026-12-31T14:59:00Z',
+  },
+  replies: [],
+};
+
+test('a message sent again gives the ticket that is already there, also when the day or the company is full', async () => {
+  const { deps, calls } = makeDeps({
+    readThread: async (member, id) => {
+      assert.equal(member, MEMBER);
+      return id === REQ_ID ? SAVED : null;
+    },
+    storedToday: async () => 60,
+    rpc: async () => {
+      throw Object.assign(new Error('active_limit'), { code: 'active_limit' });
+    },
+  });
+  const again = await handleAppSupportPost(post(CREATE), deps);
+  assert.equal(again.status, 200);
+  const body = await again.json();
+  assert.equal(body.ticketId, REQ_ID);
+  assert.equal(body.ticket.ticketNumber, 43);
+  assert.equal(calls.length, 0);
+});
+
+test('a refusal says "made: false" only when it is certain that no ticket was made', async () => {
+  const code = (value) => ({
+    rpc: async (fn) => {
+      if (fn !== 'support_create') return true;
+      throw Object.assign(new Error(value), { code: value });
+    },
+  });
+  const ask = async (overrides, body = CREATE, bearer = TOKEN) =>
+    (await handleAppSupportPost(post(body, bearer), makeDeps(overrides).deps)).json();
+  for (const [name, answer] of Object.entries({
+    'no sign-in': await ask({}, CREATE, 'a.b.c'),
+    'no member': await ask({ verifyMember: async () => null }),
+    'sign-in service down': await ask({
+      verifyMember: async () => {
+        throw new Error('down');
+      },
+    }),
+    'bad form': await ask({}, { ...CREATE, body: '' }),
+    'day full': await ask({ storedToday: async () => 60 }),
+    'company full': await ask(code('active_limit')),
+    'hour full': await ask(code('rate_limited')),
+  }))
+    assert.equal(answer.made, false, name);
+  // The answer of the database can get lost after it stored the ticket.
+  for (const [name, answer] of Object.entries({
+    'answer lost': await ask(code('unavailable')),
+    'connection lost': await ask(code('ECONNRESET')),
+    'no code': await ask({
+      rpc: async () => {
+        throw new Error('fetch failed');
+      },
+    }),
+    'looking it up failed': await ask({
+      readThread: async () => {
+        throw new Error('down');
+      },
+    }),
+  }))
+    assert.equal('made' in answer, false, name);
+});
