@@ -4,6 +4,7 @@ import {
   handleAppSupportGet,
   handleAppSupportPost,
 } from '../lib/app-support.ts';
+import { renderNotification } from '../lib/ticket-email.ts';
 
 const errorText = {
   active_limit: 'Your company already has five active tickets.',
@@ -17,7 +18,14 @@ const MEMBER = {
   email: 'owner@alpha.example.invalid',
   accountType: 'customer_admin',
 };
-const TOKEN = ['fake-header', 'fake-payload', 'fake-signature'].join('.');
+const NOW = Date.UTC(2026, 11, 31, 15, 0, 0);
+const token = (claims) =>
+  [
+    'fake-header',
+    Buffer.from(JSON.stringify(claims)).toString('base64url'),
+    'fake-signature',
+  ].join('.');
+const TOKEN = token({ role: 'authenticated', exp: NOW / 1000 + 600 });
 const REQ_ID = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1';
 const TICKET_ID = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1';
 
@@ -68,6 +76,7 @@ function makeDeps(overrides = {}) {
       if (fn === 'support_create') return TICKET_ID;
       return true;
     },
+    storedToday: async () => 0,
     errorText,
     now: () => Date.UTC(2026, 11, 31, 15, 0, 0),
     log: (entry) => logs.push(entry),
@@ -287,4 +296,108 @@ test('POST create surfaces active_limit as 409 and rate_limited as 429', async (
   );
   assert.equal(r409.status, 409);
   assert.equal((await r409.json()).code, 'active_limit');
+});
+
+const post = (body, bearer = TOKEN) =>
+  new Request('https://docs.example.invalid/api/app-support', {
+    method: 'POST',
+    headers: {
+      authorization: 'Bearer ' + bearer,
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify(body),
+  });
+const GAP = {
+  action: 'gap',
+  question: 'How do I print a route sheet?',
+  declineKind: 'no_match',
+};
+const CREATE = {
+  action: 'create',
+  requestId: REQ_ID,
+  subject: 'Invoice page',
+  body: 'It stays empty.',
+};
+
+test('a token that is over or is nobody\'s session is refused without asking the sign-in service', async () => {
+  let asked = 0;
+  const { deps } = makeDeps({
+    verifyMember: async () => {
+      asked += 1;
+      return MEMBER;
+    },
+  });
+  for (const bad of [
+    token({ role: 'authenticated', exp: NOW / 1000 - 1 }),
+    token({ role: 'anon', exp: NOW / 1000 + 600 }),
+    token({ role: 'authenticated' }),
+    'a.b.c',
+  ])
+    assert.equal((await handleAppSupportPost(post(GAP, bad), deps)).status, 401);
+  assert.equal(asked, 0);
+  assert.equal((await handleAppSupportPost(post(GAP), deps)).status, 200);
+  assert.equal(asked, 1);
+});
+
+test('one person cannot fill the database: questions stop at 40 a day, messages to us at 60', async () => {
+  let stored = 39;
+  const { deps, calls } = makeDeps({
+    storedToday: async (member, most) => {
+      assert.equal(member, MEMBER);
+      return Math.min(stored, most);
+    },
+  });
+  assert.equal((await handleAppSupportPost(post(GAP), deps)).status, 200);
+  stored = 40;
+  calls.length = 0;
+  const gap = await handleAppSupportPost(post(GAP), deps);
+  assert.equal(gap.status, 429);
+  assert.equal((await gap.json()).code, 'rate_limited');
+  assert.equal(calls.length, 0);
+  // Whoever asked a lot can still write to us.
+  assert.equal((await handleAppSupportPost(post(CREATE), deps)).status, 200);
+  stored = 60;
+  calls.length = 0;
+  assert.equal((await handleAppSupportPost(post(CREATE), deps)).status, 429);
+  assert.equal(calls.length, 0);
+});
+
+test('what somebody typed stays words: one line as the subject, nothing unseen, no HTML in the email', async () => {
+  const { deps, calls } = makeDeps();
+  const made = await handleAppSupportPost(
+    post({
+      ...CREATE,
+      subject: 'Hi\r\nBcc: x@example.invalid\u202e <b>now</b>',
+      body: 'One\u0000\nTwo \u2066<img src=x onerror=alert(1)>',
+    }),
+    deps,
+  );
+  assert.equal(made.status, 200);
+  const { args } = calls.find((c) => c.fn === 'support_create');
+  assert.equal(args.p_subject, 'Hi Bcc: x@example.invalid <b>now</b>');
+  assert.equal(args.p_body, 'One\nTwo <img src=x onerror=alert(1)>');
+  for (const audience of ['staff', 'customer']) {
+    const mail = renderNotification(
+      {
+        id: REQ_ID,
+        claim: REQ_ID,
+        attempts: 0,
+        ticket_id: TICKET_ID,
+        ticket_number: 42,
+        message_count: 1,
+        recipient: MEMBER.email,
+        audience,
+        event_type: audience === 'staff' ? 'created' : 'received',
+      },
+      {
+        subject: args.p_subject,
+        messageText: args.p_body,
+        receipt: { subject: args.p_subject, messageText: args.p_body },
+      },
+      'https://docs.example.invalid',
+    );
+    assert.doesNotMatch(mail.html, /<img src=x|<b>now/);
+    assert.match(mail.html, /&lt;img src=x/);
+    assert.doesNotMatch(mail.subject, /[\r\n]/);
+  }
 });

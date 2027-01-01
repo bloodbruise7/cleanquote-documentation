@@ -55,6 +55,8 @@ export type AppSupportDeps = {
     fn: string,
     args: Record<string, unknown>,
   ) => Promise<T>;
+  /** How many questions and messages this person had stored in the last 24 hours, counted to `most` at the highest. */
+  storedToday: (member: AppSupportMember, most: number) => Promise<number>;
   errorText: Record<string, string>;
   now?: () => number;
   log?: (entry: Record<string, unknown>) => void;
@@ -62,6 +64,28 @@ export type AppSupportDeps = {
 
 function json(value: unknown, status = 200): Response {
   return Response.json(value, { status, headers: appSupportHeaders });
+}
+
+// Each missing-article question and each new message stores a conversation, and
+// this endpoint has no captcha. Questions stop first, so that a person who
+// asked a lot can still write to us.
+export const MAX_GAPS_A_DAY = 40;
+export const MAX_STORED_A_DAY = 60;
+
+/** A token that is over, or that is nobody's session, never reaches the sign-in service of the app. Everything else is verified there. */
+function worthAsking(token: string, now: number): boolean {
+  try {
+    const claims = JSON.parse(
+      Buffer.from(token.split('.')[1], 'base64url').toString(),
+    );
+    return (
+      claims.role === 'authenticated' &&
+      typeof claims.exp === 'number' &&
+      claims.exp * 1000 > now
+    );
+  } catch {
+    return false;
+  }
 }
 
 function bearerFrom(request: Request): string | null {
@@ -72,9 +96,13 @@ function bearerFrom(request: Request): string | null {
   return token;
 }
 
+// Control characters (a NUL cannot be stored at all) and marks that turn the
+// direction of a line around, so a text reads as it was written.
+const UNSEEN = /[\u0000-\u0008\u000b-\u001f\u007f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
+
 function normalizeText(value: unknown, max: number, min = 1): string | null {
   if (typeof value !== 'string') return null;
-  const clean = value.replace(/\r\n?/g, '\n').trim();
+  const clean = value.replace(/\r\n?/g, '\n').replace(UNSEEN, '').trim();
   if (clean.length < min || clean.length > max) return null;
   return clean;
 }
@@ -126,7 +154,7 @@ async function authenticate(
   deps: AppSupportDeps,
 ): Promise<AppSupportMember | Response> {
   const bearer = bearerFrom(request);
-  if (!bearer) {
+  if (!bearer || !worthAsking(bearer, (deps.now ?? Date.now)())) {
     return json(
       { error: 'CleanQuote sign-in is required.', code: 'unauthorized' },
       401,
@@ -235,12 +263,17 @@ export async function handleAppSupportPost(
   const data = input as Record<string, unknown>;
   const action = typeof data.action === 'string' ? data.action : '';
   const nowMs = deps.now ?? Date.now;
+  const tooMany = async (most: number) => {
+    if ((await deps.storedToday(auth, most)) < most) return null;
+    deps.log?.({ event: 'app_support', action, status: 429, reason: 'day' });
+    return json({ error: deps.errorText.rate_limited, code: 'rate_limited' }, 429);
+  };
 
   try {
     if (action === 'create') {
       const requestId =
         typeof data.requestId === 'string' ? data.requestId.trim() : '';
-      const subject = normalizeText(data.subject, 180, 1);
+      const subject = normalizeText(data.subject, 180, 1)?.replace(/\s+/g, ' ');
       const body = normalizeText(data.body, 7200, 1);
       const page =
         typeof data.page === 'string' && PAGE_NAME.test(data.page.trim())
@@ -253,6 +286,8 @@ export async function handleAppSupportPost(
           400,
         );
       }
+      const full = await tooMany(MAX_STORED_A_DAY);
+      if (full) return full;
       const contextLines: string[] = [];
       if (page) contextLines.push(`Page: ${page}`);
       if (errorText) contextLines.push(`Error shown: ${errorText}`);
@@ -370,6 +405,8 @@ export async function handleAppSupportPost(
           400,
         );
       }
+      const full = await tooMany(MAX_GAPS_A_DAY);
+      if (full) return full;
       const { area, intent } = classifyGap(question);
       await deps.rpc('docs_save_turn', {
         cid: crypto.randomUUID(),

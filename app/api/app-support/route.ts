@@ -4,7 +4,7 @@ import {
   type AppSupportDeps,
 } from '@/lib/app-support';
 import { publicApiKey, verifiedMembership } from '@/lib/auth-membership';
-import { errorText, rpc, thread, ticketList } from '@/lib/tickets';
+import { errorText, rows, rpc, thread, ticketList } from '@/lib/tickets';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,6 +21,16 @@ function deps(): AppSupportDeps {
     listTickets: (member, status) => ticketList(member, false, 0, status),
     readThread: (member, ticketId) => thread(member, false, ticketId),
     rpc,
+    storedToday: async (member, most) =>
+      (
+        await rows('docs_conversations', {
+          select: 'id',
+          tenant_id: 'eq.' + member.tenantId,
+          user_id: 'eq.' + member.userId,
+          created_at: 'gte.' + new Date(Date.now() - 86_400_000).toISOString(),
+          limit: String(most),
+        })
+      ).length,
     errorText,
     log: (entry) => console.log(JSON.stringify(entry)),
   };
