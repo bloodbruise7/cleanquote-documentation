@@ -1175,15 +1175,30 @@
       "src": "/docs-images/clients/customer-portal-reschedule-cancel/portal-reschedule-pick-days.webp",
       "guide": "content/docs/clients/customer-portal-reschedule-cancel.mdx",
       "kind": "crop",
-      "width": 780,
-      "height": 1688,
-      "bytes": 49330,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 988,
+      "height": 2032,
+      "bytes": 72824,
+      "app_sha": "f4f49b40295767ea6a1d54430ebfe30a2636019d",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "gemini-4-neon",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "src": "/docs-images/clients/customer-portal-reschedule-cancel/portal-reschedule-pick-time.webp",
+      "guide": "content/docs/clients/customer-portal-reschedule-cancel.mdx",
+      "kind": "crop",
+      "width": 988,
+      "height": 1682,
+      "bytes": 61962,
+      "app_sha": "f4f49b40295767ea6a1d54430ebfe30a2636019d",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "gemini-4-neon",
+        "date": "2027-01-01"
       }
     },
     {
@@ -5435,15 +5450,15 @@
       "src": "/docs-images/quotes/customer-quote-approval-and-booking/customer-quote-self-booking-calendar.webp",
       "guide": "content/docs/quotes/customer-quote-approval-and-booking.mdx",
       "kind": "crop",
-      "width": 1600,
-      "height": 1408,
-      "bytes": 57484,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 1440,
+      "height": 1800,
+      "bytes": 79768,
+      "app_sha": "f4f49b40295767ea6a1d54430ebfe30a2636019d",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "gemini-4-neon",
+        "date": "2027-01-01"
       }
     },
     {
@@ -7145,30 +7160,30 @@
       "src": "/docs-images/scheduling/find-open-slots-with-smart-schedule/smart-schedule-best-slots-results.webp",
       "guide": "content/docs/scheduling/find-open-slots-with-smart-schedule.mdx",
       "kind": "crop",
-      "width": 1088,
-      "height": 1612,
-      "bytes": 60840,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 1116,
+      "height": 1818,
+      "bytes": 82014,
+      "app_sha": "f4f49b40295767ea6a1d54430ebfe30a2636019d",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "gemini-4-neon",
+        "date": "2027-01-01"
       }
     },
     {
       "src": "/docs-images/scheduling/find-open-slots-with-smart-schedule/smart-schedule-enter-availability.webp",
       "guide": "content/docs/scheduling/find-open-slots-with-smart-schedule.mdx",
       "kind": "crop",
-      "width": 1072,
-      "height": 1316,
-      "bytes": 95258,
-      "app_sha": "b6370d4076d6faf8e5a1d2c59f1caedd9e7d8f56",
+      "width": 1116,
+      "height": 1812,
+      "bytes": 52510,
+      "app_sha": "f4f49b40295767ea6a1d54430ebfe30a2636019d",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
         "reviewer": "gemini-4-neon",
-        "date": "2026-12-31"
+        "date": "2027-01-01"
       }
     },
     {
@@ -8687,6 +8702,21 @@
       }
     },
     {
+      "src": "/docs-images/team-and-payroll/team-roles-and-permissions/office-refund-permission-and-limit.webp",
+      "guide": "content/docs/team-and-payroll/team-roles-and-permissions.mdx",
+      "kind": "crop",
+      "width": 806,
+      "height": 248,
+      "bytes": 18216,
+      "app_sha": "63f98b2114295f7646fec681063f0c3cc39d826f",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "capture-review",
+        "date": "2026-12-31"
+      }
+    },
+    {
       "src": "/docs-images/team-and-payroll/team-roles-and-permissions/remove-team-member-confirm-dialog.webp",
       "guide": "content/docs/team-and-payroll/team-roles-and-permissions.mdx",
       "kind": "crop",
@@ -9329,21 +9359,6 @@
         "matches_step": true,
         "reviewer": "capture-review",
         "date": "2026-12-16"
-      }
-    },
-    {
-      "src": "/docs-images/team-and-payroll/team-roles-and-permissions/office-refund-permission-and-limit.webp",
-      "guide": "content/docs/team-and-payroll/team-roles-and-permissions.mdx",
-      "kind": "crop",
-      "width": 806,
-      "height": 248,
-      "bytes": 18216,
-      "app_sha": "63f98b2114295f7646fec681063f0c3cc39d826f",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-31"
       }
     },
     {

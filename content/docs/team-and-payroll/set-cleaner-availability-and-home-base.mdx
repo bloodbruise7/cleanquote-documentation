@@ -8,7 +8,7 @@ description: Configure who is available to clean, set daily working hours, assig
 Availability settings control who can be scheduled onto cleaning visits, which hours they work, and where the Schedule Organizer can route them. Only the **Business Owner** can edit these settings.
 
 1. Open **Settings → Team Members** and expand the person's name under **Active Team Members**.
-2. Toggle the **Available to Clean** switch on to make them bookable on jobs, Smart Schedule, and the Schedule Organizer.
+2. Toggle the **Available to Clean** switch on to make them bookable on jobs, **Find best slot**, and the Schedule Organizer.
 3. Toggle it off (**Not Available to Clean**) for office-only staff or anyone who is temporarily off the field schedule.
 
 If you have not invited the person yet, you can also prepare their availability and home base inside **Member settings** on the invitation form, or select **Edit member settings** under **Pending Invitations** before they accept. See [Pre-configure a new team member's settings before they accept an invite](/docs/team-and-payroll/preconfigure-pending-team-invitation-settings).
@@ -38,7 +38,10 @@ You must keep at least one location selected under **Available to work at** whil
 
 ## Save a home base address and drive-time setting
 
-Adding a cleaner's home base lets the Schedule Organizer count the drive from home when cutting total driving time (if a cleaner has no saved home base, the organizer still shows drive time between stops and reminds you to save a home base for every cleaner to include the drive from home). If you turn on **Auto-calculate mileage** and **Include trips to and from home base** under **Settings → Timesheets**, it also calculates driving reimbursement to their first visit and home from their last visit.
+Whether a cleaner's saved home base counts in routing and paid mileage is controlled by **Settings → Timesheets → Mileage → Include trips to and from home base** (available when **Auto-calculate mileage** is turned on):
+
+- **Off (default):** **Find best slot** and the Schedule Organizer count only the drives between visits, and home base addresses are not used.
+- **On (with Auto-calculate mileage on):** **Find best slot** and the Schedule Organizer count the drive from each cleaner's saved home base to their first visit (if someone has no home base saved, the organizer still shows drive time between stops and reminds you to save one for every cleaner). Paid mileage also counts both the drive from home to the first visit and the drive from the last visit home.
 
 1. Under **Settings → Team Members**, expand the team member and locate the **Home base** field.
 2. Start typing their street address and select a matching result from the Google address suggestions. CleanQuote saves the home base immediately (and recalculates any unpaid payroll mileage days in the background if mileage is on).

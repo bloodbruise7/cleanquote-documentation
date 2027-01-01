@@ -7,7 +7,7 @@ description: Lock an individual visit so the Schedule Organizer and edits cannot
 
 Sometimes a client needs a fixed appointment time that the Schedule Organizer must not shift, or one cleaner on a two-person crew is out sick and you need a different crew for just this week's visit. CleanQuote handles both at the single-visit level without changing the rest of a recurring job. Owners and office assistants can lock visits and create crew exceptions; cleaning staff cannot.
 
-Locking protects one visit's date, time, crew, and details until you unlock it. A locked visit cannot be dragged on the **Schedule** calendar, moved by the Schedule Organizer, overwritten by **Edit Schedule**, or deleted. Cleaners can still run visit timers, fill out checklists, add work notes, and complete the visit.
+Locking protects one visit's date, time, crew, and details until you unlock it. A locked visit cannot be dragged on the **Schedule** calendar, moved by the Schedule Organizer, overwritten by **Edit Schedule**, changed online by the customer, or deleted. Cleaners can still run visit timers, fill out checklists, add work notes, and complete the visit. (By contrast, a time a customer picked online or by phone is left alone by the Schedule Organizer under **Keep one-off jobs and times customers picked locked**, while still allowing staff to move or edit the visit.)
 
 You can lock a visit from two places:
 
@@ -63,7 +63,7 @@ Note that if a visit has already started or has protected saved records, editing
 
 - **Automatic end time:** When the crew size changes, CleanQuote recalculates an automatic end time. If you manually typed a custom end time, CleanQuote keeps that typed length (moving **Start time** shifts the end by the same amount), unless it is too early for cleaning, travel and buffer—in which case CleanQuote lengthens it and shows *Moved to the shortest time that fits cleaning, travel and buffer.* Select **Reset to auto-calculated** if you want to restore the calculated end time.
 - **Schedule Organizer:** The Schedule Organizer keeps an exception visit's exact crew. If that exact crew cannot fit the visit, the organizer flags it for you to resolve manually rather than swapping in someone else.
-- **Smart Schedule:** On a visit with a saved exact-crew exception, both **Find Best Slot** (on an unscheduled visit on the job page) and **Find best slots this week** (inside **Edit** on **Schedule**) keep **Keep the same crew** checked and locked on so only times for that exact crew are searched and returned. Clear the exception first to search other crews (see [Find the best open slot with Smart Schedule](/docs/scheduling/find-open-slots-with-smart-schedule)).
+- **Find best slot:** On a visit with a saved exact-crew exception, **Find best slot** (from **Edit** on **Schedule**, **Edit Visit**, or the visit row on the job page) keeps **Cleaner or team** locked to that exact crew (*This visit has an exact crew, so they stay.*) so only times for those people are searched and returned. Clear the exception first to search other crews (see [Find the best open slot with Smart Schedule](/docs/scheduling/find-open-slots-with-smart-schedule)).
 - **Return to the normal team:** Open the visit for editing, look under **Exact crew for this visit**, and select **Use the full assignment for this visit**, then save.
 
 ## Related guides
