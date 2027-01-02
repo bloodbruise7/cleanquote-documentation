@@ -23,7 +23,7 @@ description: Turn on customer visit summaries, control what customers see and ne
    - **Off:** Customers never get a **See what we did** page.
    - **After approval:** Nothing reaches the customer until an owner or office assistant approves the page (on an invoice, on a CleanQuote AI card, or through the checklist **Email** button).
    - **Automatic:** CleanQuote approves and shares the page automatically using fixed wording. If you use CleanQuote AI with texting (**Text customers after a visit**), CleanQuote sends a short text 15 minutes after the visit is completed (between 8:00 AM and 8:00 PM in your location's time zone, to one number) — unless the cleaner wrote a note when finishing, in which case the CleanQuote AI card waits for a person to approve. Without CleanQuote AI post-visit texting, **Automatic** approves the page and includes it on the invoice or receipt.
-4. Set **Show the cleaner's first name** on or off.
+4. Set **Show the cleaner's first name** on or off (for example, **Cleaned by Sarah**).
 5. If **Automatic** and **Text customers after a visit** are both on (and you do not already send another post-visit message for every visit), review or customize **Words of the text** (up to 300 characters). CleanQuote adds the link to the page at the end automatically.
 6. Select **Save settings**.
 
@@ -57,10 +57,13 @@ CleanQuote sends at most one text per visit about the cleaning, plus the link on
   - Directly under **Create invoice**, toggle **Include "See what we did"** on or off (shown when summaries are on, the visit has something to show, and the customer has not received the page yet). It starts on unless someone previously took the page off.
   - On monthly or split invoices, toggling **Include "See what we did"** covers all visits on that invoice (visits added later are not approved automatically).
   - Creating the invoice never waits on or fails because of the summary — you can always adjust it on the invoice page afterward.
+- **When collecting payment or closing an invoice as Paid (owner and office):**
+  - Because payment receipts go out right after payment, an **Include “See what we did”** switch (showing the room and photo count, or `2 visits, 7 rooms, 2 photos` on multi-visit invoices) appears directly inside **Collect payment** (saved card, new card, new bank account, and cash/check/other) and inside **Close Invoice → Paid** when recording a positive payment amount (from the invoice or the **Invoices** list).
+  - The switch starts on (or off if someone previously took the page off) and covers only unapproved visits on the invoice—turning it off never removes a visit that was already approved. It does not appear for quote deposits, when **Customer summaries** is off or **Automatic**, when every visit is already approved or sent, when there is nothing to show, when closing as Paid for `$0.00` (no receipt), on **Finish the saved payment** recovery, or on AI-initiated charges.
+  - **Payments never wait for the switch:** approval runs alongside the charge or recorded payment so taking money is never delayed or blocked. If approval cannot be confirmed, CleanQuote displays `“See what we did” may not go with the receipt. Check the line on the invoice.` If a card is declined, any page approved on that tap stays approved on the invoice bar (where you can select **Take it off**).
 - **On the staff invoice page (owner and office):**
   - A one-line bar shows the summary status (for example, **"See what we did" goes with this invoice**, **"See what we did" is not included**, or **The customer has "See what we did"**).
-  - Select **Look at it** to preview or edit the page, or select **Take it off** / **Include it** to change whether it goes out with the invoice.
-  - For clients paying with a **saved card on file** (without a post-visit text), make sure the bar shows **"See what we did" goes with this invoice** before charging the card so the payment receipt carries the link.
+  - Select **Look at it** to preview or edit the page, or select **Take it off** / **Include it** to change whether it goes out with the invoice or receipt.
 - **On the customer's invoice and messages:**
   - The public invoice page shows a **See what we did** row with a photo thumbnail (or icon tile) and date for each included visit — even if a text already sent the link earlier.
   - Invoice emails and payment receipts include the link. Invoice texts include the link when the invoice covers a single visit; multi-visit invoices list every visit on the public invoice page.
@@ -84,4 +87,5 @@ If an office user marks a completed visit **Mark incomplete** before its page wa
 - [Create, customize, and send invoices by email or text](/docs/invoices-payments/create-and-send-invoices)
 - [How customers view and pay invoices online](/docs/invoices-payments/how-customers-pay-invoices-online)
 - [Charge a saved card on file or record cash and check payments](/docs/invoices-payments/charge-card-on-file-and-record-payments)
+- [Close an invoice: paid for less, bad debt, or archive](/docs/invoices-payments/close-an-invoice)
 - [What emails and texts customers receive, how they look, and where to edit them](/docs/communication-marketing/customer-emails-and-texts-overview)
