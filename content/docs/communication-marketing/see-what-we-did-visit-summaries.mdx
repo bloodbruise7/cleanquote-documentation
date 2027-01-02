@@ -15,6 +15,14 @@ description: Turn on customer visit summaries, control what customers see and ne
 
 **Who can set it up and send it:** Only business owners and admins can turn customer summaries on or off in **Settings → Checklists**. Both owners and office assistants can preview, edit, approve, include, email, or close a visit's summary page. Cleaners never approve or send **See what we did**.
 
+<Screenshot
+  src="/docs-images/communication-marketing/see-what-we-did-visit-summaries/customer-summary-page-mobile.webp"
+  alt="Customer-facing See what we did page on mobile showing the business name, Your home is ready greeting, visit date and cleaner first name, and expandable What we did room list"
+  width={720}
+  height={1296}
+  kind="crop"
+/>
+
 ## Turn on Customer summaries
 
 1. Open **Settings → Checklists** (owners and admins only).
@@ -58,6 +66,14 @@ CleanQuote sends at most one text per visit about the cleaning, plus the link on
   - If nobody approves an AI text card within its window, the link is still available on the invoice or receipt.
 - **From a completed visit's Create invoice button (owner and office):**
   - Directly under **Create invoice**, toggle **Include "See what we did"** on or off (shown when summaries are on, the visit has something to show, and the customer has not received the page yet). It starts on unless someone previously took the page off.
+
+    <Screenshot
+      src="/docs-images/communication-marketing/see-what-we-did-visit-summaries/create-invoice-summary-switch.webp"
+      alt="Completed visit window showing the Create invoice button with the Include See what we did switch and room and photo count directly beneath it"
+      width={780}
+      height={396}
+      kind="crop"
+    />
   - On monthly or split invoices, toggling **Include "See what we did"** covers all visits on that invoice (visits added later are not approved automatically).
   - Creating the invoice never waits on or fails because of the summary — you can always adjust it on the invoice page afterward.
 - **When collecting payment or closing an invoice as Paid (owner and office):**
@@ -67,6 +83,14 @@ CleanQuote sends at most one text per visit about the cleaning, plus the link on
 - **On the staff invoice page (owner and office):**
   - A one-line bar shows the summary status (for example, **"See what we did" goes with this invoice**, **"See what we did" is not included**, or **The customer has "See what we did"**).
   - Select **Look at it** to preview or edit the page, or select **Take it off** / **Include it** to change whether it goes out with the invoice or receipt.
+
+    <Screenshot
+      src="/docs-images/communication-marketing/see-what-we-did-visit-summaries/invoice-see-what-we-did-bar.webp"
+      alt="Staff invoice editor bar showing See what we did goes with this invoice with thumbnail, date, photo count, Look at it, and Take it off"
+      width={1599}
+      height={159}
+      kind="crop"
+    />
 - **On the customer's invoice and messages:**
   - The public invoice page shows a **See what we did** row with a photo thumbnail (or icon tile) and date for each included visit — even if a text already sent the link earlier.
   - Invoice emails and payment receipts include the link. Invoice texts include the link when the invoice covers a single visit; multi-visit invoices list every visit on the public invoice page.
@@ -76,6 +100,14 @@ CleanQuote sends at most one text per visit about the cleaning, plus the link on
 ## Preview, edit, or close a customer's page
 
 Select **Look at it** on the staff invoice page (or **Look at it first** from the checklist **Email** dialog) to open **What the customer sees**:
+
+<Screenshot
+  src="/docs-images/communication-marketing/see-what-we-did-visit-summaries/summary-what-the-customer-sees.webp"
+  alt="What the customer sees office preview modal showing the customer greeting, cleaner name, visit photos, and Leave out buttons"
+  width={984}
+  height={1548}
+  kind="crop"
+/>
 
 - **Leave out / Put back:** Before the page has been sent, select **Leave out** on any photo or inside any open room to hide it from the customer. Left-out items appear at the bottom under **Left out** with a **Put back** button. Once sent, left-out items stay hidden.
 - **Add or change a note:** Before sending, select **Add a note** (or **Change the note**), type your message (up to 500 characters) — it previews live on the page above — and select **Save note**. Saving a note does not approve or send the page by itself. If someone else changes the office note meanwhile, CleanQuote refuses to approve the unseen note and displays `The note on the page was changed meanwhile. Look at it again.` on **Look at it first** or the invoice bar (and the `Check the line on the invoice.` notice in **Create invoice**, **Collect payment**, and **Close Invoice**). A note edited on an already-approved (unsent) page goes along when someone sends it from **Email**, where they see it first. After the page is sent, the note cannot be changed.
