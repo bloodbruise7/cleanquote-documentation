@@ -1,25 +1,26 @@
 ---
 title: Mark a cleaning visit complete and leave visit notes
-description: Stop running timers, mark a visit complete, add internal notes and before-or-after photos, and see what happens next.
+description: Complete a visit in one tap, share a finish note when CleanQuote AI texting is on, leave internal team notes, and create the invoice afterward.
 ---
 
-## Check timers and checklists before finishing
+## Check checklists and teammates before completing
 
-Before you mark a visit complete, wrap up your checklists and make sure everyone on the job has clocked out:
+When you finish the last room of a visit checklist, CleanQuote shows any blank items while your timer is still running so you can tap back into a room on the clock. You can also complete a visit directly from the visit window.
 
-1. Open your visit from **Schedule** and finish any items under **Checklists**, waiting for any photo or signature uploads to finish.
-2. Tap **Stop Timer** to end your visit timer.
-3. Confirm that every teammate assigned to the visit has stopped their timer too.
+- **Single cleaner or last cleaner on site:** Tap **Complete visit**. CleanQuote stops your running timer first (saving your stop time on the device right away), then marks the visit completed.
+- **Working with a team:** If a teammate's timer is still running, you see **I'm done here** (or **Stop timer** if the visit has no checklist) instead of **Complete visit**. Tapping **I'm done here** stops only your timer — the last person on the clock completes the visit so nobody's hours are lost.
+- **Before anyone starts a timer:** If a visit was cleaned without running the timer, owners, office assistants, and assigned cleaners can scroll to the bottom of the visit window and tap **Complete without a timer**.
 
-CleanQuote locks the **Complete Visit** button (labeled **Complete** on smaller phone screens) while any timer on the visit is still running, and lists who is still on the clock so no one's hours are lost. Completion also stays locked for a moment while your own timer stop is still being sent.
+CleanQuote locks completion while any other teammate's timer is still running (listing who is still on the clock) or while a timer stop is waiting to be confirmed.
 
 ## Mark the visit complete
 
-What happens when you tap **Complete Visit** depends on your role:
+What happens when you tap **Complete visit** depends on your role and settings:
 
-- **Cleaners**: tap **Complete** (or **Complete Visit**). CleanQuote marks the visit completed immediately, confirms with "Visit marked as completed," and closes the window. Cleaners do not see invoicing options and cannot undo completion — if you mark a visit complete by mistake, ask your office or admin to reopen it with **Mark incomplete**.
-- **Owners and office assistants**: tap **Complete Visit** to open the **Complete Visit** confirmation dialog.
-  - On standard per-visit jobs, choose **Invoice Now** to create and open a draft invoice immediately, or **Invoice Later** to finish the visit without opening an invoice.
+- **Optional customer update (when CleanQuote AI "Text customers after a visit" is on):** Anyone assigned to the visit sees **Complete this visit** with **What should \<Customer\> know?**. Type something extra you did or noticed and tap **Complete visit**, or tap **Nothing to share** to skip straight ahead (tapping **Complete visit** with an empty box asks once more with **Write something** and **Nothing to share**). Your office reviews the note before any text goes out, and the note also appears at the top of **Notes** on the finished visit for owners and office staff (cleaners and customers never see that office copy).
+- **Cleaners:** CleanQuote marks the visit completed, confirms with "Visit marked as completed," and closes the window. Cleaners do not see invoicing controls and cannot reopen a completed visit — if you complete a visit by mistake, ask your office or owner to tap **Mark incomplete** at the bottom of the visit window.
+- **Owners and office assistants:** Completing a visit always leaves invoicing for the next step (there is no **Invoice Now / Invoice Later** popup). The visit window stays open and the main button at the top becomes:
+  - **Create invoice** on an ordinary completed visit (opens an unsent draft invoice; nothing is sent from the visit window). When **Customer summaries** are enabled, an **Include "See what we did"** switch appears right below **Create invoice**.
 
     <Screenshot
       src="/docs-images/field-work/complete-a-visit-in-the-field/owner-complete-visit-invoice-dialog.webp"
@@ -28,20 +29,24 @@ What happens when you tap **Complete Visit** depends on your role:
       height={416}
       kind="crop"
     />
-  - On jobs billed monthly, tap **Complete Visit** (there is no **Invoice Now** option because the visit goes onto the job's monthly invoice).
-  - On a [split one-off job](/docs/scheduling/split-a-job-over-several-visits), earlier visits show **Complete Visit** only. The last visit offers **Invoice Now** or **Invoice Later** for the whole job.
+  - **View invoice** if an invoice already exists (including one created automatically).
+  - **Create invoice** on a monthly-billed job, noting that it creates a grouped monthly invoice for that month's completed visits.
+  - **Invoiced with the last visit** on earlier visits of a [split one-off job](/docs/scheduling/split-a-job-over-several-visits); the final visit offers **Create invoice** for the whole job.
 
 If someone else edited the visit details while your window was open, CleanQuote asks you to reopen the visit to review those changes before completing it.
 
 ## Leave internal visit notes and photos
 
-Use **Notes** at the bottom of the visit window to leave helpful details for the office or for the next cleaner — such as lockbox quirks, fragile items, or home conditions. Assigned cleaners, office assistants, and owners can add notes. Notes are labeled **Internal · Team only** and are never visible to customers in the Customer Portal.
+Use **Notes** near the bottom of the visit window to leave helpful details for the office or for the next cleaner — such as lockbox quirks, fragile items, or home conditions. Assigned cleaners, office assistants, and owners can add notes. Notes are internal to your team and are never shown to customers.
 
-1. Scroll to **Notes** at the bottom of the visit details window.
-2. Type your update in **Note**.
-3. To add pictures or documents, tap **Attach** and choose JPG, PNG, WebP, GIF, or PDF files (up to 5 MB each, up to 50 attachments per note).
-4. When you attach files, pick a **Photo phase** (**Unspecified**, **Before**, or **After**).
-5. As a cleaner on a job visit, check **Also add to this job's notes** if you want the note to appear on the job as well as this visit, then tap **Save note**. (Owners and office assistants tap **Review & save note** to confirm destinations.)
+- **Pinned notes** from this visit and from its job show in full by default (with who wrote them and when). To make a note for one visit stay visible on top of **Notes**, pin it. (Notes pinned only on the client profile stay hidden from cleaners.)
+- **All notes (N):** Tap **All notes** to expand the rest of the visit's and job's notes in place (with photos, files, **Pin**, **Edit**, and **Delete**). It also notes how many were written for this visit.
+- **Add a note:**
+  1. Scroll to **Notes** and tap **Add a note**.
+  2. Type your update in **Note**.
+  3. To add pictures or documents, tap **Attach** and choose JPG, PNG, WebP, GIF, or PDF files (up to 5 MB each, up to 50 attachments per note).
+  4. When you attach files, pick a **Photo phase** (**Unspecified**, **Before**, or **After**).
+  5. As a cleaner on a job visit, check **Also add to this job's notes** if you want the note on the job as well as this visit, then tap **Save note**. (Owners and office assistants tap **Review & save note** to confirm destinations.)
 
 <Screenshot
   src="/docs-images/field-work/complete-a-visit-in-the-field/visit-internal-notes-section.webp"
@@ -51,20 +56,19 @@ Use **Notes** at the bottom of the visit window to leave helpful details for the
   kind="crop"
 />
 
-To read notes left on earlier visits for the same job, tap **All job notes** at the top right of the **Notes** section.
-
 ## What happens next for your office
 
-Once a visit is marked complete, CleanQuote handles the follow-up workflow automatically based on your business settings:
+Once a visit is marked complete, CleanQuote handles follow-up steps based on your business settings:
 
-- **One-off jobs close automatically**: if the visit was the last open visit on a one-off job, CleanQuote marks the job completed automatically.
-- **Invoicing**: when a cleaner completes a visit, CleanQuote does not create a draft invoice automatically — office staff invoice completed visits manually (or let monthly invoicing draft them after the month ends while automations are on). When an owner or office assistant completes the final visit of a one-off job using **Invoice Later** and **Auto-invoice completed jobs** is turned on in **Settings → Automations**, CleanQuote creates an unsent draft invoice automatically (drafts are never auto-sent).
-- **Automations and ratings**: any post-visit automations your business enabled (such as follow-up messages or rating and review requests) are scheduled according to those rules.
+- **One-off jobs close automatically:** If the visit was the last open visit on a one-off job, CleanQuote marks the job completed automatically.
+- **Invoicing:** When a cleaner completes a visit, CleanQuote does not create a draft invoice automatically — office staff create invoices from the visit window, **Home → Needs Attention**, or monthly invoicing. When an owner or office assistant completes the final visit of a non-monthly one-off job and **Auto-invoice completed jobs** is turned on in **Settings → Automations**, CleanQuote creates an unsent draft invoice automatically (drafts are never auto-sent).
+- **Customer summaries, automations, and ratings:** Post-visit automations, rating requests, and **See what we did** pages follow your rules in **Settings → Automations** and **Settings → Checklists**.
 
 ## Related guides
 
 - [Start and stop visit timers when cleaning](/docs/field-work/clock-in-and-out-of-visits)
 - [Fill out checklists, attach photos, and capture signatures on a visit](/docs/field-work/complete-visit-checklists-and-photos)
+- [Share "See what we did" visit summaries with customers](/docs/communication-marketing/see-what-we-did-visit-summaries)
 - [Reschedule, skip, or cancel a single visit](/docs/scheduling/reschedule-skip-or-cancel-visit)
 - [Split one job over several visits](/docs/scheduling/split-a-job-over-several-visits)
 - [Create, customize, and send invoices by email or text](/docs/invoices-payments/create-and-send-invoices)

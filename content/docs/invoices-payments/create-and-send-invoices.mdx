@@ -9,11 +9,11 @@ Invoices turn completed cleanings into a clear bill your client can review and p
 
 You can create an invoice in three ways:
 
-- From a completed visit: Open a completed visit from **Schedule** or the job's visits list and select **Create Invoice**. For a per-visit job, this creates an invoice for that visit only. For a [split one-off job](/docs/scheduling/split-a-job-over-several-visits), selecting **Create Invoice** on the last visit creates one invoice for the whole job. For a monthly recurring job, it creates a grouped monthly draft for eligible completed visits in that month.
+- From a completed visit: Open a completed visit from **Schedule** (or the job's visits list) and select **Create invoice** at the top of the visit window. For a per-visit job, this opens an unsent draft for that visit only (nothing is sent from the visit window). For a [split one-off job](/docs/scheduling/split-a-job-over-several-visits), selecting **Create invoice** on the last visit creates one invoice for the whole job. For a monthly recurring job, it creates a grouped monthly draft for eligible completed visits in that month. When **Customer summaries** are enabled in **Settings → Checklists**, an **Include "See what we did"** switch appears right under **Create invoice** so you can include the visit's summary page on the draft.
 - From a monthly job: Open the job and use the **Invoicing** card to generate a draft for a month's completed visits. See [Switch recurring jobs between per-visit and monthly invoicing](/docs/invoices-payments/monthly-invoicing-for-recurring-jobs).
 - From scratch: Open **Invoices** and select **Create New Invoice**, or choose **New → New Invoice** from the header bar. Search for an existing client (or create a new one), choose the client's **Property**, confirm the **Location**, and select **Continue**.
 
-Owners can also turn on **Auto-invoice completed jobs** in **Settings → Automations** to automatically generate an unsent draft invoice when an owner or office assistant completes a non-monthly job (such as completing the final visit of a one-off job using **Invoice Later** or closing an uninvoiced job; cleaners completing visits do not trigger auto-invoicing). Monthly recurring jobs instead receive one consolidated draft after month end while **Message automations** is on. Drafts are never sent automatically.
+Owners can also turn on **Auto-invoice completed jobs** in **Settings → Automations** to automatically generate an unsent draft invoice when an owner or office assistant completes a non-monthly job (such as completing the final visit of a one-off job or closing an uninvoiced job; cleaners completing visits do not trigger auto-invoicing). Monthly recurring jobs instead receive one consolidated draft after month end while **Message automations** is on. Drafts are never sent automatically.
 
 ## Customize details, line items, and discounts
 
@@ -34,6 +34,15 @@ Inside the invoice editor, review and adjust any field before saving or sending:
    />
 
 If you lower an invoice's total after it has already been paid (for example, by reducing a line item or adding a discount) and select **Save invoice**, CleanQuote automatically turns the extra amount into account credit in the client's **Prepaid balance** silently—with no emails, notifications, or **Home** alerts. The credit appears under the client's **Prepaid balance** and below the invoice's **Transaction History**, where owners—or office staff with **Can give refunds** turned on, within their refund limit—can choose **Refund instead** if the customer asks for a refund. See [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history).
+
+### Include or preview "See what we did" on an invoice
+
+When **Customer summaries** are enabled in **Settings → Checklists** and the invoice covers one or more visits with ticked items or photos, a one-line **See what we did** bar appears on the invoice editor showing whether the summary page goes with this invoice (or when it was already sent):
+
+- Select **Look at it** to preview the customer's page, leave out any photo or room before sending, add a short note, or review late-arriving photos.
+- Select **Take it off** or **Include it** to change whether the link goes out with the invoice or receipt.
+
+See [Share "See what we did" visit summaries with customers](/docs/communication-marketing/see-what-we-did-visit-summaries) for the full workflow.
 
 ## Download a PDF or preview as the client
 
@@ -85,6 +94,7 @@ To delete an invoice permanently, archive it first (**Close Invoice → Archive 
 ## Related guides
 
 - [Close an invoice: paid for less, bad debt, or archive](/docs/invoices-payments/close-an-invoice)
+- [Share "See what we did" visit summaries with customers](/docs/communication-marketing/see-what-we-did-visit-summaries)
 - [How customers view and pay invoices online](/docs/invoices-payments/how-customers-pay-invoices-online)
 - [Charge a saved card on file or record cash and check payments](/docs/invoices-payments/charge-card-on-file-and-record-payments)
 - [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history)

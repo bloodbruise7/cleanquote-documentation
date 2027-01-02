@@ -11,7 +11,7 @@ CleanQuote sends transactional emails from its authenticated platform addresses 
 | --- | --- | --- | --- |
 | Quotes, instant widget estimates, booking confirmations, payment receipts, **Upcoming Visit** reminder emails, legacy late-payment reminder emails, Customer Portal sign-in links, 6-digit verification codes, and team invitations | The **`estimates`** address on `app.thecleanquote.com` | Your **Business name** from **Settings → Business Profile** (falls back to **CleanQuote** if blank) | Your **Business Profile** email when configured |
 | Other scheduled automation emails (pipeline-stage follow-ups, **Visit Completed** / review request emails sent through **Settings → Automations**, and **Invoice Overdue** automation rules) | The **`automations`** address on `app.thecleanquote.com` | Your **Business name** from **Settings → Business Profile** (falls back to **CleanQuote** if blank) | Your **Business Profile** email when configured |
-| Invoices and emailed visit checklists | The **`invoices`** address on `app.thecleanquote.com` | Your **Business name** from **Settings → Business Profile** (falls back to **CleanQuote** on checklists if blank) | Your **Business Profile** email when configured |
+| Invoices and emailed visit checklists (or **See what we did** links) | The **`invoices`** address on `app.thecleanquote.com` | Your **Business name** from **Settings → Business Profile** (falls back to **CleanQuote** on checklists if blank) | Your **Business Profile** email when configured |
 | Marketing email campaigns, Marketing-managed Google review requests, and automated referral asks | Your business's quick-start address on `sending.thecleanquote.com`, or your verified custom domain configured in **Marketing → Marketing settings** | Your Marketing sender name | Your **Business Profile** email (shown under **Sender** in **Marketing → Marketing settings**) |
 
 When a customer replies to a CleanQuote email, their reply goes to your business's Reply-To address (and, for businesses with the Communications Hub and email reply capture active, also appears inside their **Messages** conversation timeline).
@@ -49,6 +49,7 @@ CleanQuote appends a short footer to customer texts based on which phone number 
 - **Automatic document links**:
   - When you text a quote, CleanQuote automatically appends `View your estimate here: [link]` before the footer.
   - When you text an invoice, CleanQuote automatically appends `View your invoice here: [link]` before the footer.
+  - When **Customer summaries** are enabled in **Settings → Checklists**, single-visit invoice texts, invoice emails, payment receipts, and optional post-visit summary texts can also include the customer's **See what we did** link. When you select **Email** on a visit checklist while **Customer summaries** are on, CleanQuote emails the **See what we did** link instead of a full checklist PDF (when summaries are off, emailed checklist PDFs omit items marked **Office only** and hide internal skip reasons).
 
 ## Where to edit each customer message (and which ones are system-only)
 
@@ -73,6 +74,7 @@ Business owners edit customer templates in three places depending on the message
 
 ## Related guides
 
+- [Share "See what we did" visit summaries with customers](/docs/communication-marketing/see-what-we-did-visit-summaries)
 - [Customize quote, invoice, and booking confirmation templates](/docs/communication-marketing/customize-message-templates)
 - [Use merge tags, platform defaults, and sender name formats in customer messages](/docs/communication-marketing/message-template-merge-tags-reference)
 - [Every automation in Settings → Automations, explained](/docs/communication-marketing/automations-settings-guide)

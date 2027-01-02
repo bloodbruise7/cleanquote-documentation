@@ -13,7 +13,7 @@ Cleaners see only their own assigned visits, **Timesheets**, **Tasks**, and **Ex
 
 Before leaving for a home, cleaners can alert the client and launch navigation in two taps:
 
-1. On mobile **Schedule**, tap **On My Way** on the visit card to open the visit details window, then tap **On my way** inside the visit to open **Send "On My Way" Message**.
+1. On mobile **Schedule**, tap **On My Way** on the visit card to open the visit details window, then tap **On my way** in the navy top header to open **How long until you're there?**.
 
    <Screenshot
      src="/docs-images/workflow/crew-works-the-visit/cleaner-mobile-schedule-today.webp"
@@ -23,8 +23,7 @@ Before leaving for a home, cleaners can alert the client and launch navigation i
      kind="crop"
    />
 
-2. Confirm the recipient phone number under **Send To** and pick an arrival estimate: **15 min**, **30 min**, **45 min**, **60 min**, or **Custom** (hours and minutes in 15-minute steps).
-3. Check **Message Preview** and tap **Send**. Only the arrival time changes: when your business has an active Communications Hub with a registered phone number, the text uses your template from **Settings → Message Templates** with a line letting the client know they can reply directly; otherwise CleanQuote sends its vetted default wording from CleanQuote's shared number with a line stating that the number is not monitored and not to reply.
+2. Pick an arrival estimate: **15 min** (selected by default), **30 min**, **45 min**, **60 min**, or **Other** (hours and 15-minute steps). Check the preview bubble and the **To** row (tap **Change** to pick up to five saved client numbers), then tap **Send text**. Only the arrival time changes: when your business has an active Communications Hub with a registered phone number, the text uses your template from **Settings → Message Templates** and ends with `Reply to this number to reach us directly.`; otherwise CleanQuote sends its vetted default wording from CleanQuote's shared number ending with `Reply STOP to opt out. This number is not monitored.` Once sent, the button reads **Sent 8:46 AM** (with the actual time) so nobody sends it twice by accident.
 
    <Screenshot
      src="/docs-images/workflow/crew-works-the-visit/cleaner-visit-on-my-way-dialog.webp"
@@ -33,23 +32,23 @@ Before leaving for a home, cleaners can alert the client and launch navigation i
      height={1688}
      kind="crop"
    />
-4. Tap **Directions** inside the visit to open turn-by-turn navigation in your device's default maps app, or tap the arrow beside **Directions** to pick **Google Maps**, **Apple Maps**, or **Waze**.
+3. Tap **Directions** in the navy header to open turn-by-turn navigation in your device's default maps app, tap the arrow beside **Directions** to pick **Google Maps**, **Apple Maps**, or **Waze**, or tap the full address to copy it.
 
-If a client has no address saved, **Directions** stays disabled. If a client opted out of SMS or has no mobile number with consent, **On My Way** cannot text that number.
+If a client has no address saved, **Directions** stays disabled. If a client opted out of SMS or has no mobile number with consent, **On my way** cannot text that number.
 
-## Clock in, work checklists, and leave notes
+## Clock in, work checklists room by room, and leave notes
 
 Once the crew arrives at the home:
 
-1. Open the visit and tap **Start Timer**. Only team members assigned to the visit can start its timer. When two or three cleaners work together on one home, each cleaner runs their own timer so individual hours stay accurate.
-2. Scroll to **Checklists** inside the visit. Check off cleaning tasks, type item notes, upload before or after photos, and capture a signature when a checklist item asks for one. Updates sync across teammates working the same visit.
-3. Scroll to **Notes** (or tap the floating notes button) to leave internal notes or photos for the office and future crews — for example, noting a delicate floor finish or a locked room. Cleaners can check **Also add to this job's notes** so the note appears on future visits of the same job.
+1. Open the visit, check **Good to know** for the **Access code**, special instructions, and anything different at this home, then tap **Start cleaning**. Only team members assigned to the visit can run its timer. If the visit has a checklist, **Start cleaning** starts the timer and opens the first room right away. A live time strip stays above the bottom button in every room, and on team visits everyone sees each teammate's individual time.
+2. Work through each room: tick items (or tap **Mark all done** / **Mark the rest done** when allowed), tap **Add a photo** (**Before** and **After** labels are chosen automatically and switch with a tap), and tap **Next: \<Room\>**. Tap **Something not right?** to skip an item or room, take a **Problem** photo for the office, suggest an addition, or flag a wrong bedroom/bathroom count. Changes save offline on the phone and sync across teammates working the same visit.
+3. Under **Notes** near the bottom of the visit window (or from the floating notes button), pinned notes show by default, **All notes (N)** opens earlier notes in place, and **Add a note** lets you leave internal notes or photos for the office and future crews.
 
-## Stop the timer and mark the visit complete
+## Complete the visit in one tap
 
 When the clean is finished:
 
-1. Tap **Stop Timer**. The clocked time syncs automatically to the cleaner's daily entry on **Timesheets**. **Complete Visit** stays locked until every assigned teammate on the visit has stopped their timer.
+1. After the last room, CleanQuote shows any blank items while the timer is still running so you can tap back into a room on the clock, or finish as it is.
 
    <Screenshot
      src="/docs-images/workflow/crew-works-the-visit/cleaner-visit-timer-and-checklists.webp"
@@ -58,9 +57,10 @@ When the clean is finished:
      height={1688}
      kind="crop"
    />
-2. Tap **Complete Visit** (labeled **Complete** on smaller phone screens):
-   - Cleaners: Tapping **Complete** (or **Complete Visit**) marks the visit completed immediately without opening an invoicing dialog. Cleaners cannot undo completion — if a visit is marked complete by mistake, ask an owner or office assistant to reopen it with **Mark incomplete**.
-   - Owners and office assistants: Tapping **Complete Visit** opens the **Complete Visit** confirmation dialog. On per-visit jobs, choose **Invoice Now** (to create and open a draft invoice immediately) or **Invoice Later**. On monthly recurring jobs, the dialog explains that the visit goes on that month's invoice and shows **Complete Visit**.
+2. Tap **Complete visit** (or **I'm done here** if a teammate is still on the clock — that stops only your timer so the last person out completes the visit). Tapping **Complete visit** stops your timer first, syncs your hours to **Timesheets**, and marks the visit completed.
+   - If your business has CleanQuote AI's **Text customers after a visit** turned on, the cleaner sees **What should \<Customer\> know?** with **Complete visit** and **Nothing to share**. The office approves any customer text before it goes out.
+   - **Cleaners:** The visit is marked completed and the window closes. Cleaners cannot undo completion — ask an owner or office assistant to tap **Mark incomplete** at the bottom of the visit window if needed.
+   - **Owners and office assistants:** The visit window stays open and the top main button switches straight to **Create invoice** (or **View invoice**) with an **Include "See what we did"** switch underneath when customer summaries are on. There is no **Invoice Now / Invoice Later** popup.
 
 ## Why accurate visit timers matter
 

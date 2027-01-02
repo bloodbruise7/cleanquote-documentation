@@ -31,12 +31,19 @@ The **Today** strip lists every scheduled visit and task for the current busines
 
 ## Clear pending work in Needs Attention
 
-The **Needs Attention** card gathers operational and billing follow-ups into one place. When nothing requires action, it displays **All Clear**.
+The **Needs Attention** card puts serious items first in full and folds quieter, lower-priority follow-ups into one-line counts so urgent work is never buried. When nothing requires action, it displays **All Clear**.
+
+The red badge beside **Needs Attention** (for example, **4 items**) and the number next to each column heading count only the serious items standing in full — when only folded lines remain, the red badge stays hidden rather than showing a noisy count.
 
 **Needs Attention** displays two columns on desktop (stacked on mobile):
 
-- **Quotes & activity:** New website sales leads, **Portal quote to review** (custom-schedule drafts from the Customer Portal), quotes awaiting a response, quotes with changes requested, approved quotes not yet booked (including quotes that need a branch check, a service address, estimate review, or office scheduling when a job needs a larger crew than available), Customer Portal activity notices (including **Portal quote needs branch check and booking**, **Recurring needs follow-up** on website-widget, Customer Portal, and AI bookings that start with an initial clean, and **Change requested** when a customer selects **Request a change** on a booked visit in the portal, with **View job** and **Mark as resolved**—see [Handle a customer's change request for booked work](/docs/scheduling/handle-customer-change-requests)), jobs needing cleaners assigned, active jobs with no upcoming visit, unscheduled or unassigned visits, schedule conflicts, visits missing a start time, and completed visits missing tracked time. (Failed automation alerts are reviewed under **Settings → Automations → Delivery review and recovery** rather than in **Needs Attention**.)
-- **Money:** Completed visits needing invoices (with inline **Create Invoice** or **Create monthly invoice** buttons), monthly invoice drafts ready to send, finished jobs not invoiced, unpaid or overdue invoices, customer referral reward problems and rewards needing action (such as held rewards, a low Tremendous balance, a reached monthly limit, bounced or failed gift cards, or manual gift cards ready to send; listed under **Referral**, opening directly to that friend, with one email sent to the business owner per problem), bookings with an unpaid or failed deposit, and **Refund failed** or **Refund reversed** alerts (for any failed or reversed Stripe refund on an invoice or quote deposit, with **View invoice** or **View quote** and **Mark as resolved**). Business owners, admins, and office assistants (narrowed to their assigned locations) see the **Money** column and refund alerts; cleaning staff don't have access to **Home**.
+- **Quotes & activity:**
+  - *Shown in full:* Checklist **Photo of a problem** alerts (from cleaners reporting damage or something broken, cleared when office staff tap **Mark as handled**, relabel or remove the photo, record a service-quality problem afterwards, or automatically after 30 days), new website sales leads, **Portal quote to review** (custom-schedule drafts from the Customer Portal), quotes with changes requested, approved quotes not yet booked (including quotes that need a branch check, a service address, estimate review, or office scheduling when a job needs a larger crew than available), Customer Portal activity notices (including **Portal quote needs branch check and booking**, **Recurring needs follow-up** on website-widget, Customer Portal, and AI bookings that start with an initial clean, and **Change requested** when a customer selects **Request a change** on a booked visit in the portal, with **View job** and **Mark as resolved**—see [Handle a customer's change request for booked work](/docs/scheduling/handle-customer-change-requests)), jobs needing cleaners assigned, active jobs with no upcoming visit, unscheduled or unassigned visits, schedule conflicts, visits missing a start time, and completed visits missing tracked time.
+  - *Folded lines (tap to open):* **N quotes with no reply**, **N checklist items** (opens the grouped **Checklist items** dialog to approve or refuse cleaner home-list suggestions and mark 7-day blank **Important** items seen when **Tell the office about blanks and suggestions** is on), and **N automations failed** (when present).
+- **Money:**
+  - *Shown in full:* Past-due invoices, completed visits needing invoices (with inline **Create Invoice** or **Create monthly invoice** buttons), monthly invoice drafts ready to send, finished jobs not invoiced, customer referral reward problems and rewards needing action (such as held rewards, a low Tremendous balance, a reached monthly limit, bounced or failed gift cards, or manual gift cards ready to send; listed under **Referral**, opening directly to that friend, with one email sent to the business owner per problem), bookings with an unpaid or failed deposit, and **Refund failed** or **Refund reversed** alerts (for any failed or reversed Stripe refund on an invoice or quote deposit, with **View invoice** or **View quote** and **Mark as resolved**).
+  - *Folded line (tap to open):* **N invoices not paid yet** (sent invoices that are not past due yet).
+  - Business owners, admins, and office assistants (narrowed to their assigned locations) see the **Money** column and refund alerts; cleaning staff do not have access to **Home**.
 
 Automatic overpayment credits never appear on **Home**—they go silently into the client's **Prepaid balance** and the invoice's payment lines.
 
@@ -47,7 +54,7 @@ For Customer Portal activity notices in **Needs Attention** (under **Quotes & ac
 
 <Screenshot src="/docs-images/getting-started/home-dashboard-overview/needs-attention-columns.webp" alt="Home Needs Attention card displaying Quotes & activity with highlighted Dismiss button alongside the Money column" width={1600} height={813} kind="crop" />
 
-Each column sorts urgent items first and newest items next, showing up to five rows at a time. Select **Show all warnings** on a collapsed group—or the button below the column showing the total count—to expand the list in place, and **Show fewer** to collapse it. If many completed visits need invoicing, use **Load more completed visits** at the bottom of **Money**.
+Each column sorts serious items first and newest items next within the same rank, showing up to five in-full rows at a time before its **Show all N** button (and **Show fewer** to collapse it). Expanding a folded line shows up to 25 loaded rows with an in-place **Show all N** button and a **View all** link to the filtered page when more records exist. If many completed visits need invoicing, use **Load more completed visits** at the bottom of **Money**.
 
 ## Review Business Health, Cash & Collections, and Pipeline & Conversion
 
@@ -77,6 +84,7 @@ Office staff see every card above narrowed to their assigned locations, except *
 ## Related guides
 
 - [Set up and switch between multiple business locations](/docs/getting-started/manage-multiple-locations)
+- [Customize a home's checklist and room order](/docs/clients/customize-home-checklists-and-room-order)
 - [Handle a customer's change request for booked work](/docs/scheduling/handle-customer-change-requests)
 - [Review and apply calibration recommendations](/docs/quotes/calibration-recommendations-and-approval)
 - [Review pricing calibration recommendations and scope drift](/docs/quotes/pricing-calibration-and-scope-drift)

@@ -1,0 +1,87 @@
+---
+title: Share "See what we did" visit summaries with customers
+description: Turn on customer visit summaries, control what customers see and never see, preview or edit a page, and send it by text, invoice, receipt, or email.
+---
+
+## What "See what we did" is
+
+**See what we did** is a clean, private web page you can share with a customer after a completed visit. It opens from a unique link and shows:
+
+- Your business logo, name, and readable brand color.
+- A short greeting (**Your home is ready, \<First name\>** for residential clients, or **Your cleaning is done** for companies or clients without a first name), the visit date, and optionally who cleaned (**Cleaned by \<First name\>**).
+- Photos from the visit (up to 24 photos — the first 4 show right away, with **Show N more photos** for the rest; tapping any photo shows it uncropped).
+- An optional short note written by your office.
+- **What we did:** Each completed room as an expandable row showing the ticked items inside it.
+
+**Who can set it up and send it:** Only business owners and admins can turn customer summaries on or off in **Settings → Checklists**. Both owners and office assistants can preview, edit, approve, include, email, or close a visit's summary page. Cleaners never approve or send **See what we did**.
+
+## Turn on Customer summaries
+
+1. Open **Settings → Checklists** (owners and admins only).
+2. Next to **How they work**, select **Change**.
+3. Under **Customer summaries**, choose one option:
+   - **Off:** Customers never get a **See what we did** page.
+   - **After approval:** Nothing reaches the customer until an owner or office assistant approves the page (on an invoice, on a CleanQuote AI card, or through the checklist **Email** button).
+   - **Automatic:** CleanQuote approves and shares the page automatically using fixed wording. If you use CleanQuote AI with texting (**Text customers after a visit**), CleanQuote sends a short text 15 minutes after the visit is completed (between 8:00 AM and 8:00 PM in your location's time zone, to one number) — unless the cleaner wrote a note when finishing, in which case the CleanQuote AI card waits for a person to approve. Without CleanQuote AI post-visit texting, **Automatic** approves the page and includes it on the invoice or receipt.
+4. Set **Show the cleaner's first name** on or off.
+5. If **Automatic** and **Text customers after a visit** are both on (and you do not already send another post-visit message for every visit), review or customize **Words of the text** (up to 300 characters). CleanQuote adds the link to the page at the end automatically.
+6. Select **Save settings**.
+
+Turning **Automatic** on applies only to visits completed after you turn it on — earlier visits are never texted retroactively. If you turn **Customer summaries** off (or turn checklists off completely), any previously shared links stop opening until you turn them back on.
+
+## What customers never see
+
+CleanQuote filters every summary page automatically before anyone can open it:
+
+- **Blank items, counts, or claims:** Unticked items, skip counts, and labels like "38 of 40" or "everything was completed" never appear.
+- **Private checklist content:** Problem photos, written text answers, dropdown choices, signatures, home notes, skip reasons, and exact clock times are always hidden.
+- **Office only items:** Any checkbox item you mark **Office only** in **Settings → Checklists** (visible in the checklist editor whenever **Customer summaries** is set to **After approval** or **Automatic**) is kept off the page and off emailed checklist PDFs.
+- **Access codes and security wording:** Items or room names mentioning codes, keys, alarms, or mailboxes — or containing four digits in a row — are automatically excluded. Items without a room appear under **All around**.
+- **Incomplete lists:** If fewer than half of the home's checkbox items were ticked, the room list is left out and only photos (if any) are shown. If there are neither enough ticked items nor photos, no summary page is offered.
+- **Standalone Before photos:** A **Before** photo appears only when the same room also has an **After** photo, so a Before picture never looks like a complaint on its own.
+- **Removed or recategorized photos:** If a photo is deleted or changed to a **Problem** photo later, it disappears even from a page that was already sent.
+- **Home or visit extras under Automatic:** With **Automatic**, items, rooms, and photos added only for one home or one visit stay off the page until someone in the office previews the page and selects **Put it on the page** (or **Put them on the page**).
+
+Links and their photos stay open for **60 days** after the page is sent.
+
+## How the link reaches your customer
+
+CleanQuote sends at most one text per visit about the cleaning, plus the link on the invoice or receipt:
+
+- **With CleanQuote AI ("Text customers after a visit" and Communications Hub active):**
+  - When a cleaner writes a note on the **Complete this visit** screen, CleanQuote prepares one approval card containing the proposed text and a **The link opens this page:** preview (showing up to 8 thumbnails, an expandable room list, and a pencil **Change** button where you can uncheck the page, any room, or any photo).
+  - Tapping **Send** approves both the text and the **See what we did** page in one step. If you already send your own post-visit automation, campaign, or referral ask, CleanQuote avoids double texting (automatic summary texts step aside so the link goes with the invoice or receipt; an AI approval card warns you in one line so you decide).
+  - If a cleaner taps **Nothing to share**, no AI text card is prepared; the link goes with the invoice, receipt, or manual email (or via the fixed **Automatic** text if turned on).
+  - If nobody approves an AI text card within its window, the link is still available on the invoice or receipt.
+- **From a completed visit's Create invoice button (owner and office):**
+  - Directly under **Create invoice**, toggle **Include "See what we did"** on or off (shown when summaries are on, the visit has something to show, and the customer has not received the page yet). It starts on unless someone previously took the page off.
+  - On monthly or split invoices, toggling **Include "See what we did"** covers all visits on that invoice (visits added later are not approved automatically).
+  - Creating the invoice never waits on or fails because of the summary — you can always adjust it on the invoice page afterward.
+- **On the staff invoice page (owner and office):**
+  - A one-line bar shows the summary status (for example, **"See what we did" goes with this invoice**, **"See what we did" is not included**, or **The customer has "See what we did"**).
+  - Select **Look at it** to preview or edit the page, or select **Take it off** / **Include it** to change whether it goes out with the invoice.
+  - For clients paying with a **saved card on file** (without a post-visit text), make sure the bar shows **"See what we did" goes with this invoice** before charging the card so the payment receipt carries the link.
+- **On the customer's invoice and messages:**
+  - The public invoice page shows a **See what we did** row with a photo thumbnail (or icon tile) and date for each included visit — even if a text already sent the link earlier.
+  - Invoice emails and payment receipts include the link. Invoice texts include the link when the invoice covers a single visit; multi-visit invoices list every visit on the public invoice page.
+- **Manual Email button inside the visit checklist (owner and office):**
+  - Open the visit's **Checklist** and select **Email** at the bottom of **Rooms**. CleanQuote shows what the page includes (such as `6 rooms, 2 photos`) and whether any newer items or photos are not on it yet, with **Look at it first** beside **Send email**. Sending here emails the customer the **See what we did** link even if it was sent earlier.
+
+## Preview, edit, or close a customer's page
+
+Select **Look at it** on the staff invoice page (or **Look at it first** from the checklist **Email** dialog) to open **What the customer sees**:
+
+- **Leave out / Put back:** Before the page has been sent, select **Leave out** on any photo or inside any open room to hide it from the customer. Left-out items appear at the bottom under **Left out** with a **Put back** button. Once sent, left-out items stay hidden.
+- **Add or change a note:** Before sending, select **Add a note** (or **Change the note**), type your message (up to 500 characters) — it previews live on the page above — and select **Save note**. Saving a note does not approve or send the page by itself. After the page is sent, the note cannot be changed.
+- **New photos or items added after approval:** CleanQuote never sends anything nobody in the office has seen. If a cleaner uploads a late photo or finishes more items after approval, **What the customer sees** shows them above the page so you can review them and select **Put it on the page** (or **Put them on the page**).
+- **Close or reopen a sent page:** After a page has been sent, select **Close the page for the customer** and confirm **Yes, close the page for the customer** to turn off the customer's link immediately. You can reopen it anytime with **Open the page again**.
+
+If an office user marks a completed visit **Mark incomplete** before its page was sent, the prior approval is taken back so someone reviews it again after the visit is completed (your note and left-out choices are kept).
+
+## Related guides
+
+- [Create cleaning checklists for your services](/docs/getting-started/create-job-checklists)
+- [Create, customize, and send invoices by email or text](/docs/invoices-payments/create-and-send-invoices)
+- [How customers view and pay invoices online](/docs/invoices-payments/how-customers-pay-invoices-online)
+- [Charge a saved card on file or record cash and check payments](/docs/invoices-payments/charge-card-on-file-and-record-payments)
+- [What emails and texts customers receive, how they look, and where to edit them](/docs/communication-marketing/customer-emails-and-texts-overview)
