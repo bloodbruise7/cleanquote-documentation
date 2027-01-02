@@ -1,0 +1,112 @@
+---
+title: Customize a home's checklist and room order
+description: Adjust bedroom and bathroom counts, add extra tasks or notes, skip rooms that do not exist, reorder rooms for one home, and review cleaner suggestions.
+---
+
+## How a home's checklist works
+
+Every property starts with the active standard checklists that match its booked service. If a standard checklist has a room set to repeat for each bedroom or bathroom, CleanQuote automatically creates one room per bedroom or bathroom from the counts on the quote or job (such as **Bedroom 1**, **Bedroom 2**, **Bathroom 1**, and **Half bath**).
+
+- If a home has no bedroom or bathroom count saved, has `0`, or has more than `20`, CleanQuote shows one room named **Bedrooms** or **Bathrooms** instead. A home with one bathroom shows **Bathroom**.
+- If expanding every bedroom and bathroom would create more than 900 items on one visit, CleanQuote falls back to one room each so the visit stays fast on a cleaner's phone.
+- Any change you make for a home belongs to that property. It carries across future jobs at that address and reaches every upcoming visit that has not started and has nothing filled in yet. Started and completed visits never change.
+- If a customer has two properties, each home keeps its own list. If you merge duplicate properties on the client page, changes move to the kept property (and the kept home's own changes win on any conflict).
+
+**Who can manage home checklists:** Business owners, admins, and office assistants can edit a home's list, change its room order, approve cleaner suggestions, and make one-visit-only edits. Cleaners can suggest changes during a visit and reorder rooms on the spot, which the home remembers for next time.
+
+## Open Checklist for this home
+
+1. Open **Clients** and select the client.
+2. Scroll to the **Properties** card.
+   - When a client has one or two properties, **Checklist for this home** is already open under each property.
+   - When a client has three or more properties, select **Checklist for this home** under the property you want to open. Any open cleaner suggestions show as a count pill next to it (for example, `2 requests`).
+3. If checklists are turned off in **Settings → Checklists**, this section does not appear.
+
+<Screenshot
+  src="/docs-images/clients/customize-home-checklists-and-room-order/home-checklist-panel.webp"
+  alt="Properties card showing Checklist for this home with Bedrooms and Bathrooms steppers, Add something, and View list"
+  width={1588}
+  height={767}
+  kind="crop"
+/>
+
+If an upcoming visit's address does not match a saved property (or matches two duplicate properties), CleanQuote displays a notice here and in **Good to know** on the visit so the office knows that visit is using the standard list.
+
+## Adjust bedrooms, bathrooms, extras, skips, and notes
+
+Inside **Checklist for this home**, you can tailor the home's list without changing your standard checklists:
+
+- **Bedrooms and Bathrooms:** Use the **-** and **+** buttons to set the real room counts for this home (bedrooms `1` to `20`; bathrooms `0.5` to `20` in half-bath steps). If a count is not set yet, it shows `—` and the first tap on **+** sets it to `1`. Adjusting one number saves only that number; the other keeps following the quote or job.
+  - Changing room counts updates the checklist only — **CleanQuote never changes a job's price or booked time.** When a home's counts differ from the quote, a reminder banner appears with a **Use quoted** button to switch back.
+- **Add something:** Select **Add something** and choose one of three tabs:
+  - **Extra item:** Type one or more checkbox items to tick (one per line), optionally type an existing or new **Room**, choose which **Checklist** it belongs on (leaving it blank puts it on the first list of each visit), check **Important** if needed, and select **Add to home**.
+  - **Note:** Type a standing note for cleaners (such as where special supplies are kept), optionally name a **Room**, and select **Add note**. The note shows in **Good to know** on every upcoming visit for this home and never appears to customers.
+  - **Skip:** Pick a **Checklist** (if more than one applies), choose a room or item under **Room or item to skip**, and select **Skip at this home**. Skipping a room takes it off every list for that home that has a room with that name; skipping an item takes it off the selected list only.
+- **Undo any change:** Every home change appears under **Checklist for this home** with who made it and when. Select **Undo** on any row to remove that change.
+- **View list:** Select **View list** to preview the rooms and items cleaners will see on the next visit, including **Extra for this home** and **Important** chips.
+
+Each home can hold up to 100 active changes (room-order changes do not count toward this limit).
+
+## Change the order of rooms
+
+The standard room order comes from **Settings → Checklists**, and any home can keep its own walkthrough order:
+
+- **From the client page (owner and office):** Under **Checklist for this home**, select **View list**, then select **Change the order** next to a checklist (or select **Change the order** on an existing room-order row). Drag rooms using the grip handle or tap the up and down arrows, then select **Done**. Select **Standard order** to go back to your business's default order.
+- **During a visit (cleaner, office, or owner):** Open the checklist, tap **All rooms**, tap **Change the order**, drag rooms or use the arrows, and tap **Done**. CleanQuote remembers that order for the home automatically without waiting for office approval. The home's page shows who changed the order and when, and the office can tap **Change the order** or **Undo** anytime.
+
+  <Screenshot
+    src="/docs-images/clients/customize-home-checklists-and-room-order/room-order-visit-sheet.webp"
+    alt="Room order mobile sheet showing drag handles and up and down arrows for every room with Done and Cancel buttons"
+    width={720}
+    height={1480}
+    kind="crop"
+  />
+
+If a home has a custom order on one checklist and no separate order on another, CleanQuote reuses the home's room order by matching room names. New rooms added to a standard checklist later slot into their standard spot while keeping the rest of the home's order intact.
+
+## Review cleaner suggestions and blank items
+
+When a cleaner taps **Something not right?** during a visit to report **It's not at this home**, **Wrong number of bedrooms or bathrooms**, or **Add something to this home's list**, CleanQuote sends the request to the office instead of changing the home's list right away. (When an owner or office assistant taps **It's not at this home**, changes room counts, or taps **Add something to this home's list** on an open visit, it updates the home's list right away — with an **Undo** option on added items; if the visit has already begun, CleanQuote confirms `Added to this home's list. It counts from the next visit on.`)
+
+You can review requests in two places:
+
+1. **On Home (for all homes at once):** Under **Needs Attention → Quotes & activity**, tap the folded **checklist items** line to open the **Checklist items** dialog.
+   - **Grouped "not at this home" requests** (for example, `14 homes have no office`): Select **Approve all N** to approve the whole group in batches, or select **Look at each** to review and approve or **Keep** each home one by one (or **Approve** / **Keep it** for a single home).
+   - **Bedroom and bathroom count requests:** Shows what the cleaner counted, what you quoted, and what the home is currently set to (if different). Choose **Use N** to update the checklist, **Keep N** (or **Keep as it is**) to refuse, or **Review the price** to jump straight to the customer's page.
+   - **Written suggestions:** Select **Open home's list** to add the item or note on the property, **Mark done** once handled, or **Dismiss**.
+   - **Blank important items:** Lists finished visits from the last 7 days where an **Important** item was left blank (shown when **Tell the office about blanks and suggestions** is turned on in **Settings → Checklists**). Select **Visit** to open the visit or **Mark seen** / **Mark all seen** to clear them.
+
+   <Screenshot
+     src="/docs-images/clients/customize-home-checklists-and-room-order/checklist-review-dialog.webp"
+     alt="Checklist items dialog from Home Needs Attention showing grouped Approve all and Look at each actions, room count choices, written suggestions, and Blank important items"
+     width={1144}
+     height={1612}
+     kind="crop"
+   />
+2. **On the client page (for one home):** Open **Checklist for this home** under the property. Open requests use the same clear labels as **Home**:
+   - **Skip a room or item:** **Approve** or **Keep it** (confirms with `Kept on this home's list`).
+   - **Room count:** **Use N** or **Keep N** (or **Use new counts** and **Keep as it is** when both numbers are requested at once; refusing confirms with `Kept as it is`).
+   - **Written suggestion:** **Add to list**, **Mark done** (confirms with `Marked done`), or **Dismiss** (confirms with `Dismissed`).
+
+If you refuse a cleaner's "not at this home" or count request, the same request will not come back from the same tap for 90 days.
+
+## Make a change for one visit only
+
+Owners and office assistants can also adjust a single uncompleted visit without changing the home's standing list:
+
+1. Open the visit from **Schedule** and open any room in **Checklist**.
+2. Tap **Something not right? → Change for this visit only**.
+3. Choose one option:
+   - **Add an item for this visit:** Enter checkbox items (one per line), keep the current room or enter a new **Room name**, optionally check **Important**, and tap **Add for this visit**.
+   - **Leave something out for this visit:** Pick **All of \<Room\>** (if untouched) or a single blank item to remove it from today's checklist only.
+   - **Add a note for this visit:** Write a note that appears in **Good to know** for today only.
+
+Items and rooms added for today carry a **This visit only** chip. To undo a one-visit addition or note before the visit is completed, tap **Undo** next to it inside **Good to know**.
+
+## Related guides
+
+- [Create cleaning checklists for your services](/docs/getting-started/create-job-checklists)
+- [Fill out checklists, attach photos, and capture signatures on a visit](/docs/field-work/complete-visit-checklists-and-photos)
+- [Add and edit multiple service properties for a client](/docs/clients/manage-multiple-client-properties)
+- [Use the Home dashboard to run your day](/docs/getting-started/home-dashboard-overview)
+- [Share "See what we did" visit summaries with customers](/docs/communication-marketing/see-what-we-did-visit-summaries)

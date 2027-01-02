@@ -1202,18 +1202,63 @@
       }
     },
     {
-      "src": "/docs-images/clients/manage-multiple-client-properties/client-properties-card.webp",
-      "guide": "content/docs/clients/manage-multiple-client-properties.mdx",
+      "src": "/docs-images/clients/customize-home-checklists-and-room-order/checklist-review-dialog.webp",
+      "guide": "content/docs/clients/customize-home-checklists-and-room-order.mdx",
       "kind": "crop",
-      "width": 800,
-      "height": 568,
-      "bytes": 23516,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 1144,
+      "height": 1612,
+      "bytes": 73892,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "src": "/docs-images/clients/customize-home-checklists-and-room-order/home-checklist-panel.webp",
+      "guide": "content/docs/clients/customize-home-checklists-and-room-order.mdx",
+      "kind": "crop",
+      "width": 1588,
+      "height": 767,
+      "bytes": 33358,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "src": "/docs-images/clients/customize-home-checklists-and-room-order/room-order-visit-sheet.webp",
+      "guide": "content/docs/clients/customize-home-checklists-and-room-order.mdx",
+      "kind": "crop",
+      "width": 720,
+      "height": 1480,
+      "bytes": 28446,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "src": "/docs-images/clients/manage-multiple-client-properties/client-properties-card.webp",
+      "guide": "content/docs/clients/manage-multiple-client-properties.mdx",
+      "kind": "crop",
+      "width": 1577,
+      "height": 941,
+      "bytes": 43292,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
@@ -2822,6 +2867,66 @@
       }
     },
     {
+      "src": "/docs-images/communication-marketing/see-what-we-did-visit-summaries/create-invoice-summary-switch.webp",
+      "guide": "content/docs/communication-marketing/see-what-we-did-visit-summaries.mdx",
+      "kind": "crop",
+      "width": 780,
+      "height": 396,
+      "bytes": 14072,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/see-what-we-did-visit-summaries/customer-summary-page-mobile.webp",
+      "guide": "content/docs/communication-marketing/see-what-we-did-visit-summaries.mdx",
+      "kind": "crop",
+      "width": 720,
+      "height": 1296,
+      "bytes": 41386,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/see-what-we-did-visit-summaries/invoice-see-what-we-did-bar.webp",
+      "guide": "content/docs/communication-marketing/see-what-we-did-visit-summaries.mdx",
+      "kind": "crop",
+      "width": 1599,
+      "height": 159,
+      "bytes": 13718,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "src": "/docs-images/communication-marketing/see-what-we-did-visit-summaries/summary-what-the-customer-sees.webp",
+      "guide": "content/docs/communication-marketing/see-what-we-did-visit-summaries.mdx",
+      "kind": "crop",
+      "width": 984,
+      "height": 1548,
+      "bytes": 101874,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
+      }
+    },
+    {
       "src": "/docs-images/communication-marketing/send-marketing-campaigns-in-daily-batches/dont-send-to-lists.webp",
       "guide": "content/docs/communication-marketing/send-marketing-campaigns-in-daily-batches.mdx",
       "kind": "crop",
@@ -3411,14 +3516,14 @@
       "guide": "content/docs/field-work/cleaner-daily-schedule-mobile.mdx",
       "kind": "crop",
       "width": 780,
-      "height": 1120,
-      "bytes": 40396,
-      "app_sha": "e6daed077164618b8fe654223d61108c69186fb6",
+      "height": 1490,
+      "bytes": 57278,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
@@ -3500,15 +3605,15 @@
       "src": "/docs-images/field-work/cleaning-staff-app-overview/cleaner-visit-detail-modal.webp",
       "guide": "content/docs/field-work/cleaning-staff-app-overview.mdx",
       "kind": "crop",
-      "width": 720,
-      "height": 1118,
-      "bytes": 43080,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 780,
+      "height": 1290,
+      "bytes": 54202,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
@@ -3530,30 +3635,30 @@
       "src": "/docs-images/field-work/clock-in-and-out-of-visits/visit-start-timer-panel.webp",
       "guide": "content/docs/field-work/clock-in-and-out-of-visits.mdx",
       "kind": "crop",
-      "width": 712,
-      "height": 286,
-      "bytes": 11110,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 780,
+      "height": 360,
+      "bytes": 11124,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
-      "src": "/docs-images/field-work/complete-a-visit-in-the-field/owner-complete-visit-invoice-dialog.webp",
+      "src": "/docs-images/field-work/complete-a-visit-in-the-field/completed-visit-create-invoice.webp",
       "guide": "content/docs/field-work/complete-a-visit-in-the-field.mdx",
       "kind": "crop",
-      "width": 960,
-      "height": 416,
-      "bytes": 16232,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 780,
+      "height": 1050,
+      "bytes": 30430,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
@@ -3561,119 +3666,134 @@
       "guide": "content/docs/field-work/complete-a-visit-in-the-field.mdx",
       "kind": "crop",
       "width": 780,
-      "height": 764,
-      "bytes": 19382,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "height": 690,
+      "bytes": 15856,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
       "src": "/docs-images/field-work/complete-visit-checklists-and-photos/visit-checklist-collapsed-row.webp",
       "guide": "content/docs/field-work/complete-visit-checklists-and-photos.mdx",
       "kind": "crop",
-      "width": 700,
-      "height": 332,
-      "bytes": 9942,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 780,
+      "height": 704,
+      "bytes": 27398,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
       "src": "/docs-images/field-work/complete-visit-checklists-and-photos/visit-checklist-email-confirm.webp",
       "guide": "content/docs/field-work/complete-visit-checklists-and-photos.mdx",
       "kind": "crop",
-      "width": 708,
-      "height": 586,
-      "bytes": 21764,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 1016,
+      "height": 480,
+      "bytes": 24842,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
       "src": "/docs-images/field-work/complete-visit-checklists-and-photos/visit-checklist-expanded-items.webp",
       "guide": "content/docs/field-work/complete-visit-checklists-and-photos.mdx",
       "kind": "crop",
-      "width": 700,
-      "height": 998,
-      "bytes": 31324,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 720,
+      "height": 1150,
+      "bytes": 29782,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "src": "/docs-images/field-work/complete-visit-checklists-and-photos/visit-checklist-rooms-list.webp",
+      "guide": "content/docs/field-work/complete-visit-checklists-and-photos.mdx",
+      "kind": "crop",
+      "width": 720,
+      "height": 1660,
+      "bytes": 46702,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
       "src": "/docs-images/field-work/get-directions-to-a-visit/visit-directions-app-menu.webp",
       "guide": "content/docs/field-work/get-directions-to-a-visit.mdx",
       "kind": "crop",
-      "width": 600,
-      "height": 442,
-      "bytes": 11314,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 720,
+      "height": 696,
+      "bytes": 16188,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
       "src": "/docs-images/field-work/get-directions-to-a-visit/visit-directions-button.webp",
       "guide": "content/docs/field-work/get-directions-to-a-visit.mdx",
       "kind": "crop",
-      "width": 746,
-      "height": 238,
-      "bytes": 10558,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 780,
+      "height": 570,
+      "bytes": 25456,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
       "src": "/docs-images/field-work/send-on-my-way-texts/on-my-way-custom-eta.webp",
       "guide": "content/docs/field-work/send-on-my-way-texts.mdx",
       "kind": "crop",
-      "width": 756,
-      "height": 454,
-      "bytes": 10504,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 720,
+      "height": 1244,
+      "bytes": 42126,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
       "src": "/docs-images/field-work/send-on-my-way-texts/on-my-way-dialog-eta-and-preview.webp",
       "guide": "content/docs/field-work/send-on-my-way-texts.mdx",
       "kind": "crop",
-      "width": 756,
-      "height": 1504,
-      "bytes": 53436,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 720,
+      "height": 1048,
+      "bytes": 37652,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
@@ -3995,30 +4115,45 @@
       "src": "/docs-images/getting-started/create-job-checklists/checklists-list-overview.webp",
       "guide": "content/docs/getting-started/create-job-checklists.mdx",
       "kind": "crop",
-      "width": 1600,
-      "height": 639,
-      "bytes": 44148,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 1598,
+      "height": 587,
+      "bytes": 41622,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
       "src": "/docs-images/getting-started/create-job-checklists/new-checklist-fields-builder.webp",
       "guide": "content/docs/getting-started/create-job-checklists.mdx",
       "kind": "crop",
-      "width": 1600,
-      "height": 756,
-      "bytes": 21768,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 1498,
+      "height": 2017,
+      "bytes": 117190,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "src": "/docs-images/getting-started/create-job-checklists/setup-one-question.webp",
+      "guide": "content/docs/getting-started/create-job-checklists.mdx",
+      "kind": "crop",
+      "width": 1040,
+      "height": 800,
+      "bytes": 41336,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
@@ -4071,14 +4206,14 @@
       "guide": "content/docs/getting-started/home-dashboard-overview.mdx",
       "kind": "crop",
       "width": 1600,
-      "height": 813,
-      "bytes": 44300,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "height": 317,
+      "bytes": 22876,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
@@ -4325,15 +4460,15 @@
       "src": "/docs-images/getting-started/troubleshoot-missing-job-checklists/checklists-list-active-and-drag.webp",
       "guide": "content/docs/getting-started/troubleshoot-missing-job-checklists.mdx",
       "kind": "crop",
-      "width": 1600,
-      "height": 639,
-      "bytes": 44358,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 1598,
+      "height": 587,
+      "bytes": 41622,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
@@ -4490,15 +4625,15 @@
       "src": "/docs-images/invoices-payments/charge-card-on-file-and-record-payments/record-check-payment.webp",
       "guide": "content/docs/invoices-payments/charge-card-on-file-and-record-payments.mdx",
       "kind": "crop",
-      "width": 920,
-      "height": 908,
-      "bytes": 44138,
-      "app_sha": "d24da0773cd9f24d89af2e1adbc7c0df09d86b01",
+      "width": 740,
+      "height": 1760,
+      "bytes": 42256,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-22"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
@@ -4529,6 +4664,21 @@
         "matches_step": true,
         "reviewer": "capture-review",
         "date": "2026-12-22"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/close-an-invoice/close-invoice-paid-summary-switch.webp",
+      "guide": "content/docs/invoices-payments/close-an-invoice.mdx",
+      "kind": "crop",
+      "width": 740,
+      "height": 1340,
+      "bytes": 40094,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
@@ -4634,6 +4784,21 @@
         "matches_step": true,
         "reviewer": "capture-review",
         "date": "2026-12-22"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/create-and-send-invoices/invoice-editor-see-what-we-did-bar.webp",
+      "guide": "content/docs/invoices-payments/create-and-send-invoices.mdx",
+      "kind": "crop",
+      "width": 1599,
+      "height": 159,
+      "bytes": 13718,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
@@ -4919,6 +5084,21 @@
         "matches_step": true,
         "reviewer": "capture-review",
         "date": "2026-12-22"
+      }
+    },
+    {
+      "src": "/docs-images/invoices-payments/take-bank-account-payments/collect-payment-new-bank-summary-switch.webp",
+      "guide": "content/docs/invoices-payments/take-bank-account-payments.mdx",
+      "kind": "crop",
+      "width": 740,
+      "height": 1960,
+      "bytes": 64748,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
@@ -7250,15 +7430,15 @@
       "src": "/docs-images/scheduling/lock-visits-and-crew-exceptions/visit-modal-lock-button.webp",
       "guide": "content/docs/scheduling/lock-visits-and-crew-exceptions.mdx",
       "kind": "crop",
-      "width": 1332,
-      "height": 608,
-      "bytes": 32324,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 1384,
+      "height": 792,
+      "bytes": 48770,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
@@ -7382,18 +7562,48 @@
       }
     },
     {
-      "src": "/docs-images/scheduling/reschedule-skip-or-cancel-visit/completed-visit-mark-incomplete.webp",
-      "guide": "content/docs/scheduling/reschedule-skip-or-cancel-visit.mdx",
+      "src": "/docs-images/scheduling/record-service-quality-problem-and-reclean/record-problem-reclean-sheet.webp",
+      "guide": "content/docs/scheduling/record-service-quality-problem-and-reclean.mdx",
       "kind": "crop",
-      "width": 1298,
-      "height": 1642,
-      "bytes": 77000,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 940,
+      "height": 1400,
+      "bytes": 48510,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/record-service-quality-problem-and-reclean/visit-service-quality-card.webp",
+      "guide": "content/docs/scheduling/record-service-quality-problem-and-reclean.mdx",
+      "kind": "crop",
+      "width": 896,
+      "height": 360,
+      "bytes": 17298,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "src": "/docs-images/scheduling/reschedule-skip-or-cancel-visit/completed-visit-mark-incomplete.webp",
+      "guide": "content/docs/scheduling/reschedule-skip-or-cancel-visit.mdx",
+      "kind": "crop",
+      "width": 1384,
+      "height": 1310,
+      "bytes": 56450,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
+      "review": {
+        "fake_data_ok": true,
+        "matches_step": true,
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
@@ -7715,15 +7925,15 @@
       "src": "/docs-images/scheduling/understand-visit-timing-breakdown-and-buffers/visit-timing-breakdown-three-columns.webp",
       "guide": "content/docs/scheduling/understand-visit-timing-breakdown-and-buffers.mdx",
       "kind": "crop",
-      "width": 1228,
-      "height": 480,
-      "bytes": 24704,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 1248,
+      "height": 364,
+      "bytes": 24750,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
@@ -8257,13 +8467,13 @@
       "kind": "full",
       "width": 1600,
       "height": 1000,
-      "bytes": 75704,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "bytes": 79926,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
@@ -8945,15 +9155,15 @@
       "src": "/docs-images/workflow/crew-works-the-visit/cleaner-visit-on-my-way-dialog.webp",
       "guide": "content/docs/workflow/crew-works-the-visit.mdx",
       "kind": "crop",
-      "width": 780,
-      "height": 1688,
-      "bytes": 57248,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 720,
+      "height": 1048,
+      "bytes": 37652,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
@@ -8961,14 +9171,14 @@
       "guide": "content/docs/workflow/crew-works-the-visit.mdx",
       "kind": "crop",
       "width": 780,
-      "height": 1688,
-      "bytes": 73136,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "height": 1520,
+      "bytes": 52978,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {
@@ -9035,15 +9245,15 @@
       "src": "/docs-images/workflow/invoice-completed-work/home-needs-attention-create-invoice.webp",
       "guide": "content/docs/workflow/invoice-completed-work.mdx",
       "kind": "crop",
-      "width": 1600,
-      "height": 461,
-      "bytes": 41752,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
+      "width": 1599,
+      "height": 253,
+      "bytes": 22644,
+      "app_sha": "f06a570a4d5275be63938d380f50883e3bce9a98",
       "review": {
         "fake_data_ok": true,
         "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
+        "reviewer": "cl-help",
+        "date": "2027-01-02"
       }
     },
     {

@@ -20,38 +20,36 @@ Send an "On My Way" text right before you leave for a client's home so they know
      height={356}
      kind="crop"
    />
-2. In **Send "On My Way" Message**, review **Send To** and check the client phone numbers that should receive the text. You can select up to five saved numbers per message. Recipient selections save on the client record and are shared across your team.
-3. Under **Select Time**, tap **15 min**, **30 min**, **45 min**, **60 min**, or **Custom**.
-   - If you choose **Custom**, set **Hours** (0 to 12) and **Minutes** (in 15-minute steps, up to 59). You must choose a positive amount of time.
+2. In **How long until you're there?**, pick an arrival time: **15 min** (selected by default), **30 min**, **45 min**, **60 min**, or **Other**.
+   - If you choose **Other**, use the **Hours** (0 to 12) and **Minutes** (15-minute steps, 0 to 45) steppers. Leaving both at `0` shows a reminder to pick at least 15 minutes and keeps **Send text** disabled.
 
    <Screenshot
      src="/docs-images/field-work/send-on-my-way-texts/on-my-way-custom-eta.webp"
-     alt="Select Time panel with the Custom option selected and highlighted in orange, showing Hours and Minutes steppers for arrival time"
-     width={756}
-     height={454}
+     alt="How long until you're there mobile sheet with Other selected, showing Hours and Minutes steppers, message preview, recipient row, and Send text"
+     width={720}
+     height={1244}
      kind="crop"
    />
-4. Check **Message Preview** to confirm the exact wording, arrival time, and footer the client will receive.
-5. Tap **Send**.
+3. Review the preview bubble (**\<Customer\> gets this text**) to confirm the exact message, arrival time, and footer.
+4. Check the **To** row. To change which numbers get the text, tap **Change** to open **Who gets the text?**, check up to five saved client phone numbers (delivery-issue badges appear next to any number with a prior opt-out or bounce), and tap **Done**. Recipient choices save on the client record for your whole team.
+5. Tap **Send text** (or **Never mind** to cancel).
 
 <Screenshot
   src="/docs-images/field-work/send-on-my-way-texts/on-my-way-dialog-eta-and-preview.webp"
-  alt="Send On My Way Message modal displaying the recipient checkbox, ETA presets, live Message Preview, SMS segment count, and the Send button highlighted in orange"
-  width={756}
-  height={1504}
+  alt="How long until you're there mobile sheet showing 15, 30, 45, 60 min and Other buttons, live text preview bubble, recipient row with Change, and Send text"
+  width={720}
+  height={1048}
   kind="crop"
 />
 
-CleanQuote confirms how many numbers received the message and logs the text on the client's record.
+CleanQuote confirms how many numbers received the message, logs the text on the client's record, and updates the button in the visit header to show when it went out (for example, **Sent 8:46 AM**) so teammates do not send a duplicate by accident. Tapping the button again still lets you send another update if your arrival time changes.
 
 ## How the message wording and sender number work
 
-There is no free-text box in **Send "On My Way" Message** — only the arrival time changes.
+There is no free-text box in **How long until you're there?** — only the arrival time changes.
 
-- If your business has an active Communications Hub with a registered business phone number, the text goes out from that business number using your template from **Settings → Message Templates**, and clients can reply directly.
-- If your business does not have an active registered business number, CleanQuote sends its vetted default wording from CleanQuote's shared number and appends a notice telling the client that replies to that number are not monitored.
-
-The preview also shows an estimated SMS segment count below the message box.
+- If your business has an active Communications Hub with a registered business phone number, the text goes out from that business number using your template from **Settings → Message Templates**, ending with `Reply to this number to reach us directly.`
+- If your business does not have an active registered business number, CleanQuote sends its vetted default wording from CleanQuote's shared number and appends `Reply STOP to opt out. This number is not monitored.`
 
 ## When "On My Way" is unavailable or blocked
 

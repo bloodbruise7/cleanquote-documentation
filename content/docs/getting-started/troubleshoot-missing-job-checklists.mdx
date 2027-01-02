@@ -3,40 +3,51 @@ title: Troubleshoot missing job checklists or unconfirmed checklist saves
 description: Fix checklists that do not appear on visits, check assignment rules and capacity limits, recover unconfirmed saves, and understand standard checklist offers.
 ---
 
-## Why a new or edited checklist does not appear on existing visits
+## How edited checklists reach booked visits
 
-When CleanQuote schedules a visit, it copies all matching active checklists onto that visit as a snapshot. Because of this:
+When you edit an existing checklist template in **Settings → Checklists**, CleanQuote automatically updates every upcoming visit that has **not started** and has **nothing filled in yet**. When you open or save a template, CleanQuote shows how many upcoming unstarted visits it reaches (for example, `Reaches 18 upcoming visits that have not started.`).
 
-- **Creating a new checklist** or **editing fields on an existing checklist** only applies to **new visits created afterward**—already-scheduled visits keep the checklists that were copied when they were created.
-- **Exception — checklist order:** Dragging a checklist into a new position in **Settings → Checklists** immediately updates the display order across existing visits carrying those checklists, as well as future visits.
+- **Started or completed visits never change:** Once someone ticks an item, uploads a photo, or completes a visit, that visit keeps the exact checklist it started with so past records stay accurate.
+- **Changing a recurring job's repeat plan:** If you change a job's recurring schedule pattern, CleanQuote regenerates its future visits and clears any ticks made ahead of time on those future visits.
+- **Checklist order:** Dragging a checklist into a new position in **Settings → Checklists** updates its order on visits automatically.
 
-If you need a newly created checklist on an existing visit, make sure the template is active with the right assignment rules for future visits; for existing visits, check the visit details directly on **Schedule**.
+## Check the Checklists switch, assignment rules, and Active status
 
-## Check assignment rules and Active status
+Only business owners and admins can review checklist settings and templates under **Settings → Checklists**. If a visit is missing a checklist you expected to see, check these items in order:
 
-Only business owners and admins can review checklist templates under **Settings → Checklists**. If a newly created visit is missing a checklist you expected to see, check these four items in order:
+1. **Check the main Checklists switch:** At the top right of **Settings → Checklists**, confirm the business-wide **Checklists** switch is turned on. When checklists are turned off, no checklist rows appear on visits, on **Home**, or to customers (though your saved lists remain intact).
+2. **Check the Active toggle:** In **Settings → Checklists**, look for an **Inactive** badge next to the template name. Toggle the switch on so the checklist is active—inactive checklists are always skipped on new visits.
 
-1. **Check the Active toggle:** In **Settings → Checklists**, look for an **Inactive** badge next to the template name. Toggle the switch on so the checklist is active—inactive checklists are always skipped on new visits.
+   <Screenshot src="/docs-images/getting-started/troubleshoot-missing-job-checklists/checklists-list-active-and-drag.webp" alt="Settings Checklists list showing the top Checklists switch, How they work bar, drag handles, Active switches, and Edit buttons" width={1598} height={587} kind="crop" />
 
-   <Screenshot src="/docs-images/getting-started/troubleshoot-missing-job-checklists/checklists-list-active-and-drag.webp" alt="Settings Checklists list showing drag handles, assignment summaries, Edit buttons, and a highlighted Active toggle switch" width={1600} height={639} kind="crop" />
-
-2. **Confirm at least one assignment rule is set:** Look at the summary line beneath the checklist name (for example, `5 fields · no assignment rules`). Select **Edit**, scroll to **Assignment rules**, and verify either **Apply to all visits** is on or at least one rule below it is selected.
+3. **Confirm at least one assignment rule is set:** Look at the summary line beneath the checklist name (for example, `7 rooms, no visits matched yet`). Select **Edit**, expand **Assignment rules**, and verify either **Apply to all visits** is on or at least one rule below it is selected.
 
    <Screenshot src="/docs-images/getting-started/troubleshoot-missing-job-checklists/checklist-editor-assignment-rules.webp" alt="Checklist editor Assignment rules panel showing Apply to all visits, Service types, Service categories, and Line item names input" width={1600} height={731} kind="crop" />
 
-3. **Check Service types and Service categories:** All matching checklists stack onto a visit, and a checklist matches if **any** selected rule matches. Make sure the visit's service type (**Initial**, **Weekly**, **Biweekly**, **Monthly**, **Deep**, **Move**, **Pressure Washing**, **Carpet Cleaning**, or **Window Cleaning**) or service category (**Residential**, **Pressure Washing**, **Carpet Cleaning**, or **Window Cleaning**) is checked.
-4. **Check Line item names wording:** If you assigned the checklist using **Line item names (matched against visit line items)**, verify the saved tag matches the wording of the line item on the visit (for example, `Oven cleaning`).
+4. **Check Service types and Service categories:** All matching checklists stack onto a visit, and a checklist matches if **any** selected rule matches. Make sure the visit's service type or service category is checked.
+5. **Check Line item names wording:** If you assigned the checklist using **Line item names (matched against visit line items)**, verify the saved tag matches the wording of the line item on the visit (for example, `Oven cleaning`).
+6. **Check home-specific skips or address mismatches (office only):** If a room or item is missing at one specific property, open **Checklist for this home** on the client's **Properties** card to check whether it was skipped for that home. If **Good to know** on the visit warns that the visit's address did not match a saved home (or matched two duplicate homes), merge duplicate properties or update the address on the client page.
 
 ## Respect checklist capacity and text limits
 
 CleanQuote enforces size limits on checklist templates saved under **Settings → Checklists**:
 
 - **Checklists per business:** Up to **500 checklists** (CleanQuote's built-in **CleanQuote standard checklists** library holds up to **20** ready-made templates)
-- **Fields per checklist:** Up to **60 fields**
+- **Rooms and items per checklist:** Up to **30 rooms** and **60 items** before bedroom and bathroom expansion (if expanding per bedroom and bathroom would exceed 900 items on one visit, CleanQuote falls back to one **Bedrooms** and one **Bathrooms** room)
+- **Photos per visit:** Up to **12 photos per room** and **80 photos per visit**
+- **Home changes per property:** Up to **100 active changes** and **100 open requests** per home (room-order changes do not count)
 - **Checklist name:** Up to **120 characters**
 - **Total checklist size:** Up to **128 KB** per saved checklist template
 
-When creating or editing a checklist, every checklist must have a non-empty **Checklist name** and every field must have a non-empty label—otherwise CleanQuote stops saving with **Give the checklist a name** or **Every field needs a label**.
+When creating or editing a checklist, every checklist must have a non-empty **Checklist name**, every room must have a name, and every item must have a non-empty label—otherwise CleanQuote stops saving with **Give the checklist a name**, **Every room needs a name**, or **Every item needs a label**.
+
+## Offline checklist ticks and photos on a phone
+
+Cleaners can tick items, skip rooms, take photos, and change room order even when cell signal drops inside a home:
+
+- Changes save on the phone and keep the exact time the cleaner tapped them (up to 7 days back) and upload automatically when the connection returns.
+- CleanQuote never discards offline changes just because the phone is disconnected. If the server rejects a specific change with an error repeatedly for 14 days, CleanQuote drops only that blocked change with a plain message so later ticks and photos are not held up.
+- Wait for pending saves to finish before tapping **Email** on a checklist—if changes are still syncing, CleanQuote tells you nothing was sent yet so you can try again in a moment.
 
 ## Recover from an unconfirmed checklist save
 
@@ -57,6 +68,7 @@ If you previously selected **Not now**, CleanQuote hides that offer in **your cu
 ## Related guides
 
 - [Create cleaning checklists for your services](/docs/getting-started/create-job-checklists)
+- [Customize a home's checklist and room order](/docs/clients/customize-home-checklists-and-room-order)
 - [Fill out checklists, attach photos, and capture signatures on a visit](/docs/field-work/complete-visit-checklists-and-photos)
 - [Create one-off and recurring cleaning jobs](/docs/scheduling/create-one-off-and-recurring-jobs)
 - [Navigate Business Settings, autosave, and platform defaults](/docs/getting-started/navigate-business-settings-and-platform-defaults)

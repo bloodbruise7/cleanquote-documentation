@@ -20,6 +20,7 @@
     "pause-resume-or-close-jobs",
     "send-booking-confirmations",
     "handle-customer-change-requests",
+    "record-service-quality-problem-and-reclean",
     "create-and-schedule-tasks",
     "use-ai-booking-link"
   ]

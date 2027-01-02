@@ -1,71 +1,128 @@
 ---
 title: Fill out checklists, attach photos, and capture signatures on a visit
-description: Check off visit tasks, upload photos, collect signatures, collaborate with teammates, and download or email a checklist PDF.
+description: Work through a visit room by room, tick tasks, take before, after, or problem photos, handle skipped items, reorder rooms, and share checklists.
 ---
 
-## Open checklists on a visit
+## Open your visit and start room by room
 
-Use visit checklists to track each cleaning step, document home conditions with photos, and collect signatures before you leave. Owners, office assistants, and cleaners assigned to a visit can fill out its checklists; unassigned team members can view them in read-only mode.
+Visit checklists break each cleaning into rooms so you can move through the home without scrolling one long list. Assigned cleaners, office assistants, and owners can fill out checklists on a visit; unassigned cleaners can view them read-only. If your business has checklists turned off, or no checklist matches the visit's service, no **Checklist** row appears.
 
-1. Open **Schedule** and tap your visit to open its details window.
-2. Scroll below the timer panel to the **Checklists** section. If no checklist templates apply to the visit's service, this section does not appear.
-3. Each attached checklist displays as a collapsed row with its name and progress count (such as `4 / 12 complete`). Tap a checklist row to open it.
+1. Open **Schedule** and tap your visit.
+2. Check **Good to know** for the **Access code**, special instructions, and anything different at this home (such as extra tasks, skipped rooms, or a standing home note).
+3. Tap **Start cleaning**. CleanQuote starts your timer and opens the first room right away.
+   - You can also open the list anytime from the **Checklist** (or **Checklists**) row inside the visit window. When a visit has multiple checklists, CleanQuote opens them together as one room list. When a visit has only one room (or a checklist made without rooms), tapping **Checklist** opens that room directly.
 
 <Screenshot
   src="/docs-images/field-work/complete-visit-checklists-and-photos/visit-checklist-collapsed-row.webp"
-  alt="Visit details Checklists section with a collapsed checklist row showing its name and completion count, highlighted in orange"
-  width={700}
-  height={332}
+  alt="Mobile visit window showing Start cleaning, Good to know access code and instructions, and the Checklists row with room progress"
+  width={780}
+  height={704}
   kind="crop"
 />
 
-## Complete checklist items, photos, and signatures
+While your timer is running, a live time bar stays directly above the bottom button on every room screen so you always see **Your time**, **Time left** (or **Your time left** and **Team time left** with a crew), and **Planned**. Tap the time bar anytime to view **Time on this visit** or tap **Stop timer** without leaving the room.
 
-Checklist templates can include several field types. Required items display a red asterisk (`*`) next to their label.
+## Work through each room
 
-- **Checkboxes**: tap anywhere on the item row to check or uncheck it. Checkbox changes save immediately.
-- **Dropdowns**: tap the menu and select an option. Selection changes save immediately.
-- **Short and long text fields**: type your note or answer. CleanQuote saves text entries automatically shortly after you stop typing.
-- **Photos**: tap **Add photo** (or **Replace** to swap an existing photo) to take a picture with your phone camera or choose an image from your device. Supported formats are JPG, PNG, and WebP up to 5 MB per photo.
-- **Signatures**: tap **Add signature** (or **Re-sign**) to open the **Signature** pad. Draw the signature on screen, tap **Clear** if you need to start over, and tap **Save signature**.
+Each room shows its items, its photos, and a **Next: \<Room\>** button at the bottom. Tap **All rooms** in the top right to jump to any room in the home.
 
-While an item is syncing, the progress line shows **saving…** beside the completion count.
+- **Checkboxes:** Tap anywhere on a row to tick or untick it.
+- **Quick ticking:** Unless your owner turned on **Every item ticked**, a **Mark all done** (or **Mark the rest done**) row appears at the bottom of the room's checkboxes so you can finish the remaining checkboxes in one tap. Items added in the last few seconds stay blank so you do not tick something you have not read yet.
+- **Dropdowns:** Tap the row to pick from the list (or choose **Clear the answer**).
+- **Short text and Long text:** Type your note or answer. CleanQuote saves shortly after you stop typing and immediately when you leave the field or room.
+- **Photo items:** Tap the camera button to take a photo (or replace an existing one) for that specific question.
+- **Signatures:** Tap **Sign** (or **Sign again**) to open the signature pad, draw the signature, tap **Clear** if needed, and tap **Save signature**.
 
-## Work together on the same visit
+Items your owner marked as high priority show an **Important** chip while they are still blank. **Important** items never lock you out of completing a visit, and the chip disappears once the item is filled in.
 
-When two or more cleaners work on the same visit, everyone can fill out the same checklist at the same time without overwriting one another. CleanQuote saves each field individually on the server rather than replacing the entire checklist. While the visit window is open and visible on screen, checklists refresh every 5 seconds so teammates' updates appear automatically without clearing anything you are currently typing.
+<Screenshot
+  src="/docs-images/field-work/complete-visit-checklists-and-photos/visit-checklist-expanded-items.webp"
+  alt="Kitchen room checklist screen on mobile showing room progress bar, All rooms button, ticked and unticked items, Mark the rest done, Take an after photo, and Something not right"
+  width={720}
+  height={1150}
+  kind="crop"
+/>
 
-## Download or email a completed checklist
+## Take Before, After, and Problem photos
 
-At the top of an open checklist, you can share a PDF copy that includes completed answers, photos, and signatures:
+Depending on your business's settings in **Settings → Checklists**, rooms can allow photos in every room, only in rooms that ask for one, or not at all. You can take up to **12 photos per room** and **80 photos per visit**. CleanQuote shrinks photos on your phone and removes camera location data automatically.
 
-- **Download a PDF**: tap **PDF** to generate and download the checklist file to your device.
+- **Before and After photos:** Tap **Add a photo** (or **Take an after photo** when the room asks for one) to open your camera directly.
+  - CleanQuote labels the photo **Before** if nothing in that room is ticked yet, and **After** once at least one item in that room is ticked.
+  - To switch a photo between **Before** and **After**, tap its label pill directly on the thumbnail.
+  - Tap the photo itself to open it full size. From there, the person who took it (or anyone in the office) can tap **Remove photo** and confirm **Yes, remove this photo**.
+- **Problem photos:** If something is broken or damaged, tap **Something not right? → Something is broken or damaged** inside that room and take a photo. CleanQuote saves it with a **Problem** label, alerts the office by email and on **Home**, and never shows problem photos to customers. Even when a business chooses **Only where a list asks**, cleaners can still take a **Problem** photo in any room (unless photos are turned off completely).
+
+## Tap "Something not right?" when a room or item is off
+
+Instead of putting a skip button on every row, every exception lives under **Something not right?** at the bottom of the room:
+
+- **It's not at this home:** Pick **All of \<Room\>** or a single item. Skips it for today and asks the office to remove it from this home's list for future visits. (If an owner or office assistant taps this, it updates the home's list right away.)
+- **The client said to skip it** or **I ran out of time:** Pick **All of \<Room\>** or a single item to skip just for today. If some items in the room are already done, **All of \<Room\>** leaves finished items intact. Tap **Undo** on any skipped item or room (or tick an item in a skipped room) to undo the skip.
+- **Something is broken or damaged:** Opens your camera to save a **Problem** photo for the office.
+- **Add something to this home's list:** Cleaners type a note (for example, `water the plants`) and tap **Send to the office** so the office can decide before adding it. Owners and office assistants can add one or more checkbox items (one per line) directly by tapping **Add to this home's list**, with an **Undo** button right on the confirmation notice (`Added to this home's list. It counts from the next visit on.` if the visit has already begun; price and time stay unchanged).
+- **Wrong number of bedrooms or bathrooms:** Use the **-** and **+** buttons to adjust the counts and tap **Send to the office** (owners and office staff save it directly).
+- **Change for this visit only (owner and office only):** Add items, leave something out, or add a **Good to know** note for today's visit only.
+
+## Change the order of rooms
+
+If you clean the home in a different order than the list shows:
+
+1. Tap **All rooms**, then tap **Change the order** at the bottom of the room list.
+2. Drag rooms by their grip handle or tap the up and down arrows.
+3. Tap **Done**.
+
+CleanQuote saves that order for this home on future visits automatically — no office approval needed. The office can see who changed the order and reset it from the customer's page anytime.
+
+## Work offline and with a team
+
+- **Weak or no signal:** Ticks, skips, photos, suggestions, and room-order changes save right on your phone and keep the time you tapped them. CleanQuote sends them automatically when your connection returns without popups or sync buttons. A small **saving…** indicator only appears if a save takes more than a moment.
+- **Multiple cleaners on one visit:** Everyone can tick items and add photos at the same time without overwriting each other, and open checklists refresh every 5 seconds while on screen.
+  - **Next** automatically skips any room a teammate is currently working in, and **All rooms** shows which teammate is in each room (`<Name> is in here`).
+  - When a room is done, **All rooms** shows a checkmark (and for owners and office staff, who finished it and at what time). Inside each room, owners and office staff also see who completed each item and when.
+
+## Review blanks before completing
+
+After the last room, tapping **Next: Complete visit** (or **Next: I'm done here** if a teammate is still on the clock) opens the summary screen while your timer is still running:
+
+- If anything is blank (including a requested **After photo**), CleanQuote lists the blank items so you can tap any one to jump straight back to that room, or complete the visit as it is.
+- When everything is checked off, you see **All done, \<Your name\>!** with your room and photo totals.
+- Tap **Complete visit** to stop your timer and finish the visit (or **I'm done here** to stop only your timer while teammates finish).
+
+## Download a PDF or email the checklist
+
+At the bottom of **Rooms** (or at the bottom of a single-room checklist), you will find **PDF** and **Email** buttons for each checklist:
+
+- **PDF:** Generates and downloads a letter-size PDF copy of the checklist with rooms as headings, answers, photos, and signatures. Skipped items show **Skipped** without the internal skip reason or cleaner name.
 
   <Screenshot
-    src="/docs-images/field-work/complete-visit-checklists-and-photos/visit-checklist-expanded-items.webp"
-    alt="Expanded visit checklist showing completed required checkbox items, completion progress, the PDF button highlighted in orange, and the Email button"
-    width={700}
-    height={998}
+    src="/docs-images/field-work/complete-visit-checklists-and-photos/visit-checklist-rooms-list.webp"
+    alt="Rooms checklist overview on mobile showing completed and remaining rooms, Change the order, and PDF and Email buttons beneath each checklist"
+    width={720}
+    height={1660}
     kind="crop"
   />
-- **Email to the client**: tap **Email**, then select **Send email** in the **Email this checklist to the customer?** confirmation dialog. CleanQuote automatically saves any pending text edits first and emails a PDF copy to the client's primary email address.
+- **Email:** What **Email** sends depends on your business's **Customer summaries** setting:
+  - **When Customer summaries are off:** Select **Email**, then **Send email** in **Email this checklist to the customer?** to email a PDF copy to the client's primary email address. Items marked **Office only** are left out of emailed PDFs.
+  - **When Customer summaries are on:** Owners and office staff see **Email "See what we did" to the customer?** showing how many rooms and photos will be shared, with **Look at it first** beside **Send email**. Cleaners cannot send customer summaries and see a message noting that the office sends **See what we did** for the visit.
 
   <Screenshot
     src="/docs-images/field-work/complete-visit-checklists-and-photos/visit-checklist-email-confirm.webp"
-    alt="Email this checklist to the customer confirmation dialog noting the PDF is sent to their primary email address, with the Send email button highlighted in orange"
-    width={708}
-    height={586}
+    alt="Email this checklist to the customer confirmation dialog noting a PDF copy is sent to the customer's primary email address, with Cancel and Send email buttons"
+    width={1016}
+    height={480}
     kind="crop"
   />
 
-Keep two limits in mind when emailing a checklist:
+Keep these limits in mind when emailing a checklist PDF:
 
-- Wait for all photo and signature uploads to finish before tapping **Email** (the button stays disabled while uploads are in progress).
-- Checklists with more than 20 images (photos and signatures combined), individual images larger than 5 MB, total images over 10 MB, or a combined PDF over 10 MB cannot be emailed.
+- Wait for recent checklist changes and photo uploads to finish syncing before sending.
+- Emailed PDFs cannot exceed 20 images (photos and signatures combined), 5 MB per image, 10 MB of total images, or 10 MB for the combined PDF.
 
 ## Related guides
 
 - [Create cleaning checklists for your services](/docs/getting-started/create-job-checklists)
-- [View your daily cleaning schedule on mobile](/docs/field-work/cleaner-daily-schedule-mobile)
+- [Customize a home's checklist and room order](/docs/clients/customize-home-checklists-and-room-order)
 - [Mark a cleaning visit complete and leave visit notes](/docs/field-work/complete-a-visit-in-the-field)
 - [Start and stop visit timers when cleaning](/docs/field-work/clock-in-and-out-of-visits)
+- [Share "See what we did" visit summaries with customers](/docs/communication-marketing/see-what-we-did-visit-summaries)

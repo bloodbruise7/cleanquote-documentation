@@ -8,14 +8,14 @@ description: Clock in and out of assigned visits, track shared team time, sync h
 Starting a visit timer logs your actual cleaning time on the visit and syncs it straight to your daily timesheet. Only team members assigned to a visit can run its timer.
 
 1. Open **Schedule** and tap your visit to open its details window.
-2. Scroll to the timer panel below **Instructions**.
-3. Tap **Start Timer**.
+2. Tap **Start cleaning** directly below the navy top box (or **Start cleaning again** if you stopped earlier and are resuming).
+   - If the visit has a checklist, tapping **Start cleaning** starts your timer and opens the first room right away.
 
 <Screenshot
   src="/docs-images/field-work/clock-in-and-out-of-visits/visit-start-timer-panel.webp"
-  alt="Mobile visit details timer panel showing planned work hours, the Start Timer button highlighted in orange, and the Complete button"
-  width={712}
-  height={286}
+  alt="Mobile visit window showing Directions and On my way above the Start cleaning button and planned work time"
+  width={780}
+  height={360}
   kind="crop"
 />
 
@@ -43,28 +43,33 @@ If you work across multiple locations, stop any running timer from a different l
 
 ## Track time with a cleaning team
 
-When a visit has planned labor hours, the timer panel shows the total planned work (and, for crews of two or more, the planned share per person) along with three live counters:
+Before anyone starts, the line below **Start cleaning** shows the planned work (and the share per person for a team). Once someone starts cleaning, a white time card appears in the visit window — and a live time strip stays directly above the bottom button inside every room screen — showing:
 
-- **Your time**: how long you personally have been on the clock for this visit.
-- **Team remaining**: total planned labor minus everyone's combined time so far, along with how many teammates are currently on the clock. If the crew passes the estimate, it switches to **Over by** in red.
-- **Your remaining**: the team's remaining planned time divided evenly among everyone currently on the clock.
+- **Your time:** How long you personally have been on the clock for this visit.
+- **Time left** (solo) or **Your time left** (team): Your share of the remaining planned time, divided evenly among everyone currently on the clock. If the crew passes the estimate, it switches to **Over by** (or **Team over by**) in red — it never stops anyone from cleaning.
+- **Team time left** (team) or **Planned** (solo): Total planned labor minus everyone's combined time so far.
+- **Everyone's individual time:** On multi-cleaner visits, everyone on the visit — cleaners and office alike — sees each teammate's name, status (**On the clock**, **Stopped**, or **Not started**), and time so far.
+- **Office view (when not assigned to the visit):** Owners and office assistants see **Team time left**, **Left for each**, **Planned**, and each crew member's live time (or "Nobody is on the clock. Whoever starts next has all of it." when nobody is running yet). On a completed visit, the card shows **Time worked** (or **Team worked**), **Planned**, and **Under by** or **Over by**.
 
-While the visit window is open on your screen, CleanQuote refreshes crew timer activity every 10 seconds. If a teammate clocks out early, their remaining share automatically shifts to whoever is still on the clock. Owners and office assistants who are not assigned to the visit see **Active remaining** instead of **Your remaining**, showing the same figure each active cleaner sees.
+A visit with no planned time shows only each person's own time and total worked time. On screen, **Time left** (or **Over by**) is always calculated as planned time minus the displayed worked time so the figures you see add up cleanly (your exact saved timesheet seconds are unchanged). While the visit window is open on your screen, CleanQuote refreshes crew timer activity every 10 seconds. If a teammate clocks out early, their remaining share automatically shifts to whoever is still on the clock.
 
 ## Stop the timer when you finish
 
-1. Open the visit details window (or find the visit on **Timesheets**).
-2. Tap **Stop Timer** in the visit window (or **Stop Visit Timer** on the active timer card / **Stop** on the visit row in **Timesheets**).
+You have three ways to stop your timer:
+
+- **Complete the visit in one tap:** When you are working alone (or are the last teammate on the clock), tap **Complete visit** on the visit window or on the final checklist screen. CleanQuote stops your timer first, then marks the visit completed.
+- **Finish while teammates keep cleaning:** Tap **I'm done here** on the checklist or tap the solid red **Stop timer** button directly under **Continue: \<Room\>** in the visit window (or tap the live time strip inside any room and tap **Stop timer**).
+- **From Timesheets:** Tap **Stop Visit Timer** on the active timer card or **Stop** on the visit row in **Timesheets**.
 
 CleanQuote confirms with "Timer stopped" and sends your exact stop time right away. If reception drops inside a client's home, your phone keeps the time you tapped and sends it on its own as soon as it can. There is nothing else to tap.
 
 If you close the app before the stop is sent, open CleanQuote again once you have signal. Your timesheet and the visit get the time you tapped **Stop**, even when it arrives the next day. Do not clear your browser or app data before then.
 
-Every assigned team member on the visit must stop their timer before anyone can tap **Complete Visit**.
+Every assigned team member on the visit must stop their timer before anyone can complete the visit.
 
 ## Fix a disabled or blocked timer button
 
-If **Start Timer** or **Stop Timer** is disabled, check the status message in the visit window or next to the timer controls on **Timesheets**:
+If **Start cleaning** or **Stop timer** is disabled, check the status message in the visit window (or above the bottom button inside a room) or next to the timer controls on **Timesheets**:
 
 - **Stop still sending**: wait a moment. CleanQuote sends it on its own as soon as you have signal.
 - **Unconfirmed time change**: tap **Recover previous time change** on **Timesheets** (or **Recover change** in the notice) to confirm the earlier action before clocking in or out again.

@@ -39,6 +39,7 @@ Charging a card or bank account requires an active Stripe connection ([Connect S
    - **New bank account** (shown when **ACH Bank Transfer** is on) lets you type the customer's routing and account number and charge it right away. **Save bank account for future payments** is already checked, and you can uncheck it. You need the customer's permission first. Follow the steps in [Take a customer's bank account by phone, on paper, or online](/docs/invoices-payments/take-bank-account-payments).
    - To store a client's card or US bank account without charging right now, select **Save a card or bank account without charging** under the saved methods (hidden for archived customers). That opens the Stripe setup dialog; a bank account you type is normally saved at once. If the bank or card requires extra verification before saving, the dialog stays open and displays **Verify bank account with Stripe** (when Stripe sends a small test deposit first) or **Complete verification** (for card authentication) along with **Check setup status** until Stripe confirms the method is saved. Once confirmed, the new method appears in the checkout list ready to charge.
 3. Review the totals box. When credit card surcharging is enabled in **Settings → Payments**, card charges display **Balance due** (or **This payment** on a part payment), **Card surcharge (X%)**, and **Total**. There is no second confirmation dialog—the **Charge $…** button shows the exact total that will be charged.
+   - **Include “See what we did”:** When **Customer summaries** are set to **After approval** and the invoice has unapproved visits with rooms or photos to show, an **Include “See what we did”** switch appears right inside **Collect payment** (on by default, or off if someone took the page off before; hidden for deposits, when summaries are off or **Automatic**, when already approved or sent, or when there is nothing to show). Approval runs alongside the charge—the payment never waits for it, and if approval cannot be confirmed CleanQuote notes `“See what we did” may not go with the receipt. Check the line on the invoice.` (If a card is declined, any approved page stays approved on the invoice's **See what we did** bar, where you can select **Take it off**.)
 
    <Screenshot
      src="/docs-images/invoices-payments/charge-card-on-file-and-record-payments/collect-payment-card-checkout.webp"
@@ -88,14 +89,14 @@ You can record offline payments in full or as partial payments. To record a depo
 1. Select **Collect Payment** and switch to the **Cash, check, other** tab. (If Stripe is not connected, **Collect payment** opens straight to this recording view with a link to **Connect Stripe in Settings > Payments**.) This tab only records money you already have—nothing is charged.
 2. Pick a payment type: **Cash**, **Check**, **CashApp**, **Venmo**, **Zelle**, or **Other**.
 3. Check **Amount received**. CleanQuote pre-fills the remaining balance due, and you can lower it to record a partial payment. CleanQuote refuses any manual payment larger than the remaining balance due—if a customer pays more than what is owed, record the exact balance on the invoice and add the extra amount as prepaid credit on their client profile. (If you lower an invoice after it was already paid, CleanQuote turns the extra into silent **Prepaid balance** credit automatically—see [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history).)
-4. If prompted, enter the optional **Check number** (for **Check**) or **Confirmation number** (for **CashApp**, **Venmo**, or **Zelle**).
+4. If prompted, enter the optional **Check number** (for **Check**) or **Confirmation number** (for **CashApp**, **Venmo**, or **Zelle**). If **Include “See what we did”** appears (for unapproved visit summaries under **After approval**), leave it on to include the link on the payment receipt or toggle it off; recording the payment never waits for it.
 5. Select **Record $… [method] payment** (for example, **Record $175.00 check payment**, or **Record $175.00 payment** when you pick **Other**).
 
    <Screenshot
      src="/docs-images/invoices-payments/charge-card-on-file-and-record-payments/record-check-payment.webp"
-     alt="Collect payment Cash, check, other tab with Check selected, Amount received, Check number, and the highlighted Record check payment button."
-     width={920}
-     height={908}
+     alt="Collect payment Cash, check, other tab showing payment method buttons, Amount received, the Include See what we did switch, and the Record cash payment button"
+     width={740}
+     height={1760}
      kind="crop"
    />
 
