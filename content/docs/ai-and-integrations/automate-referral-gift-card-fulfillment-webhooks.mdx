@@ -1,15 +1,17 @@
 ---
 title: Automate referral gift card fulfillment with outbound webhooks and callback credentials
-description: Connect a signed HTTPS webhook endpoint to CleanQuote's referral program, choose which customer contact fields are shared, generate one-time callback credentials, and reconcile pending or failed payouts.
+description: Send earned referral gift cards to another app through an outbound HTTPS webhook, choose shared contact fields, copy one-time codes, and reconcile payouts.
 ---
 
-## Requirements and permissions
+## When to use another app instead of Tremendous
 
-CleanQuote can automatically send earned referral gift cards to your own HTTPS fulfillment service, Zapier workflow, or gift card provider integration instead of requiring manual fulfillment.
+Most cleaning businesses let CleanQuote order digital Visa gift cards directly through their own Tremendous account (**CleanQuote sends them**, marked **Recommended**). See [Connect Tremendous and send referral gift cards automatically](/docs/communication-marketing/send-referral-gift-cards-with-tremendous).
 
-- **Subscription**: requires the **Marketing** add-on with the customer referral program configured to issue **Gift card** rewards (initial reward, ongoing percentage reward, or both).
-- **Who can configure it**: only the **business owner** (or a platform administrator) can open **Settings → API & Webhooks** to add webhook endpoints and configure **Referral settings** under **Marketing → Referrals → Program settings**. Office staff with the **Marketing** permission can still monitor **Rewards** and handle manual follow-ups.
-- **Reward funding**: your business funds its own gift card rewards through your connected provider.
+Use **Another app sends them** when you already have an external fulfillment service, Zapier workflow, or custom gift card tool that receives HTTPS webhooks:
+
+- **Subscription:** Requires the **Marketing** add-on with at least one referral reward (**One-time customer** or **Recurring customer**) set to **gift card**.
+- **Who can configure it:** Only the **business owner** can open **Settings → API & Webhooks** to add webhook endpoints and configure **Gift cards** under **Marketing → Referrals → Settings**. Office staff with the **Marketing** permission can still monitor **Friends** and **Rewards and account credit** and handle manual follow-ups.
+- **Timing and funding:** Your business funds its own gift cards in the connected app. CleanQuote sends `customer_referral.reward_ready` after the reward's **Send after** wait ends and the friend's cleanings pass their final check.
 
 For general webhook signature verification, transport rules, and retry timing, see [Build and verify outbound webhook integrations](/docs/ai-and-integrations/outbound-webhooks).
 
@@ -20,7 +22,7 @@ First, register your HTTPS receiver and subscribe it to CleanQuote's referral ev
 1. Open **Settings → API & Webhooks** and select **Outbound Webhooks** from the section list.
 2. Enter a **Label** (for example, `Gift Card Fulfillment`) and your public `https://` **Target URL (HTTPS)** (standard HTTPS port 443, no redirects, public hostname).
 3. Under **Event types**, check the referral events your receiver handles:
-   - `customer_referral.reward_ready` (**required** for the endpoint to appear as a selectable gift card connection)
+   - `customer_referral.reward_ready` (**required** for the endpoint to appear under **Your app**)
    - `customer_referral.qualified` (fires when a referred customer's first cleaning is completed and fully paid)
    - `customer_referral.corrected` (fires when referral attribution or review status is corrected)
 
@@ -32,60 +34,46 @@ First, register your HTTPS receiver and subscribe it to CleanQuote's referral ev
      kind="crop"
    />
 4. Select **Add endpoint**.
-5. Copy the endpoint's **Signing secret** immediately—CleanQuote displays it once so your receiver can verify the `X-CleanQuote-Signature` HMAC-SHA256 header on incoming deliveries.
-6. Keep the endpoint's **Active** switch turned on. Optionally select the **Send test event** button on the endpoint row and check **Delivery Log** (**Refresh**) to confirm your receiver returns HTTP `2xx` within 10 seconds.
+5. Copy the endpoint's **Signing secret** right away. CleanQuote displays it once so your receiver can verify the `X-CleanQuote-Signature` HMAC-SHA256 header on incoming deliveries.
+6. Keep the endpoint's **Active** switch turned on. Optionally select **Send test event** on the endpoint row and check **Delivery Log** (**Refresh**) to confirm your receiver returns HTTP `2xx` within 10 seconds.
 
-## Connect the endpoint in Referral settings and choose shared contact fields
+## Connect your app in Referral settings and copy the codes
 
-Next, link your active webhook endpoint to your referral program and control exactly which customer details CleanQuote shares:
+Next, choose your endpoint under **Marketing → Referrals → Settings** and generate the codes your app uses to report back when each gift card is sent or fails:
 
-1. Open **Marketing → Referrals** and, from the **Referrals** tab, select **Program settings**.
-2. Under **Referral settings**, make sure at least one reward (**Initial reward** or **Ongoing percentage reward**) is checked (turned on) and has its reward type set to **Gift card** so the **Gift cards** section appears.
-3. Under **Gift cards**, select **Send them to my gift card connection** (instead of **I deliver gift cards myself**).
-4. Under **Reward connection**, pick your active endpoint from the dropdown. Only active endpoints subscribed to `customer_referral.reward_ready` appear here; select **Manage connections** if you need to return to **Settings → API & Webhooks** to add or update one.
-5. Choose exactly which contact details CleanQuote includes when sending reward events:
-   - Under **Referrer contact details**, check only the fields your gift card provider needs: **First name**, **Last name**, **Email**, and **Phone**.
-   - Under **Referred customer contact details**, check only the fields you want to share: **First name**, **Last name**, **Email**, and **Phone**.
+1. Open **Marketing → Referrals** and select **Settings** in the top right.
+2. Make sure at least one reward (**One-time customer** or **Recurring customer**) is turned on and set to **gift card** so the **Gift cards** section appears.
+3. Under **Gift cards**, choose **Another app sends them**. (If you already connected Tremendous, select **Manage → Send another way** first.)
+4. Under **Your app**, pick your active endpoint from the dropdown. Only active endpoints subscribed to `customer_referral.reward_ready` appear here; select **Add an app** or **Manage apps** if you need to open **Settings → API & Webhooks**.
+5. Select **Get the codes** to generate your callback credentials. CleanQuote opens **Copy both codes into your app now. They are shown once.** with:
+   - **Key** (select **Copy**)
+   - **Secret** (select **Copy**)
+   Store both values in your app right away. To rotate them later, select **Make new codes** and confirm **Make new codes** (the old ones stop working right away).
+6. To review or change which customer details CleanQuote shares with your app, expand **What your app gets**:
+   - **Your customer** (defaults to **First name**, **Last name**, and **Email**; **Phone** is optional)
+   - **The friend** (all boxes start unchecked)
    - Unchecked fields are withheld automatically.
 
-Changes in **Referral settings** save automatically as you edit.
-
-## Create or rotate one-time callback credentials
-
-Your fulfillment receiver uses CleanQuote callback credentials to report back whether each gift card was issued or failed:
-
-1. In **Marketing → Referrals → Program settings** under **Gift cards**, select **Create callback credentials** (if credentials have already been created, the button reads **Replace callback credentials**).
-2. CleanQuote saves any pending settings and opens a **Copy these credentials now** panel containing:
-   - **Callback key**
-   - **Signing secret**
-3. Copy both values immediately and store them in your fulfillment receiver's secret storage. CleanQuote shows them **only once**.
-4. If you ever need to rotate credentials, select **Replace callback credentials** and update your receiver with the new **Callback key** and **Signing secret** right away.
+Changes in **Settings** save automatically as you edit.
 
 ## Understand webhook delivery versus payout confirmation
 
-Receiving an HTTP `2xx` response on a webhook does **not** mean a gift card was actually issued to the referrer. CleanQuote tracks webhook delivery and final reward fulfillment separately so no customer is paid twice or silently skipped:
+Receiving an HTTP `2xx` response on a webhook does **not** mean a gift card was issued to the referrer. CleanQuote tracks webhook delivery and final reward fulfillment separately:
 
-- **Webhook delivery statuses** (shown on **Marketing → Referrals → Referrals**; **Settings → API & Webhooks → Delivery Log** shows short badges of `success`, `pending`, `failed`, or `exhausted`):
-  - **Update delivered to reward service**: your endpoint acknowledged the webhook, which confirms delivery of the event only—not that a gift card was sent.
+- **Webhook delivery statuses** (shown inside an expanded friend's row on **Marketing → Referrals**; **Settings → API & Webhooks → Delivery Log** shows `success`, `pending`, `failed`, or `exhausted`):
+  - **Update delivered to reward service**: your endpoint acknowledged the webhook, which confirms delivery of the event only, not that a gift card was sent.
   - **Waiting for reward service connection**: delivery is queued or retrying.
   - **Reward service connection failed** or **Reward service connection needs review**: delivery failed or exhausted its 5 delivery attempts. Open **Settings → API & Webhooks → Delivery Log** and select **Refresh** to inspect the HTTP response code and last error.
-- **Reward payout statuses** (shown on **Marketing → Referrals → Rewards** under **Reward delivery records**):
-  - **Provider outcome pending**: CleanQuote is waiting for confirmed fulfillment or failure from your reward provider (*The original provider attempt is still pending or uncertain. Delivery of a webhook does not confirm that the reward was issued.*). Reconcile the real transaction status in your gift card provider first—CleanQuote blocks manual delivery and retries while the outcome is pending.
+- **Reward payout statuses** (shown under **Marketing → Referrals → Rewards and account credit** under **Reward delivery records**):
+  - **Not confirmed yet**: CleanQuote is waiting for confirmed delivery or failure from your app. Check the real status in your app before sending another reward; CleanQuote hides manual delivery and retry actions while the outcome is unconfirmed.
   - **Issued**: the gift card payout is confirmed complete, with timestamp and provider reference when recorded.
-  - **Delivery failed — review needed**: the provider reported a confirmed failure. After checking the original transaction in your provider:
+  - **Was not sent**: your app reported a confirmed failure. After checking the original attempt in your app:
     - Select **Retry confirmed failure**, enter **Confirmed failure evidence** (at least 3 characters), and select **Confirm retry** to trigger another attempt under the same purchase identity and earned amount; or
-    - Deliver the gift card manually outside CleanQuote, then select **Record manual delivery**, enter **Delivery method**, **Receipt or transaction reference**, and **Delivery evidence**, and select **Confirm actual delivery**.
-
-<Screenshot
-  src="/docs-images/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks/referral-rewards-delivery-status.webp"
-  alt="Reward delivery records list in Customer Referrals showing Awaiting manual delivery with the Record manual delivery button highlighted in orange"
-  width={1600}
-  height={519}
-  kind="crop"
-/>
+    - Deliver the gift card by hand outside CleanQuote, then select **Record manual delivery**, enter **Delivery method**, **Receipt or transaction reference**, and **Delivery evidence**, and select **Confirm actual delivery**.
 
 ## Related guides
 
+- [Connect Tremendous and send referral gift cards automatically](/docs/communication-marketing/send-referral-gift-cards-with-tremendous)
 - [Build and verify outbound webhook integrations](/docs/ai-and-integrations/outbound-webhooks)
 - [Launch a customer referral program and track rewards](/docs/communication-marketing/run-customer-referral-program)
 - [Manage customer referral links, flagged reviews, manual gift card payouts, and the portal experience](/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts)

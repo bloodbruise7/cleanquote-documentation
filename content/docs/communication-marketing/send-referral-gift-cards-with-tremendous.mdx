@@ -1,0 +1,61 @@
+---
+title: Connect Tremendous and send referral gift cards automatically
+description: Connect your own Tremendous account in Marketing > Referrals > Settings so CleanQuote orders digital Visa gift cards automatically, set a monthly limit, and fix card issues.
+---
+
+## How automatic referral gift cards work
+
+When your customer referral program gives **gift card** rewards, CleanQuote can order a digital Visa gift card ($5 to $500, USD) through your own Tremendous account once a reward clears its wait period. This option is marked **Recommended** under **Gift cards**.
+
+- **Who can set it up:** Only the **business owner** can connect Tremendous, replace the key, change the monthly limit, turn gift cards off, or disconnect Tremendous. Staff with the **Marketing** permission can handle day-to-day card issues on the **Friends** list, such as fixing a bounced email or marking a card as handled.
+- **One account per business:** One Tremendous account serves one business. Do not share a Tremendous account across two businesses or with another program.
+- **What the customer gets:** Tremendous sends a digital Visa gift card email with your business name as the sender, the subject `Your $[amount] gift card from [Business Name]`, and a thank-you message naming the referred friend by first name (or "a friend" if no first name is available).
+- **Your API key stays hidden:** CleanQuote never shows your Tremendous key again after you paste it.
+
+## Connect your Tremendous account step by step
+
+Open **Marketing → Referrals**, select **Settings** in the top right, make sure at least one reward (**One-time customer** or **Recurring customer**) is turned on and set to **gift card**, then scroll to **Gift cards**:
+
+1. Choose **CleanQuote sends them** (**Recommended**) and select **Set up gift cards**.
+2. **Create your account:** Select **Open Tremendous** (opens in a new tab), create your Tremendous account, and request production API access in Tremendous under **Team settings → Developers**. Have a company document ready, such as a W-9, articles of incorporation, or a bank letter. Tremendous decides approval on its own schedule; approval usually takes 1 to 2 business days, sometimes a week. Select **Next** (or select **I have my key** if you already have your key).
+3. **Add money:** Select **Open Tremendous**, press **Add funds** to fund your balance (free from a US bank, typically 1 to 5 business days; Tremendous charges a 3% fee on virtual Visa cards), and keep order approvals **off** in Tremendous under **Team settings → Order approvals** so cards do not wait there for manual approval. Select **Next**.
+4. **Paste your key:** In Tremendous, open **Team settings → Developers** and copy your API key. Paste it into the **Tremendous key** box in CleanQuote and select **Connect**.
+   - **Live keys vs. test keys:** A live key starts with `PROD_` and sends real cards once your Tremendous account is approved and funded. A test key starts with `TEST_`, labels the connection **Test mode**, and never sends real gift cards.
+   - **Leaving halfway:** You can select **Finish later** at any step without losing your place. When you come back, select **Paste your key** or **Continue** to finish.
+5. **Review the automatic checks:** CleanQuote checks **Key works**, **Visa cards available**, **Updates turned on**, **Account approval** (if Tremendous is still reviewing your account), and **Balance**. When ready, it shows **You're ready** (or **Test mode is on** / **Almost ready**) and reminds you to keep order approvals off in Tremendous. Select **Done**.
+
+If any gift cards were already earned before you turned this on, CleanQuote shows how many cards are waiting and their total dollar amount. Select **Send it too** (or **Send them too**) and confirm **Send $[amount]** only if you want CleanQuote to send them. Skip that button if you already delivered them yourself.
+
+## Check your balance, set a monthly limit, or turn off gift cards
+
+Once connected, **Marketing → Referrals → Settings → Gift cards** shows your status badge (**Connected**, **Test mode**, or **On hold**), **Sent this month** against your monthly limit, **Tremendous balance** (or **Test balance**), and **Last check** (shown in 12-hour time).
+
+Select **Manage** to adjust your connection:
+
+- **Monthly limit:** Starts at **$2,000** per month. Enter any amount from **$5 to $100,000** and select **Save**.
+- **New key:** Paste a replacement key from Tremendous (or select **Use your real key** when moving from a test key to a live key).
+- **Check now:** Refresh your saved Tremendous balance and account status right away.
+- **Turn off:** Confirm **Turn off** to stop CleanQuote from ordering new gift cards. New rewards wait until you send them yourself or turn gift cards back on; cards already ordered still arrive.
+- **Disconnect:** Confirm **Disconnect** so CleanQuote forgets your key. Cards already ordered still arrive.
+- **Send another way:** Switch to **I send them myself** or **Another app sends them**.
+
+## What happens when a card cannot go out
+
+CleanQuote never drops an earned gift card. When something blocks a card, it waits, an item appears on **Home → Needs Attention** (opening straight to that friend) and on **Marketing → Referrals**, and CleanQuote sends **one email to the business owner per problem**.
+
+- **Low balance:** If your Tremendous balance is too low, the card waits and staff are notified. Add money in Tremendous and the card goes out on its own.
+- **Monthly limit reached:** If sending a card would pass your monthly limit, the card waits until next month (or until you raise **Monthly limit** in **Settings**). A card larger than the monthly limit waits without holding up smaller cards.
+- **Customer email issue:** If the customer's email is missing, not confirmed, shared by two customers, archived, or opted out of emails, the card waits and the friend's row links to **Open [Customer]**. Once you fix the customer record, the card goes out on its own.
+- **Bounced, failed, canceled, held, or changed after earning:** Open the friend's row from **Home → Needs Attention** or **Marketing → Referrals** and follow the button shown:
+  - **Fix email and send again:** Confirm the updated address and select **Send again** (or open the customer record to fix the address first).
+  - **Try again:** Request a fresh order after a confirmed refusal or cancellation in Tremendous.
+  - **See the new address** or **Send anyway:** Review what changed after the reward was earned, then confirm **Send to this address** or choose **Don't send**.
+  - **Mark as handled:** Choose **They got it another way** or **It is not owed**, enter a **Short note** (at least 3 characters), and select **Save** so CleanQuote stops asking.
+  - **Open Tremendous:** Sign in to Tremendous to approve a pending order or check a review hold.
+
+## Related guides
+
+- [Launch a customer referral program and track rewards](/docs/communication-marketing/run-customer-referral-program)
+- [Manage customer referral links, flagged reviews, manual gift card payouts, and the portal experience](/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts)
+- [Automate referral gift card fulfillment with outbound webhooks and callback credentials](/docs/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks)
+- [Review the Customer Referrals report and manage referral rewards](/docs/reports/customer-referrals-report)
