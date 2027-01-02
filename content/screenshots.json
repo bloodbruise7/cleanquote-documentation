@@ -572,21 +572,6 @@
       }
     },
     {
-      "src": "/docs-images/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks/referral-rewards-delivery-status.webp",
-      "guide": "content/docs/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks.mdx",
-      "kind": "crop",
-      "width": 1600,
-      "height": 519,
-      "bytes": 27618,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
-      }
-    },
-    {
       "src": "/docs-images/ai-and-integrations/connect-call-transcript-integrations/transcript-connections-form.webp",
       "guide": "content/docs/ai-and-integrations/connect-call-transcript-integrations.mdx",
       "kind": "crop",
@@ -2402,36 +2387,6 @@
       }
     },
     {
-      "src": "/docs-images/communication-marketing/manage-customer-referral-links-reviews-and-payouts/referral-review-and-actions.webp",
-      "guide": "content/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts.mdx",
-      "kind": "crop",
-      "width": 1600,
-      "height": 285,
-      "bytes": 12056,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
-      }
-    },
-    {
-      "src": "/docs-images/communication-marketing/manage-customer-referral-links-reviews-and-payouts/referrals-rewards-balances.webp",
-      "guide": "content/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts.mdx",
-      "kind": "crop",
-      "width": 1600,
-      "height": 493,
-      "bytes": 37704,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
-      }
-    },
-    {
       "src": "/docs-images/communication-marketing/manage-marketing-sending-pauses-unsubscribes-and-email-packs/email-usage-and-more-emails.webp",
       "guide": "content/docs/communication-marketing/manage-marketing-sending-pauses-unsubscribes-and-email-packs.mdx",
       "kind": "crop",
@@ -2843,36 +2798,6 @@
       "width": 1600,
       "height": 705,
       "bytes": 35272,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
-      }
-    },
-    {
-      "src": "/docs-images/communication-marketing/run-customer-referral-program/referral-program-settings-rewards.webp",
-      "guide": "content/docs/communication-marketing/run-customer-referral-program.mdx",
-      "kind": "crop",
-      "width": 1600,
-      "height": 564,
-      "bytes": 32412,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
-      }
-    },
-    {
-      "src": "/docs-images/communication-marketing/run-customer-referral-program/referrals-tab-tracking-list.webp",
-      "guide": "content/docs/communication-marketing/run-customer-referral-program.mdx",
-      "kind": "crop",
-      "width": 1600,
-      "height": 918,
-      "bytes": 80338,
       "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
       "review": {
         "fake_data_ok": true,
@@ -6263,36 +6188,6 @@
       "width": 1600,
       "height": 830,
       "bytes": 22248,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
-      }
-    },
-    {
-      "src": "/docs-images/reports/customer-referrals-report/customer-referrals-filter-bar.webp",
-      "guide": "content/docs/reports/customer-referrals-report.mdx",
-      "kind": "crop",
-      "width": 1600,
-      "height": 225,
-      "bytes": 12120,
-      "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
-      "review": {
-        "fake_data_ok": true,
-        "matches_step": true,
-        "reviewer": "capture-review",
-        "date": "2026-12-16"
-      }
-    },
-    {
-      "src": "/docs-images/reports/customer-referrals-report/customer-referrals-view-switcher.webp",
-      "guide": "content/docs/reports/customer-referrals-report.mdx",
-      "kind": "crop",
-      "width": 1600,
-      "height": 433,
-      "bytes": 26300,
       "app_sha": "12637002c2f23c2d81cf1ab86bda22bd7f74684f",
       "review": {
         "fake_data_ok": true,

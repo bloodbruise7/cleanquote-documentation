@@ -1,6 +1,6 @@
 ---
 title: Manage customer referral links, flagged reviews, manual gift card payouts, and the portal experience
-description: Attach referrers and replace sharing links on client profiles, resolve flagged referrals with Decision history, record manual gift card deliveries, and see what customers see.
+description: Attach referrers and replace sharing links on client profiles, decide held rewards, resolve flagged referrals with Decision history, record manual gift card deliveries, and see what customers see.
 ---
 
 ## View referrals, attach a referrer, or replace a sharing link on a client profile
@@ -13,9 +13,9 @@ Staff with the **Marketing** permission (and business owners) have two operation
   1. Select **Attach referrer**.
   2. Under **Find the referrer**, search for and select the referring customer.
   3. Enter **Reason and evidence** (at least 3 characters, up to 2,000 characters), then select **Confirm attach referrer**.
-  - A referrer can only be attached **before** the lead's first qualifying cleaning and **within** the qualification window that began when the lead's profile was originally created. Attaching a referrer does not restart the window or backfill earned rewards.
+  - A referrer can only be attached **before** the lead's first qualifying cleaning and **within** the 90-day window that began when the lead's profile was originally created. Attaching a referrer does not restart the window or backfill earned rewards.
 - **Manage sharing link**:
-  1. Select **Manage sharing link** to display the client's read-only **Customer sharing link** (select **Hide sharing link** to collapse it). If the client's email identity is not verified, CleanQuote notes *A current verified identity is required. Review the customer’s identity before creating a sharing link.*
+  1. Select **Manage sharing link** to display the client's read-only **Customer sharing link** (select **Hide sharing link** to collapse it). If the client's email identity is not verified, CleanQuote notes *A current verified identity is required. Review the customer's identity before creating a sharing link.*
   2. To retire an old link and issue a fresh one, select **Replace sharing link**, read the warning (*The previous link will stop accepting new referrals. Previously attached referrals and reward history will remain.*), and select **Confirm replacement**.
 
   <Screenshot
@@ -26,53 +26,55 @@ Staff with the **Marketing** permission (and business owners) have two operation
     kind="crop"
   />
 
-## Resolve flagged referrals and audit Decision history
+## Decide held rewards and resolve flagged referrals
 
-Open **Marketing → Referrals** (on the **Referrals** tab) to review attached referrals, filter by **From** / **To**, **Dates by** (**Referral attached** or **Referral qualified**), **Status**, and **Location**, and resolve holds.
+Open **Marketing → Referrals** (on the **Friends** view) to track every referred friend. Select **Filters** to narrow the list by **Dates** (defaults to the last 12 months), **Dates by** (**Referral attached** or **Referral qualified**), **Status**, and **Location**.
 
-Expand **Review and actions** on any referral card to see the actions available for that record and your role:
+Each friend's row shows a 4-step progress bar, a short summary, and a status badge (**In progress**, **Sending soon**, **Waiting**, **Sending**, **On its way**, **Delivered**, **Sent**, **Credit added**, **Needs you** or **Needs a check**, **Not sent**, **Not eligible**, **Ended**, or **Customer**). When a friend needs action, a banner at the top of the page offers **Show** to jump straight to their row, and **Home → Needs Attention** also opens directly to that friend.
 
-- **Review household**: appears when CleanQuote flags a possible same-household match. Under **Resolution**, choose **Separate households** or **Confirmed same household — excluded**.
+### Decide a held reward
+
+CleanQuote checks the friend's cleanings again before a reward goes out. If a cleaning was refunded, disputed, voided, or reopened, or if the friend matches an existing customer or the same household, CleanQuote holds the reward and explains why on the friend's row:
+
+1. On the friend's row, select **Send anyway** or **Don't send**.
+2. Enter a short reason (**Why? Saved in the history.**, at least 3 characters).
+3. Select **Send it** or **Don't send it** (turning down a reward is final).
+
+While a reward is still waiting its **Send after** days, you can also expand the friend's row and select **Don't send** if it should not go out.
+
+If CleanQuote sends your gift cards through Tremendous and a card bounces, is held, or fails, the friend's row displays exact next steps such as **Fix email and send again**, **Try again**, **See the new address**, **Send anyway**, **Don't send**, **Mark as handled**, or **Open Tremendous**. See [Connect Tremendous and send referral gift cards automatically](/docs/communication-marketing/send-referral-gift-cards-with-tremendous).
+
+### Resolve flagged referrals and audit Decision history
+
+Select any friend's row to expand **Agreed terms**, deadlines (**First paid cleaning by** and **The rest by**), quick links (**Open referred customer**, **Open referrer**, and **Open qualifying invoice**), and the review actions available for your role:
+
+- **Review household**: appears when CleanQuote flags a possible same-household match. Under **Resolution**, choose **Separate households** or the **Confirmed same household** exclusion option.
 - **Resolve service history**: appears when earlier service history needs verification (also shown at the top of a customer's filtered referral view when history is unknown). Under **Resolution**, choose **Evidence confirms no earlier service** or **Evidence confirms earlier service**.
 - **Correct referrer**: choose **Find the correct referrer** to reassign the referral to the right existing client.
 - **Invalidate referral**: marks an ineligible referral as invalid.
 - **Restore after review**: restores a referral after a review hold is resolved.
 
-When you open a customer's filtered referral view (via **View referral details** on their profile), customer-level cards appear at the top outside **Review and actions** when applicable: **Service history needs review** (**Resolve service history**), **Attach an existing lead's referrer** (**Attach referrer**), and—for business owners and administrators only, when a retired identity matches—**Prior identity needs review** (**Restore prior referral identity**, which confirms that the current customer is the same person as a retired record after verifying more than a matching email address; retaining existing referral and reward history requires a verified current email).
+When you open a customer's filtered referral view (via **View referral details** on their profile), customer-level cards appear at the top when applicable: **Service history needs review** (**Resolve service history**), **Attach an existing lead's referrer** (**Attach referrer**), and, for business owners only when a retired identity matches, **Prior identity needs review** (**Restore prior referral identity**, which confirms that the current customer is the same person as a retired record after verifying more than a matching email address; retaining existing referral and reward history requires a verified current email).
 
-Every review action requires entering **Reason and evidence** (at least 3 characters) and selecting **Confirm [action]** (for example, **Confirm review household**). Expand **Decision history** inside **Review and actions** to view the timestamped audit log of every action and its recorded reason.
-
-<Screenshot
-  src="/docs-images/communication-marketing/manage-customer-referral-links-reviews-and-payouts/referral-review-and-actions.webp"
-  alt="Expanded Review and actions section on a referral card with Resolve service history and Review household highlighted in orange, beside Correct referrer, Invalidate referral, Restore after review, and the Decision history toggle"
-  width={1600}
-  height={285}
-  kind="crop"
-/>
+Every review action requires entering **Reason and evidence** (at least 3 characters) and selecting **Confirm [action]** (for example, **Confirm review household**). Expand **Decision history** inside the row to view the timestamped audit log (in 12-hour time) of every action and its recorded reason.
 
 ## Fulfill manual gift card payouts and handle failed webhook deliveries
 
-Switch to **Marketing → Referrals → Rewards** to view **Earnings and credit balances** per referrer and currency alongside **Reward delivery records**. Each payout card shows its reward type (**Initial reward** or **Ongoing earnings**, **Service credit** or **Gift card**), earned timestamp, and status:
+If you deliver gift cards yourself or through another app, you can record manual deliveries right on the friend's row on the **Friends** view, or select **Rewards and account credit** at the bottom of **Marketing → Referrals** to open **Referral rewards**.
 
-<Screenshot
-  src="/docs-images/communication-marketing/manage-customer-referral-links-reviews-and-payouts/referrals-rewards-balances.webp"
-  alt="Earnings and credit balances card on the Marketing Referrals Rewards tab showing Total earned, Rewards issued, Service credit issued, and Service credit available in USD"
-  width={1600}
-  height={493}
-  kind="crop"
-/>
+**Referral rewards** shows **Rewards that need a person** (when any exist), **Earnings and credit balances** per referrer (**Total earned**, **Awaiting reward delivery**, **Rewards issued**, **Service credit issued**, **Service credit used**, **Service credit available**, and **Unused service credit expired**), and **Reward delivery records**. Each payout card shows **Service credit** or **Gift card**, the amount, earned timestamp, and status:
 
 - **Awaiting manual delivery** (manual gift card fulfillment):
   1. Deliver the gift card to the referrer outside CleanQuote first.
-  2. On the reward card, select **Record manual delivery**.
+  2. On the reward card (or on the friend's row), select **Record manual delivery**.
   3. Fill in all three required fields: **Delivery method** (for example, *digital Visa gift card*, up to 100 characters), **Receipt or transaction reference** (up to 200 characters), and **Delivery evidence** (3 to 2,000 characters).
   4. Select **Confirm actual delivery**. CleanQuote records your name, the delivery method, the reference, and the current time (the earned amount stays fixed).
-- **Delivery failed — review needed** (confirmed webhook failure):
-  - To retry sending through your connected gift card integration, select **Retry confirmed failure**, enter **Confirmed failure evidence** (3 to 2,000 characters), and select **Confirm retry**. The reward keeps its original purchase identity and earned amount.
-  - Alternatively, after confirming the original provider attempt truly failed and was not paid, select **Record manual delivery** to fulfill it by hand and log the transaction reference.
-- **Provider outcome pending**: CleanQuote hides manual delivery and retry actions while the provider outcome is pending. Confirm the real outcome with your gift card provider first—webhook delivery alone does not confirm that a gift card was issued—before taking any manual action.
+- **Was not sent** (confirmed failure from another app):
+  - To retry sending through your connected webhook app, select **Retry confirmed failure**, enter **Confirmed failure evidence** (3 to 2,000 characters), and select **Confirm retry**. The reward keeps its original purchase identity and earned amount.
+  - Or, after confirming the original attempt truly failed and was not paid, select **Record manual delivery** to fulfill it by hand and log the transaction reference.
+- **Not confirmed yet**: CleanQuote hides manual delivery and retry actions while the outcome is unconfirmed. Check with your gift card provider first before sending another reward.
 
-For setting up automated gift card webhooks and callback credentials, see [Automate referral gift card fulfillment with outbound webhooks and callback credentials](/docs/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks).
+For setting up automatic digital Visa gift cards through Tremendous, see [Connect Tremendous and send referral gift cards automatically](/docs/communication-marketing/send-referral-gift-cards-with-tremendous). For sending gift cards through another app via webhooks, see [Automate referral gift card fulfillment with outbound webhooks and callback credentials](/docs/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks).
 
 ## What referred friends and existing clients see
 
@@ -84,16 +86,16 @@ For setting up automated gift card webhooks and callback credentials, see [Autom
 
 ### What existing customers see in the Customer Portal
 
-Signed-in clients see a **Referrals and rewards** card inside the Customer Portal:
+Signed-in clients see their referral section inside the Customer Portal:
 
-- **Your referral link**: displays their personal link with **Copy link** (and **Share** on devices that support native sharing), plus **Current offer** summarizing your active referral terms (*Existing referrals keep the terms agreed when they joined. Rewards are funded and fulfilled by the business.*). If the program is paused for new referrals, customers see a note that existing referral and reward history remains available; if their email is unverified or their link needs review, CleanQuote prompts them to contact the business.
-- **People you referred**: lists referred friends by **first name and last initial only** (for example, *Bubbles O.*) to protect each person's privacy.
-- **Your rewards**: shows balances grouped by currency (**Total earned**, **Rewards issued**, **Awaiting payout or issuance**, **Ongoing balance**, **Service credit available**, **Service credit used**, **Service credit expired** when applicable, and **Next credit expiry** when unused credit has an expiration date). Available service credit applies automatically to the customer's next eligible invoice.
-- **Payout history**: lists each **Initial reward** or **Ongoing reward** (**Service credit** or **Gift card**), amount, date, and customer-friendly status (**Awaiting business fulfillment**, **Being processed**, **Issued**, or **Needs business attention**).
+- **Offer banner and referral link:** Shows your current offer headline, **Share** (on devices that support native sharing), and **Copy link**, along with one tile per active reward and a short rules summary (*Friends you already referred keep their terms.*). If the program is paused for new referrals, customers see a note that existing referral and reward history remains available; if their email is unverified or their link needs review, CleanQuote prompts them to contact the business.
+- **Your friends:** Lists referred friends by **first name and last initial only** (for example, *Bubbles O.*) to protect privacy, showing **In progress**, `$[amount] card sent`, or `$[amount] credit added`, never their cleanings or spending.
+- **Your rewards** (shown once the customer has earned a balance or payout): Expand to view **Total earned**, **Rewards issued**, **Still on the way**, **Service credit available**, **Service credit used**, **Service credit expired** (when applicable), and **Next credit expiry** (when unused credit has an expiration date), plus the list of **Service credit** and **Gift card** payouts with status (**Awaiting business fulfillment**, **Being processed**, **Issued**, or **Needs business attention**). Available account credit applies automatically to the customer's next eligible invoice.
 
 ## Related guides
 
 - [Launch a customer referral program and track rewards](/docs/communication-marketing/run-customer-referral-program)
+- [Connect Tremendous and send referral gift cards automatically](/docs/communication-marketing/send-referral-gift-cards-with-tremendous)
 - [Automate referral gift card fulfillment with outbound webhooks and callback credentials](/docs/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks)
 - [Share and manage the self-service Customer Portal](/docs/clients/client-portal-setup-and-experience)
 - [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history)

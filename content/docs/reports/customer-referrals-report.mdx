@@ -1,11 +1,11 @@
 ---
 title: Review the Customer Referrals report and manage referral rewards
-description: Open Reports → Customer Referrals, filter by dates, status, and location, switch between Referrals and Rewards views, export CSVs, and check staff permissions.
+description: Open Reports > Customer Referrals, filter by dates, status, and location, review progress and rewards, export CSVs, and check staff permissions.
 ---
 
-## Open Customer Referrals and switch between Referrals and Rewards
+## Open Customer Referrals and navigate views
 
-Use **Reports → Customers → Customer Referrals** (also available under **Marketing → Referrals**) to audit who referred whom, track whether each referred friend completed and paid for their first cleaning, and monitor reward delivery status. You can also jump to this report by selecting **View** on the **Referral** row in **Reports → Lead Source Performance** and then selecting **Customer Referrals report**.
+Use **Reports → Customers → Customer Referrals** (also available under **Marketing → Referrals**) to see who referred whom, track each friend's progress toward a one-time or recurring reward, and manage reward delivery. You can also open this report by selecting **View** on the **Referral** row in **Reports → Lead Source Performance** and then selecting **Customer Referrals report**.
 
 <Screenshot
   src="/docs-images/reports/customer-referrals-report/reports-hub-customer-referrals-card.webp"
@@ -15,71 +15,57 @@ Use **Reports → Customers → Customer Referrals** (also available under **Mar
   kind="crop"
 />
 
-When your account has both reporting and reward-management access, a view switcher appears near the top of the page:
+Depending on your permissions, you can move between three views on the page:
 
-- **Referrals:** Shows the period summary cards and the filterable list of referrals attached or qualified in your chosen date range.
-- **Rewards:** Opens the **Reward delivery** work list showing **Earnings and credit balances** per referrer and currency (covering the complete history visible to you across all locations, even when filtered to one location) alongside individual **Reward delivery records** (**Awaiting manual delivery**, **Provider outcome pending**, **Issued**, or **Delivery failed — review needed**).
+- **Friends** *(default)*: Shows four summary tiles (**Friends referred**, **Became customers**, **Rewards sent**, and **On the way**), an alert banner with **Show** when any friend needs attention, the filterable list of referred friends, and a collapsible **More numbers** panel at the bottom.
+- **Settings** (top-right switcher beside **Friends**): Opens referral program settings and gift card setup (business owners only) plus **Ask customers to refer** (owners and staff with the **Marketing** permission).
+- **Rewards and account credit** (link at the bottom of the page; select **Back to friends** to return): Opens **Referral rewards**, showing **Rewards that need a person**, **Earnings and credit balances** per referrer (covering the complete history visible to you across all locations, even when filtered to one location), and **Reward delivery records** (**Awaiting manual delivery**, **Not confirmed yet**, **Issued**, or **Was not sent**).
 
-<Screenshot
-  src="/docs-images/reports/customer-referrals-report/customer-referrals-view-switcher.webp"
-  alt="Customer referrals report header showing Refresh, Export CSV, Program settings, and the Referrals and Rewards view switcher with Rewards highlighted in orange"
-  width={1600}
-  height={433}
-  kind="crop"
-/>
+Select **Refresh** next to the filter bar (or **Refresh rewards** inside **Rewards and account credit**) whenever you want to re-check live records and access.
 
-Select **Refresh** in the top right (or **Refresh rewards** inside **Rewards**) whenever you want to re-verify live records and access.
+For setting up referral offers, connecting Tremendous, deciding held rewards, and recording manual gift card payouts, see [Launch a customer referral program and track rewards](/docs/communication-marketing/run-customer-referral-program) and [Manage customer referral links, flagged reviews, manual gift card payouts, and the portal experience](/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts).
 
-For setting up referral offers, sharing referral links, reviewing flagged referrals, and recording manual gift card payouts, see [Manage customer referral links, flagged reviews, manual gift card payouts, and the portal experience](/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts).
+## Filter by dates, Dates by, status, and location
 
-## Filter by date, Dates by, status, and location
+On the **Friends** view, select **Filters** (and **Hide filters** to collapse them) to narrow the list:
 
-On the **Referrals** view, use the filter bar to narrow the list (on mobile, select **Show filters** to open the filter controls):
-
-1. Set **From** and **To** dates. By default, CleanQuote loads the last **30 days** (today and the 29 days before it) in your business timezone. You can query up to **367 days** at a time; if you enter an invalid or oversized range, CleanQuote displays a warning and keeps the last valid range on screen.
+1. Set **Dates**. When opened from **Reports → Customer Referrals**, CleanQuote defaults to the last **30 days** (today and the 29 days before it) in your business time zone. When opened from **Marketing → Referrals**, it defaults to the **last 12 months** so friends who still have cleanings to go stay visible. You can query up to **367 days** at a time; an invalid or oversized range shows an alert and keeps the last valid range on screen.
 2. Choose **Dates by**:
    - **Referral attached** *(default)*: Filters by the date the referral was saved to the customer.
    - **Referral qualified:** Filters by the date the referred friend's first cleaning was completed and paid.
-
-   <Screenshot
-     src="/docs-images/reports/customer-referrals-report/customer-referrals-filter-bar.webp"
-     alt="Customer Referrals filter bar showing From and To dates, the Dates by selector highlighted in orange, Status, and Location"
-     width={1600}
-     height={225}
-     kind="crop"
-   />
 3. Choose **Status** (**All statuses** or a specific status: **Awaiting completed and paid cleaning**, **Qualified**, **Needs review**, **Cleaning completion changed**, **Not eligible**, **Reward failed**, or **Connection needs review**).
 4. Choose **Location** (**All Locations** or a single branch).
 
-**Summary cards vs. list filters:** Above the referral list, six summary cards—**Referrals made**, **Referrals qualified**, **Qualification rate**, **Revenue from referred customers**, **Rewards earned**, and **Rewards awaiting delivery**—always reflect your **From** / **To** dates and **Location**. **Status** and **Dates by** narrow only the referral list below.
+**Summary totals vs. list filters:** The four top tiles and the six cards inside **More numbers** (**Referrals made**, **Referrals qualified**, **Qualification rate**, **Revenue from referred customers**, **Rewards earned**, and **Rewards awaiting delivery**) always reflect your **Dates** range and **Location**. **Status** and **Dates by** narrow only the friends list.
 
 ## Review rows, pagination, and Export CSV
 
-Each referral card in the **Referrals** list displays:
+Each row in the **Friends** list shows:
 
-- The referred customer and referrer names, along with a status badge and **Attached** / **Qualified** dates.
-- The agreed qualification window, qualification deadline, and initial or ongoing reward terms locked when the referral was saved (changing future program offers never alters existing referrals' terms).
-- Quick links to **Open referred customer**, **Open referrer**, and **Open qualifying invoice** (when qualified), plus an expandable **Review and actions** section.
+- The referred friend and referrer names, a 4-step progress bar, a short caption (such as cleanings or spending left, send date, or delivery status), and a status pill (**In progress**, **Sending soon**, **Waiting**, **Sending**, **On its way**, **Delivered**, **Sent**, **Credit added**, **Needs you** or **Needs a check**, **Not sent**, **Not eligible**, **Ended**, or **Customer**).
+- Any immediate action buttons when a reward is held (**Send anyway**, **Don't send**), a gift card needs attention (**Fix email and send again**, **Try again**, **Mark as handled**, **Open Tremendous**), or a manual gift card is ready (**Record manual delivery**).
+- Expand the row to view **Attached** / **Qualified** dates, **Agreed terms** locked when the referral was saved (changing future settings never alters existing referrals), deadlines (**First paid cleaning by** and **The rest by**), quick links (**Open referred customer**, **Open referrer**, and **Open qualifying invoice**), review actions, and **Decision history**.
 
-Results load **25 rows per page**—use **Previous** and **Next** at the bottom of the list to page through records (inside **Rewards**, use **Previous balances** / **Next balances** for balances and **Previous rewards** / **Next rewards** for delivery records, also 25 per page).
+Results load **25 rows per page**. Use **Previous** and **Next** at the bottom of the list to page through records (inside **Rewards and account credit**, use **Previous balances** / **Next balances** and **Previous rewards** / **Next rewards**, also 25 per page).
 
-Select **Export CSV** in the top header to download `customer-referrals.csv` matching your currently active **From** / **To**, **Dates by**, **Status**, and **Location** filters (up to **10,000 referrals** per export; if more match, CleanQuote asks you to choose a smaller date range). **Export CSV** is available on the **Referrals** view when your account has export access, a valid date range is selected, and you are not filtered to a single customer. Reward value columns (**Value in minor units**—cents for USD and CAD, so `2500` means `$25.00`—and **Currency**) are included only when your access includes reward financial data.
+Select **Export CSV** next to **Refresh** to download `customer-referrals.csv` matching your active **Dates**, **Dates by**, **Status**, and **Location** filters (up to **10,000 referrals** per export; if more match, choose a smaller date range). **Export CSV** is available on the **Friends** view when your account has export access, a valid date range is selected, and you are not filtered to a single customer. Reward value columns (**Value in minor units** in cents for USD, so `2500` means `$25.00`, and **Currency**) are included only when your access includes reward financial data.
 
 ## Understand permission gates for Customer Referrals
 
 Access to **Customer Referrals** is controlled separately for viewing reports, viewing revenue totals, managing rewards, editing settings, and sending referral asks under **Settings → Team Members**:
 
 - **Viewing the Customer Referrals report:** Business owners always have access. To see the **Customer Referrals** card inside **Reports**, office staff need **Reports access** turned on along with **Marketing** under **Marketing & growth access**. Staff with **Marketing** turned on (without **Reports access**) can still open it from **Marketing → Referrals**.
-- **Viewing financial totals:** **Revenue from referred customers** requires **Financial reports** under **Marketing & growth access** (**Marketing** alone is not enough—without **Financial reports**, it displays **Not available with your access**). **Rewards earned** and **Rewards awaiting delivery** require either **Financial reports** or **Marketing** (which includes reward management); without either, they display **Not available with your access**.
-- **Viewing the Rewards switcher and work list:** The **Rewards** switcher button appears when you have both referral reporting and reward-management access (both included in **Marketing**). The **Reward delivery** work list and balances require either **Marketing** (reward management) or both referral reporting and **Financial reports**.
+- **Viewing financial totals:** **Revenue from referred customers** requires **Financial reports** under **Marketing & growth access** (**Marketing** alone is not enough; without **Financial reports**, it shows **Not available with your access**). **Rewards earned** and **Rewards awaiting delivery** require either **Financial reports** or **Marketing**; without either, they show **Not available with your access**.
+- **Viewing Rewards and account credit:** The **Rewards and account credit** link appears when you have both referral reporting and reward-management access (both included in **Marketing**). The **Reward delivery** work list and balances require either **Marketing** or both referral reporting and **Financial reports**.
 - **Exporting CSV:** Requires **Marketing** under **Marketing & growth access** (which includes referral reporting and export).
-- **Editing Program settings:** Restricted to business owners (the referral offer editor inside **Program settings** is not shown to staff).
-- **Sending referral asks:** Requires **Marketing** permission and an active **Marketing** add-on subscription. When both are enabled, staff also see the **Program settings** button to manage referral asks without the owner-only offer settings editor.
+- **Editing reward settings and gift card connections:** Restricted to **business owners** only. Staff cannot edit referral reward amounts, rules, or Tremendous / webhook connections.
+- **Sending referral asks and handling day-to-day rewards:** Staff with **Marketing** permission (and an active **Marketing** add-on) see **Settings** for **Ask customers to refer** only, and can handle held rewards, review flags, gift card issues, and manual deliveries on the **Friends** list and **Rewards and account credit** view.
 
 ## Related guides
 
-- [Manage customer referral links, flagged reviews, manual gift card payouts, and the portal experience](/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts)
 - [Launch a customer referral program and track rewards](/docs/communication-marketing/run-customer-referral-program)
+- [Connect Tremendous and send referral gift cards automatically](/docs/communication-marketing/send-referral-gift-cards-with-tremendous)
+- [Manage customer referral links, flagged reviews, manual gift card payouts, and the portal experience](/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts)
 - [Track quote conversion, lead sources, and customer lifetime value](/docs/reports/quotes-lead-sources-and-customer-ltv-reports)
 - [Export your data from CleanQuote: every CSV, PDF, and download option](/docs/account-and-help/export-your-data-from-cleanquote)
 - [Use Business Insights and filter reports by location](/docs/reports/business-insights-and-reports-hub)

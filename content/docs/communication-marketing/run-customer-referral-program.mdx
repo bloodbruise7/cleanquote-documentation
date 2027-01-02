@@ -1,78 +1,72 @@
 ---
 title: Launch a customer referral program and track rewards
-description: Configure customer referral rewards and friend discounts, automate referral asks after cleanings, review eligibility, and track credits and payouts.
+description: Set up one-time and recurring customer referral rewards, friend discounts, automatic Tremendous gift cards, referral asks, and reward tracking in Marketing > Referrals.
 ---
 
-## Configure referral rewards and friend discounts
+## Set up rewards and the friend discount
 
-CleanQuote's customer referral program lets you reward existing clients with account credit or gift cards—and optionally discount their referred friend's first clean—while tracking qualification automatically. The referral program is part of the Marketing add-on. Business owners configure **Referral settings**; staff with Marketing permission can manage referral asks and review referral activity.
+CleanQuote's customer referral program lets your business reward clients with a gift card or account credit when they refer a friend, and optionally discount the friend's first cleaning. It is part of the Marketing add-on. Only the **business owner** can edit referral rewards and gift card connections under **Marketing → Referrals → Settings**; staff with the **Marketing** permission can manage referral asks, review flagged friends, and handle day-to-day reward issues.
 
-1. Open **Marketing → Referrals** and select **Program settings**.
-2. Under **Referral settings**, choose at least one reward before turning the program on:
-   - **Initial reward**: check **Initial reward**, enter **Initial reward amount**, and pick **Initial reward type** (**Gift card** or **Account credit**).
-   - **Ongoing percentage reward**: check **Ongoing percentage reward**, enter **Ongoing percentage (%)** (0.1% increments from 0.1% to 25% of eligible fully paid service revenue), choose **Ongoing reward type** (**Gift card** or **Account credit**), and set **Ongoing payout threshold**. Earnings issue automatically whenever the balance reaches the threshold; any remainder stays in the referrer's balance.
-   - **Account credit expiration (days, optional)**: if either reward uses **Account credit**, optionally set how many days until unused credit expires (leave blank for no expiration). Account credit applies automatically to the referrer's next invoice.
-   - **Discount for the friend**: check **Friend discount**, choose **Discount type** (**$ off** or **% off**), and enter **Amount off** or **Percent off (%)** (1 to 100%). The discount comes off the friend's first invoice automatically once (a percentage applies to services before tax).
-3. Set **Qualification window** (**30 days**, **60 days**, or **90 days** from when the referred customer's profile was first created, including as a lead) and **Reward currency**. Ongoing rewards, account credit, and friend discounts require **USD**; non-USD currencies currently support initial gift-card-only offers.
-4. If you offer gift cards, choose how to deliver them under **Gift cards**:
-   - **I deliver gift cards myself**: earned gift cards queue in the **Rewards** work list so your team can record each manual delivery.
-   - **Send them to my gift card connection**: pick a **Reward connection** webhook endpoint subscribed to referral reward readiness (configured in **Settings → API & Webhooks**), select which **Referrer contact details** and **Referred customer contact details** to share, and select **Create callback credentials** to copy the one-time **Callback key** and **Signing secret**. See [Automate referral gift card fulfillment with outbound webhooks and callback credentials](/docs/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks).
-5. Review **Offer preview** and check **Turn on the referral program**. Changes save automatically. Each referral locks in the offer terms active when it was attached, so updating settings later never alters existing referrals.
+1. Open **Marketing → Referrals** and select **Settings** in the top right.
+2. Turn on one or both rewards (all amounts are in USD, and each referred friend earns at most one reward, ever):
+   - **One-time customer:** Turn on the switch, enter the dollar amount, and choose **gift card** ($5 to $500) or **account credit**. Set **Cleanings needed** (1 to 10, starts at 1), **Minimum spent** (optional, starts at **None**), and **Send after** (0 to 60 days, starts at 7).
+   - **Recurring customer:** Turn on the switch, enter the dollar amount, and choose **gift card** ($5 to $500) or **account credit**. Set **Cleanings needed** (1 to 10, starts at 2), **Minimum spent** (optional, starts at **None**), and **Send after** (0 to 60 days, starts at 7). If this card is off, every friend is treated as a one-time customer.
+3. If either reward uses **account credit**, optionally set **Account credit expires after** in days (leave it blank for **Never**). Account credit applies automatically to the referrer's next invoice.
+4. Under **The friend gets**, turn on the switch if you want to discount the referred friend's first cleaning, choose **%** (1 to 100) or **$**, and enter the discount amount.
+5. If either reward uses **gift card**, choose how gift cards go out under **Gift cards**:
+   - **CleanQuote sends them** (**Recommended**): CleanQuote orders digital Visa gift cards automatically through your own Tremendous account. See [Connect Tremendous and send referral gift cards automatically](/docs/communication-marketing/send-referral-gift-cards-with-tremendous).
+   - **I send them myself**: CleanQuote alerts you when a gift card is ready so you can send it and record delivery by hand.
+   - **Another app sends them**: connect an outbound webhook endpoint for an external tool you already use. See [Automate referral gift card fulfillment with outbound webhooks and callback credentials](/docs/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks).
+6. Turn on the **Referral program** switch at the top and check the plain-English summary sentence below it. Changes save automatically and apply to new referrals only; friends already referred keep the terms agreed when they joined.
 
-<Screenshot
-  src="/docs-images/communication-marketing/run-customer-referral-program/referral-program-settings-rewards.webp"
-  alt="Referral settings under Marketing Referrals Program settings with Turn on the referral program checked and highlighted in orange, above the Initial reward checkbox, amount, and Initial reward type selector"
-  width={1600}
-  height={564}
-  kind="crop"
-/>
+## How rewards qualify and go out
+
+- **What counts as a cleaning:** Every completed cleaning whose invoice is fully paid after the referral was attached counts, including a first deep clean.
+- **Minimum spent:** CleanQuote adds those completed and paid cleanings together using the price before the friend discount, without tax, tips, or fees.
+- **Time limits:** The friend's first completed and paid cleaning must finish within **90 days** of when the friend's customer profile was created. When more cleanings or spending are needed, the rest must finish within **90 days** after that first cleaning.
+- **One-time vs. recurring friend:** CleanQuote decides the track when a reward would be earned. If the friend has an active recurring job, they follow the recurring rule (and earlier cleanings count). If a recurring friend stops early (their recurring job ends or the 90 days close before meeting the recurring rule), CleanQuote checks the one-time rule on those same cleanings. Once a one-time reward is earned, it stays one-time even if the friend starts recurring service later.
+- **Wait period and re-check:** The **Send after** wait applies to every reward (gift card or account credit, no matter how it is sent). When the wait ends, CleanQuote checks the cleanings again. If a cleaning was refunded, disputed, voided, or reopened (or if the friend looks like an existing customer or shares a household), CleanQuote holds the reward and staff choose **Send anyway** or **Don't send**.
 
 ## Automate referral asks and send to a customer list
 
-Scroll to **Asking for referrals** inside **Marketing → Referrals → Program settings** (you can also switch individual triggers on or off in **Settings → Automations** once configured):
+In **Marketing → Referrals → Settings**, expand **Ask customers to refer** (you can also switch individual triggers on or off in **Settings → Automations** once configured):
 
-1. Under **When to ask**, enable any combination of triggers:
+1. Under **When to ask**, turn on any combination of triggers:
    - **After a visit rating of** (choose 1 to 10 **or higher (out of 10)**)
-   - **After the customer’s** Nth **completed visit**
+   - **After the customer's** Nth **completed visit**
    - **After a completed visit**
-2. Set **Wait before asking** (**Right away** up to **7 days later**) and **Ask the same customer at most once every** to control repeat frequency.
-3. Under **Message**, pick **Email** or **Text message** (up to 480 characters; `"Reply STOP to opt out."` is appended automatically, requires a one-time SMS acknowledgment, and requires an active Communications Hub with approved A2P registration). Use **Insert:** (**First name**, **Business name**, **Referral link**) to compose the message—the referral link is required. Sending hours and contact limits from **Marketing → Marketing settings** apply automatically.
+2. Set **Wait before asking** (**Right away** up to **7 days later**) and **Ask the same customer at most once every** to limit repeat invites.
+3. Under **Message**, pick **Email** or **Text message** (up to 480 characters; `"Reply STOP to opt out."` is added automatically, requires a one-time SMS acknowledgment, and needs an active Communications Hub with approved A2P registration). Use **Insert:** (**First name**, **Business name**, **Referral link**) to write the message. The referral link is required, and sending hours and contact limits from **Marketing → Marketing settings** apply automatically.
 
    <Screenshot
      src="/docs-images/communication-marketing/run-customer-referral-program/referral-asking-for-referrals.webp"
-     alt="Asking for referrals card showing When to ask trigger checkboxes, Wait before asking and Ask the same customer at most once every dropdowns, Email and Text message radio buttons, and Email subject"
+     alt="Ask customers to refer section showing When to ask trigger checkboxes, Wait before asking and Ask the same customer at most once every dropdowns, Email and Text message radio buttons, and Email subject"
      width={1600}
      height={705}
      kind="crop"
    />
-4. To invite an existing audience right away, use **Ask a list now**: pick a saved **List**, select **Check list** to preview eligible recipients (skipping recently asked customers), and select **Send now** to confirm.
+4. To invite an existing audience right away, scroll to **Ask a list now**, pick a saved **List**, select **Check list** to preview how many customers will be asked (skipping recently asked customers), and select **Send now** to confirm.
 
-Customers can also find and share their referral link anytime in the Customer Portal, and you can insert **Customer referral link** into **Email**, **Text**, and **Quote blocks** templates.
+Customers can also copy or share their referral link anytime in the Customer Portal, and you can insert **Customer referral link** into **Email**, **Text**, and **Quote blocks** templates.
 
-## Track attribution, review holds, and manage rewards
+## Track friends, alerts, and rewards
 
-On **Marketing → Referrals**, use the **Referrals** and **Rewards** tabs to run day-to-day operations:
+On **Marketing → Referrals** (the **Friends** view), review your program at a glance:
 
-- **Referrals**: filter by **From** / **To**, **Dates by** (**Referral attached** or **Referral qualified**), **Status**, and **Location**, or select **Export CSV**. A referral qualifies once the referred friend's first cleaning is completed and fully paid within the qualification window.
+- **Top summary tiles:** **Friends referred**, **Became customers**, **Rewards sent**, and **On the way** (when your role can view rewards).
+- **Filters:** Select **Filters** to narrow the list by **Dates** (defaults to the last 12 months in **Marketing → Referrals**), **Dates by** (**Referral attached** or **Referral qualified**), **Status**, and **Location**, or select **Refresh** or **Export CSV**.
+- **Problems and holds:** Any friend needing action appears in an alert banner at the top with a **Show** button, on **Home → Needs Attention** (opening straight to that friend), on **Marketing → Home**, and in **one email to the business owner per problem**.
+- **More numbers and rewards:** Expand **More numbers** below the list for period totals (**Referrals made**, **Referrals qualified**, **Qualification rate**, **Revenue from referred customers**, **Rewards earned**, and **Rewards awaiting delivery**). Select **Rewards and account credit** at the bottom of the page to see per-referrer balances and **Reward delivery records**.
 
-  <Screenshot
-    src="/docs-images/communication-marketing/run-customer-referral-program/referrals-tab-tracking-list.webp"
-    alt="Marketing Referrals tab showing From and To date pickers, Dates by, Status, and Location filters, six summary metric cards, and the top of an attached referral row"
-    width={1600}
-    height={918}
-    kind="crop"
-  />
-- **Review and actions**: expand **Review and actions** on any flagged referral to resolve household-identity checks, verify earlier service history, or attach a referrer to an existing lead before qualifying service within its original window.
-- **Rewards**: view **Earnings and credit balances** for each referrer (**Total earned**, **Ongoing earnings awaiting threshold**, **Awaiting reward delivery**, **Rewards issued**, **Service credit issued**, **Service credit used**, **Service credit available**, and **Unused service credit expired**) alongside **Reward delivery records**. Record manual gift card deliveries for rows marked **Awaiting manual delivery**, or reconcile provider outcomes for rows marked **Provider outcome pending** or **Delivery failed — review needed**.
-
-For step-by-step instructions on replacing sharing links, attaching referrers on client profiles, resolving flagged referrals, recording manual deliveries, and what customers see in the Customer Portal, see [Manage customer referral links, flagged reviews, manual gift card payouts, and the portal experience](/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts).
+For step-by-step instructions on handling held rewards, replacing sharing links, attaching referrers on client profiles, recording manual gift card deliveries, and what customers see in the Customer Portal, see [Manage customer referral links, flagged reviews, manual gift card payouts, and the portal experience](/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts).
 
 ## Related guides
 
+- [Connect Tremendous and send referral gift cards automatically](/docs/communication-marketing/send-referral-gift-cards-with-tremendous)
 - [Manage customer referral links, flagged reviews, manual gift card payouts, and the portal experience](/docs/communication-marketing/manage-customer-referral-links-reviews-and-payouts)
 - [Automate referral gift card fulfillment with outbound webhooks and callback credentials](/docs/ai-and-integrations/automate-referral-gift-card-fulfillment-webhooks)
+- [Review the Customer Referrals report and manage referral rewards](/docs/reports/customer-referrals-report)
 - [Segment customer lists and send email or SMS marketing campaigns](/docs/communication-marketing/build-audience-lists-and-campaigns)
 - [Request post-visit ratings and Google reviews automatically](/docs/communication-marketing/collect-visit-ratings-and-google-reviews)
 - [Record prepaid balances, credits, and review client transactions](/docs/invoices-payments/prepaid-balances-and-transaction-history)
 - [Share and manage the self-service Customer Portal](/docs/clients/client-portal-setup-and-experience)
-- [Connect Zapier, custom lead forms, and webhooks](/docs/getting-started/api-keys-webhooks-zapier)
